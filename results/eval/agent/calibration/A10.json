@@ -4,8 +4,8 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 1,
-  "thread_id": "agent:calibration:A10:a1",
+  "attempt": 2,
+  "thread_id": "agent:calibration:A10:a2",
   "resumed": "",
   "terminal_decision": "PARTIAL",
   "rule": "threshold",
@@ -53,7 +53,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5989048596851472
+          "f10_recency": 0.5985626283367557
         },
         "verdicts": [],
         "note": "merged into sq2"
@@ -76,7 +76,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5989048596851472
+          "f10_recency": 0.5985626283367557
         },
         "verdicts": [
           "PARTIAL",
@@ -108,7 +108,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5989048596851472
+          "f10_recency": 0.5985626283367557
         },
         "verdicts": [],
         "note": ""
@@ -131,7 +131,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5989048596851472
+          "f10_recency": 0.5985626283367557
         },
         "verdicts": [],
         "note": ""
@@ -154,7 +154,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5989048596851472
+          "f10_recency": 0.5985626283367557
         },
         "verdicts": [],
         "note": ""
@@ -202,7 +202,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No source found and retrieval budget exhausted, so the claim remains a gap",
+      "reasoning": "no citation — nothing to verify the claim against | No source was found to verify the claim, indicating a gap in the evidence.",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -244,7 +244,7 @@
         "Pf50ce35e4c88"
       ],
       "verdict": "PARTIAL",
-      "reasoning": "Pf50ce35e4c88 gives the up‑to‑55% saving, but P6fb6ea0c7fc7 does not mention that figure | Evidence is mixed: one source reports up‑to‑55% saving while another does not mention it",
+      "reasoning": "Pf50ce35e4c88 gives the up‑to‑55% saving, but P6fb6ea0c7fc7 does not mention that figure | One source confirms the 55% memory saving while the other does not, so the claim is only partially supported.",
       "action_taken": "HEDGE"
     },
     {
@@ -311,12 +311,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 22,
+    "llm_calls_used": 24,
     "llm_calls_max": 25,
     "retrieval_calls_used": 20,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 214.747
+    "elapsed_s": 62.515
   },
   "node_visits": [
     "premise_checker",
@@ -349,15 +349,16 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A10-a1-1795761682.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A10-a2-1795886072.jsonl",
   "error": null,
-  "finished_at": "2026-11-27T06:44:57+00:00",
+  "infra_failures": [],
+  "finished_at": "2026-11-28T17:15:35+00:00",
   "supersedes": {
-    "attempt": 0,
-    "thread_id": "agent:calibration:A10:a0",
+    "attempt": 1,
+    "thread_id": "agent:calibration:A10:a1",
     "terminal_decision": "PARTIAL",
     "rule": "threshold",
     "score": 0.3333,
-    "reason": "C37.1 and C37.3: lost citations, titles and shared evidence window; calibration made homogeneous"
+    "reason": "C37.4 and C37.4.1: critic truncation; A09 a2 ran degraded on quota"
   }
 }

@@ -4,24 +4,24 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 2,
-  "thread_id": "agent:calibration:B01:a2",
+  "attempt": 3,
+  "thread_id": "agent:calibration:B01:a3",
   "resumed": "",
   "terminal_decision": "PARTIAL",
   "rule": "threshold",
-  "score": 0.3333,
+  "score": 0.6667,
   "calibrated": false,
   "decision": {
     "terminal": "PARTIAL",
     "rule": "threshold",
-    "score": 0.3333,
+    "score": 0.6667,
     "thresholds": {
       "answer": 1.0,
       "partial": 0.3333333333333333,
       "source": "heuristic: all / any / none resolved"
     },
-    "margin": 0.0,
-    "rationale": "Partial answer: score 0.33 is between tau_partial 0.33 and tau_answer 1.00 (uncalibrated heuristic; 1 of 3 core sub-question(s) resolved). Not established: What specific aspect of GPU memory usage does PagedAttention optimize (e.g., memory footpr; In what ways do the GPU memory optimizations of FlashAttention-2 differ from those of Page.",
+    "margin": 0.3333,
+    "rationale": "Partial answer: score 0.67 is between tau_partial 0.33 and tau_answer 1.00 (uncalibrated heuristic; 2 of 3 core sub-question(s) resolved). Not established: What specific aspect of GPU memory usage does PagedAttention optimize (e.g., memory footpr.",
     "scorer": "heuristic",
     "calibrated": false,
     "counterfactual": null,
@@ -45,18 +45,17 @@
         "p": null,
         "features": {
           "f1_max_rerank": 4.359348773956299,
-          "f2_mean_top3": 2.018831253051758,
-          "f3_score_gap": 9.33456039428711,
-          "f4_independent_sources": 6.0,
+          "f2_mean_top3": 2.842915972073873,
+          "f3_score_gap": 4.885550618171692,
+          "f4_independent_sources": 14.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 0.8333333333333334,
+          "f6_entailment_strength": 1.0,
           "f7_premise_grounding": 1.0,
-          "f8_rounds_consumed": 1.0,
+          "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 0.5,
-          "f10_recency": 0.5793976728268309
+          "f10_recency": 0.5790554414784395
         },
         "verdicts": [
-          "PARTIAL",
           "SUPPORTED",
           "SUPPORTED"
         ],
@@ -76,46 +75,45 @@
           "f3_score_gap": 2.1677445471286774,
           "f4_independent_sources": 7.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 1.0,
+          "f6_entailment_strength": null,
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5989048596851472
+          "f10_recency": 0.5985626283367557
         },
-        "verdicts": [
-          "SUPPORTED"
-        ],
+        "verdicts": [],
         "note": ""
       },
       {
         "id": "sq3",
         "text": "In what ways do the GPU memory optimizations of FlashAttention-2 differ from those of PagedAttention in terms of the memory aspect they target and the mechanisms used?",
-        "status": "abandoned",
+        "status": "sufficient",
         "included": true,
         "kind": "core",
-        "resolved": false,
+        "resolved": true,
         "p": null,
         "features": {
-          "f1_max_rerank": 1.8089077472686768,
-          "f2_mean_top3": 1.6501170794169109,
-          "f3_score_gap": 0.6546952724456787,
-          "f4_independent_sources": 7.0,
+          "f1_max_rerank": 4.814505577087402,
+          "f2_mean_top3": 3.45528507232666,
+          "f3_score_gap": 3.295517683029175,
+          "f4_independent_sources": 12.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 0.75,
+          "f6_entailment_strength": 1.0,
           "f7_premise_grounding": 1.0,
-          "f8_rounds_consumed": 2.0,
+          "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5793976728268309
+          "f10_recency": 0.5790554414784395
         },
         "verdicts": [
           "SUPPORTED",
-          "PARTIAL"
+          "SUPPORTED",
+          "SUPPORTED"
         ],
         "note": ""
       }
     ],
     "run_features": {
-      "fraction_resolved": 0.3333333333333333,
+      "fraction_resolved": 0.6666666666666666,
       "premise_grounding": 1.0
     },
     "scorer_notes": [
@@ -123,12 +121,12 @@
       "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
     ],
     "error": null,
-    "withheld_draft": "FlashAttention‑2 targets the intrinsic memory‑access pattern of the attention kernel itself. By exploiting the asymmetric GPU memory hierarchy it reduces the attention memory footprint from quadratic to linear in sequence length, a change first highlighted in the original FlashAttention design and retained in FlashAttention‑2 [Pe2f66d5714a1]. The authors attribute the remaining inefficiency to suboptimal work partitioning between thread blocks and warps, which leads to low occupancy and excess shared‑memory traffic [Pe2f66d5714a1]. FlashAttention‑2 therefore optimises GPU memory use by redesigning the work distribution: it parallelises a single‑head computation across multiple thread blocks, splits work among warps within each block, and trims non‑matmul FLOPs, all of which cut unnecessary shared‑memory reads/writes and improve occupancy [P4f463279a6c3][Pdcb78c424cc2].\n\nPagedAttention, in contrast, does not modify the core attention algorithm but introduces a cache‑management layer for the key‑value (KV) cache that dominates memory consumption during inference. It partitions the KV cache into fixed‑size pages and virtualises them, decoupling the logical token order from the physical layout so that memory can be allocated on demand rather than pre‑allocated as a single contiguous block [P12912f462c4d]. A dynamic mapping table links the virtual contiguous view to non‑contiguous physical GPU blocks, eliminating fragmentation and redundant duplication; this yields “near‑zero waste” in KV‑cache memory and enables flexible sharing of cache entries across requests [P0e0bee546fc5][P2fe0adb13812]. Because the technique operates purely at the cache‑allocation level, it leaves the model architecture unchanged and can be combined with any existing attention implementation [P2fe0adb13812].\n\nThus, FlashAttention‑2 optimises the *algorithmic* memory footprint and access efficiency of the attention computation itself, while PagedAttention optimises the *management* of the KV cache memory, reducing waste and fragmentation without altering the attention kernel.",
+    "withheld_draft": "FlashAttention‑2’s primary memory optimisation is to shrink the attention‑layer’s footprint from quadratic to linear in the sequence length by exploiting the asymmetric GPU memory hierarchy and tiling‑based recomputation; this reduces the amount of data that must be moved between global memory and on‑chip buffers and yields 10‑20 × memory savings compared with naïve implementations[Pe2f66d5714a1][P5cf8c2ca505a]. The second‑generation system further refines that saving by redesigning the work‑partitioning across thread blocks and warps, which cuts non‑matmul FLOPs and lowers shared‑memory traffic, but it still retains the linear‑memory characteristic (memory use remains \\(O(N\\cdot d)\\))[P4f463279a6c3][P6909801b5b6f]. In short, FlashAttention‑2 targets the *algorithmic* memory consumption of the attention computation itself, aiming to minimise the total volume of data stored and transferred during the forward and backward passes.\n\nPagedAttention, by contrast, does not alter the algorithmic complexity of attention; instead it restructures how the key‑value (KV) cache is stored in GPU memory. It partitions the KV cache into fixed‑size blocks and virtualises them, separating the logical token order from the physical layout so that memory can be allocated on demand in non‑contiguous chunks[P12912f462c4d]. A dynamic mapping table translates the virtual contiguous view into the scattered physical blocks, eliminating the need to pre‑allocate a single large contiguous buffer and thereby reducing wasted memory when sequence lengths vary at inference time[P2fe0adb13812]. This cache‑management layer works with any attention mechanism and can spread the KV cache across multiple GPUs, focusing on *memory‑allocation efficiency* and waste reduction rather than on the computational memory footprint[Pb6ea891267ef].\n\nThus the two systems optimise different aspects of GPU memory use: FlashAttention‑2 compresses the overall memory demand of the attention operation itself, while PagedAttention streamlines the layout and allocation of the KV cache to avoid unnecessary reservation of GPU memory during dynamic‑length inference.",
     "withheld_draft_mode": "answer",
     "partial_rewrite": "requested"
   },
-  "final_report": "# How do FlashAttention-2 and PagedAttention differ in what they optimise about attention's use of GPU memory?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.33 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nFlashAttention‑2 reduces the memory required by the attention kernel from a quadratic to a linear amount by exploiting the asymmetric GPU memory hierarchy, which cuts the KV‑cache‑related memory traffic dramatically [1][2]. *[partially supported]* Its speed gains stem from a redesign of work partitioning: the algorithm spreads a single‑head computation across multiple thread blocks to raise occupancy, and within each block distributes work among warps to lower shared‑memory communication [3][4][5]. These changes also trim non‑matrix‑multiply FLOPs, allowing the implementation to reach 50‑73 % of the theoretical FLOP ceiling on A100 GPUs [3][4].\n\nPagedAttention is presented as a cache‑management layer that virtually partitions the KV cache into fixed‑size blocks and maps a logical contiguous view onto non‑contiguous physical GPU memory [6][7]. By allocating physical blocks on demand and maintaining a mapping table, it eliminates the fragmentation and redundant duplication that arise when KV states are stored in a single contiguous tensor, achieving “near‑zero waste” in KV‑cache memory and enabling flexible sharing across requests [8][7].\n\nThe evidence does not establish what precise aspect of GPU memory usage PagedAttention optimizes (for example, whether it targets the memory footprint of long sequences versus paging‑overhead) nor the exact technique it employs to achieve that optimization. Likewise, the evidence does not establish in detail how the memory‑optimisation goals and mechanisms of FlashAttention‑2 differ from those of PagedAttention, beyond the general observations that FlashAttention‑2 focuses on reducing overall attention memory and improving work partitioning, while PagedAttention focuses on KV‑cache waste reduction through paging‑style management.\n\n## What could not be established\n\n- What specific aspect of GPU memory usage does PagedAttention optimize (e.g., memory footprint for long sequences, paging overhead) and what technique does it employ to achieve this optimization?\n- In what ways do the GPU memory optimizations of FlashAttention-2 differ from those of PagedAttention in terms of the memory aspect they target and the mechanisms used?\n\n## Verification\n\n4 of 5 claims are supported by the passages they cite.\n1 marked *partially supported*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[4] [PDF] FlashAttention-2: Faster Attention with Better Parallelism and Work ... — https://tridao.me/publications/flash2/flash2.pdf\n[5] [PDF] FlashAttention-2: Faster Attention with Better Parallelism and Work ... — https://tridao.me/publications/flash2/flash2.pdf\n[6] Paged Attention: Turning the Page on Transformer Memory — https://pub.towardsai.net/paged-attention-turning-the-page-on-transformer-memory-f394ca74e230\n[7] Techniques for KV Cache Optimization in Large Language Models — https://www.omrimallis.com/posts/techniques-for-kv-cache-optimization\n[8] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n",
-  "draft": "FlashAttention‑2 reduces the memory required by the attention kernel from a quadratic to a linear amount by exploiting the asymmetric GPU memory hierarchy, which cuts the KV‑cache‑related memory traffic dramatically [Pe2f66d5714a1][P3fc5de2a2483]. Its speed gains stem from a redesign of work partitioning: the algorithm spreads a single‑head computation across multiple thread blocks to raise occupancy, and within each block distributes work among warps to lower shared‑memory communication [P4f463279a6c3][Pe078a0f2c04f][Pdcb78c424cc2]. These changes also trim non‑matrix‑multiply FLOPs, allowing the implementation to reach 50‑73 % of the theoretical FLOP ceiling on A100 GPUs [P4f463279a6c3][Pe078a0f2c04f].\n\nPagedAttention is presented as a cache‑management layer that virtually partitions the KV cache into fixed‑size blocks and maps a logical contiguous view onto non‑contiguous physical GPU memory [P12912f462c4d][P2fe0adb13812]. By allocating physical blocks on demand and maintaining a mapping table, it eliminates the fragmentation and redundant duplication that arise when KV states are stored in a single contiguous tensor, achieving “near‑zero waste” in KV‑cache memory and enabling flexible sharing across requests [P0e0bee546fc5][P2fe0adb13812]. \n\nThe evidence does not establish what precise aspect of GPU memory usage PagedAttention optimizes (for example, whether it targets the memory footprint of long sequences versus paging‑overhead) nor the exact technique it employs to achieve that optimization [UNRESOLVED]. Likewise, the evidence does not establish in detail how the memory‑optimisation goals and mechanisms of FlashAttention‑2 differ from those of PagedAttention, beyond the general observations that FlashAttention‑2 focuses on reducing overall attention memory and improving work partitioning, while PagedAttention focuses on KV‑cache waste reduction through paging‑style management [UNRESOLVED].",
+  "final_report": "# How do FlashAttention-2 and PagedAttention differ in what they optimise about attention's use of GPU memory?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.67 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nFlashAttention‑2 reduces the attention memory burden by exploiting the asymmetric GPU memory hierarchy so that memory grows linearly rather than quadratically with sequence length, achieving 2–4× wall‑clock speedups and up to 10–20× memory savings compared with naïve implementations[1][2]. Its later version improves this further through better work‑partitioning: it lowers non‑matmul FLOPs, parallelises a single head across multiple thread blocks to raise occupancy, and distributes work among warps to cut shared‑memory traffic[3][4][5]. These changes target the amount of data that must be stored and moved during the attention computation and the efficiency of that movement. *[unverified]*\n\nPagedAttention is presented as a cache‑management layer that breaks the key‑value (KV) cache into fixed‑size blocks, virtualises the logical token order, and allocates physical GPU memory on demand, thereby decoupling logical continuity from physical layout and reducing memory waste for dynamic, long‑context inference[6][7][8]. The description indicates it changes how KV memory is allocated and mapped, but the evidence does not specify which precise GPU‑memory metric (e.g., total footprint, paging overhead) is being optimised nor the exact algorithmic technique employed to achieve that optimisation【Unresolved】. *[unverified]*\n\nBecause the corpus does not provide a clear statement of the specific memory aspect PagedAttention optimises nor a detailed comparison of the mechanisms each method uses, the differences between FlashAttention‑2’s linear‑memory, work‑partitioning focus and PagedAttention’s block‑virtualisation approach cannot be fully resolved【Unresolved】.\n\n## What could not be established\n\n- What specific aspect of GPU memory usage does PagedAttention optimize (e.g., memory footprint for long sequences, paging overhead) and what technique does it employ to achieve this optimization?\n- In what ways do the GPU memory optimizations of FlashAttention-2 differ from those of PagedAttention in terms of the memory aspect they target and the mechanisms used?\n\n## Verification\n\n3 of 5 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[4] [PDF] FlashAttention-2: Faster Attention with Better Parallelism and Work ... — https://tridao.me/publications/flash2/flash2.pdf\n[5] [PDF] FlashAttention-2: Faster Attention with Better Parallelism and Work ... — https://tridao.me/publications/flash2/flash2.pdf\n[6] Paged Attention: Turning the Page on Transformer Memory — https://pub.towardsai.net/paged-attention-turning-the-page-on-transformer-memory-f394ca74e230\n[7] Techniques for KV Cache Optimization in Large Language Models — https://www.omrimallis.com/posts/techniques-for-kv-cache-optimization\n[8] Techniques for KV Cache Optimization in Large Language Models — https://www.omrimallis.com/posts/techniques-for-kv-cache-optimization\n",
+  "draft": "FlashAttention‑2 reduces the attention memory burden by exploiting the asymmetric GPU memory hierarchy so that memory grows linearly rather than quadratically with sequence length, achieving 2–4× wall‑clock speedups and up to 10–20× memory savings compared with naïve implementations[Pe2f66d5714a1][P5cf8c2ca505a]. Its later version improves this further through better work‑partitioning: it lowers non‑matmul FLOPs, parallelises a single head across multiple thread blocks to raise occupancy, and distributes work among warps to cut shared‑memory traffic[P4f463279a6c3][Pdcb78c424cc2][Pe078a0f2c04f]. These changes target the amount of data that must be stored and moved during the attention computation and the efficiency of that movement.\n\nPagedAttention is presented as a cache‑management layer that breaks the key‑value (KV) cache into fixed‑size blocks, virtualises the logical token order, and allocates physical GPU memory on demand, thereby decoupling logical continuity from physical layout and reducing memory waste for dynamic, long‑context inference[P12912f462c4d][P2fe0adb13812][Pb6ea891267ef]. The description indicates it changes how KV memory is allocated and mapped, but the evidence does not specify which precise GPU‑memory metric (e.g., total footprint, paging overhead) is being optimised nor the exact algorithmic technique employed to achieve that optimisation【Unresolved】.\n\nBecause the corpus does not provide a clear statement of the specific memory aspect PagedAttention optimises nor a detailed comparison of the mechanisms each method uses, the differences between FlashAttention‑2’s linear‑memory, work‑partitioning focus and PagedAttention’s block‑virtualisation approach cannot be fully resolved【Unresolved】.",
   "draft_mode": "partial",
   "synthesis_log": [
     {
@@ -141,71 +139,84 @@
       "error": null
     },
     {
-      "mode": "partial",
-      "passages_cited": 8,
-      "normalised_citations": 0,
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 7,
       "unparsed_citations": 0,
       "invalid_labels": [],
-      "uncited_sentences": 2,
+      "uncited_sentences": 5,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 7,
+      "unparsed_citations": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 8,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
       "error": null
     }
   ],
   "critic_findings": [
     {
-      "claim": "FlashAttention‑2 reduces the memory required by the attention kernel from a quadratic to a linear amount by exploiting the asymmetric GPU memory hierarchy, which cuts the KV‑cache‑related memory traffic dramatically [Pe2f66d5714a1][P3fc5de2a2483].",
+      "claim": "FlashAttention‑2 reduces the attention memory burden by exploiting the asymmetric GPU memory hierarchy so that memory grows linearly rather than quadratically with sequence length, achieving 2–4× wall‑clock speedups and up to 10–20× memory savings compared with naïve implementations[Pe2f66d5714a1][P5cf8c2ca505a].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "Pe2f66d5714a1",
-        "P3fc5de2a2483"
-      ],
-      "verdict": "PARTIAL",
-      "reasoning": "passage supports linear memory saving but does not mention KV‑cache traffic reduction | Evidence confirms linear memory reduction but does not mention KV‑cache traffic reduction, so the claim is only partially supported.",
-      "action_taken": "HEDGE"
-    },
-    {
-      "claim": "Its speed gains stem from a redesign of work partitioning: the algorithm spreads a single‑head computation across multiple thread blocks to raise occupancy, and within each block distributes work among warps to lower shared‑memory communication [P4f463279a6c3][Pe078a0f2c04f][Pdcb78c424cc2].",
-      "sub_question_id": "sq1",
-      "cited_passage_ids": [
-        "P4f463279a6c3",
-        "Pe078a0f2c04f",
-        "Pdcb78c424cc2"
+        "P5cf8c2ca505a"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "cited passages describe spreading single‑head across thread blocks and warps to reduce shared‑memory communication",
+      "reasoning": "Both cited passages explicitly state linear memory growth, 2–4× speedup and up to 10–20× memory saving",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "These changes also trim non‑matrix‑multiply FLOPs, allowing the implementation to reach 50‑73 % of the theoretical FLOP ceiling on A100 GPUs [P4f463279a6c3][Pe078a0f2c04f].",
+      "claim": "Its later version improves this further through better work‑partitioning: it lowers non‑matmul FLOPs, parallelises a single head across multiple thread blocks to raise occupancy, and distributes work among warps to cut shared‑memory traffic[P4f463279a6c3][Pdcb78c424cc2][Pe078a0f2c04f].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3",
+        "Pdcb78c424cc2",
         "Pe078a0f2c04f"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "passages state reduction of non‑matmul FLOPs and achieving 50‑73% of theoretical FLOP ceiling on A100",
+      "reasoning": "All three citations list the three work‑partitioning improvements mentioned",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "PagedAttention is presented as a cache‑management layer that virtually partitions the KV cache into fixed‑size blocks and maps a logical contiguous view onto non‑contiguous physical GPU memory [P12912f462c4d][P2fe0adb13812].",
+      "claim": "These changes target the amount of data that must be stored and moved during the attention computation and the efficiency of that movement.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | REVISE_PLAN unavailable (the claim is vague and lacks a sub‑question, so a better sub‑question is needed)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "PagedAttention is presented as a cache‑management layer that breaks the key‑value (KV) cache into fixed‑size blocks, virtualises the logical token order, and allocates physical GPU memory on demand, thereby decoupling logical continuity from physical layout and reducing memory waste for dynamic, long‑context inference[P12912f462c4d][P2fe0adb13812][Pb6ea891267ef].",
       "sub_question_id": "sq3",
       "cited_passage_ids": [
         "P12912f462c4d",
-        "P2fe0adb13812"
+        "P2fe0adb13812",
+        "Pb6ea891267ef"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "both sources describe virtual partitioning of KV cache into fixed‑size blocks with logical‑physical mapping",
+      "reasoning": "The three citations describe PagedAttention’s block‑based KV cache, virtualisation and on‑demand allocation reducing waste",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "By allocating physical blocks on demand and maintaining a mapping table, it eliminates the fragmentation and redundant duplication that arise when KV states are stored in a single contiguous tensor, achieving “near‑zero waste” in KV‑cache memory and enabling flexible sharing across requests [P0e0bee546fc5][P2fe0adb13812].",
-      "sub_question_id": "sq2",
-      "cited_passage_ids": [
-        "P0e0bee546fc5",
-        "P2fe0adb13812"
-      ],
-      "verdict": "SUPPORTED",
-      "reasoning": "sources report on‑demand block allocation, mapping table, near‑zero waste and flexible sharing across requests",
-      "action_taken": "ACCEPT"
+      "claim": "The description indicates it changes how KV memory is allocated and mapped, but the evidence does not specify which precise GPU‑memory metric (e.g., total footprint, paging overhead) is being optimised nor the exact algorithmic technique employed to achieve that optimisation【Unresolved】.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | REVISE_PLAN unavailable (the claim is too unspecific and unsupported, requiring a clearer sub‑question)",
+      "action_taken": "UNRESOLVED"
     }
   ],
   "premise_check": {
@@ -259,12 +270,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 14,
+    "llm_calls_used": 20,
     "llm_calls_max": 25,
-    "retrieval_calls_used": 10,
+    "retrieval_calls_used": 13,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 227.68
+    "elapsed_s": 302.195
   },
   "node_visits": [
     "premise_checker",
@@ -280,13 +291,31 @@
     "synthesizer",
     "critic",
     "critic_router",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
     "decider",
     "synthesizer",
     "critic",
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B01-a2-1795761900.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B01-a3-1795886135.jsonl",
   "error": null,
-  "finished_at": "2026-11-27T06:48:49+00:00"
+  "infra_failures": [],
+  "finished_at": "2026-11-28T17:20:37+00:00",
+  "supersedes": {
+    "attempt": 2,
+    "thread_id": "agent:calibration:B01:a2",
+    "terminal_decision": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.3333,
+    "reason": "C37.4 and C37.4.1: critic truncation; A09 a2 ran degraded on quota"
+  }
 }

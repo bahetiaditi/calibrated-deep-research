@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import logging
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Sequence
 
@@ -101,6 +102,8 @@ class Draft:
     # tokens that could not be understood at all.
     normalised_citations: int = 0
     unparsed_citations: int = 0
+    # C37.1.1: invisible format characters removed (zero-width spaces etc.).
+    invisible_removed: int = 0
     mode: str = "answer"            # answer | partial
     error: str | None = None
 
@@ -297,6 +300,7 @@ class Synthesizer:
                 cited.append(passage_id)
             return f"[{passage_id}]"
 
+        invisible = len(text or "") - len(strip_invisible(text or ""))
         normalised, n_normalised = normalize_citations(text or "")
         rewritten = CITATION_RE.sub(replace, normalised)
         # Count what is still label-shaped once valid citations are resolved
@@ -313,6 +317,7 @@ class Synthesizer:
             uncited_sentences=_count_uncited(rewritten),
             normalised_citations=n_normalised,
             unparsed_citations=unparsed,
+            invisible_removed=invisible,
             mode=mode,
         )
 
@@ -332,6 +337,7 @@ class Synthesizer:
             passages_dropped_for_budget=dropped,
             normalised_citations=draft.normalised_citations,
             unparsed_citations=draft.unparsed_citations,
+            invisible_removed=draft.invisible_removed,
             passages_cited=draft.citation_count,
             invalid_labels=draft.invalid_labels,
             uncited_sentences=draft.uncited_sentences,
@@ -389,6 +395,7 @@ def synthesis_entry(draft: Draft) -> dict[str, Any]:
         "passages_cited": len(get("cited_passage_ids", []) or []),
         "normalised_citations": get("normalised_citations", 0),
         "unparsed_citations": get("unparsed_citations", 0),
+        "invisible_removed": get("invisible_removed", 0),
         "invalid_labels": list(get("invalid_labels", []) or []),
         "uncited_sentences": get("uncited_sentences", 0),
         "error": get("error", None),
@@ -438,6 +445,13 @@ def _in_order(passages: Sequence[Passage], keep: Sequence[Passage]) -> list[Pass
 
 
 
+def strip_invisible(text: str) -> str:
+    """Drop Unicode format characters (category Cf). See normalize_citations."""
+    if not text or text.isascii():
+        return text
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+
+
 def normalize_citations(text: str) -> tuple[str, int]:
     """Rewrite citation variants to the instructed `[P01][P03]` form.
 
@@ -452,7 +466,18 @@ def normalize_citations(text: str) -> tuple[str, int]:
 
     Returns the rewritten text and how many groups were rewritten. Exact
     `[P01]` groups are left alone and not counted.
+
+    C37.1.1: invisible format characters (Unicode category Cf — zero-width
+    space, joiners, BOM, soft hyphen) are removed from the whole text first.
+    B09 (calibration) cited every sentence as `[\u200bP02]`: a zero-width
+    space the reader never sees, so all ten citations stayed plain text and
+    the partial draft's seven claims were all UNSUPPORTED. Removing the class
+    rather than the one character, because C27.4, C37.1 and this are three
+    instances of matching a listed form and missing the next one. In English
+    prose these characters carry no meaning; anywhere else they break every
+    pattern downstream (citations here, sentence splitting in the critic).
     """
+    text = strip_invisible(text)
     count = 0
 
     def labels_of(body: str) -> list[str] | None:

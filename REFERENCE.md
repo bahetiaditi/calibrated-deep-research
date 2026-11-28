@@ -4789,3 +4789,74 @@ quota stop, re-run on a1). Mutation checks, each failing ≥1 test: provider
 note removed; `_is_failure` ignoring `infra_failures`; `_is_quota` ignoring
 the day flag; `grade` ignoring `infra_failures`; `RunResult.degraded` not
 wired.
+
+**2026-11-28 — calibration runs (a quota day): C37.4.1 live; two findings.**
+
+| id | result | note |
+|---|---|---|
+| A09 a3 | ANSWER 1.00, 7/10 SUPPORTED, 0 missing | first critique: "5 of 10", re-ask "0 of 5" (below) |
+| A10 a2 | PARTIAL 0.33 | first critique: "11 of 12", re-ask "0 of 1" |
+| B01 a3 | PARTIAL 0.67 | |
+| B04 a0 | ABSTAIN 0.00 | |
+| B06 a0 | ANSWER 1.00, 4/11 SUPPORTED | all 7 UNSUPPORTED are uncited sentences (below) |
+| B09 a0 | PARTIAL 0.33, 0/7 SUPPORTED | **10 citations lost — C37.1.1** |
+| C01 a0 | failure (degraded: day quota in critic_router) | C37.4.1 caught it; re-runs automatically |
+
+**C37.4.1 verified live.** C01's router hit the day quota after the critique
+and degraded as designed; the record was flagged `infra_failures`, counted
+as failed, named ("ran degraded (day quota) in critic_router"), and the batch
+stopped — exactly what A09 a2 should have produced.
+
+**The C37.4 re-ask returns nothing (open → C37.4.2, diagnosis first).**
+Every re-ask that fired got zero verdicts back — "0 of 5" in A09, "0 of 1"
+in A10 — and the depth-2 re-ask, being the identical prompt, was answered
+from the cache with the same nothing. Two causes fit and predict different
+evidence: the prompt's output example shows `"index": 0`, so a model given
+only sentences `[5]…[9]` (or `[11]`) may renumber from 0 and have every
+verdict discarded; or the re-ask is truncated too (gpt-oss reasoning
+spending the 2048-token cap). Re-numbering every batch locally would fix the
+first but changes first-critique prompts wherever a short sentence was
+skipped (indices are not always contiguous), invalidating completed runs; a
+positional fallback is safe for completed runs but is a guess until the
+cause is known. `scripts/probe_critic_cache.py` reads the local eval cache
+(zero API calls) and lists every critic response with its indices and
+completion tokens: a small response numbered from 0 is renumbering; an empty
+one at the cap is truncation. The fix waits for that evidence. Final
+critiques in all three runs were complete, so their records stand as runs of
+the current system; whether they re-run depends on C37.4.2.
+
+**Uncited sentences are where the unverified claims are.** B06 confirms
+N1's pattern: every cited claim SUPPORTED, every UNSUPPORTED claim uncited —
+topic and summary sentences, but also specifics ("FP4 lags by about one
+percentage point"). The finalizer marks them *[unverified]* for the reader,
+and the heuristic ignores them (ANSWER at 1.00). Not fixed in the
+synthesizer: a prompt change invalidates every completed synthesis (≈ 2
+quota days of re-runs) and the thesis is about the decision, not citation
+discipline. It goes to C33 with #14: the verification aggregate should see
+the fraction of claims left uncited, not only the cited ones' verdicts.
+
+**2026-11-28 — C37.1.1. Invisible characters inside citations.**
+
+**What broke.** B09's partial draft cited as `[​P02]`: a zero-width
+space inside every bracket, invisible in the report. All ten citations
+stayed plain text, the critic saw seven uncited claims, all UNSUPPORTED, and
+the run ended PARTIAL with nothing verified — the C27.4/C37.1 cascade, a
+seventh variant.
+
+**Fix.** `normalize_citations` first removes every Unicode format character
+(category Cf: zero-width space, joiners, word joiner, BOM, soft hyphen) from
+the whole draft — the class, not the one character seen, since C27.4, C37.1
+and this are each "matched the listed form, missed the next". Visible
+Unicode the drafts rely on (U+2011 non-breaking hyphens, en dashes, ×,
+curly quotes) is untouched. The count removed is recorded
+(`invisible_removed` in the synthesis log and trace), because after
+stripping the citations are canonical and the rewrite count alone would show
+nothing had been repaired.
+
+**Affected records.** A scan of every committed draft and report for Cf
+characters: B09 only. The fix is a no-op on every other completed run, so
+only B09 re-runs.
+
+Tests: `tests/test_c37_1_1.py` (9), on B09's sentences verbatim. Mutation
+checks: removing the strip fails 8; stripping only U+200B (the character
+seen) fails 5.

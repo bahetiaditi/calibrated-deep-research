@@ -309,14 +309,30 @@ class Critic:
         # cannot return the same truncated answer. Bounded by the same
         # depth as splitting.
         missing = [s for s in sentences if s.index not in verdicts]
-        if missing and depth < MAX_SPLIT_DEPTH:
-            log.warning("critic returned %d of %d verdicts; judging the %d missing",
-                        len(sentences) - len(missing), len(sentences), len(missing))
-            if self.tracer is not None:
-                self.tracer.note("critic_missing_verdicts", sentences=len(sentences),
-                                 missing=len(missing), depth=depth + 1)
+        if not missing or depth >= MAX_SPLIT_DEPTH:
+            return verdicts
+        # C37.4.2: a re-ask must be a different prompt, or the cache answers
+        # it with the same nothing (28 Nov: the depth-2 re-ask repeated the
+        # depth-1 prompt exactly). Some verdicts back: the missing subset is
+        # a smaller, different batch. None back: the same batch would be
+        # identical, so judge its two halves; a single sentence is given up.
+        if len(missing) < len(sentences):
+            groups = [missing]
+        elif len(sentences) >= 2:
+            half = len(sentences) // 2
+            groups = [list(sentences[:half]), list(sentences[half:])]
+        else:
+            groups = []
+        if not groups:
+            return verdicts
+        log.warning("critic returned %d of %d verdicts; judging the %d missing",
+                    len(sentences) - len(missing), len(sentences), len(missing))
+        if self.tracer is not None:
+            self.tracer.note("critic_missing_verdicts", sentences=len(sentences),
+                             missing=len(missing), depth=depth + 1)
+        for group in groups:
             try:
-                verdicts.update(self._judge_split(state, missing, evidence,
+                verdicts.update(self._judge_split(state, group, evidence,
                                                   contradicted, depth + 1))
             except Exception as exc:  # noqa: BLE001
                 # The verdicts already returned stand; the re-ask's failure
@@ -337,10 +353,22 @@ class Critic:
                 if pid not in cited_ids:
                     cited_ids.append(pid)
 
+        # C37.4.2. The model is shown each batch numbered 0..n-1, and its
+        # numbers are mapped back here. Live (28 Nov): re-asks shown only
+        # sentences [5]..[9], or [11], were answered with indices 0..4 and 0 —
+        # numbered from 0 as the prompt's output example is — and every
+        # verdict was discarded ("0 of 5", "0 of 1"; the cached responses
+        # show it). Numbering by position makes that impossible, and removes
+        # a worse latent case: a first batch with a short sentence skipped
+        # ([0, 1, 3]) renumbered by the model ([0, 1, 2]) would have given
+        # sentence 3's verdict to sentence 2. A batch already numbered
+        # 0..n-1 — every first critique with nothing skipped — renders
+        # exactly as before, so its prompt and cache entry are unchanged.
+        position_to_index = {pos: s.index for pos, s in enumerate(sentences)}
         rendered_sentences = "\n".join(
-            f"[{s.index}] {s.text}\n      cites: "
+            f"[{pos}] {s.text}\n      cites: "
             f"{', '.join(s.citations) or '(none)'}"
-            for s in sentences
+            for pos, s in enumerate(sentences)
         )
         rendered_passages = "\n\n".join(
             self._render_passage(pid, evidence.get(pid), pid in contradicted)
@@ -364,8 +392,10 @@ class Critic:
             if not isinstance(raw, dict):
                 continue
             try:
-                index = int(raw.get("index"))
+                index = position_to_index.get(int(raw.get("index")))
             except (TypeError, ValueError):
+                continue
+            if index is None:       # a number the batch did not contain
                 continue
             verdict = str(raw.get("verdict") or "").upper().strip()
             if verdict not in (*VERDICTS, NOT_A_CLAIM, GAP_STATEMENT):

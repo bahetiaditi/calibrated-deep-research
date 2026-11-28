@@ -16,7 +16,9 @@ everything:
            the cut went unjudged, whether cited or not.
 
 A record needs re-running under C37.4 only if either source shows a gap: the
-fix is a no-op when every verdict came back.
+fix is a no-op when every verdict came back. Since C37.4.2 a run whose trace
+shows a re-ask is flagged too: its re-asks were numbered by sentence and
+answered from 0, so their verdicts were lost.
 """
 from __future__ import annotations
 
@@ -49,8 +51,11 @@ def trace_for(record: dict, traces: Path) -> Path | None:
     return matches[-1] if matches else None
 
 
-def critic_calls(path: Path) -> list[dict]:
-    calls = []
+def critic_calls(path: Path) -> tuple[list[dict], int]:
+    """The critic's LLM calls, and how many re-asks it made (C37.4 notes).
+    A run with a re-ask is changed by C37.4.2 (re-asks were numbered by
+    sentence, and answered from 0)."""
+    calls, re_asks = [], 0
     for line in path.read_text().splitlines():
         try:
             e = json.loads(line)
@@ -59,7 +64,9 @@ def critic_calls(path: Path) -> list[dict]:
         payload = e.get("payload") or {}
         if e.get("type") == "llm_call" and payload.get("node") == "critic":
             calls.append(payload)
-    return calls
+        elif e.get("type") == "note" and e.get("name") == "critic_missing_verdicts":
+            re_asks += 1
+    return calls, re_asks
 
 
 def main(argv=None) -> int:
@@ -79,21 +86,24 @@ def main(argv=None) -> int:
         missing = sum(NO_VERDICT in (f.get("reasoning") or "")
                       for f in r.get("critic_findings") or [])
         tpath = trace_for(r, traces)
+        re_asks = 0
         if tpath is None:
             calls_txt, capped = "(no local trace)", False
         else:
-            calls = critic_calls(tpath)
+            calls, re_asks = critic_calls(tpath)
             toks = [int(c.get("completion_tokens") or 0) for c in calls]
             capped = any(t >= cap * NEAR_CAP for t in toks)
             calls_txt = ", ".join(f"{t}{' CAPPED' if t >= cap * NEAR_CAP else ''}"
                                   f"{' (cache)' if c.get('from_cache') else ''}"
                                   for t, c in zip(toks, calls)) or "(none)"
-        flag = missing > 0 or capped
+        if re_asks:
+            calls_txt += f"  re-asks: {re_asks}"
+        flag = missing > 0 or capped or re_asks > 0
         if flag:
             rerun.append(r["id"])
         print(f"{r['id']:6} {r.get('attempt', 0):>3}  {missing:>10}  {calls_txt}"
               f"{'   <- affected' if flag else ''}")
-    print(f"\naffected by C37.4 (re-run these): {' '.join(rerun) or 'none'}")
+    print(f"\naffected by C37.4/C37.4.2 (re-run these): {' '.join(rerun) or 'none'}")
     return 0
 
 

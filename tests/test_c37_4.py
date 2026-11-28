@@ -25,6 +25,8 @@ class TruncatingProvider:
     def complete_json(self, system, user, **kw):
         indices = [int(i) for i in re.findall(r"^\[(\d+)\] ", system, flags=re.M)]
         self.batches.append(indices)
+        self.texts = getattr(self, "texts", [])
+        self.texts.append(re.findall(r"^\[\d+\] (.*)$", system, flags=re.M))
         shown = indices if self.keep is None else indices[: self.keep]
         return {"verdicts": [{"index": i, "verdict": self.verdict, "reasoning": "ok"}
                              for i in shown]}, None
@@ -47,8 +49,9 @@ def test_the_sentences_after_a_cut_are_judged_not_defaulted():
     report = review(provider, n=10)
     assert [f["verdict"] for f in report.findings] == [SUPPORTED] * 10
     assert report.missing_verdicts == 0
-    # The re-ask carried only the four missing sentences.
-    assert provider.batches[1] == provider.batches[0][6:]
+    # The re-ask carried only the four missing sentences (numbered 0..3 for
+    # the model since C37.4.2; identified here by their text).
+    assert provider.texts[1] == provider.texts[0][6:]
 
 
 def test_repeated_truncation_is_bounded_and_the_remainder_is_counted():

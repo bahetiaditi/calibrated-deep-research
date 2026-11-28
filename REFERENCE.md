@@ -4860,3 +4860,41 @@ only B09 re-runs.
 Tests: `tests/test_c37_1_1.py` (9), on B09's sentences verbatim. Mutation
 checks: removing the strip fails 8; stripping only U+200B (the character
 seen) fails 5.
+
+**2026-11-28 — C37.4.2. The re-ask cause, from the cache: renumbering.**
+
+`probe_critic_cache` on the 28 November responses settles it. A09's re-ask
+(shown sentences `[5]`…`[9]`) was answered with indices `[0…4]`; A10's (shown
+`[11]`) with `[0]` — a correct SUPPORTED verdict, discarded. Not truncation:
+both responses were well under the cap (1,010 and 715 tokens). The model
+numbers its answer from 0, as the prompt's output example (`"index": 0`)
+does, whatever numbers it was shown. (Entries keyed `claim_index` are the
+premise verifier's, which shares the `verdicts` key.)
+
+The same habit hides a worse latent case: a first critique with a short
+sentence skipped (`MIN_SENTENCE_CHARS`), shown `[0] [2] [3]` and answered
+`0 1 2`, would have given sentence 3's verdict to sentence 2 — a
+misassignment, not a loss. A check of every committed final draft: all
+batches were contiguous, so it never happened in a recorded critique.
+
+**Fix.** Every batch is shown to the model numbered by position, 0…n−1, and
+mapped back to sentence indices by the critic; a number the batch did not
+contain is ignored. A batch already numbered 0…n−1 — every first critique
+with nothing skipped — renders exactly as before, so its prompt and cache
+entry are unchanged. And a re-ask is never the identical prompt: if some
+verdicts came back, the missing subset is re-asked; if none did, the two
+halves are; a single unanswered sentence is given up (and counted).
+
+Not a positional fallback on the old numbering: when indices partly overlap
+(shown `[0] [2] [3]`, answered `0 1 2`), no rule on the response can tell a
+renumbered answer from a correct one. Numbering by position removes the
+ambiguity instead of guessing at it.
+
+**Affected records:** runs whose critic made a re-ask — A09 a3 and A10 a2
+(the log's warning pairs). `probe_critic_verdicts` now also flags any record
+whose local trace has a `critic_missing_verdicts` note.
+
+Tests: `tests/test_c37_4_2.py` (5), with a fake model that numbers by
+position as gpt-oss does. Mutation checks: rendering sentence indices again
+fails 3 (with C37.4's suite); rendering positions but reading answers as
+sentence indices fails 6; allowing an identical re-ask fails 1.

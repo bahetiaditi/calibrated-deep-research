@@ -4,8 +4,8 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 0,
-  "thread_id": "agent:calibration:B09:a0",
+  "attempt": 1,
+  "thread_id": "agent:calibration:B09:a1",
   "resumed": "",
   "terminal_decision": "PARTIAL",
   "rule": "threshold",
@@ -53,7 +53,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5790554414784395
+          "f10_recency": 0.5783709787816564
         },
         "verdicts": [],
         "note": ""
@@ -76,7 +76,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5790554414784395
+          "f10_recency": 0.5783709787816564
         },
         "verdicts": [
           "SUPPORTED",
@@ -108,7 +108,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5790554414784395
+          "f10_recency": 0.5783709787816564
         },
         "verdicts": [],
         "note": ""
@@ -131,7 +131,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5790554414784395
+          "f10_recency": 0.5783709787816564
         },
         "verdicts": [],
         "note": ""
@@ -150,8 +150,8 @@
     "withheld_draft_mode": "answer",
     "partial_rewrite": "requested"
   },
-  "final_report": "# Why is attention's memory traffic, not only its arithmetic, the target of FlashAttention-2's design?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.33 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nFlashAttention‑2 was built because the attention layer’s runtime is dominated by memory traffic rather than pure arithmetic. *[unverified]* Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers [​P02][​P03]. *[unverified]* FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup [​P09][​P14]. *[unverified]* A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs [​P19]. *[unverified]* FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communication [​P01][​P11]. *[unverified]* Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput [​P13]; the new partitioning cuts these accesses, raising achieved FLOPs/s to 50–73 % of the device’s theoretical maximum and approaching GEMM efficiency [​P01][​P11]. *[unverified]* Because memory traffic is the primary limiter of GPU utilization in attention, FlashAttention‑2’s design targets that traffic directly, achieving larger speedups than would be possible by focusing on arithmetic alone. *[unverified]*\n\n## What could not be established\n\n- What memory traffic patterns dominate the standard attention implementation in transformer models?\n- What performance gains does FlashAttention-2 report by optimizing memory traffic compared to approaches that only optimize arithmetic?\n\n## Verification\n\n0 of 7 claims are supported by the passages they cite.\n7 marked *unverified*.\n",
-  "draft": "FlashAttention‑2 was built because the attention layer’s runtime is dominated by memory traffic rather than pure arithmetic. Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers [​P02][​P03]. FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup [​P09][​P14]. A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs [​P19]. FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communication [​P01][​P11]. Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput [​P13]; the new partitioning cuts these accesses, raising achieved FLOPs/s to 50–73 % of the device’s theoretical maximum and approaching GEMM efficiency [​P01][​P11]. Because memory traffic is the primary limiter of GPU utilization in attention, FlashAttention‑2’s design targets that traffic directly, achieving larger speedups than would be possible by focusing on arithmetic alone.",
+  "final_report": "# Why is attention's memory traffic, not only its arithmetic, the target of FlashAttention-2's design?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.33 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nFlashAttention‑2 was built because the attention layer’s runtime is dominated by memory traffic rather than pure arithmetic. *[unverified]* Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers [1][2]. FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup [3][4]. A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs [5]. FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communication [6][7]. Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput [8]; the new partitioning cuts these accesses, raising achieved FLOPs/s to 50–73 % of the device’s theoretical maximum and approaching GEMM efficiency [6][7]. Because memory traffic is the primary limiter of GPU utilization in attention, FlashAttention‑2’s design targets that traffic directly, achieving larger speedups than would be possible by focusing on arithmetic alone. *[unverified]*\n\n## What could not be established\n\n- What memory traffic patterns dominate the standard attention implementation in transformer models?\n- What performance gains does FlashAttention-2 report by optimizing memory traffic compared to approaches that only optimize arithmetic?\n\n## Verification\n\n5 of 7 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[5] Medium — https://medium.com/@katherineolowookere/why-flashattention-4b0f6cca8653\n[6] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[7] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[8] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n",
+  "draft": "FlashAttention‑2 was built because the attention layer’s runtime is dominated by memory traffic rather than pure arithmetic. Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers [Pe2f66d5714a1][P3fc5de2a2483]. FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup [P0d052347f438][P8c2166aab21e]. A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs [P0b0d9196fd6b]. FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communication [P4f463279a6c3][Pedb49062d232]. Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput [P8296920578ee]; the new partitioning cuts these accesses, raising achieved FLOPs/s to 50–73 % of the device’s theoretical maximum and approaching GEMM efficiency [P4f463279a6c3][Pedb49062d232]. Because memory traffic is the primary limiter of GPU utilization in attention, FlashAttention‑2’s design targets that traffic directly, achieving larger speedups than would be possible by focusing on arithmetic alone.",
   "draft_mode": "partial",
   "synthesis_log": [
     {
@@ -159,17 +159,19 @@
       "passages_cited": 9,
       "normalised_citations": 0,
       "unparsed_citations": 0,
+      "invisible_removed": 0,
       "invalid_labels": [],
       "uncited_sentences": 4,
       "error": null
     },
     {
       "mode": "partial",
-      "passages_cited": 0,
+      "passages_cited": 8,
       "normalised_citations": 0,
-      "unparsed_citations": 10,
+      "unparsed_citations": 0,
+      "invisible_removed": 10,
       "invalid_labels": [],
-      "uncited_sentences": 7,
+      "uncited_sentences": 2,
       "error": null
     }
   ],
@@ -179,55 +181,70 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Likely supported in the FlashAttention-2 paper but not yet retrieved)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (retrieval likely missed a source stating the motivation)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers [​P02][​P03].",
-      "sub_question_id": "",
-      "cited_passage_ids": [],
-      "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Well‑known property should be verifiable in transformer literature)",
-      "action_taken": "UNRESOLVED"
+      "claim": "Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers [Pe2f66d5714a1][P3fc5de2a2483].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited abstracts state quadratic cost and that attention is the main bottleneck",
+      "action_taken": "ACCEPT"
     },
     {
-      "claim": "FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup [​P09][​P14].",
-      "sub_question_id": "",
-      "cited_passage_ids": [],
-      "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Original FlashAttention paper discusses tiling and speedup)",
-      "action_taken": "UNRESOLVED"
+      "claim": "FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup [P0d052347f438][P8c2166aab21e].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0d052347f438",
+        "P8c2166aab21e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passages describe tiling, reduced memory I/O and 2–4× speedup",
+      "action_taken": "ACCEPT"
     },
     {
-      "claim": "A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs [​P19].",
-      "sub_question_id": "",
-      "cited_passage_ids": [],
-      "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Specific analysis likely exists in a blog or technical report)",
-      "action_taken": "UNRESOLVED"
+      "claim": "A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs [P0b0d9196fd6b].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0b0d9196fd6b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited medium article reports 2–4 touches per element and memory traffic as limiting factor",
+      "action_taken": "ACCEPT"
     },
     {
-      "claim": "FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communication [​P01][​P11].",
-      "sub_question_id": "",
-      "cited_passage_ids": [],
-      "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (FlashAttention-2 paper details these three memory‑focused refinements)",
-      "action_taken": "UNRESOLVED"
+      "claim": "FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communication [P4f463279a6c3][Pedb49062d232].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P4f463279a6c3",
+        "Pedb49062d232"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both citations list the three memory‑focused refinements",
+      "action_taken": "ACCEPT"
     },
     {
-      "claim": "Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput [​P13]; the new partitioning cuts these accesses, raising achieved FLOPs/s to 50–73 % of the device’s theoretical maximum and approaching GEMM efficiency [​P01][​P11].",
-      "sub_question_id": "",
-      "cited_passage_ids": [],
-      "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Profiling results are described in the original FlashAttention documentation)",
-      "action_taken": "UNRESOLVED"
+      "claim": "Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput [P8296920578ee]; the new partitioning cuts these accesses, raising achieved FLOPs/s to 50–73 % of the device’s theoretical maximum and approaching GEMM efficiency [P4f463279a6c3][Pedb49062d232].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P8296920578ee",
+        "P4f463279a6c3",
+        "Pedb49062d232"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited works note suboptimal partitioning and report 50–73% FLOPs/s after improvements",
+      "action_taken": "ACCEPT"
     },
     {
       "claim": "Because memory traffic is the primary limiter of GPU utilization in attention, FlashAttention‑2’s design targets that traffic directly, achieving larger speedups than would be possible by focusing on arithmetic alone.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Design rationale emphasizing memory traffic should be in the FlashAttention-2 paper)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (new query should locate evidence for the claimed performance advantage)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -287,7 +304,7 @@
     "retrieval_calls_used": 17,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 259.451
+    "elapsed_s": 51.83
   },
   "node_visits": [
     "premise_checker",
@@ -316,8 +333,16 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B09-a0-1795887094.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B09-a1-1796022287.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-11-28T17:35:54+00:00"
+  "finished_at": "2026-11-30T07:05:38+00:00",
+  "supersedes": {
+    "attempt": 0,
+    "thread_id": "agent:calibration:B09:a0",
+    "terminal_decision": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.3333,
+    "reason": "C37.4.2 and C37.1.1: re-asks renumbered; zero-width citations"
+  }
 }

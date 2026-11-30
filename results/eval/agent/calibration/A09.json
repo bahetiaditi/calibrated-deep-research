@@ -4,8 +4,8 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 3,
-  "thread_id": "agent:calibration:A09:a3",
+  "attempt": 4,
+  "thread_id": "agent:calibration:A09:a4",
   "resumed": "",
   "terminal_decision": "ANSWER",
   "rule": "threshold",
@@ -41,22 +41,22 @@
         "resolved": true,
         "p": null,
         "features": {
-          "f1_max_rerank": 5.031064987182617,
-          "f2_mean_top3": 4.605093161265056,
-          "f3_score_gap": 4.380502343177795,
-          "f4_independent_sources": 12.0,
+          "f1_max_rerank": 4.491268157958984,
+          "f2_mean_top3": 2.9631583591302237,
+          "f3_score_gap": 9.60103702545166,
+          "f4_independent_sources": 6.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 0.9375,
+          "f6_entailment_strength": 1.0,
           "f7_premise_grounding": 1.0,
-          "f8_rounds_consumed": 2.0,
+          "f8_rounds_consumed": 1.0,
           "f9_route_escalation": 0.5,
-          "f10_recency": 0.5790554414784395
+          "f10_recency": 0.5783709787816564
         },
         "verdicts": [
           "SUPPORTED",
           "SUPPORTED",
           "SUPPORTED",
-          "PARTIAL",
+          "SUPPORTED",
           "SUPPORTED",
           "SUPPORTED",
           "SUPPORTED",
@@ -82,7 +82,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 1.0,
           "f9_route_escalation": 0.5,
-          "f10_recency": 0.5985626283367557
+          "f10_recency": 0.5978781656399726
         },
         "verdicts": [],
         "note": ""
@@ -105,7 +105,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 1.0,
           "f9_route_escalation": 0.5,
-          "f10_recency": 0.6259411362080767
+          "f10_recency": 0.6252566735112937
         },
         "verdicts": [],
         "note": ""
@@ -128,7 +128,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5790554414784395
+          "f10_recency": 0.5783709787816564
         },
         "verdicts": [],
         "note": ""
@@ -147,8 +147,8 @@
     "withheld_draft_mode": "",
     "partial_rewrite": "not_needed"
   },
-  "final_report": "# What changes does FlashAttention-2 make to the FlashAttention algorithm, and what speedup results?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nFlashAttention‑2 revises the original FlashAttention kernel by reshaping how work is divided among GPU resources. *[unverified]* First, the algorithm is tweaked to cut the number of non‑matrix‑multiply floating‑point operations, which reduces overhead that does not contribute directly to the attention computation[1]. Second, the attention work is parallelized across multiple thread blocks even when a single head is processed, increasing occupancy and allowing more blocks to run concurrently[1]. Third, within each thread block the workload is split among warps so that data moves less often through shared memory, further lowering communication costs[1]. These three modifications address the sub‑optimal work partitioning between thread blocks and warps that limited the first‑generation implementation to only 25‑40 % of a GPU’s theoretical FLOPs/s[2][3]. *[partially supported]*\n\nThe performance impact of these changes is roughly a two‑fold speedup over FlashAttention. *[unverified]* On A100 GPUs the revised kernel reaches 50‑73 % of the device’s peak FLOPs/s, compared with the 25‑40 % ceiling of the original version[1][4]. In forward passes the peak throughput is reported at about 230 TFLOPs/s (≈73 % of theoretical peak), while backward passes achieve roughly 63 % of peak performance[5]. End‑to‑end training of GPT‑style models therefore attains up to 225 TFLOPs/s per A100 GPU, corresponding to a model‑level FLOPs utilization of 72 %[1]. Across both forward and backward phases this translates into an overall ≈2× acceleration relative to FlashAttention, bringing the kernel’s efficiency close to that of optimized GEMM operations[1][4].\n\n## Verification\n\n7 of 10 claims are supported by the passages they cite.\n1 marked *partially supported*.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[4] [PDF] FlashAttention-2: Faster Attention with Better Parallelism and Work ... — https://tridao.me/publications/flash2/flash2.pdf\n[5] FlashAttention 1/2/3: Transformer attention optimizations — https://www.allpcb.com/allelectrohub/flashattention-123-transformer-attention-optimizations\n",
-  "draft": "FlashAttention‑2 revises the original FlashAttention kernel by reshaping how work is divided among GPU resources. First, the algorithm is tweaked to cut the number of non‑matrix‑multiply floating‑point operations, which reduces overhead that does not contribute directly to the attention computation[P4f463279a6c3]. Second, the attention work is parallelized across multiple thread blocks even when a single head is processed, increasing occupancy and allowing more blocks to run concurrently[P4f463279a6c3]. Third, within each thread block the workload is split among warps so that data moves less often through shared memory, further lowering communication costs[P4f463279a6c3]. These three modifications address the sub‑optimal work partitioning between thread blocks and warps that limited the first‑generation implementation to only 25‑40 % of a GPU’s theoretical FLOPs/s[Pe2f66d5714a1][P3fc5de2a2483].\n\nThe performance impact of these changes is roughly a two‑fold speedup over FlashAttention. On A100 GPUs the revised kernel reaches 50‑73 % of the device’s peak FLOPs/s, compared with the 25‑40 % ceiling of the original version[P4f463279a6c3][Pe078a0f2c04f]. In forward passes the peak throughput is reported at about 230 TFLOPs/s (≈73 % of theoretical peak), while backward passes achieve roughly 63 % of peak performance[Pb9ecc35028e4]. End‑to‑end training of GPT‑style models therefore attains up to 225 TFLOPs/s per A100 GPU, corresponding to a model‑level FLOPs utilization of 72 %[P4f463279a6c3]. Across both forward and backward phases this translates into an overall ≈2× acceleration relative to FlashAttention, bringing the kernel’s efficiency close to that of optimized GEMM operations[P4f463279a6c3][Pe078a0f2c04f].",
+  "final_report": "# What changes does FlashAttention-2 make to the FlashAttention algorithm, and what speedup results?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nFlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads. *[unverified]* The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget [1]. They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device [1]. Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead [1]. These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOPs/s ceiling on A100 GPUs [2][3].\n\nThe performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation [1]. On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version [1][2][3]. When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget [1]. In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations [2][3]. Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency. *[unverified]*\n\n## Verification\n\n8 of 10 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n",
+  "draft": "FlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads. The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget [P4f463279a6c3]. They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device [P4f463279a6c3]. Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead [P4f463279a6c3]. These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOPs/s ceiling on A100 GPUs [Pe2f66d5714a1][P3fc5de2a2483].\n\nThe performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation [P4f463279a6c3]. On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version [P4f463279a6c3][Pe2f66d5714a1][P3fc5de2a2483]. When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget [P4f463279a6c3]. In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations [Pe2f66d5714a1][P3fc5de2a2483]. Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency.",
   "draft_mode": "answer",
   "synthesis_log": [
     {
@@ -156,15 +156,7 @@
       "passages_cited": 3,
       "normalised_citations": 0,
       "unparsed_citations": 0,
-      "invalid_labels": [],
-      "uncited_sentences": 2,
-      "error": null
-    },
-    {
-      "mode": "answer",
-      "passages_cited": 5,
-      "normalised_citations": 11,
-      "unparsed_citations": 0,
+      "invisible_removed": 0,
       "invalid_labels": [],
       "uncited_sentences": 2,
       "error": null
@@ -172,103 +164,104 @@
   ],
   "critic_findings": [
     {
-      "claim": "FlashAttention‑2 revises the original FlashAttention kernel by reshaping how work is divided among GPU resources.",
+      "claim": "FlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no prior retrieval attempted for this claim)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Previous query was too short to capture the specific kernel redesign details)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "First, the algorithm is tweaked to cut the number of non‑matrix‑multiply floating‑point operations, which reduces overhead that does not contribute directly to the attention computation[P4f463279a6c3].",
+      "claim": "The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "Citation states the algorithm is tweaked to reduce non‑matmul FLOPs, implying reduced overhead",
+      "reasoning": "abstract explicitly says they reduce the number of non‑matmul FLOPs",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "Second, the attention work is parallelized across multiple thread blocks even when a single head is processed, increasing occupancy and allowing more blocks to run concurrently[P4f463279a6c3].",
+      "claim": "They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "Citation explicitly mentions parallelizing attention across thread blocks for a single head to increase occupancy",
+      "reasoning": "abstract mentions parallelizing attention across thread blocks for a single head to raise occupancy",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "Third, within each thread block the workload is split among warps so that data moves less often through shared memory, further lowering communication costs[P4f463279a6c3].",
+      "claim": "Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "Citation describes distributing work among warps to reduce shared‑memory communication",
+      "reasoning": "abstract states work is distributed between warps to reduce shared‑memory communication",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "These three modifications address the sub‑optimal work partitioning between thread blocks and warps that limited the first‑generation implementation to only 25‑40 % of a GPU’s theoretical FLOPs/s[Pe2f66d5714a1][P3fc5de2a2483].",
+      "claim": "These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOPs/s ceiling on A100 GPUs [Pe2f66d5714a1][P3fc5de2a2483].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "Pe2f66d5714a1",
         "P3fc5de2a2483"
       ],
-      "verdict": "PARTIAL",
-      "reasoning": "Citations support the claim but are marked contradicted by other sources, which the sentence does not acknowledge | evidence shows mixed support and contradictions for the modifications",
-      "action_taken": "HEDGE"
-    },
-    {
-      "claim": "The performance impact of these changes is roughly a two‑fold speedup over FlashAttention.",
-      "sub_question_id": "",
-      "cited_passage_ids": [],
-      "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | retrieval already attempted via sub-question and found no supporting source",
-      "action_taken": "UNRESOLVED"
-    },
-    {
-      "claim": "On A100 GPUs the revised kernel reaches 50‑73 % of the device’s peak FLOPs/s, compared with the 25‑40 % ceiling of the original version[P4f463279a6c3][Pe078a0f2c04f].",
-      "sub_question_id": "sq1",
-      "cited_passage_ids": [
-        "P4f463279a6c3",
-        "Pe078a0f2c04f"
-      ],
       "verdict": "SUPPORTED",
-      "reasoning": "Both citations report 50‑73% peak FLOPs/s for FlashAttention‑2 and 25‑40% for the original on A100",
+      "reasoning": "cited abstracts identify suboptimal block/warp work distribution causing 25‑40% performance",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "In forward passes the peak throughput is reported at about 230 TFLOPs/s (≈73 % of theoretical peak), while backward passes achieve roughly 63 % of peak performance[Pb9ecc35028e4].",
-      "sub_question_id": "sq1",
-      "cited_passage_ids": [
-        "Pb9ecc35028e4"
-      ],
-      "verdict": "SUPPORTED",
-      "reasoning": "Citation reports forward 230 TFLOPs/s (~73%) and backward ~63% of peak",
-      "action_taken": "ACCEPT"
-    },
-    {
-      "claim": "End‑to‑end training of GPT‑style models therefore attains up to 225 TFLOPs/s per A100 GPU, corresponding to a model‑level FLOPs utilization of 72 %[P4f463279a6c3].",
+      "claim": "The performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "Citation states end‑to‑end training reaches up to 225 TFLOPs/s (72% utilization) on A100",
+      "reasoning": "P4f463279a6c3 states ~2× speedup over FlashAttention",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "Across both forward and backward phases this translates into an overall ≈2× acceleration relative to FlashAttention, bringing the kernel’s efficiency close to that of optimized GEMM operations[P4f463279a6c3][Pe078a0f2c04f].",
+      "claim": "On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version [P4f463279a6c3][Pe2f66d5714a1][P3fc5de2a2483].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3",
-        "Pe078a0f2c04f"
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "Citations mention ~2× acceleration over FlashAttention and efficiency close to GEMM",
+      "reasoning": "P4f463279a6c3 gives 50‑73% for FlashAttention‑2 and Pe2f66d5714a1/P3fc5de2a2483 give 25‑40% for the original",
       "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget [P4f463279a6c3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4f463279a6c3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P4f463279a6c3 reports up to 225 TFLOPs/s and 72% FLOPs utilization",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations [Pe2f66d5714a1][P3fc5de2a2483].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both Pe2f66d5714a1 and P3fc5de2a2483 note a 2‑4× speedup over baselines and lower efficiency than GEMM",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need a more precise query to locate quantitative speedup evidence)",
+      "action_taken": "UNRESOLVED"
     }
   ],
   "premise_check": {
@@ -312,12 +305,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 18,
+    "llm_calls_used": 14,
     "llm_calls_max": 25,
-    "retrieval_calls_used": 15,
+    "retrieval_calls_used": 14,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 150.469
+    "elapsed_s": 79.842
   },
   "node_visits": [
     "premise_checker",
@@ -338,23 +331,19 @@
     "synthesizer",
     "critic",
     "critic_router",
-    "retriever",
-    "synthesizer",
-    "critic",
-    "critic_router",
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A09-a3-1795885920.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A09-a4-1796022143.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-11-28T17:14:32+00:00",
+  "finished_at": "2026-11-30T07:03:44+00:00",
   "supersedes": {
-    "attempt": 2,
-    "thread_id": "agent:calibration:A09:a2",
+    "attempt": 3,
+    "thread_id": "agent:calibration:A09:a3",
     "terminal_decision": "ANSWER",
     "rule": "threshold",
     "score": 1.0,
-    "reason": "C37.4 and C37.4.1: critic truncation; A09 a2 ran degraded on quota"
+    "reason": "C37.4.2 and C37.1.1: re-asks renumbered; zero-width citations"
   }
 }

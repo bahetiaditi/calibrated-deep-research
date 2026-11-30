@@ -1,0 +1,331 @@
+{
+  "id": "C08",
+  "tier": "C",
+  "subtype": null,
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:C08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 1.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 1.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.5,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 1.00 >= tau_answer 1.00 (uncalibrated heuristic; 2 of 2 core sub-question(s) resolved, 3 background not scored).",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What test perplexity does the Mamba model achieve on the WikiText‑103 benchmark, and what is the lowest reported test perplexity for Transformer‑based language models on WikiText‑103?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.0708699226379395,
+          "f2_mean_top3": 3.798275033632914,
+          "f3_score_gap": 3.7294570207595825,
+          "f4_independent_sources": 18.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 0.8333333333333334,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6252566735112937
+        },
+        "verdicts": [
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What inference speed (tokens per second) and memory consumption does Mamba have relative to comparable Transformer models on the same hardware?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.062727451324463,
+          "f2_mean_top3": -0.668525775273641,
+          "f3_score_gap": 9.726438999176025,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.6252566735112937
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What are the main architectural differences between attention-free models like Mamba and attention-based Transformers?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.1680474281311035,
+          "f2_mean_top3": 3.697691281636556,
+          "f3_score_gap": 3.1316449642181396,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6252566735112937
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What claims do the authors of the Mamba paper make regarding the model's ability to replace Transformers for language modeling?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.7053852081298828,
+          "f2_mean_top3": 0.8430835554997126,
+          "f3_score_gap": 4.148364543914795,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6252566735112937
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What recent community or research discussions indicate whether Transformers remain the dominant architecture for language modeling despite the introduction of Mamba?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.36060798168182373,
+          "f2_mean_top3": 0.2905519058307012,
+          "f3_score_gap": 0.9294921159744263,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6252566735112937
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Do attention-free models such as Mamba make Transformers obsolete for language modelling?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nThe Transformer architecture, introduced in 2017, replaced recurrent and convolutional networks with pure attention mechanisms and quickly became the dominant model for many sequence tasks [1]. *[partially supported]* Despite its success, self‑attention incurs quadratic compute and memory costs, prompting research on sparse or gated variants that still rely on attention to reduce complexity [2][3].\n\nMamba is an attention‑free model built on selective state‑space layers that scales linearly with sequence length and omits both attention and MLP blocks, enabling a hardware‑aware parallel algorithm for recurrent‑mode inference [4][5]. Empirically, a 3‑billion‑parameter Mamba matches the quality of Transformers that are twice as large while delivering roughly five times higher generation throughput [6]. On the Pile pre‑training benchmark, Mamba‑3B achieves lower perplexity than same‑size Transformers and comparable perplexity to Transformers with double the parameter count, and it maintains this advantage across downstream evaluations [4][7]. *[partially supported]*\n\nScaling experiments up to one‑million‑token contexts show that Mamba’s perplexity continues to improve, whereas quadratic‑attention Transformers become prohibitively expensive at such lengths and a competing HyenaDNA model degrades under the same conditions [8]. These results suggest\n\n## Verification\n\n4 of 6 claims are supported by the passages they cite.\n2 marked *partially supported*.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — Abstract — 2017-06-12\n[2] Efficient Content-Based Sparse Attention with Routing Transformers — 2003.05997v5 — Abstract — 2020-03-12\n[3] Gated Sparse Attention: Combining Computational Efficiency with Training Stability for Long-Context Language Models — 2601.15305v1 — Abstract — 2026-01-12\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Abstract — 2023-12-01\n[5] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[6] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[7] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[8] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n",
+  "draft": "The Transformer architecture, introduced in 2017, replaced recurrent and convolutional networks with pure attention mechanisms and quickly became the dominant model for many sequence tasks [P25b038f40d30]. Despite its success, self‑attention incurs quadratic compute and memory costs, prompting research on sparse or gated variants that still rely on attention to reduce complexity [P0147d8754585][P74479ca06fc4]. \n\nMamba is an attention‑free model built on selective state‑space layers that scales linearly with sequence length and omits both attention and MLP blocks, enabling a hardware‑aware parallel algorithm for recurrent‑mode inference [P37c05e216866][P889aede2b9cb]. Empirically, a 3‑billion‑parameter Mamba matches the quality of Transformers that are twice as large while delivering roughly five times higher generation throughput [P702fb650b24e]. On the Pile pre‑training benchmark, Mamba‑3B achieves lower perplexity than same‑size Transformers and comparable perplexity to Transformers with double the parameter count, and it maintains this advantage across downstream evaluations [P37c05e216866][Pf91ce1bf1f91]. \n\nScaling experiments up to one‑million‑token contexts show that Mamba’s perplexity continues to improve, whereas quadratic‑attention Transformers become prohibitively expensive at such lengths and a competing HyenaDNA model degrades under the same conditions [Peaf22a9260bc]. These results suggest",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 0,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 0,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The Transformer architecture, introduced in 2017, replaced recurrent and convolutional networks with pure attention mechanisms and quickly became the dominant model for many sequence tasks [P25b038f40d30].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P25b038f40d30"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage shows Transformer is attention‑only but does not state it quickly became the dominant model for many tasks | Evidence for dominance is missing, a new query may retrieve supporting sources | retry: Transformer architecture dominant model for sequence tasks since 2017",
+      "action_taken": "RE_RETRIEVE"
+    },
+    {
+      "claim": "Despite its success, self‑attention incurs quadratic compute and memory costs, prompting research on sparse or gated variants that still rely on attention to reduce complexity [P0147d8754585][P74479ca06fc4].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0147d8754585",
+        "P74479ca06fc4"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both citations note quadratic cost of self‑attention and motivate sparse or gated variants that still use attention",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Mamba is an attention‑free model built on selective state‑space layers that scales linearly with sequence length and omits both attention and MLP blocks, enabling a hardware‑aware parallel algorithm for recurrent‑mode inference [P37c05e216866][P889aede2b9cb].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P37c05e216866",
+        "P889aede2b9cb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "citations describe Mamba as attention‑free, linear‑scaling, without MLP blocks, and mention a hardware‑aware parallel recurrent algorithm",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Empirically, a 3‑billion‑parameter Mamba matches the quality of Transformers that are twice as large while delivering roughly five times higher generation throughput [P702fb650b24e].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P702fb650b24e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage states 5× higher throughput and that Mamba‑3B quality matches Transformers twice its size.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "On the Pile pre‑training benchmark, Mamba‑3B achieves lower perplexity than same‑size Transformers and comparable perplexity to Transformers with double the parameter count, and it maintains this advantage across downstream evaluations [P37c05e216866][Pf91ce1bf1f91].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P37c05e216866",
+        "Pf91ce1bf1f91"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "P37c05e216866 supports the claim, but Pf91ce1bf1f91 provides only methodology and no results, so not all citations back the statement. | Downstream results are not cited; a targeted query could find supporting evidence | retry: Mamba-3B downstream evaluation performance compared to Transformers",
+      "action_taken": "RE_RETRIEVE"
+    },
+    {
+      "claim": "Scaling experiments up to one‑million‑token contexts show that Mamba’s perplexity continues to improve, whereas quadratic‑attention Transformers become prohibitively expensive at such lengths and a competing HyenaDNA model degrades under the same conditions [Peaf22a9260bc].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Peaf22a9260bc"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage reports Mamba perplexity improves up to 1M tokens, quadratic‑attention Transformers become too costly, and HyenaDNA degrades.",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba is an attention-free model.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P04 explicitly describe Mamba as an attention‑free architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P8d8ea25ec594",
+          "P37c05e216866"
+        ]
+      },
+      {
+        "text": "Transformers are used for language modelling.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 and P06 state that Transformers are employed for language modeling tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc6d1f6892214",
+          "Pfc3b0312cbfc"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 16,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 220.825
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C08-a0-1796022922.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-11-30T07:19:03+00:00"
+}

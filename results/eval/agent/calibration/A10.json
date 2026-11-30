@@ -4,8 +4,8 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 2,
-  "thread_id": "agent:calibration:A10:a2",
+  "attempt": 3,
+  "thread_id": "agent:calibration:A10:a3",
   "resumed": "",
   "terminal_decision": "PARTIAL",
   "rule": "threshold",
@@ -53,7 +53,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5985626283367557
+          "f10_recency": 0.5978781656399726
         },
         "verdicts": [],
         "note": "merged into sq2"
@@ -72,11 +72,11 @@
           "f3_score_gap": 2.7434606552124023,
           "f4_independent_sources": 7.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 0.6875,
+          "f6_entailment_strength": 0.8125,
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5985626283367557
+          "f10_recency": 0.5978781656399726
         },
         "verdicts": [
           "PARTIAL",
@@ -86,7 +86,7 @@
           "SUPPORTED",
           "PARTIAL",
           "SUPPORTED",
-          "UNSUPPORTED"
+          "SUPPORTED"
         ],
         "note": ""
       },
@@ -108,7 +108,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5985626283367557
+          "f10_recency": 0.5978781656399726
         },
         "verdicts": [],
         "note": ""
@@ -131,7 +131,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5985626283367557
+          "f10_recency": 0.5978781656399726
         },
         "verdicts": [],
         "note": ""
@@ -154,7 +154,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5985626283367557
+          "f10_recency": 0.5978781656399726
         },
         "verdicts": [],
         "note": ""
@@ -182,6 +182,7 @@
       "passages_cited": 7,
       "normalised_citations": 0,
       "unparsed_citations": 0,
+      "invisible_removed": 0,
       "invalid_labels": [],
       "uncited_sentences": 3,
       "error": null
@@ -191,6 +192,7 @@
       "passages_cited": 6,
       "normalised_citations": 0,
       "unparsed_citations": 0,
+      "invisible_removed": 0,
       "invalid_labels": [],
       "uncited_sentences": 3,
       "error": null
@@ -202,7 +204,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No source was found to verify the claim, indicating a gap in the evidence.",
+      "reasoning": "no citation — nothing to verify the claim against | No source found to verify the claim and retrieval budget is exhausted",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -244,7 +246,7 @@
         "Pf50ce35e4c88"
       ],
       "verdict": "PARTIAL",
-      "reasoning": "Pf50ce35e4c88 gives the up‑to‑55% saving, but P6fb6ea0c7fc7 does not mention that figure | One source confirms the 55% memory saving while the other does not, so the claim is only partially supported.",
+      "reasoning": "Pf50ce35e4c88 gives the up‑to‑55% saving, but P6fb6ea0c7fc7 does not mention that figure | Evidence is mixed: one source reports up to 55% savings while another does not mention it",
       "action_taken": "HEDGE"
     },
     {
@@ -311,12 +313,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 24,
+    "llm_calls_used": 23,
     "llm_calls_max": 25,
     "retrieval_calls_used": 20,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 62.515
+    "elapsed_s": 62.296
   },
   "node_visits": [
     "premise_checker",
@@ -349,16 +351,16 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A10-a2-1795886072.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A10-a3-1796022224.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-11-28T17:15:35+00:00",
+  "finished_at": "2026-11-30T07:04:47+00:00",
   "supersedes": {
-    "attempt": 1,
-    "thread_id": "agent:calibration:A10:a1",
+    "attempt": 2,
+    "thread_id": "agent:calibration:A10:a2",
     "terminal_decision": "PARTIAL",
     "rule": "threshold",
     "score": 0.3333,
-    "reason": "C37.4 and C37.4.1: critic truncation; A09 a2 ran degraded on quota"
+    "reason": "C37.4.2 and C37.1.1: re-asks renumbered; zero-width citations"
   }
 }

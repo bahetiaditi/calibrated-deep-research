@@ -394,7 +394,11 @@ evaluation:
   # responses — and a re-judge of an identical prompt at temperature 0 is the
   # same judgment at no quota cost. Removed so the file states what runs.
   spot_check_fraction: 0.20
+  spot_check_seed: 37
+  # C37.5: read by analysis/score.py. 95 % percentile intervals, questions
+  # resampled within tiers; comparisons paired on shared question ids.
   bootstrap_iterations: 1000  # CIs — n=24 per split, report them honestly
+  bootstrap_seed: 20261130
 
 # ---------------------------------------------------------------------------
 # Agency switches. Each flag freezes exactly one decision surface.

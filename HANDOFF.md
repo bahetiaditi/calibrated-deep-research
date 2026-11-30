@@ -8,6 +8,12 @@ Four fixes since: C37.1 dagger citations + `--rerun`; C37.2 grading
 corrections; C37.3 titles + one evidence window for writer and critic;
 C37.4 critic re-asks missing verdicts. Next: C37.5 (bootstrap CIs), N2,
 then C33. §8 N1 and §10 below are historical.
+**Update 30 November 2026:** C37.4.1 (degraded runs are failures), C37.1.1
+(invisible characters), C37.4.2 (positional numbering), C37.5 (bootstrap
+CIs) done. N2 closed without code — features are already in
+`decision.sub_questions[*].features`. Calibration: 20 of 24; D3-02, D3-05,
+D4-01, D4-03 remain (one quota day). Open: whether to add a structural
+underspecification check (D2-05 false answer), decided before C33.
 Written to start a new chat with full context. Read this first, then
 `REFERENCE.md` sections 1–13 (the design) and its dated build log (every
 commit's reasoning and live findings). REFERENCE.md is the source of truth;

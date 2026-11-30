@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 from src.config import get_config
+from src.eval import bootstrap as BS
 from src.eval import judge as J
 from src.eval import metrics as M
 from src.eval.baselines import answer_draft, load_checkpoint_state
@@ -33,7 +34,22 @@ OUT = ROOT / "results" / "eval"
 RESULTS = ROOT / "results"
 CORPUS = ROOT / "benchmark" / "retrieval_corpus.json"
 ORDER = ["agent", "B0", "B1", "B2", "B3", "A1", "A2", "A3", "A4", "A5"]
-SPOT_FRACTION, SPOT_SEED = 0.2, 37
+# C37.5: these were constants here while config.yaml held unread copies.
+# Read from config now; the defaults are the values every earlier sheet used.
+def _eval_setting(key: str, default):
+    try:
+        value = get_config().get(f"evaluation.{key}", default)
+    except Exception:  # noqa: BLE001 — a config problem must not stop scoring
+        value = default
+    return type(default)(value if value is not None else default)
+
+
+SPOT_FRACTION = _eval_setting("spot_check_fraction", 0.2)
+SPOT_SEED = _eval_setting("spot_check_seed", 37)
+BOOT_ITERATIONS = _eval_setting("bootstrap_iterations", BS.DEFAULT_ITERATIONS)
+BOOT_SEED = _eval_setting("bootstrap_seed", BS.DEFAULT_SEED)
+DECISION_KEYS = ("ac_accuracy_answered", "ac_false_abstention", "ac_mean_coverage",
+                 "d_correct", "d_false_answer", "d_wrong_reason")
 
 
 def load_records(out: Path, config: str, split: str) -> list[dict]:
@@ -137,14 +153,57 @@ COLUMNS = [("n", "n"), ("failures", "fail"), ("ac_accuracy_answered", "A–C acc
            ("mean_llm_calls", "LLM calls")]
 
 
-def table(rows: dict[str, dict], notes: dict[str, str]) -> str:
+def table(rows: dict[str, dict], notes: dict[str, str],
+          cis: dict[str, dict[str, BS.Interval]] | None = None) -> str:
+    """The results table; a metric with an interval prints `point [lo, hi]`."""
+    cis = cis or {}
     head = "| config | " + " | ".join(c for _, c in COLUMNS) + " |"
     sep = "|---" * (len(COLUMNS) + 1) + "|"
     lines = [head, sep]
     for name, s in rows.items():
-        lines.append(f"| {name}{notes.get(name, '')} | " +
-                     " | ".join(M.fmt(s.get(k)) for k, _ in COLUMNS) + " |")
+        cells = []
+        for k, _ in COLUMNS:
+            ci = cis.get(name, {}).get(k)
+            cells.append(ci.fmt() if ci is not None and s.get(k) is not None else M.fmt(s.get(k)))
+        lines.append(f"| {name}{notes.get(name, '')} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
+
+
+def comparisons(outcomes: dict[str, list], decided: dict[str, bool],
+                iterations: int, seed: int) -> tuple[str, dict]:
+    """Every present configuration against the agent, paired (C37.5)."""
+    if "agent" not in outcomes:
+        return "", {}
+    md, data = [], {}
+    for c, outs in outcomes.items():
+        if c == "agent":
+            continue
+        both_decided = decided.get(c, True) and decided.get("agent", True)
+        # An undecided configuration (B3 before its threshold) is compared on
+        # score metrics only, as its table row is.
+        keys = [k for k in BS.COMPARE_KEYS if both_decided or k not in DECISION_KEYS]
+        diffs = BS.paired(outcomes["agent"], outs, iterations=iterations, seed=seed, keys=keys)
+        if not diffs:
+            continue
+        md += [f"### agent (A) vs {c} (B) — {diffs[0].n_paired} paired questions", "",
+               "| metric | A | B | A − B [95 % CI] | P(A not better) | better |",
+               "|---|---|---|---|---|---|"]
+        for d in diffs:
+            md.append(f"| {d.key} | {M.fmt(d.a)} | {M.fmt(d.b)} | {d.diff.fmt()} | "
+                      f"{M.fmt(d.p_not_better)} | {d.better()} |")
+        md.append("")
+        data[c] = [{"key": d.key, "a": d.a, "b": d.b, "diff": d.diff.point,
+                    "lo": d.diff.lo, "hi": d.diff.hi, "defined": d.diff.defined,
+                    "n_paired": d.n_paired, "p_not_better": d.p_not_better,
+                    "better": d.better()} for d in diffs]
+    if not md:
+        return "", {}
+    head = ["## Paired comparisons", "",
+            f"Bootstrap over shared questions, resampled within tiers ({iterations} "
+            f"resamples, seed {seed}). \"better\" names a configuration only when the "
+            "whole interval excludes zero; P(A not better) is the share of resamples in "
+            "which the agent did not beat B (lower = stronger evidence for the agent).", ""]
+    return "\n".join(head + md), data
 
 
 def spot_check(split: str, out: Path, configs: list[str], questions: dict) -> Path:
@@ -211,6 +270,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--spot-check", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--iterations", type=int, default=BOOT_ITERATIONS,
+                    help="bootstrap resamples (config: evaluation.bootstrap_iterations)")
     args = ap.parse_args(argv)
 
     all_q, _ = load_questions("all")
@@ -221,27 +282,40 @@ def main(argv=None) -> int:
         from src.llm.provider import LLMProvider
         provider = LLMProvider(eval_config(get_config(), "agent", args.split, args.out))
 
-    rows, notes, present = {}, {}, []
+    rows, notes, present, cis, all_outcomes, decided_by = {}, {}, [], {}, {}, {}
     for c in args.configs:
         outcomes, decided = score_config(c, args.split, args.out, questions, corpus,
                                          provider, judge=not args.no_judge)
         if not outcomes:
             continue
         present.append(c)
+        all_outcomes[c], decided_by[c] = outcomes, decided
         rows[c] = M.summarise(outcomes)
+        keys = BS.CI_KEYS if decided else [k for k in BS.CI_KEYS if k not in DECISION_KEYS]
+        cis[c] = BS.intervals(outcomes, iterations=args.iterations, seed=BOOT_SEED, keys=keys)
         if not decided:
             notes[c] = " ¹"
-            for k in ("ac_accuracy_answered", "ac_false_abstention", "ac_mean_coverage",
-                      "d_correct", "d_false_answer", "d_wrong_reason"):
+            for k in DECISION_KEYS:
                 rows[c][k] = None
 
-    md = [f"# Metrics — {args.split} split", "", table(rows, notes), ""]
+    md = [f"# Metrics — {args.split} split", "", table(rows, notes, cis), "",
+          f"Each rate and score: point estimate [95 % bootstrap CI] — questions resampled "
+          f"within tiers, {args.iterations} resamples, seed {BOOT_SEED} (REFERENCE, C37.5).", ""]
     if notes:
         md.append("¹ decisions pending: B3's threshold is chosen at C33; score metrics only.")
-    md.append("\nRules: REFERENCE.md, C37 and C37.2 entries. Judge: gemini-3.1-flash-lite (JUDGE role).")
+    cmp_md, cmp_data = comparisons(all_outcomes, decided_by, args.iterations, BOOT_SEED)
+    if cmp_md:
+        md += ["", cmp_md]
+    md.append("\nRules: REFERENCE.md, C37, C37.2 and C37.5 entries. Judge: gemini-3.1-flash-lite (JUDGE role).")
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"metrics_{args.split}.md").write_text("\n".join(md) + "\n")
-    (RESULTS / f"metrics_{args.split}.json").write_text(json.dumps(rows, indent=2))
+    payload = {c: dict(rows[c], ci={k: {"lo": v.lo, "hi": v.hi, "defined": v.defined}
+                                    for k, v in cis.get(c, {}).items()})
+               for c in rows}
+    payload["_comparisons"] = cmp_data
+    payload["_bootstrap"] = {"iterations": args.iterations, "seed": BOOT_SEED,
+                             "stratified_by": "tier", "alpha": BS.ALPHA}
+    (RESULTS / f"metrics_{args.split}.json").write_text(json.dumps(payload, indent=2))
     print("\n".join(md))
     if args.spot_check:
         print(f"\nspot-check sheet: {spot_check(args.split, args.out, present, questions)}")

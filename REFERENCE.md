@@ -4898,3 +4898,89 @@ Tests: `tests/test_c37_4_2.py` (5), with a fake model that numbers by
 position as gpt-oss does. Mutation checks: rendering sentence indices again
 fails 3 (with C37.4's suite); rendering positions but reading answers as
 sentence indices fails 6; allowing an identical re-ask fails 1.
+
+**2026-11-29/30 — calibration runs: 20 of 24 complete; C37.4.2 and C37.1.1
+live.**
+
+All three re-asks recovered their verdicts ("5 of 10", "11 of 12", "3 of 6",
+with no second warning), and an audit of every record finds **zero missing
+verdicts, zero unparsed citations, and no degraded run** except D3-02, which
+C37.4.1 recorded as a failure (day quota in the synthesizer) and which
+re-runs with D3-05, D4-01 and D4-03 — one more quota day. B09 removed 10
+invisible characters and now verifies 5 of 7 claims.
+
+**Every UNSUPPORTED claim in the calibration set is uncited.** Across all
+twenty records, the critic's UNSUPPORTED count equals the count of
+UNSUPPORTED sentences with no citation, in every record; no cited claim was
+judged UNSUPPORTED. The system's citations, when made, hold up; its
+unverified content is entirely in what it asserts without citing. This is
+N1's finding, now on twenty questions rather than five, and it is what
+#14's verification aggregate at C33 must see.
+
+**D2-05: a false answer to an underspecified question — a design gap, not a
+defect.** "What batch size did *they* use?" has no referent. The agent
+picked Chinchilla and ANSWERED at 1.00; its own report lists the question
+itself under "What could not be established". No component detects
+underspecification: the premise checker handles refuted presuppositions
+(D1) structurally, but a question with a missing referent retrieves
+plausible evidence, so retrieval sufficiency is high. D2-04 ("Which model
+performs better on the benchmark?") abstained, at score 0.00 — by
+evidence, not by recognising the question. The test split holds three
+more (D2-01–03). Decision on whether to add a structural check is open
+(below); the inconsistency itself — a core sub-question both "resolved"
+and listed as not established — is a signal C33's verification aggregate
+(#14) can use without a new component.
+
+**N2 closed, no code.** The decision record already stores, per
+sub-question, `kind`, `status`, `resolved`, the critic's verdicts, and all
+ten features **as the scorer recomputed them from all the evidence the
+sub-question gathered** (`decision.sub_questions[*].features`) — the right
+inputs for C33. N2 proposed copying `plan[*].sufficiency_features`, which
+the retriever writes per round from that round's passages only (C17): the
+wrong ones. Verified on every calibration record that ran research. The
+checkpoint DB is still needed for B2/B3 derivation of pre-C34 records.
+
+**2026-11-30 — C37.5. Bootstrap confidence intervals and paired
+comparisons.**
+
+§9 promised bootstrap CIs; `evaluation.bootstrap_iterations` existed and
+nothing read it. At n = 24 per split one question moves a tier rate by 1/6,
+so a point estimate alone is not a result.
+
+`src/eval/bootstrap.py`:
+- **Intervals.** Each rate and score in the table is printed as
+  `point [lo, hi]`, a 95 % percentile interval over 1,000 resamples
+  (`evaluation.bootstrap_iterations`, seed `evaluation.bootstrap_seed`).
+  Counts get none — they are facts about the run.
+- **Stratified by tier.** Questions are resampled within A, B, C and D, so
+  every resample keeps the benchmark's fixed design rather than a random
+  mix that might contain no Tier D item. The interval is for "this design,
+  other questions like these", which is what the benchmark claims to be.
+- **Paired comparisons.** Every present configuration against the agent on
+  the claim metrics (D false answer, D correct, A–C accuracy, A–C false
+  abstention, hallucination, AURC, ECE): both sides drawn on the same
+  question ids, on the questions both have. C34 derived B2 and B3 from the
+  agent's runs so that difficulty cancels; an unpaired bootstrap would add
+  it back. Reported: A, B, A − B with its interval, the share of resamples
+  in which the agent was not better (a one-sided bootstrap p, given as a
+  number), and "better" — naming a configuration only when the whole
+  interval excludes zero. An undecided configuration (B3 before its
+  threshold) is compared on score metrics only, as its row is shown.
+- Metrics are `metrics.summarise`, unchanged; a resample in which a metric
+  is undefined is left out of that interval and the share defined is kept
+  in the JSON.
+- `spot_check_fraction` and `spot_check_seed` are read from config
+  (previously constants in score.py beside an unread config copy).
+
+What this means for the claims, stated now so it cannot be tuned later:
+with 10 Tier D items in the test split, a false-answer difference must be
+three or four items for its interval to exclude zero — simulated with this
+code: four if B0 answers all ten falsely (−0.40 [−0.70, −0.10]; three gives
+−0.30 [−0.60, 0.00]), three if B0 answers six (−0.30 [−0.60, −0.10]). A
+smaller difference is reported as directional, with its interval.
+
+Tests: `tests/test_c37_5.py` (10). Mutation checks: unstratified resampling
+fails 1 (tier counts); resampling the two sides independently fails 1
+(identical configurations must differ by exactly zero in every resample);
+ignoring the metric's direction fails 1; no resampling at all fails 4.
+Runtime: 0.05 s per configuration's intervals, 0.09 s per comparison.

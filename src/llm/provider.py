@@ -140,15 +140,23 @@ class Backend(Protocol):
         ...
 
 
+# C37.6: seconds before a request with no response is abandoned (and
+# retried). Generous: gpt-oss reasoning calls legitimately take ~30-60 s.
+DEFAULT_REQUEST_TIMEOUT_S = 180.0
+
 class GroqBackend:
     name = "groq"
 
-    def __init__(self, api_key: str | None = None) -> None:
+    def __init__(self, api_key: str | None = None,
+                 timeout_s: float = DEFAULT_REQUEST_TIMEOUT_S) -> None:
         from groq import Groq
 
         # max_retries=0: retry/backoff is our concern, not the SDK's, because
         # a silent SDK retry would spend quota the ledger never sees.
-        self._client = Groq(api_key=api_key or require_env("GROQ_API_KEY"), max_retries=0)
+        # timeout (C37.6): a request the server stops answering must end, as a
+        # Timeout, which `classify` already retries.
+        self._client = Groq(api_key=api_key or require_env("GROQ_API_KEY"), max_retries=0,
+                            timeout=timeout_s)
 
     def complete(self, spec, system, user, temperature, max_output_tokens, json_mode):
         kwargs: dict[str, Any] = {
@@ -177,11 +185,28 @@ class GroqBackend:
 class GeminiBackend:
     name = "gemini"
 
-    def __init__(self, api_key: str | None = None) -> None:
+    def __init__(self, api_key: str | None = None,
+                 timeout_s: float = DEFAULT_REQUEST_TIMEOUT_S,
+                 base_url: str | None = None) -> None:
         from google import genai
+        from google.genai import types
 
         self._genai = genai
-        self._client = genai.Client(api_key=api_key or require_env("GOOGLE_API_KEY"))
+        # C37.6. The client was built with no timeout: on 2 Dec a judge
+        # request blocked in a socket read until the user interrupted it,
+        # twice. A timeout ends it as a Timeout, which `classify` retries.
+        # attempts=1 is the SDK's current default ("never retry" when no
+        # retry options are given — checked in google-genai 1.x); it is set
+        # explicitly so a future default cannot add retries the ledger and
+        # the trace would not see (max_retries=0 does the same for Groq).
+        self._client = genai.Client(
+            api_key=api_key or require_env("GOOGLE_API_KEY"),
+            http_options=types.HttpOptions(
+                timeout=int(timeout_s * 1000),           # milliseconds
+                retry_options=types.HttpRetryOptions(attempts=1),
+                base_url=base_url,                       # tests only
+            ),
+        )
 
     def complete(self, spec, system, user, temperature, max_output_tokens, json_mode):
         from google.genai import types
@@ -457,10 +482,11 @@ class LLMProvider:
         if name not in self._backends:
             if not self._lazy_backends:
                 raise ProviderError(f"backend {name!r} not injected")
+            timeout = float(self.cfg.get("llm.request_timeout_s", DEFAULT_REQUEST_TIMEOUT_S))
             if name == "groq":
-                self._backends[name] = GroqBackend()
+                self._backends[name] = GroqBackend(timeout_s=timeout)
             elif name == "gemini":
-                self._backends[name] = GeminiBackend()
+                self._backends[name] = GeminiBackend(timeout_s=timeout)
             else:
                 raise ProviderError(f"unknown provider {name!r}")
         return self._backends[name]

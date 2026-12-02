@@ -59,6 +59,9 @@ run:
 llm:
   default_temperature: 0.0
   quota_ledger_path: data/quota_ledger.json
+  # C37.6: a request the server stops answering is abandoned after this many
+  # seconds and retried (it used to block forever in a socket read).
+  request_timeout_s: 180
 
   retry:
     max_attempts: 3

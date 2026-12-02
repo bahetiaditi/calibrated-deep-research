@@ -40,6 +40,9 @@ def derive(split: str, out: Path, *, provider=None, live_runner=None,
     db = Path(cfg.get("run.checkpoint_db"))
 
     summary = {"b2": 0, "b3": 0, "b3_calls": 0, "live_b2": [], "skipped": 0}
+    # Live B2 records finished by an earlier invocation are copied in first,
+    # so they are not run again (C34.1).
+    import_live_b2(split, out)
     for config in ("B2", "B3"):
         d = out / config / split
         d.mkdir(parents=True, exist_ok=True)
@@ -77,6 +80,50 @@ def derive(split: str, out: Path, *, provider=None, live_runner=None,
     return summary
 
 
+LIVE_ROOT = "_live"
+
+
+def run_live_b2(ids, split: str, out: Path, *, held_out: bool = False, runner_cls=EvalRunner):
+    """Run B2 live for `ids`, then copy finished records in beside the derived ones.
+
+    C34.1. The live runs went into results/eval/B2/<split> — the directory
+    whose manifest says "derived from the agent" — and the runner refused
+    (rightly: two kinds of result must not share a directory's manifest).
+    They run under results/eval/_live/B2/<split>, with their own manifest,
+    checkpoints and resumability; a finished record is then copied into the
+    B2 directory, marked `live: true`, so scoring sees one B2 configuration.
+    A failure is not copied: the next derive re-runs it.
+    """
+    runner = runner_cls("B2", split, out / LIVE_ROOT, held_out=held_out)
+    known = {q["id"] for q in runner.questions}
+    unknown = sorted(set(ids) - known)
+    if unknown:
+        # `only` silently matches nothing for an id not in the split; a live
+        # run that quietly did not happen must not look like one that did.
+        raise ValueError(f"not in the {split} split: {', '.join(unknown)}")
+    summary = runner.run(only=list(ids))
+    imported = import_live_b2(split, out)
+    return summary, imported
+
+
+def import_live_b2(split: str, out: Path) -> list[str]:
+    from src.eval.runner import _is_failure
+
+    src_dir, dst_dir = out / LIVE_ROOT / "B2" / split, out / "B2" / split
+    imported = []
+    for p in sorted(src_dir.glob("*.json")) if src_dir.exists() else []:
+        if p.name == "manifest.json":
+            continue
+        record = json.loads(p.read_text())
+        dst = dst_dir / p.name
+        if _is_failure(record) or dst.exists():
+            continue
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        _write_atomic(dst, dict(record, live=True, live_source=str(p)))
+        imported.append(record["id"])
+    return imported
+
+
 def _question_text(qid: str) -> str:
     qs, _ = load_questions("all")
     return next(q["question"] for q in qs if q["id"] == qid)
@@ -95,7 +142,7 @@ def main(argv=None) -> int:
 
     def live(ids):
         print(f"running B2 live for {len(ids)} question(s) with no agent draft: {', '.join(ids)}")
-        EvalRunner("B2", args.split, args.out, held_out=args.held_out).run(only=ids)
+        run_live_b2(ids, args.split, args.out, held_out=args.held_out)
 
     s = derive(args.split, args.out, live_runner=None if args.no_live else live)
     print(f"B2 derived: {s['b2']}  B3 derived: {s['b3']} ({s['b3_calls']} confidence calls)  "

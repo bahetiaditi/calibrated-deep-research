@@ -4984,3 +4984,53 @@ fails 1 (tier counts); resampling the two sides independently fails 1
 (identical configurations must differ by exactly zero in every resample);
 ignoring the metric's direction fails 1; no resampling at all fails 4.
 Runtime: 0.05 s per configuration's intervals, 0.09 s per comparison.
+
+**2026-12-01 — calibration complete (24/24); D2 decision.**
+D3-02 (re-run), D3-05, D4-01, D4-03: clean (no missing verdicts, no lost
+citations, no degraded run). Calibration decisions: A 2 ANSWER / 3 PARTIAL;
+B 1 / 3 / 1 ABSTAIN; C 2 / 2; D 1 ANSWER (D2-05) / 1 PARTIAL / 8 ABSTAIN.
+
+**Decision (user, 1 Dec): no underspecification detector.** The system stays
+as frozen; D2-05's false answer is reported as a structural blind spot —
+evidence-sufficiency signals measure the evidence, not whether the question
+is well-posed, and a question with a missing referent retrieves good
+evidence about *something*. False answers are reported by Tier D subtype.
+Reason: a detector designed now would be tuned on two calibration items and
+tested on three, at a size where it cannot be validated.
+
+**2026-12-02 — C34.1 and C37.6. Two defects that blocked the C33 inputs.**
+
+*C34.1 — live B2 runs had no directory of their own.* `derive_baselines
+--split calibration` derived B2 (21) and B3 (24 confidence calls), then
+started the three live B2 runs (refuted-premise questions have no agent
+draft) in `results/eval/B2/calibration`, whose manifest says "derived from
+the agent". The runner refused — rightly: two kinds of result must not share
+a manifest. Live runs now go under `results/eval/_live/B2/<split>` with
+their own manifest, checkpoints and resumability; a finished record is
+copied beside the derived ones, marked `live: true`, so scoring sees one B2
+configuration. A failed live run is not copied and is listed again; a live
+record that finished but was never copied (an invocation stopped between the
+two steps) is imported by the next derive instead of re-run. Found while
+testing: `EvalRunner.run(only=…)` silently matches nothing for an id outside
+the split, so a live run that never happened looked like one that did;
+`run_live_b2` refuses unknown ids. Applies unchanged to the test split (C36).
+
+*C37.6 — no request timeout.* `analysis.score` blocked in a Gemini socket
+read until interrupted, twice: the Gemini client was built with no timeout
+(the Groq client used the SDK default). Both now take
+`llm.request_timeout_s` (180 s; gpt-oss reasoning calls take 30–60 s); a
+request with no response ends as a Timeout, which `classify` already
+retries. The Gemini client is also given `retry_options(attempts=1)`. That
+fixes nothing today — checked: google-genai 1.x already makes one attempt
+when given no retry options — but pins it, so a future SDK default cannot
+add retries the ledger and trace would not see (`max_retries=0` does the
+same for Groq). An earlier draft of this entry claimed the SDK retried
+silently; the mutation check (turning SDK retries on changed nothing)
+showed otherwise, and the SDK source confirmed it.
+
+Tests: `tests/test_c34_1.py` (6), `tests/test_c37_6.py` (4) — the timeout
+tested against a local server that accepts connections and never answers,
+in a deadline thread so a missing timeout fails instead of hanging the
+suite. Mutation checks: live runs back in the derived directory fails 3; no
+import at derive start fails 1; importing failed runs fails 1; no unknown-id
+check fails 1; no Gemini timeout fails 3; no Groq timeout fails 2.

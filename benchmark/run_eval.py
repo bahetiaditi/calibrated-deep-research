@@ -68,7 +68,9 @@ def main(argv=None) -> int:
             infra = rec.get("infra_failures") or []
             if infra:
                 where = ", ".join(sorted({str(f.get("node")) for f in infra}))
-                why = "day quota" if any(f.get("day_quota") for f in infra) else "provider errors"
+                why = ("day quota" if any(f.get("day_quota") for f in infra)
+                       else "auth or credit — check the provider account"
+                       if any(f.get("stop_batch") for f in infra) else "provider errors")
                 print(f"    {qid}: ran degraded ({why}) in {where}; not counted as a result")
     for qid, n in s.unparsed.items():
         print(f"  WARNING {qid}: {n} citation(s) could not be parsed — the draft "

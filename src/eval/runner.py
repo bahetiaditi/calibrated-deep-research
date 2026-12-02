@@ -103,7 +103,12 @@ def eval_config(base: Config, name: str, split: str, out_root: Path) -> Config:
         "run.trace_dir": str(out_root / "traces"),
         # The reported numbers come from the fitted model, never the
         # heuristic (C27): on the test split a missing model is an error.
-        "sufficiency.scorer": "calibrated" if split == "test" else "auto",
+        # C33.2: calibration is ALWAYS decided by the unfitted heuristic — the
+        # model is fitted on these records, and once a fitted model exists
+        # "auto" would load it. Run 1 used the heuristic only because no model
+        # existed yet; this makes that a rule rather than a circumstance.
+        "sufficiency.scorer": ("calibrated" if split == "test"
+                               else "heuristic" if split == "calibration" else "auto"),
     }
     return base.with_overrides(overrides)
 
@@ -351,8 +356,8 @@ def _is_failure(record: dict) -> bool:
 
 
 def _is_quota(record: dict) -> bool:
-    if any(f.get("day_quota") for f in record.get("infra_failures") or []):
-        return True
+    if any(f.get("day_quota") or f.get("stop_batch") for f in record.get("infra_failures") or []):
+        return True                  # stop_batch: auth or credit errors (C33.2)
     text = " ".join(str(record.get(k) or "") for k in ("error",)).lower()
     text += " " + str((record.get("decision") or {}).get("rationale") or "").lower()
     return any(marker in text for marker in QUOTA_MARKERS)

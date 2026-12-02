@@ -100,6 +100,24 @@ class ModelSpec:
     #   Gemma on the Gemini API does not accept a separate system role.
     #   When False the system prompt is prepended to the user content.
     supports_system_instruction: bool = True
+    # C33.2 (N3): the prompt budget, pinned. It used to be derived from TPM
+    # (`prompt_token_budget`), so a provider with a higher limit would size
+    # the critic's and premise checker's prompts larger — a different system
+    # from the one calibrated. Set to the free-tier Groq value for the
+    # DeepInfra specs; None keeps the derivation.
+    prompt_budget_tokens: int | None = None
+
+    @property
+    def key(self) -> str:
+        """Identity for the ledger, the cache and pins (C33.2).
+
+        `openai/gpt-oss-120b` is served by Groq and by DeepInfra under the
+        same name; keyed by name alone, a DeepInfra call could be answered
+        from Groq's cache and charged to Groq's quota. Groq and Gemini keep
+        the bare name, so every existing cache entry and ledger record still
+        resolves; any other provider is prefixed.
+        """
+        return self.model if self.provider in ("groq", "gemini") else f"{self.provider}:{self.model}"
 
     @classmethod
     def from_config(cls, raw: dict) -> "ModelSpec":
@@ -112,6 +130,7 @@ class ModelSpec:
             thinking_budget=raw.get("thinking_budget"),
             supports_json_mode=raw.get("supports_json_mode", True),
             supports_system_instruction=raw.get("supports_system_instruction", True),
+            prompt_budget_tokens=raw.get("prompt_budget_tokens"),
         )
 
 
@@ -180,6 +199,86 @@ class GroqBackend:
         text = resp.choices[0].message.content or ""
         usage = resp.usage
         return text, int(usage.prompt_tokens), int(usage.completion_tokens)
+
+
+class DeepInfraHTTPError(RuntimeError):
+    """A non-2xx answer from DeepInfra, shaped for `classify`."""
+
+    def __init__(self, status_code: int, message: str, headers: dict | None = None):
+        super().__init__(f"Error code: {status_code} - {message}")
+        self.status_code = status_code
+        self.response = type("R", (), {"status_code": status_code,
+                                        "headers": dict(headers or {})})()
+        # DeepInfra's 429 is a concurrency/rate limit with no daily window:
+        # wait and try again on the same model (C33.2). Without this it
+        # would read as an unrecognised 429 and end a pinned chain.
+        self.retry_kind = "wait" if status_code == 429 else None
+
+
+class DeepInfraConnectionError(ConnectionError):
+    """Transport failure (connect, reset); `classify` retries it."""
+
+
+class DeepInfraBackend:
+    """gpt-oss on DeepInfra's OpenAI-compatible endpoint (C33.2).
+
+    Plain httpx — no new dependency. Mirrors GroqBackend's request: same
+    messages, temperature, output cap and reasoning effort; JSON mode when
+    the spec supports it. The response's `content` must carry the answer
+    only: `reasoning_content`, where DeepInfra returns gpt-oss's chain of
+    thought, is ignored, as Groq's `reasoning_format: hidden` drops it.
+    """
+
+    name = "deepinfra"
+    BASE_URL = "https://api.deepinfra.com/v1/openai"
+
+    def __init__(self, api_key: str | None = None,
+                 timeout_s: float = DEFAULT_REQUEST_TIMEOUT_S,
+                 base_url: str | None = None) -> None:
+        import httpx
+
+        self._httpx = httpx
+        self._url = (base_url or self.BASE_URL).rstrip("/") + "/chat/completions"
+        self._client = httpx.Client(
+            timeout=timeout_s,
+            headers={"Authorization": f"Bearer {api_key or require_env('DEEPINFRA_API_KEY')}",
+                     "Content-Type": "application/json"})
+
+    def request_body(self, spec, system, user, temperature, max_output_tokens, json_mode) -> dict:
+        body: dict[str, Any] = {
+            "model": spec.model,
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": user}],
+            "temperature": temperature,
+            # Counts reasoning tokens too, as Groq's max_completion_tokens
+            # does for gpt-oss — the same cap means the same truncation.
+            "max_tokens": max_output_tokens,
+        }
+        if spec.reasoning_effort:
+            body["reasoning_effort"] = spec.reasoning_effort
+        if json_mode and spec.supports_json_mode:
+            body["response_format"] = {"type": "json_object"}
+        return body
+
+    def complete(self, spec, system, user, temperature, max_output_tokens, json_mode):
+        body = self.request_body(spec, system, user, temperature, max_output_tokens, json_mode)
+        try:
+            resp = self._client.post(self._url, json=body)
+        except self._httpx.TimeoutException:
+            raise                                   # "Timeout" in the name: retried
+        except self._httpx.TransportError as exc:
+            raise DeepInfraConnectionError(str(exc)) from exc
+        if resp.status_code >= 400:
+            try:
+                detail = resp.json()
+            except ValueError:
+                detail = resp.text
+            raise DeepInfraHTTPError(resp.status_code, str(detail)[:500], dict(resp.headers))
+        data = resp.json()
+        message = (data.get("choices") or [{}])[0].get("message") or {}
+        usage = data.get("usage") or {}
+        return (message.get("content") or "", int(usage.get("prompt_tokens") or 0),
+                int(usage.get("completion_tokens") or 0))
 
 
 class GeminiBackend:
@@ -333,6 +432,9 @@ def classify(exc: Exception, retry_statuses: list[int]) -> str:
     layer (C2) ever sees it. The provider is stricter than our parser, and
     we lose a response we could have fixed.
     """
+    kind = getattr(exc, "retry_kind", None)
+    if kind:
+        return kind                  # the backend knows what its error means
     status = _status_code(exc)
     if status == 400 and _mentions(exc, ("json_validate_failed",
                                          "failed to validate json")):
@@ -428,7 +530,7 @@ class LLMProvider:
             ]
             self.chains[role] = specs
             for spec in specs:
-                all_specs[spec.model] = spec
+                all_specs[spec.key] = spec
         if not any(self.chains.values()):
             raise ProviderError("no model chains configured under llm.roles")
 
@@ -446,11 +548,15 @@ class LLMProvider:
             if not pin:
                 continue
             chain = self.chains.get(role, [])
-            pinned = [spec for spec in chain if spec.model == pin]
+            # "provider:model" pins one provider's spec (C33.2); a bare model
+            # name keeps its old meaning — the first spec with that name.
+            pinned = [spec for spec in chain if pin in (spec.key, spec.model)]
+            if ":" in pin:
+                pinned = [spec for spec in chain if spec.key == pin]
             if not pinned:
                 raise ProviderError(
                     f"llm.pin.{role.value}={pin!r} is not in the {role.value} "
-                    f"chain {[spec.model for spec in chain]}"
+                    f"chain {[spec.key for spec in chain]}"
                 )
             self.chains[role] = pinned[:1]
 
@@ -487,6 +593,8 @@ class LLMProvider:
                 self._backends[name] = GroqBackend(timeout_s=timeout)
             elif name == "gemini":
                 self._backends[name] = GeminiBackend(timeout_s=timeout)
+            elif name == "deepinfra":
+                self._backends[name] = DeepInfraBackend(timeout_s=timeout)
             else:
                 raise ProviderError(f"unknown provider {name!r}")
         return self._backends[name]
@@ -529,7 +637,7 @@ class LLMProvider:
             for index, spec in enumerate(chain):
                 budget = max_output_tokens or spec.max_output_tokens
                 key = PromptCache.make_key(
-                    model=spec.model,
+                    model=spec.key,
                     system=system,
                     user=user,
                     temperature=temperature,
@@ -580,9 +688,16 @@ class LLMProvider:
                     action = classify(exc, self.retry_statuses)
                     errors.append(f"{spec.model}: {type(exc).__name__}: {exc}")
                     if action == "fatal":
-                        raise ProviderError(
-                            f"unrecoverable error from {spec.model}: {exc}"
-                        ) from exc
+                        message = f"unrecoverable error from {spec.key}: {exc}"
+                        # C33.2: the same note as an exhausted chain. A node
+                        # that degrades on this ProviderError would otherwise
+                        # leave a normal-looking record (C37.4.1's defect by a
+                        # second route). Auth and credit errors repeat on
+                        # every call, so they stop the batch like a day quota.
+                        status = _status_code(exc)
+                        self._note_gave_up(role, [spec], message,
+                                           stop_batch=status in (401, 402, 403))
+                        raise ProviderError(message) from exc
                     if action == "retry_plain" and enforce_json:
                         # Drop server-side JSON enforcement and let the
                         # structured-output repair layer handle whatever
@@ -662,7 +777,7 @@ class LLMProvider:
                 total = prompt_tok + completion_tok
                 # Quota is charged only for calls that actually happened —
                 # a cache hit returns above and never reaches this line.
-                self.ledger.record(spec.model, total, now=self._now())
+                self.ledger.record(spec.key, total, now=self._now())
                 if not text.strip():
                     # Never cache an empty response: it would poison every
                     # future run of this prompt with a permanent failure.
@@ -671,7 +786,7 @@ class LLMProvider:
                 if use_cache:
                     self.cache.put(
                         PromptCache.make_key(
-                            model=spec.model,
+                            model=spec.key,
                             system=system,
                             user=user,
                             temperature=temperature,
@@ -706,21 +821,27 @@ class LLMProvider:
                 )
 
         message = (f"role {role.value!r}: every model in the chain failed or is out of "
-                   f"quota. Tried {[s.model for s in chain]}. Details: {errors}")
+                   f"quota. Tried {[s.key for s in chain]}. Details: {errors}")
         # C37.4.1. Every node catches this and degrades by design (the critic
         # keeps the verdicts it has, the router marks claims unresolved), so
         # the exception never reaches the run. Without a trace event, a run
         # in which half the critique died of quota was recorded as a normal
         # result (A09, a2). The note is how the run learns it was degraded.
-        if self.tracer is not None:
-            self.tracer.note(
-                CHAIN_EXHAUSTED,
-                role=role.value if hasattr(role, "value") else str(role),
-                models=[spec.model for spec in chain],
-                day_quota=_mentions_day_quota(message),
-                error=message[:400],
-            )
+        self._note_gave_up(role, chain, message, stop_batch=False)
         raise QuotaExhausted(message)
+
+    def _note_gave_up(self, role, chain, message: str, *, stop_batch: bool) -> None:
+        """Trace an LLM call that will not be answered (C37.4.1, C33.2)."""
+        if self.tracer is None:
+            return
+        self.tracer.note(
+            CHAIN_EXHAUSTED,
+            role=role.value if hasattr(role, "value") else str(role),
+            models=[spec.key for spec in chain],
+            day_quota=_mentions_day_quota(message),
+            stop_batch=stop_batch,
+            error=message[:400],
+        )
 
     def complete_json(
         self,
@@ -781,7 +902,7 @@ class LLMProvider:
         Falling through to the next model is always the safer outcome.
         """
         for _ in range(_MAX_QUOTA_WAITS):
-            decision = self.ledger.check(spec.model, est, now=self._now())
+            decision = self.ledger.check(spec.key, est, now=self._now())
             if decision.allowed:
                 return True
             if not decision.recoverable_today:
@@ -821,19 +942,20 @@ class LLMProvider:
         """
         chain = self.chains.get(role) or []
         budgets = [
-            int(spec.limits.tpm) - int(spec.max_output_tokens)
+            int(spec.prompt_budget_tokens) if spec.prompt_budget_tokens is not None
+            else int(spec.limits.tpm) - int(spec.max_output_tokens)
             for spec in chain
-            if getattr(spec.limits, "tpm", None)
+            if spec.prompt_budget_tokens is not None or getattr(spec.limits, "tpm", None)
         ]
         return min(budgets) if budgets else None
 
     def _exhaust_locally(self, spec: ModelSpec) -> None:
         """Mark a model as spent for today after an unexpected 429."""
-        remaining = self.ledger.remaining_tokens_today(spec.model, now=self._now())
+        remaining = self.ledger.remaining_tokens_today(spec.key, now=self._now())
         if remaining:
-            self.ledger.record(spec.model, remaining, now=self._now())
+            self.ledger.record(spec.key, remaining, now=self._now())
         elif spec.limits.rpd is not None:
-            self.ledger.record(spec.model, 0, now=self._now())
+            self.ledger.record(spec.key, 0, now=self._now())
 
     def _trace_call(
         self, role, model, provider, prompt_tok, completion_tok, total,

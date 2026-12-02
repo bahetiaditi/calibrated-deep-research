@@ -276,6 +276,7 @@ def degraded_calls(reader: Any) -> list[dict]:
         p = e.get("payload") or {}
         out.append({"node": p.get("node"), "role": p.get("role"),
                     "day_quota": bool(p.get("day_quota")),
+                    "stop_batch": bool(p.get("stop_batch")),
                     "error": str(p.get("error") or "")[:200]})
     return out
 

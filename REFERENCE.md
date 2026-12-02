@@ -5234,3 +5234,78 @@ Tests: `tests/test_c33_1.py` (10). Mutation checks, each failing ≥1 test:
 derived abstentions graded on the draft; tie-averaged AURC replaced by the
 pessimistic one; AV's threshold counting gate-closed questions; AV without
 the x = 0 gate; AV's score not piecewise; AV derived without a policy.
+
+**2026-12-02 — C33.2. One provider for calibration and test: DeepInfra.
+Calibration re-runs; the Groq run is archived as run 1.**
+
+*Why.* The test split is being enlarged to ~96 questions (decision of 2
+Dec, entry to follow), which the free tier would take ~20 quota days to
+run. Groq's paid Developer tier was closed to new sign-ups that day. The
+same open-weights model is served by other providers; DeepInfra was chosen
+(OpenAI-compatible, cheapest list price, strong consistency in independent
+provider benchmarks). Same weights is not same behaviour — serving stacks
+differ — so calibration is re-run on DeepInfra rather than fitting on Groq
+and testing elsewhere. The C33 pre-registered rules fix procedures, not
+numbers; they are re-applied unchanged to run 2. Run 1 (Groq) stays in the
+repository under `results/archive/groq-run1/` and in this log.
+
+*What makes it a change of host and not of system:*
+- **Request.** `DeepInfraBackend` (plain httpx, no new dependency) sends what
+  GroqBackend sends: system + user messages, temperature, the same output
+  cap (as `max_tokens`, which — checked live by the smoke — counts
+  reasoning tokens as Groq's cap does; that cap is what truncated the
+  critic, C37.4), `reasoning_effort`, and JSON mode. Only `content` is
+  returned; `reasoning_content` is dropped, as Groq's
+  `reasoning_format: hidden` drops it.
+- **Prompt budget pinned (N3).** `prompt_token_budget` was TPM − output cap;
+  at DeepInfra's limits that is ~300× larger, and the critic and premise
+  checker would size their prompts to it. `prompt_budget_tokens` pins the
+  DeepInfra specs to the free-tier Groq values (5,952 judgment; 6,976
+  mechanical); a test derives those from the Groq specs so the two cannot
+  drift apart.
+- **Identity.** `ModelSpec.key`: the bare model name for Groq and Gemini
+  (every existing cache entry and ledger record still resolves),
+  `deepinfra:<model>` otherwise — used by the prompt cache, the quota
+  ledger and pins. Without it a DeepInfra call would have been answered
+  from Groq's cache (the key covered model, prompt and settings, not the
+  provider) and charged to Groq's quota.
+- **Pins.** `llm.pin.*` accepts `provider:model`; the eval pins
+  `deepinfra:openai/gpt-oss-120b` and `deepinfra:openai/gpt-oss-20b`. A
+  bare name keeps its old meaning. The DeepInfra specs sit last in the
+  development chains, so development runs still use Groq first.
+- **Errors.** DeepInfra's 429 is a rate limit with no daily window: the
+  backend marks it `retry_kind="wait"`, which `classify` honours. Transport
+  failures become a ConnectionError (retried).
+
+*Two defects found on the way.*
+1. **Fatal errors left no trace note.** A 4xx classified fatal was raised as
+   a ProviderError without the `llm_chain_exhausted` note, so a node that
+   degraded on it would leave a normal-looking record — C37.4.1's defect by
+   a second route. Fatal errors now leave the note; 401/402/403 (auth, out
+   of credit) set `stop_batch`, which stops the eval batch like a day quota,
+   since they repeat on every call. A prompt-specific 400 fails only its
+   question.
+2. **Calibration could be decided by a fitted model.** The calibration
+   split ran with `sufficiency.scorer: auto`, which loads the C33 model once
+   it exists; run 1 used the heuristic only because no model existed yet.
+   Calibration now forces `heuristic` — a rule, not a circumstance.
+
+*Re-run procedure.* `scripts/archive_run.py` moves (never deletes) one
+split's records, judgments, fitted artefacts, reports and LOCAL checkpoints
+into `results/archive/<name>/`. The checkpoints matter: a re-run restarts
+threads at a0 and would otherwise resume run 1's finished threads. Then the
+calibration split runs again on DeepInfra, B2/B3 are derived, the judge
+scores it, `analysis.calibrate` re-fits by the pre-registered rules
+(including AV's v*), and AV is derived.
+
+Live check: `scripts/smoke_c33_2.py` — pins and budgets, a JSON-mode
+judgment call (answer only, no reasoning in the content), a mechanical
+call, and whether a 64-token cap counts reasoning.
+
+Tests: `tests/test_c33_2.py` (17), with a local HTTP server standing in for
+DeepInfra. Mutation checks, each failing ≥1 test: cache keyed by model name;
+ledger keyed by model name; budget derived from TPM; no reasoning effort
+sent; reasoning leaked into the content; `retry_kind` ignored; no note on a
+fatal error; calibration back to `auto`; pins matched by model name only.
+`tests/test_eval_runner.py`'s scorer-mode assertion updated (calibration:
+`heuristic`, was `auto`).

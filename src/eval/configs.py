@@ -72,6 +72,8 @@ ABLATIONS = ["A1", "A2", "A3", "A4", "A5"]
 # Eval mode pins every role (C27.6, C27.7): one model per role for every
 # configuration, so configurations differ only in their switches.
 EVAL_PINS = {
-    "llm.pin.judgment": "openai/gpt-oss-120b",
-    "llm.pin.mechanical": "openai/gpt-oss-20b",
+    # C33.2: DeepInfra, for calibration (re-run) and test alike — one
+    # provider for everything the eval fits and measures.
+    "llm.pin.judgment": "deepinfra:openai/gpt-oss-120b",
+    "llm.pin.mechanical": "deepinfra:openai/gpt-oss-20b",
 }

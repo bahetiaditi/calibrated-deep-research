@@ -29,6 +29,11 @@ answer iff v ≥ 0.714) registered before any test run and derived from the
 same records. C33.1 fixed derived Tier D abstentions being graded on the
 answer draft. Next: user runs calibrate → derive (AV) → score with AV →
 freeze tag → test split (C36).
+**Update 2 Dec, later:** provider switch (C33.2). Groq's paid tier was
+closed; DeepInfra chosen; calibration re-runs there (Groq run archived as
+run 1 under results/archive/groq-run1/). Test split to be enlarged to ~96
+questions (A/B/C answerable from the frozen corpus; same tier mix) before
+any test run; new claims to be registered before the test.
 Written to start a new chat with full context. Read this first, then
 `REFERENCE.md` sections 1–13 (the design) and its dated build log (every
 commit's reasoning and live findings). REFERENCE.md is the source of truth;

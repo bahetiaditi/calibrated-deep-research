@@ -98,6 +98,21 @@ llm:
         reasoning_effort: medium
         supports_json_mode: true
         limits: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000, reset_timezone: UTC}
+      # C33.2: the same model on DeepInfra (paid; Groq's paid tier was closed
+      # to new sign-ups). Last in the chain, so development runs still use
+      # Groq first; the eval PINS this spec (src/eval/configs.py). Every field
+      # mirrors the Groq spec above it except the limits, and the prompt
+      # budget is pinned to what Groq's free tier gave (8000 TPM - 2048
+      # output): with DeepInfra's limits the derived budget would be ~300x
+      # larger and the critic and premise checker would see more evidence —
+      # a different system from the one calibrated.
+      - provider: deepinfra
+        model: openai/gpt-oss-120b
+        max_output_tokens: 2048
+        reasoning_effort: medium
+        supports_json_mode: true
+        prompt_budget_tokens: 5952
+        limits: {rpm: 600, rpd: 100000, tpm: 2000000, tpd: 1000000000, reset_timezone: UTC}
 
     # Claim segmentation, query reformulation, citation validation — high
     # volume, low judgment. Gemma leads because 14.4K RPD dwarfs everything
@@ -131,6 +146,14 @@ llm:
         reasoning_effort: low
         supports_json_mode: true
         limits: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000, reset_timezone: UTC}
+      # C33.2: pinned by the eval, as above; budget = 8000 - 1024.
+      - provider: deepinfra
+        model: openai/gpt-oss-20b
+        max_output_tokens: 1024
+        reasoning_effort: low
+        supports_json_mode: true
+        prompt_budget_tokens: 6976
+        limits: {rpm: 600, rpd: 100000, tpm: 2000000, tpd: 1000000000, reset_timezone: UTC}
       - provider: gemini
         model: gemma-4-31b-it
         max_output_tokens: 2048

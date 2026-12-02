@@ -164,7 +164,9 @@ def test_the_test_split_needs_explicit_confirmation(tmp_path):
 def test_the_test_split_forces_the_calibrated_scorer(tmp_path):
     r = runner(tmp_path, FakeRun(), split="test", held_out=True)
     assert r.cfg.get("sufficiency.scorer") == "calibrated"
-    assert runner(tmp_path, FakeRun()).cfg.get("sufficiency.scorer") == "auto"
+    # C33.2: calibration is always the unfitted heuristic (was "auto", which
+    # loads a fitted model once one exists).
+    assert runner(tmp_path, FakeRun()).cfg.get("sufficiency.scorer") == "heuristic"
 
 
 def test_derived_baselines_are_refused_by_the_runner(tmp_path):

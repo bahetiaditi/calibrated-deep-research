@@ -34,6 +34,12 @@ closed; DeepInfra chosen; calibration re-runs there (Groq run archived as
 run 1 under results/archive/groq-run1/). Test split to be enlarged to ~96
 questions (A/B/C answerable from the frozen corpus; same tier mix) before
 any test run; new claims to be registered before the test.
+**C33.3/C33.4 (2 Dec, night):** run 2's first pass (B09/C08 empty
+responses, ~3x critic truncations) traced to Groq validating JSON-mode
+output server side (a second sample on every truncation) and DeepInfra not;
+the probe showed equal reasoning lengths (1.1x). DeepInfra now rejects
+non-JSON JSON-mode output as Groq does; such cached entries are misses.
+First pass archived as deepinfra-run2-pass1; calibration re-runs in full.
 Written to start a new chat with full context. Read this first, then
 `REFERENCE.md` sections 1–13 (the design) and its dated build log (every
 commit's reasoning and live findings). REFERENCE.md is the source of truth;

@@ -5355,3 +5355,50 @@ Tests: `tests/test_c33_3.py` (7). Mutation checks: no waiting fails 2;
 crashing on an unavailable judge fails 1; no completeness guard fails 2;
 `--allow-incomplete` writing fails 1 (the first version tested only the
 function and passed this mutation — a CLI test was added).
+
+**C33.4 — the probe ruled out both guesses; the cause was in our code.**
+Probe (2 Dec), critic-shaped task, completion tokens: DeepInfra low 551/646,
+medium 817/852, high 1679/1679; Groq medium 729. Effort changes the length,
+so the parameter is honoured; medium on DeepInfra is 1.1× Groq. Neither
+predicted outcome (same length at every effort; medium far longer than Groq)
+appeared, so neither planned fix (change how effort is sent; raise the cap)
+is justified.
+
+The difference is in what each host does with a JSON-mode answer that is not
+JSON. Groq validates `response_format: json_object` server side: output cut
+at the cap, or empty because reasoning used it all, comes back as a 400
+`json_validate_failed` (seen live in C28.2, with an empty generation), and
+`classify` makes that one more attempt on the same model without enforcement
+— a second sample. DeepInfra does not validate: it returns the cut-off text
+with a 200. The repair layer closes the array and the critic re-asks (C37.4);
+an empty answer ends the chain. So on Groq a truncated JSON call got a second
+chance and on DeepInfra none did. That explains more critic re-asks and the
+two empty-response failures with near-equal reasoning lengths. This is a
+reading of the code backed by the C28.2 evidence, not yet a measurement:
+re-run 2 tests it (critic re-asks and failures should fall to run-1 levels).
+
+Fix: `DeepInfraBackend` rejects a JSON-mode answer that does not parse
+(`DeepInfraJSONRejected`, retry kind `retry_plain`), as Groq's server does.
+The plain retry is not validated, as on Groq. The cap stays at 2,048; the
+prompt budget stays pinned. Not charged to the ledger, like Groq's 400 — the
+ledger tracks quota, and DeepInfra's quota is not binding; the dollar cost
+of the rejected attempts is small (≤ 2,048 output tokens each).
+
+The prompt cache needed the same rule. The first pass cached its cut-off
+JSON-mode answers (only empty ones are refused by the cache), and a re-run
+at temperature 0 would be answered from those entries before any request
+was made — the fix would never run. A JSON-mode cache entry that does not
+parse is now a miss. Only pre-C33.4 DeepInfra entries can be like that:
+Groq never returned one, and DeepInfra's are now rejected before caching.
+Every valid entry is still served, so the re-run repeats the first pass
+wherever the first pass got usable JSON and spends money only where it
+did not.
+
+This changes the system that ran in the first pass of run 2, so that pass is
+archived (`deepinfra-run2-pass1`) and calibration is re-run in full on
+DeepInfra.
+
+Tests: `tests/test_c33_4.py` (12). Mutation checks: no rejection fails 6;
+rejecting when JSON was not enforced fails 4; classifying as a plain retry
+on the same request (`retry`) fails 6; serving every cached entry fails 1;
+dropping cached non-JSON entries also when JSON was not requested fails 1.

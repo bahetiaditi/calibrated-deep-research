@@ -35,6 +35,7 @@ at provider defaults.
 """
 from __future__ import annotations
 
+import json
 import re
 
 import logging
@@ -219,6 +220,33 @@ class DeepInfraConnectionError(ConnectionError):
     """Transport failure (connect, reset); `classify` retries it."""
 
 
+def _is_json(text: str) -> bool:
+    try:
+        json.loads(text)
+    except ValueError:
+        return False
+    return True
+
+
+class DeepInfraJSONRejected(RuntimeError):
+    """A JSON-mode answer that is not JSON, rejected as Groq rejects it (C33.4).
+
+    Groq validates `response_format: json_object` on its server: an answer
+    cut off at the output cap, or empty because reasoning used the whole
+    cap, comes back as a 400 `json_validate_failed`, which `classify` turns
+    into one more attempt on the same model without JSON enforcement.
+    DeepInfra does not validate; it returns the cut-off text with a 200. On
+    Groq every truncated JSON call therefore got a second sample and on
+    DeepInfra none did — run 2's critic truncations (~3x run 1's) and its
+    two empty-response failures (B09, C08), while the probe showed the two
+    hosts' reasoning lengths within 1.1x of each other. Rejecting here
+    restores Groq's behaviour; the plain retry returns whatever comes back,
+    to the repair layer, exactly as on Groq.
+    """
+
+    retry_kind = "retry_plain"
+
+
 class DeepInfraBackend:
     """gpt-oss on DeepInfra's OpenAI-compatible endpoint (C33.2).
 
@@ -277,7 +305,13 @@ class DeepInfraBackend:
         data = resp.json()
         message = (data.get("choices") or [{}])[0].get("message") or {}
         usage = data.get("usage") or {}
-        return (message.get("content") or "", int(usage.get("prompt_tokens") or 0),
+        content = message.get("content") or ""
+        if "response_format" in body and not _is_json(content):
+            raise DeepInfraJSONRejected(
+                "json_validate_failed (mirrored from Groq): "
+                f"{len(content)} chars, finish_reason="
+                f"{(data.get('choices') or [{}])[0].get('finish_reason')}")
+        return (content, int(usage.get("prompt_tokens") or 0),
                 int(usage.get("completion_tokens") or 0))
 
 
@@ -645,6 +679,14 @@ class LLMProvider:
                     json_mode=json_mode and spec.supports_json_mode,
                 )
                 hit = self.cache.get(key)
+                if (hit is not None and json_mode and spec.supports_json_mode
+                        and not _is_json(hit.text)):
+                    # C33.4: a JSON-mode entry that is not JSON can only be a
+                    # pre-C33.4 DeepInfra answer (Groq's server never let one
+                    # through, and DeepInfra's are now rejected before they
+                    # are cached). Serving it would replay the truncation the
+                    # fix exists to retry, so it is treated as a miss.
+                    hit = None
                 if hit is not None:
                     self._trace_call(
                         role, hit.model, hit.provider, hit.prompt_tokens,

@@ -7,50 +7,46 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "FlashAttention-2 is a technique for attention computation in neural networks",
+        "text": "FlashAttention-2 can be used to speed up LLM inference.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "The abstract of FlashAttention-2 describes it as a new algorithm for attention computation.",
+        "reasoning": "P01 explicitly states FlashAttention-2 will speed up inference of existing models.",
         "correction": "",
         "cited_passage_ids": [
-          "P4f463279a6c3"
+          "Pc3529585d6e9"
         ]
       },
       {
-        "text": "PagedAttention is a technique for attention computation in neural networks",
+        "text": "PagedAttention can be used to speed up LLM inference.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P05 explains that PagedAttention is an attention algorithm that processes key and value blocks.",
+        "reasoning": "P05 explains that PagedAttention reduces computation and speeds up inference.",
         "correction": "",
         "cited_passage_ids": [
-          "P1bf94a39c0a1"
+          "P2fdaa16609d0"
         ]
       },
       {
-        "text": "FlashAttention-2 can be applied to accelerate large language model inference",
+        "text": "A practitioner performs LLM inference.",
         "centrality": "core",
-        "verdict": "SUPPORTED",
-        "reasoning": "P04 discusses using FlashAttention-2 for causal masking in auto‑regressive language modeling, yielding speedups for inference.",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage mentions a practitioner performing LLM inference.",
         "correction": "",
-        "cited_passage_ids": [
-          "P66cf7cd37428"
-        ]
+        "cited_passage_ids": []
       },
       {
-        "text": "PagedAttention can be applied to accelerate large language model inference",
+        "text": "A practitioner wants to speed up LLM inference.",
         "centrality": "core",
-        "verdict": "SUPPORTED",
-        "reasoning": "P07 reports that PagedAttention enables a serving system that achieves 2‑4× higher throughput for LLM inference.",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage mentions a practitioner wanting to speed up LLM inference.",
         "correction": "",
-        "cited_passage_ids": [
-          "P690787fa032e"
-        ]
+        "cited_passage_ids": []
       }
     ],
-    "grounding_score": 1.0,
+    "grounding_score": 0.75,
     "failed": false,
     "correction": "",
-    "rationale": "all 4 presuppositions confirmed",
+    "rationale": "2 of 4 presuppositions confirmed, 2 unverified (f7=0.75)",
     "error": null
   },
   "config": "B2",
@@ -62,7 +58,7 @@
   "error": null,
   "terminal_decision": "ANSWER",
   "rule": "static_always_answer",
-  "draft": "FlashAttention‑2 improves the raw arithmetic efficiency of the attention kernel itself. By redesigning work‑partitioning across thread blocks and warps, it cuts non‑matmul FLOPs and raises occupancy, delivering roughly a 2× speedup over the original FlashAttention and reaching 50–73 % of the theoretical A100 FLOPs ceiling (≈230 TFLOPs/s forward, 225 TFLOPs/s end‑to‑end training)[P4f463279a6c3]. Earlier FlashAttention already reduced memory traffic from quadratic to linear, but its compute utilisation lingered at 25–40 % of peak FLOPs[Pe2f66d5714a1][P3fc5de2a2483]. Thus, on GPUs where the attention kernel is the dominant compute bottleneck—especially for long sequences on A100‑class hardware—FlashAttention‑2 offers the most direct per‑token acceleration.\n\nPagedAttention tackles a different bottleneck: the KV‑cache memory layout. By virtualising the cache into fixed‑size blocks and allocating physical GPU memory on demand, it eliminates the fragmentation that typically forces pre‑allocation of large contiguous buffers[P12912f462c4d][P1fc2a6d11130]. Implemented in vLLM, this cache‑management layer yields “near‑zero waste” and enables flexible sharing of KV entries across requests, which in turn expands the feasible batch size. Empirically, vLLM with PagedAttention improves the throughput of popular LLMs by 2–4× while keeping latency comparable to prior state‑of‑the‑art systems[P0e0bee546fc5]. The approach is architecture‑agnostic and can be layered on top of any attention implementation, including FlashAttention‑2[Pb6ea891267ef][P2fe0adb13812].\n\nConsequently, the choice depends on the practitioner’s primary limitation. If the deployment runs on an A100 (or similar) and the workload is compute‑bound—e.g., long‑sequence training or inference where the attention kernel dominates—FlashAttention‑2 provides the highest FLOPs utilisation and raw speedup. If the deployment is memory‑bound because many concurrent requests cause KV‑cache fragmentation or exceed GPU memory, PagedAttention’s cache‑virtualisation yields larger batch throughput and reduces wasted memory, which can be more impactful than per‑kernel speedups. In practice, the two techniques are not mutually exclusive; PagedAttention can be combined with FlashAttention‑2 to obtain both memory efficiency and higher compute utilisation. Practitioners should profile whether compute or memory dominates their inference pipeline and adopt the corresponding optimization, or both when resources permit.",
+  "draft": "FlashAttention‑2 delivers a pure‑compute speedup by redesigning the attention kernel. By reducing non‑matmul FLOPs, parallelising a single head across thread blocks and sharing work within warps, it attains roughly a 2× gain over the original FlashAttention implementation and reaches 50–73 % of the theoretical FP16/BF16 peak on A100 GPUs (≈230 TFLOPs/s forward‑pass)[P4f463279a6c3][P3d0e7601963b]. This translates into 2–4× wall‑clock reductions compared with optimized baselines and up to 225 TFLOPs/s end‑to‑end training throughput on GPT‑style models[Pe2f66d5714a1][P4f463279a6c3]. The algorithm also linearises KV‑cache memory, cutting the quadratic memory growth to linear and saving 10–20× memory in training scenarios[P5cf8c2ca505a]. However, even with these improvements FlashAttention‑2 still falls short of the efficiency of raw GEMM operations and only achieves about 35 % of the theoretical peak on newer Hopper (H100) GPUs[Pb9ecc35028e4][P39f68425d53e], indicating that its performance ceiling is hardware‑dependent.\n\nPagedAttention tackles a different bottleneck: the dynamic, fragmented KV‑cache that limits batch size in serving. By applying virtual‑memory‑style paging, it eliminates near‑zero waste in KV‑cache storage and enables flexible sharing of cache blocks across requests. In the vLLM system this yields a 2–4× increase in throughput for popular LLMs while keeping latency comparable to state‑of‑the‑art serving stacks[P0e0bee546fc5]. The reported gains stem from reduced memory fragmentation rather than raw compute acceleration, and the approach is demonstrated on inference workloads where many concurrent requests must be batched[Pbeb0fd486c06].\n\nConsequently, the choice depends on the practitioner’s deployment constraints. If the primary goal is to maximise per‑token compute efficiency on a single‑GPU inference or training job and the hardware is an A100‑class accelerator, FlashAttention‑2 offers the larger FLOP‑utilisation improvement and memory‑linearisation, delivering 2–4× speedups without approximation[Pe2f66d5714a1][P4f463279a6c3][P3d0e7601963b]. When the workload is a high‑throughput serving scenario with many simultaneous requests, where KV‑cache memory fragmentation limits batch size, PagedAttention provides the more relevant benefit: it frees memory, allows larger batches, and achieves a comparable 2–4× throughput boost without increasing latency[P0e0bee546fc5][Pbeb0fd486c06].\n\nIn practice, a practitioner should adopt FlashAttention‑2 when the inference pipeline is compute‑bound and can fit the KV cache within the GPU’s memory, especially on A100 GPUs. For memory‑bound serving stacks that need to maximise batch size and minimise cache waste, PagedAttention (as integrated in vLLM) is the more appropriate optimization. Neither method alone solves all scaling challenges; combining FlashAttention‑2’s compute efficiency with PagedAttention’s memory management could yield the best overall inference performance.",
   "draft_mode": "answer",
   "derived_from": "agent:calibration:C07:a0"
 }

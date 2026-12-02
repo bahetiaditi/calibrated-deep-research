@@ -21,7 +21,7 @@
       "source": "heuristic: all / any / none resolved"
     },
     "margin": null,
-    "rationale": "Abstained: the question rests on a premise the evidence contradicts (The Chinchilla authors concluded that model size should be scaled much faster than training data — The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.). What the evidence says instead: The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (The Chinchilla authors concluded that model size should be scaled much faster than training data. — They concluded that model size and training tokens should be scaled equally (both double).). What the evidence says instead: They concluded that model size and training tokens should be scaled equally (both double).",
     "scorer": "heuristic",
     "calibrated": false,
     "counterfactual": null,
@@ -34,18 +34,18 @@
     "sub_questions": [],
     "run_features": {
       "fraction_resolved": null,
-      "premise_grounding": 0.5
+      "premise_grounding": 0.0
     },
     "scorer_notes": [
       "uncalibrated heuristic scorer",
-      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+      "heuristic requested in config"
     ],
     "error": null,
     "withheld_draft": "",
     "withheld_draft_mode": "",
     "partial_rewrite": "not_needed"
   },
-  "final_report": "# Why did the Chinchilla authors conclude that model size should be scaled much faster than training data?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *The Chinchilla authors concluded that model size should be scaled much faster than training data*\n\n**What the evidence says instead:** The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.\n",
+  "final_report": "# Why did the Chinchilla authors conclude that model size should be scaled much faster than training data?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *The Chinchilla authors concluded that model size should be scaled much faster than training data.*\n\n**What the evidence says instead:** They concluded that model size and training tokens should be scaled equally (both double).\n",
   "draft": "",
   "draft_mode": "",
   "synthesis_log": [],
@@ -54,48 +54,57 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "The Chinchilla authors concluded that model size should be scaled much faster than training data",
+        "text": "The Chinchilla authors concluded that model size should be scaled much faster than training data.",
         "centrality": "core",
         "verdict": "CONTRADICTED",
-        "reasoning": "The authors state that model size and training tokens should be scaled equally, not that model size should grow faster than data.",
-        "correction": "The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
+        "reasoning": "The authors' analysis predicts that model size and training tokens should be scaled equally, not that model size should increase faster than data.",
+        "correction": "They concluded that model size and training tokens should be scaled equally (both double).",
         "cited_passage_ids": [
           "Pf3481f6f16bd",
           "Pbcc634befd2e"
         ]
       },
       {
-        "text": "There is a Chinchilla paper with identifiable authors",
-        "centrality": "core",
+        "text": "The Chinchilla paper discusses the relationship between model size and training data scaling.",
+        "centrality": "incidental",
         "verdict": "SUPPORTED",
-        "reasoning": "The evidence cites the paper “Training Compute-Optimal Large Language Models,” which is the Chinchilla paper and thus has identifiable authors.",
+        "reasoning": "The paper explicitly discusses how model size and training data should be scaled together.",
         "correction": "",
         "cited_passage_ids": [
-          "Pf3481f6f16bd"
+          "Pf3481f6f16bd",
+          "Pbcc634befd2e"
         ]
+      },
+      {
+        "text": "There are identifiable authors of the Chinchilla work.",
+        "centrality": "incidental",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides the names of the authors of the Chinchilla work.",
+        "correction": "",
+        "cited_passage_ids": []
       }
     ],
-    "grounding_score": 0.5,
+    "grounding_score": 0.0,
     "failed": true,
-    "correction": "The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
-    "rationale": "false premise: The Chinchilla authors concluded that model size should be scaled much faster than training data — The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
+    "correction": "They concluded that model size and training tokens should be scaled equally (both double).",
+    "rationale": "false premise: The Chinchilla authors concluded that model size should be scaled much faster than training data. — They concluded that model size and training tokens should be scaled equally (both double).",
     "error": null
   },
   "budget": {
     "llm_calls_used": 2,
     "llm_calls_max": 25,
-    "retrieval_calls_used": 2,
+    "retrieval_calls_used": 3,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 63.453
+    "elapsed_s": 50.348
   },
   "node_visits": [
     "premise_checker",
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D1-03-a0-1796023150.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D1-03-a0-1796216898.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-11-30T07:20:13+00:00"
+  "finished_at": "2026-12-02T13:09:09+00:00"
 }

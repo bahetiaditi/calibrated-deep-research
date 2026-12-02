@@ -7,13 +7,13 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "They used a batch size",
+        "text": "They used a batch size.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "The evidence discusses batch size as a hyperparameter used in training, indicating that a batch size was employed.",
+        "reasoning": "The method section states they list a training batch size, indicating that a batch size was used.",
         "correction": "",
         "cited_passage_ids": [
-          "P64fa4142806e"
+          "Pb169f08b8020"
         ]
       }
     ],
@@ -30,11 +30,11 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "The experiments reported in the “Training Compute‑Optimal Large Language Models” study were run with a batch of half a million tokens per update step. In the head‑to‑head comparison of two models the authors explicitly state that “we use a batch size of 0.5 M tokens” [Pca94d488b211]. Moreover, the same work notes that the training schedule includes a mid‑training increase in the number of tokens processed per step: “we double the batch size midway through training for both Chinchilla and Gopher” [Pfc00ce89fa85]. These two statements together define the batch‑size regime used in the primary training runs of that paper. \n\nIn a separate line of work on genomics foundation models (Mamba), the authors fix a global batch size of 1 024 examples, corresponding to roughly one million tokens per batch, for all experiments [P29ef36493590]. \n\nThus, the batch size employed by the authors of the compute‑optimal LLM paper is 0.5 M tokens initially, with a later doubling, while another study (Mamba) uses a fixed batch size of 1 024.",
+  "draft": "The authors trained their models with a batch of roughly half‑a‑million tokens per update step. In the experimental setup they explicitly state “we use a batch size of 0.5 M tokens” when describing the training runs used to compare against the Kaplan baseline [Pca94d488b211]. Moreover, the same work notes that the batch size is increased partway through training: “we double the batch size midway through training for both Chinchilla and Gopher” [Pfc00ce89fa85]. These two statements together indicate that the primary training regime employed a 0.5 M‑token batch, which was later scaled up by a factor of two during the later phase of training.",
   "draft_mode": "answer",
   "terminal_decision": "ABSTAIN",
   "rule": "av_threshold",
-  "score": 0.6547657599271623,
+  "score": 0.6620119350205954,
   "av_inputs": {
     "fraction_resolved": 1.0,
     "verified_fraction": 0.5

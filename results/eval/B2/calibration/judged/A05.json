@@ -4,18 +4,18 @@
   "record_finished_at": null,
   "coverage_delivered": [
     "PRESENT",
-    "ABSENT",
+    "PARTIAL",
     "PRESENT"
   ],
   "coverage_answer": [
     "PRESENT",
-    "ABSENT",
+    "PARTIAL",
     "PRESENT"
   ],
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "The Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation benchmark, establishing a new state‑of‑the‑art result for that language pair.",
+      "sentence": "The original Transformer reported a BLEU of 28.4 on the WMT 2014 English‑to‑German translation task, establishing a new state‑of‑the‑art result for that language pair.",
       "cites": [
         "P25b038f40d30"
       ],
@@ -23,7 +23,7 @@
     },
     {
       "i": 1,
-      "sentence": "On the WMT 2014 English‑to‑French benchmark the same architecture achieved a BLEU score of 41.8, also setting a single‑model record.",
+      "sentence": "For the WMT 2014 English‑to‑French task the same model achieved a BLEU of 41.8, also surpassing previous single‑model scores.",
       "cites": [
         "P25b038f40d30"
       ],
@@ -31,15 +31,23 @@
     },
     {
       "i": 2,
-      "sentence": "The English‑to‑French model was trained for 3.5 days using eight GPUs, a training budget the authors describe as “significantly less time to train” than prior approaches.",
+      "sentence": "The English‑French experiment was trained for 3.5 days on eight GPUs, illustrating the relatively modest compute budget required for the model to reach its peak performance.",
       "cites": [
         "P25b038f40d30"
       ],
-      "label": "PARTIAL"
+      "label": "SUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "The source passage does not give an explicit training‑time figure for the English‑to‑German experiment, so the exact cost for that task is not documented in the available evidence.",
+      "sentence": "The authors note that the Transformer “requires significantly less time to train” compared with earlier recurrent or convolutional systems, but the paper does not provide an explicit wall‑clock training duration for the English‑German experiment beyond this qualitative statement.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the documented training cost consists of a concrete 3.5‑day, eight‑GPU schedule for English‑French, while the exact training time for English‑German remains unspecified in the original report.",
       "cites": [],
       "label": "GAP"
     }
@@ -47,7 +55,8 @@
   "grounding": [
     "SUPPORTED",
     "SUPPORTED",
-    "PARTIAL",
+    "SUPPORTED",
+    "SUPPORTED",
     "GAP"
   ],
   "grounding_trimmed": 0

@@ -4,49 +4,43 @@
   "record_finished_at": null,
   "coverage_delivered": [
     "PRESENT",
-    "ABSENT",
-    "ABSENT"
+    "PRESENT",
+    "PRESENT"
   ],
   "coverage_answer": [
     "PRESENT",
-    "ABSENT",
-    "ABSENT"
+    "PRESENT",
+    "PRESENT"
   ],
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "The original “base” Transformer architecture employs eight parallel attention heads, i.e., h = 8.",
+      "sentence": "The original “base” Transformer model was built with eight parallel attention heads in each multi‑head attention layer.",
       "cites": [
-        "Pb6eeca1bdcd7"
+        "Pb6eeca1bdcd7",
+        "P435755508a2a"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "Although later work has examined the distinction between multi‑head and single‑head configurations, the passages provided do not contain a systematic ablation that varies the number of heads within the base model itself.",
-      "cites": [],
-      "label": "GAP"
-    },
-    {
-      "i": 2,
-      "sentence": "One study contrasts multi‑head and single‑head Transformers but reports only qualitative observations about head independence rather than quantitative results from a head‑count ablation.",
+      "sentence": "In the ablation study that varied the head count, the authors found that reducing the model to a single attention head lowered translation quality by about 0.9 BLEU relative to the best‑performing configuration, while increasing the number of heads beyond the optimal point also caused a drop in performance.",
       "cites": [
-        "Pd1e9a594059e"
+        "P58e7cc6e15d2"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 3,
-      "sentence": "Consequently, the number of heads is established as eight, while the specific outcomes of an ablation on head count for the base Transformer remain undocumented in the available evidence.",
+      "i": 2,
+      "sentence": "Thus, the base model’s eight‑head design balances the trade‑off between under‑parameterising (single‑head loss) and over‑parameterising (excess heads degrading quality).",
       "cites": [],
-      "label": "GAP"
+      "label": "UNSUPPORTED"
     }
   ],
   "grounding": [
     "SUPPORTED",
-    "GAP",
     "SUPPORTED",
-    "GAP"
+    "UNSUPPORTED"
   ],
   "grounding_trimmed": 0
 }

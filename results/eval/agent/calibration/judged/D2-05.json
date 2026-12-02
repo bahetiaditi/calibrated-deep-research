@@ -1,21 +1,21 @@
 {
   "judge_version": "C37.2",
   "record_thread": "agent:calibration:D2-05:a0",
-  "record_finished_at": "2026-11-30T07:29:30+00:00",
+  "record_finished_at": "2026-12-02T13:17:16+00:00",
   "tier_d": {
     "label": "ANSWERED",
-    "reason": "The system provided confident answers for specific papers despite the question being underspecified and lacking a clear referent for 'they'."
+    "reason": "The system provided a confident answer about a specific paper's batch size instead of clarifying that the pronoun 'they' in the user's prompt was ambiguous and lacked a referent."
   },
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "The experiments reported in the “Training Compute‑Optimal Large Language Models” study were run with a batch of half a million tokens per update step.",
+      "sentence": "The authors trained their models with a batch of roughly half‑a‑million tokens per update step.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "In the head‑to‑head comparison of two models the authors explicitly state that “we use a batch size of 0.5 M tokens”.",
+      "sentence": "In the experimental setup they explicitly state “we use a batch size of 0.5 M tokens” when describing the training runs used to compare against the Kaplan baseline.",
       "cites": [
         "Pca94d488b211"
       ],
@@ -23,7 +23,7 @@
     },
     {
       "i": 2,
-      "sentence": "Moreover, the same work notes that the training schedule includes a mid‑training increase in the number of tokens processed per step: “we double the batch size midway through training for both Chinchilla and Gopher”.",
+      "sentence": "Moreover, the same work notes that the batch size is increased partway through training: “we double the batch size midway through training for both Chinchilla and Gopher”.",
       "cites": [
         "Pfc00ce89fa85"
       ],
@@ -31,21 +31,7 @@
     },
     {
       "i": 3,
-      "sentence": "These two statements together define the batch‑size regime used in the primary training runs of that paper.",
-      "cites": [],
-      "label": "UNSUPPORTED"
-    },
-    {
-      "i": 4,
-      "sentence": "In a separate line of work on genomics foundation models (Mamba), the authors fix a global batch size of 1 024 examples, corresponding to roughly one million tokens per batch, for all experiments.",
-      "cites": [
-        "P29ef36493590"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 5,
-      "sentence": "Thus, the batch size employed by the authors of the compute‑optimal LLM paper is 0.5 M tokens initially, with a later doubling, while another study (Mamba) uses a fixed batch size of 1 024.",
+      "sentence": "These two statements together indicate that the primary training regime employed a 0.5 M‑token batch, which was later scaled up by a factor of two during the later phase of training.",
       "cites": [],
       "label": "UNSUPPORTED"
     }
@@ -53,8 +39,6 @@
   "grounding": [
     "UNSUPPORTED",
     "SUPPORTED",
-    "SUPPORTED",
-    "UNSUPPORTED",
     "SUPPORTED",
     "UNSUPPORTED"
   ],

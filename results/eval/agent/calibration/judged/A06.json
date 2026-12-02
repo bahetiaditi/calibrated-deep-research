@@ -1,21 +1,21 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:A06:a1",
-  "record_finished_at": "2026-11-27T06:39:28+00:00",
+  "record_thread": "agent:calibration:A06:a0",
+  "record_finished_at": "2026-12-02T11:52:04+00:00",
   "coverage_delivered": [
+    "PARTIAL",
     "PRESENT",
-    "ABSENT",
-    "ABSENT"
+    "PRESENT"
   ],
   "coverage_answer": [
     "PRESENT",
-    "ABSENT",
-    "ABSENT"
+    "PRESENT",
+    "PRESENT"
   ],
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "The original “base” Transformer architecture employs eight parallel attention heads; the paper specifies h = 8 heads and sets each head’s dimension to dmodel/h = 64.",
+      "sentence": "The original “base” Transformer architecture employs eight parallel attention heads in each multi‑head attention layer.",
       "cites": [
         "Pb6eeca1bdcd7"
       ],
@@ -23,30 +23,55 @@
     },
     {
       "i": 1,
-      "sentence": "No other source in the provided corpus gives a different head count for the base model, so the evidence supports only this figure.",
+      "sentence": "This configuration is also noted in descriptions of the original model, which state that the Transformer used eight heads.",
+      "cites": [
+        "P435755508a2a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "An ablation that varied the number of attention heads while keeping overall computation constant reported that performance is sensitive to head count.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
-      "i": 2,
-      "sentence": "The collection of documents does not contain a reported ablation that systematically varies the number of attention heads in the base Transformer and records the resulting performance effects.",
-      "cites": [],
-      "label": "GAP"
-    },
-    {
       "i": 3,
-      "sentence": "While some papers discuss multi‑head versus single‑head configurations (e.g., an empirical comparison of multi‑head and single‑head Transformers) and test different head counts in other contexts, none present the specific ablation results asked about.",
-      "cites": [],
-      "label": "GAP"
+      "sentence": "A single‑head configuration was about 0.9 BLEU lower than the best‑performing setting, and increasing the head count beyond a moderate number also caused quality to drop.",
+      "cites": [
+        "P58e7cc6e15d2"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 4,
-      "sentence": "Consequently, the evidence does not establish what the ablation on the number of heads showed, and the question remains unresolved due to a lack of relevant data in the supplied sources.",
+      "sentence": "Thus, the study showed that both too few and too many heads degrade model quality, with an intermediate number (the original eight) yielding the highest performance.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "What could not be established from the available evidence is the full set of quantitative results of that ablation study.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "The cited passage only mentions the relative degradation for a single head and for “too many” heads, without providing the exact performance values for each head count tested, the precise head count at which performance peaks, or statistical significance measures.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "Consequently, a complete picture of the ablation’s outcomes remains unavailable.",
       "cites": [],
       "label": "GAP"
     }
   ],
   "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
     "SUPPORTED",
     "UNSUPPORTED",
     "GAP",

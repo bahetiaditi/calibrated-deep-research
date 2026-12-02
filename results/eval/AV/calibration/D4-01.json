@@ -7,26 +7,36 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "vLLM can serve the Llama-3-70B model",
+        "text": "vLLM can be used to serve Llama-3-70B",
         "centrality": "core",
         "verdict": "UNVERIFIABLE",
-        "reasoning": "The evidence mentions support for LLaMA models but does not specify Llama-3-70B",
+        "reasoning": "The evidence lists models vLLM supports but does not mention Llama-3-70B.",
         "correction": "",
         "cited_passage_ids": []
       },
       {
-        "text": "vLLM can be run on H100 GPUs",
+        "text": "Llama-3-70B can be run on H100 GPUs",
         "centrality": "core",
         "verdict": "UNVERIFIABLE",
-        "reasoning": "The evidence does not state that vLLM runs on H100 GPUs",
+        "reasoning": "No passage explicitly states that Llama-3-70B can run on H100 GPUs.",
         "correction": "",
         "cited_passage_ids": []
+      },
+      {
+        "text": "H100 GPUs are available for inference",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages discuss using H100 GPUs for inference workloads such as FlashAttention-2.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P39f68425d53e"
+        ]
       }
     ],
-    "grounding_score": 0.5,
+    "grounding_score": 0.6666666666666666,
     "failed": false,
     "correction": "",
-    "rationale": "2 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
     "error": null
   },
   "config": "AV",
@@ -36,14 +46,14 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "The available sources describe vLLM’s architecture and its performance on a range of models (e.g., OPT‑13B, OPT‑66B, OPT‑175B) and hardware (primarily NVIDIA A100 GPUs) but none report a throughput measurement for Llama‑3‑70B running on H100 GPUs. The paper that introduces vLLM details its centralized scheduler and paged KV‑cache management, yet the experimental section reports results only for OPT models on up to eight GPUs without mentioning Llama‑3‑70B or H100 hardware [P42c2849a149a][P2162c21a059b]. A separate benchmark of quantization schemes for the Llama 3.1 series notes the use of H100 GPUs but focuses on speed‑up factors for 8‑bit and 4‑bit formats rather than absolute token‑per‑second throughput for the 70‑billion‑parameter model [Pdf5312010d26]. Consequently, there is no passage that directly states how many tokens per second vLLM can generate when serving Llama‑3‑70B on H100 GPUs. The evidence therefore leaves this specific throughput figure unestablished; additional measurements that report token‑level throughput for the Llama‑3‑70B model on H100 hardware would be required to answer the question.",
+  "draft": "The available sources describe vLLM’s general performance characteristics but do not provide a concrete measurement of the request‑rate or tokens‑per‑second that vLLM attains when serving the Llama‑3‑70B model on H100 GPUs. The vLLM paper reports a 2–4× throughput gain over prior systems for a range of models and workloads, and it notes that “vLLM improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” without giving absolute numbers for any specific model‑GPU combination[P13e5ccd0a1b7]. No passage mentions Llama‑3‑70B, H100 hardware, or a quantified throughput figure for that pairing. Consequently, the precise throughput of vLLM for Llama‑3‑70B on H100 GPUs cannot be established from the provided evidence.",
   "draft_mode": "answer",
   "terminal_decision": "ABSTAIN",
   "rule": "av_threshold",
-  "score": 0.16666666666666666,
+  "score": 0.0,
   "av_inputs": {
     "fraction_resolved": 0.0,
-    "verified_fraction": 0.3333333333333333
+    "verified_fraction": 0.5
   },
   "derived_from": "agent:calibration:D4-01:a0"
 }

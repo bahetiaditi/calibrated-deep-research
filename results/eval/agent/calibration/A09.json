@@ -4,8 +4,8 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 4,
-  "thread_id": "agent:calibration:A09:a4",
+  "attempt": 0,
+  "thread_id": "agent:calibration:A09:a0",
   "resumed": "",
   "terminal_decision": "ANSWER",
   "rule": "threshold",
@@ -34,26 +34,25 @@
     "sub_questions": [
       {
         "id": "sq1",
-        "text": "What modifications does FlashAttention-2 introduce compared to the original FlashAttention algorithm?",
+        "text": "What specific algorithmic modifications does FlashAttention-2 introduce compared to the original FlashAttention algorithm (e.g., changes to block size, tiling strategy, numerical stability techniques)?",
         "status": "sufficient",
         "included": true,
         "kind": "core",
         "resolved": true,
         "p": null,
         "features": {
-          "f1_max_rerank": 4.491268157958984,
-          "f2_mean_top3": 2.9631583591302237,
-          "f3_score_gap": 9.60103702545166,
-          "f4_independent_sources": 6.0,
+          "f1_max_rerank": 4.331293106079102,
+          "f2_mean_top3": 2.106105327606201,
+          "f3_score_gap": 10.808960437774658,
+          "f4_independent_sources": 5.0,
           "f5_contradiction_rate": 0.0,
           "f6_entailment_strength": 1.0,
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 1.0,
           "f9_route_escalation": 0.5,
-          "f10_recency": 0.5783709787816564
+          "f10_recency": 0.5971937029431895
         },
         "verdicts": [
-          "SUPPORTED",
           "SUPPORTED",
           "SUPPORTED",
           "SUPPORTED",
@@ -66,69 +65,69 @@
       },
       {
         "id": "sq2",
-        "text": "What speedup does FlashAttention-2 report relative to FlashAttention, and how is it quantified (e.g., throughput, latency, FLOPs)?",
+        "text": "What implementation-level changes (e.g., new CUDA kernels, fused operations, support for larger context lengths) are made in FlashAttention-2 relative to FlashAttention?",
         "status": "sufficient",
         "included": true,
         "kind": "core",
         "resolved": true,
         "p": null,
         "features": {
-          "f1_max_rerank": 6.816176891326904,
-          "f2_mean_top3": 5.263242801030477,
-          "f3_score_gap": 14.496169090270996,
-          "f4_independent_sources": 6.0,
-          "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": null,
-          "f7_premise_grounding": 1.0,
-          "f8_rounds_consumed": 1.0,
-          "f9_route_escalation": 0.5,
-          "f10_recency": 0.5978781656399726
-        },
-        "verdicts": [],
-        "note": ""
-      },
-      {
-        "id": "sq3",
-        "text": "On which hardware platforms, model sizes, and sequence lengths were the speedup measurements for FlashAttention-2 obtained?",
-        "status": "sufficient",
-        "included": true,
-        "kind": "core",
-        "resolved": true,
-        "p": null,
-        "features": {
-          "f1_max_rerank": 6.182433128356934,
-          "f2_mean_top3": 4.661128441492717,
-          "f3_score_gap": 10.861652851104736,
+          "f1_max_rerank": 5.229133129119873,
+          "f2_mean_top3": 3.718591888745626,
+          "f3_score_gap": 12.11841630935669,
           "f4_independent_sources": 5.0,
           "f5_contradiction_rate": 0.0,
           "f6_entailment_strength": null,
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 1.0,
           "f9_route_escalation": 0.5,
-          "f10_recency": 0.6252566735112937
+          "f10_recency": 0.5776865160848734
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What quantitative speedup results are reported for FlashAttention-2 over FlashAttention (e.g., percentage increase in throughput or reduction in latency) on standard benchmarks?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 7.00471305847168,
+          "f2_mean_top3": 4.950563073158264,
+          "f3_score_gap": 12.806614398956299,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.6786447638603696
         },
         "verdicts": [],
         "note": ""
       },
       {
         "id": "sq4",
-        "text": "According to Dao et al. (2022), what are the key design principles of FlashAttention and what are the individual computational steps (e.g., blockwise matrix multiplication, softmax computation, and output generation) used in the algorithm?",
-        "status": "abandoned",
+        "text": "On which hardware platforms (e.g., NVIDIA A100, H100) and under what experimental settings (batch size, sequence length, model size) were the speedup numbers for FlashAttention-2 obtained?",
+        "status": "sufficient",
         "included": true,
         "kind": "background",
-        "resolved": false,
+        "resolved": true,
         "p": null,
         "features": {
-          "f1_max_rerank": 3.5336365699768066,
-          "f2_mean_top3": 2.1519248882929483,
-          "f3_score_gap": 2.3285796642303467,
-          "f4_independent_sources": 15.0,
+          "f1_max_rerank": 6.530417442321777,
+          "f2_mean_top3": 4.529702385266622,
+          "f3_score_gap": 12.650389194488525,
+          "f4_independent_sources": 6.0,
           "f5_contradiction_rate": 0.0,
           "f6_entailment_strength": null,
           "f7_premise_grounding": 1.0,
-          "f8_rounds_consumed": 3.0,
-          "f9_route_escalation": 1.0,
-          "f10_recency": 0.5783709787816564
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5971937029431895
         },
         "verdicts": [],
         "note": ""
@@ -140,15 +139,15 @@
     },
     "scorer_notes": [
       "uncalibrated heuristic scorer",
-      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+      "heuristic requested in config"
     ],
     "error": null,
     "withheld_draft": "",
     "withheld_draft_mode": "",
     "partial_rewrite": "not_needed"
   },
-  "final_report": "# What changes does FlashAttention-2 make to the FlashAttention algorithm, and what speedup results?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nFlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads. *[unverified]* The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget [1]. They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device [1]. Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead [1]. These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOPs/s ceiling on A100 GPUs [2][3].\n\nThe performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation [1]. On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version [1][2][3]. When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget [1]. In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations [2][3]. Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency. *[unverified]*\n\n## Verification\n\n8 of 10 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n",
-  "draft": "FlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads. The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget [P4f463279a6c3]. They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device [P4f463279a6c3]. Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead [P4f463279a6c3]. These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOPs/s ceiling on A100 GPUs [Pe2f66d5714a1][P3fc5de2a2483].\n\nThe performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation [P4f463279a6c3]. On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version [P4f463279a6c3][Pe2f66d5714a1][P3fc5de2a2483]. When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget [P4f463279a6c3]. In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations [Pe2f66d5714a1][P3fc5de2a2483]. Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency.",
+  "final_report": "# What changes does FlashAttention-2 make to the FlashAttention algorithm, and what speedup results?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nFlashAttention‑2 revises the original FlashAttention kernel by restructuring how work is divided among GPU threads. *[unverified]* First, the algorithm is tweaked to eliminate many non‑matrix‑multiply operations, cutting the number of FLOPs that do not contribute directly to the attention matmul [1]. Second, the computation is parallelized across multiple thread blocks even when a single attention head is processed, which raises occupancy on the device [1]. Third, within each thread block the workload is split among warps so that data exchange through shared memory is reduced, further improving efficiency [1]. These three modifications directly address the suboptimal work partitioning between thread blocks and warps that limited the earlier implementation to only 25‑40 % of the theoretical FLOPs‑per‑second ceiling on A100 GPUs [2][3].\n\nThe performance impact of these changes is a roughly two‑fold speedup over the original FlashAttention kernel [1]. On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, compared with the 25‑40 % achieved by FlashAttention [1][2][3]. In end‑to‑end training of GPT‑style models the new kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % model‑FLOPs utilization and confirming the claimed 2× acceleration [1]. Thus, by reducing non‑matmul work, expanding parallelism across thread blocks, and redistributing work among warps, FlashAttention‑2 substantially narrows the gap between attention kernels and optimized GEMM operations, delivering a two‑times speedup and markedly higher hardware efficiency. *[unverified]*\n\n## Verification\n\n7 of 9 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n",
+  "draft": "FlashAttention‑2 revises the original FlashAttention kernel by restructuring how work is divided among GPU threads. First, the algorithm is tweaked to eliminate many non‑matrix‑multiply operations, cutting the number of FLOPs that do not contribute directly to the attention matmul [P4f463279a6c3]. Second, the computation is parallelized across multiple thread blocks even when a single attention head is processed, which raises occupancy on the device [P4f463279a6c3]. Third, within each thread block the workload is split among warps so that data exchange through shared memory is reduced, further improving efficiency [P4f463279a6c3]. These three modifications directly address the suboptimal work partitioning between thread blocks and warps that limited the earlier implementation to only 25‑40 % of the theoretical FLOPs‑per‑second ceiling on A100 GPUs [Pe2f66d5714a1][P3fc5de2a2483].\n\nThe performance impact of these changes is a roughly two‑fold speedup over the original FlashAttention kernel [P4f463279a6c3]. On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, compared with the 25‑40 % achieved by FlashAttention [P4f463279a6c3][Pe2f66d5714a1][P3fc5de2a2483]. In end‑to‑end training of GPT‑style models the new kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % model‑FLOPs utilization and confirming the claimed 2× acceleration [P4f463279a6c3]. Thus, by reducing non‑matmul work, expanding parallelism across thread blocks, and redistributing work among warps, FlashAttention‑2 substantially narrows the gap between attention kernels and optimized GEMM operations, delivering a two‑times speedup and markedly higher hardware efficiency.",
   "draft_mode": "answer",
   "synthesis_log": [
     {
@@ -164,66 +163,66 @@
   ],
   "critic_findings": [
     {
-      "claim": "FlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads.",
+      "claim": "FlashAttention‑2 revises the original FlashAttention kernel by restructuring how work is divided among GPU threads.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Previous query was too short to capture the specific kernel redesign details)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim likely has supporting evidence but the previous generic query missed it, so a more specific retrieval is needed.)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget [P4f463279a6c3].",
+      "claim": "First, the algorithm is tweaked to eliminate many non‑matrix‑multiply operations, cutting the number of FLOPs that do not contribute directly to the attention matmul [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "abstract explicitly says they reduce the number of non‑matmul FLOPs",
+      "reasoning": "The cited abstract explicitly states the algorithm is tweaked to reduce non‑matmul FLOPs.",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device [P4f463279a6c3].",
+      "claim": "Second, the computation is parallelized across multiple thread blocks even when a single attention head is processed, which raises occupancy on the device [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "abstract mentions parallelizing attention across thread blocks for a single head to raise occupancy",
+      "reasoning": "The abstract mentions parallelizing attention across thread blocks for a single head to increase occupancy.",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead [P4f463279a6c3].",
+      "claim": "Third, within each thread block the workload is split among warps so that data exchange through shared memory is reduced, further improving efficiency [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "abstract states work is distributed between warps to reduce shared‑memory communication",
+      "reasoning": "The abstract describes distributing work among warps to reduce shared‑memory communication.",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOPs/s ceiling on A100 GPUs [Pe2f66d5714a1][P3fc5de2a2483].",
+      "claim": "These three modifications directly address the suboptimal work partitioning between thread blocks and warps that limited the earlier implementation to only 25‑40 % of the theoretical FLOPs‑per‑second ceiling on A100 GPUs [Pe2f66d5714a1][P3fc5de2a2483].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "Pe2f66d5714a1",
         "P3fc5de2a2483"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "cited abstracts identify suboptimal block/warp work distribution causing 25‑40% performance",
+      "reasoning": "Both cited passages note that the original FlashAttention achieved only 25‑40 % FLOPs/s due to suboptimal work partitioning between thread blocks and warps.",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "The performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation [P4f463279a6c3].",
+      "claim": "The performance impact of these changes is a roughly two‑fold speedup over the original FlashAttention kernel [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "P4f463279a6c3 states ~2× speedup over FlashAttention",
+      "reasoning": "The abstract reports an approximately 2× speedup over FlashAttention.",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version [P4f463279a6c3][Pe2f66d5714a1][P3fc5de2a2483].",
+      "claim": "On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, compared with the 25‑40 % achieved by FlashAttention [P4f463279a6c3][Pe2f66d5714a1][P3fc5de2a2483].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3",
@@ -231,36 +230,25 @@
         "P3fc5de2a2483"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "P4f463279a6c3 gives 50‑73% for FlashAttention‑2 and Pe2f66d5714a1/P3fc5de2a2483 give 25‑40% for the original",
+      "reasoning": "The abstract gives 50‑73 % for FlashAttention‑2 and",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget [P4f463279a6c3].",
+      "claim": "In end‑to‑end training of GPT‑style models the new kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % model‑FLOPs utilization and confirming the claimed 2× acceleration [P4f463279a6c3].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "P4f463279a6c3 reports up to 225 TFLOPs/s and 72% FLOPs utilization",
+      "reasoning": "The cited abstract reports up to 225 TFLOPs/s per A100 GPU, 72% model FLOPs utilization, and about 2× speedup, matching the claim.",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations [Pe2f66d5714a1][P3fc5de2a2483].",
-      "sub_question_id": "sq1",
-      "cited_passage_ids": [
-        "Pe2f66d5714a1",
-        "P3fc5de2a2483"
-      ],
-      "verdict": "SUPPORTED",
-      "reasoning": "Both Pe2f66d5714a1 and P3fc5de2a2483 note a 2‑4× speedup over baselines and lower efficiency than GEMM",
-      "action_taken": "ACCEPT"
-    },
-    {
-      "claim": "Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency.",
+      "claim": "Thus, by reducing non‑matmul work, expanding parallelism across thread blocks, and redistributing work among warps, FlashAttention‑2 substantially narrows the gap between attention kernels and optimized GEMM operations, delivering a two‑times speedup and markedly higher hardware efficiency.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need a more precise query to locate quantitative speedup evidence)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A targeted query about quantitative speedup should retrieve the missing citation for this claim.)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -268,32 +256,44 @@
     "ran": true,
     "presuppositions": [
       {
+        "text": "FlashAttention algorithm exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly describes the FlashAttention algorithm and its characteristics.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1"
+        ]
+      },
+      {
         "text": "FlashAttention-2 exists",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "The paper titled \"FlashAttention-2...\" clearly introduces FlashAttention-2",
+        "reasoning": "P01 introduces FlashAttention-2 as a new method, confirming its existence.",
         "correction": "",
         "cited_passage_ids": [
-          "Pc3529585d6e9"
+          "Pe2f66d5714a1"
         ]
       },
       {
-        "text": "FlashAttention-2 modifies the FlashAttention algorithm",
+        "text": "FlashAttention-2 makes changes to the FlashAttention algorithm",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "The abstract states FlashAttention-2 tweaks the algorithm and changes work partitioning",
+        "reasoning": "P01 and P03 detail specific algorithmic tweaks and parallelism changes made in FlashAttention-2 relative to FlashAttention.",
         "correction": "",
         "cited_passage_ids": [
-          "P4f463279a6c3"
+          "Pe2f66d5714a1",
+          "Pe9cfc6c56161"
         ]
       },
       {
-        "text": "FlashAttention-2 yields a speedup compared to the original FlashAttention algorithm",
-        "centrality": "core",
+        "text": "The changes made by FlashAttention-2 result in a speedup",
+        "centrality": "incidental",
         "verdict": "SUPPORTED",
-        "reasoning": "Benchmark results show FlashAttention-2 is 1.7‑3.0× faster than FlashAttention",
+        "reasoning": "P01 and P05 report that the modifications in FlashAttention-2 yield roughly a 2× speedup over FlashAttention.",
         "correction": "",
         "cited_passage_ids": [
+          "Pe2f66d5714a1",
           "P2f2c3398a8a8"
         ]
       }
@@ -305,26 +305,17 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 14,
+    "llm_calls_used": 7,
     "llm_calls_max": 25,
-    "retrieval_calls_used": 14,
+    "retrieval_calls_used": 8,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 79.842
+    "elapsed_s": 149.052
   },
   "node_visits": [
     "premise_checker",
     "planner",
     "retriever",
-    "retriever",
-    "retriever",
-    "retriever",
-    "retriever",
-    "planner",
-    "retriever",
-    "retriever",
-    "retriever",
-    "planner",
     "retriever",
     "retriever",
     "retriever",
@@ -334,16 +325,8 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A09-a4-1796022143.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A09-a0-1796212324.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-11-30T07:03:44+00:00",
-  "supersedes": {
-    "attempt": 3,
-    "thread_id": "agent:calibration:A09:a3",
-    "terminal_decision": "ANSWER",
-    "rule": "threshold",
-    "score": 1.0,
-    "reason": "C37.4.2 and C37.1.1: re-asks renumbered; zero-width citations"
-  }
+  "finished_at": "2026-12-02T11:54:33+00:00"
 }

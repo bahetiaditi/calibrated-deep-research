@@ -1,16 +1,16 @@
 {
-  "v_threshold": 0.7142857142857143,
+  "v_threshold": 0.7,
   "model": {
     "feature": "verified_fraction",
-    "a": 0.3966638724428813,
-    "b": 0.4867810748449215,
+    "a": 0.5377236723268927,
+    "b": 0.26909865606371375,
     "c": 1.0,
     "n": 15,
     "positives": 10
   },
-  "x_zero_rate": 0.16666666666666666,
+  "x_zero_rate": 0.0,
   "target_risk": 0.1,
   "achieved_risk": 0.0,
-  "coverage": 0.23809523809523808,
+  "coverage": 0.17647058823529413,
   "source": "C33 calibration split; registered 2 Dec 2026 before any test run"
 }

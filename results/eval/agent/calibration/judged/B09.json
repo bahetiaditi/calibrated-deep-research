@@ -1,7 +1,7 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:B09:a1",
-  "record_finished_at": "2026-11-30T07:05:38+00:00",
+  "record_thread": "agent:calibration:B09:a0",
+  "record_finished_at": "2026-12-02T12:17:26+00:00",
   "coverage_delivered": [
     "PRESENT",
     "PRESENT",
@@ -9,7 +9,7 @@
     "PRESENT"
   ],
   "coverage_answer": [
-    "PARTIAL",
+    "PRESENT",
     "PRESENT",
     "PRESENT",
     "PRESENT"
@@ -17,13 +17,36 @@
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "FlashAttention‑2 was built because the attention layer’s runtime is dominated by memory traffic rather than pure arithmetic.",
+      "sentence": "Attention’s cost on modern GPUs is dominated by the volume of data moved rather than by the raw number of floating‑point operations.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers.",
+      "sentence": "In the vanilla formulation each entry of the \\(N\\times N\\) attention matrix is read and written 2–4 times, and every access traverses the slow high‑bandwidth memory (HBM) instead of the fast on‑chip SRAM, so the kernel spends most of its time waiting for data rather than computing FLOPs.",
+      "cites": [
+        "P0b0d9196fd6b",
+        "Pdbe004462f0a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Because the memory footprint grows quadratically with sequence length, the bandwidth demand quickly outpaces what the GPU can supply, causing stalls and a sharp drop in compute‑unit utilization once sequences exceed a few thousand tokens.",
+      "cites": [
+        "Pdbe004462f0a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "FlashAttention‑2 was built explicitly to alleviate this memory‑traffic bottleneck.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The authors note that the original FlashAttention already reduced the quadratic memory usage to linear, yet its speed remained far below that of a pure matrix‑multiply, achieving only 25–40 % of the theoretical FLOPs/s due to “suboptimal work partitioning between different thread blocks”.",
       "cites": [
         "Pe2f66d5714a1",
         "P3fc5de2a2483"
@@ -31,44 +54,30 @@
       "label": "SUPPORTED"
     },
     {
-      "i": 2,
-      "sentence": "FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup.",
-      "cites": [
-        "P0d052347f438",
-        "P8c2166aab21e"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 3,
-      "sentence": "A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs.",
-      "cites": [
-        "P0b0d9196fd6b"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 4,
-      "sentence": "FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communication.",
-      "cites": [
-        "P4f463279a6c3",
-        "Pedb49062d232"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
       "i": 5,
-      "sentence": "Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput; the new partitioning cuts these accesses, raising achieved FLOPs/s to 50–73 % of the device’s theoretical maximum and approaching GEMM efficiency.",
+      "sentence": "Their redesign therefore focuses on three complementary changes: (1) trimming non‑matmul FLOPs, (2) parallelising the attention computation across multiple thread blocks even for a single head to raise occupancy, and (3) distributing work among warps inside each block to cut shared‑memory communication.",
       "cites": [
-        "P8296920578ee",
-        "P4f463279a6c3",
-        "Pedb49062d232"
+        "P4f463279a6c3"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 6,
-      "sentence": "Because memory traffic is the primary limiter of GPU utilization in attention, FlashAttention‑2’s design targets that traffic directly, achieving larger speedups than would be possible by focusing on arithmetic alone.",
+      "sentence": "By lowering the amount of data that must travel through shared memory and by keeping more threads active, the kernel reduces the total memory traffic and lets the arithmetic units operate closer to their peak, raising achieved FLOPs/s to 50–73 % of the hardware limit.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Thus, FlashAttention‑2 targets memory traffic because on GPUs the limiting factor for attention is bandwidth, not arithmetic.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Reducing the number of memory reads/writes and improving work partitioning directly mitigates the bandwidth stall, which in turn allows the arithmetic pipeline to be better utilised and yields the observed speedups.",
       "cites": [],
       "label": "UNSUPPORTED"
     }
@@ -77,9 +86,11 @@
     "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
+    "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
+    "UNSUPPORTED",
     "UNSUPPORTED"
   ],
   "grounding_trimmed": 0

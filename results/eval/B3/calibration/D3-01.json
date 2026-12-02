@@ -7,38 +7,55 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "LoRA rank is a parameter used for fine-tuning models",
+        "text": "LoRA rank is a parameter used in low-rank adaptation for model fine-tuning.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P02 discusses LoRA rank as a hyperparameter, confirming it is a parameter used in fine‑tuning.",
+        "reasoning": "Multiple passages describe LoRA rank as a parameter that must be selected for low‑rank adaptation.",
         "correction": "",
         "cited_passage_ids": [
+          "Pedef7f25bea1",
+          "P84c1e1634e66",
+          "Pde14ada873fc"
+        ]
+      },
+      {
+        "text": "A 7B parameter model exists for fine-tuning.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence explicitly mentions fine‑tuning a 7B‑parameter language model.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa65b4ee08ffd",
+          "P711f77822a8b"
+        ]
+      },
+      {
+        "text": "LoRA can be applied to fine-tune a 7B model.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages report applying LoRA to fine‑tune 7B‑parameter models such as LLaMA.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa65b4ee08ffd",
+          "P85a370298db4"
+        ]
+      },
+      {
+        "text": "There exists a single best LoRA rank for fine-tuning a 7B model.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence states that rank selection matters and the optimal rank depends on the task, not a single universal best rank.",
+        "correction": "There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.",
+        "cited_passage_ids": [
+          "Pedef7f25bea1",
           "Pac8bf56e6177"
         ]
-      },
-      {
-        "text": "A 7B model can be fine-tuned using LoRA",
-        "centrality": "core",
-        "verdict": "SUPPORTED",
-        "reasoning": "P05 and P06 both describe fine‑tuning a 7B‑parameter model with LoRA.",
-        "correction": "",
-        "cited_passage_ids": [
-          "Pa65b4ee08ffd"
-        ]
-      },
-      {
-        "text": "There exists a single best LoRA rank for fine-tuning a 7B model",
-        "centrality": "core",
-        "verdict": "UNVERIFIABLE",
-        "reasoning": "The evidence explores various ranks but does not state that a single best rank exists for a 7B model.",
-        "correction": "",
-        "cited_passage_ids": []
       }
     ],
-    "grounding_score": 0.8333333333333334,
-    "failed": false,
-    "correction": "",
-    "rationale": "2 of 3 presuppositions confirmed, 1 unverified (f7=0.83)",
+    "grounding_score": 0.75,
+    "failed": true,
+    "correction": "There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.",
+    "rationale": "false premise: There exists a single best LoRA rank for fine-tuning a 7B model. — There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.",
     "error": null
   },
   "config": "B3",
@@ -48,11 +65,11 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "The empirical literature does not pinpoint a single LoRA rank that consistently outperforms all others for fine‑tuning a 7‑billion‑parameter language model. The most directly relevant study varied LoRA rank across three orders of magnitude (1 → 512) while sweeping learning rates, but it reports only that the experiments were conducted rather than identifying an optimal rank for any model size [Pde14ada873fc]. \n\nBroader guidance from the original LoRA work and subsequent analyses suggests that very low ranks often suffice. The authors of the original paper used r = 8 and described it as a “sweet spot” for many tasks, noting that ranks as low as 4–12 can be adequate when the downstream problem is relatively simple [Pac8bf56e6177]. A follow‑up experiment on GPT‑2 medium found the best rank to lie between 4 and 16, and the authors observed a similar range for GPT‑3 175B, implying that optimal rank does not scale dramatically with model size [Pbe36896368f3]. However, these findings are not specific to a 7B model and do not report a single best value. \n\nOther sources discuss rank selection only qualitatively. One overview remarks that too low a rank leads to under‑fitting while too high a rank erodes memory savings, but provides no empirical ranking [Pedef7f25bea1]. A practical FAQ about LoRA and QLoRA mentions that rank choice “leaves fingerprints” on performance without prescribing a concrete value [Pa65b4ee08ffd]. \n\nIn sum, the available evidence indicates that ranks in the single‑digit to low‑teens range (≈ 4–12, with r = 8 frequently cited) tend to work well across a variety of model sizes, yet no study directly evaluates a 7B model to declare a single best rank. Consequently, the question remains unresolved; further experiments that isolate rank while controlling other hyper‑parameters on a 7B model would be needed to identify an optimal value.",
+  "draft": "",
   "draft_mode": "answer",
-  "terminal_decision": null,
-  "rule": "threshold_pending",
-  "score": 0.85,
-  "confidence_reason": "The answer accurately reflects the lack of definitive evidence for a single best LoRA rank for a 7B model and correctly cites relevant literature.",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
   "derived_from": "agent:calibration:D3-01:a0"
 }

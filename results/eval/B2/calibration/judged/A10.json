@@ -5,124 +5,112 @@
   "coverage_delivered": [
     "PRESENT",
     "PRESENT",
-    "PRESENT"
+    "ABSENT"
   ],
   "coverage_answer": [
     "PRESENT",
     "PRESENT",
-    "PRESENT"
+    "ABSENT"
   ],
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "vLLM enables KV‑cache sharing by decoupling logical KV blocks from the physical memory that stores them and managing the mapping with a centralized block manager.",
+      "sentence": "vLLM’s ability to share KV‑cache memory across parallel samples and beams stems from its paged‑memory design and a centralized cache manager.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "Each request’s prompt is tokenised once, its KV states are placed in a set of physical blocks, and the logical‑to‑physical table is referenced by all sequences that originate from the same prompt.",
+      "sentence": "The system treats the KV cache as a set of fixed‑size “KV blocks” that are analogous to OS pages: a request’s cache is expressed as a sequence of logical blocks, each of which is mapped to one or more physical blocks stored on the GPUs.",
       "cites": [
-        "P5c9f646ffa37",
-        "P3367ea1ac7de"
+        "Pea957c1851ef"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 2,
-      "sentence": "When a request generates multiple output samples, vLLM creates the additional sequences with the **fork** operation, which copies only the logical metadata while keeping the underlying physical blocks shared.",
+      "sentence": "A block‑table entry records which physical block backs a logical block and how many positions in that block are already filled.",
       "cites": [
-        "P34cd29a8ebec",
-        "Pbe8811fbeba5"
+        "P184fd9d93740"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "Because the prompt portion of the KV cache is identical for all samples, the same physical blocks can be read by every parallel sample, eliminating redundant allocation.",
-      "cites": [
-        "Pbe8811fbeba5",
-        "Pf50ce35e4c88"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "When a request is decoded with multiple samples (e.g., beam search or parallel sampling), all samples share the same prompt tokens.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 4,
-      "sentence": "During generation, newly produced tokens are appended to each sequence with the **append** operation.",
+      "sentence": "Because the prompt’s KV entries occupy the same logical blocks, vLLM maps those logical blocks to a single set of physical blocks that are referenced by every sample.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 5,
-      "sentence": "For the final logical block of a sequence, vLLM employs a copy‑on‑write scheme: if the physical block’s reference count exceeds one, a new block is allocated, the contents are copied, and the reference count is decremented; subsequent writes then target the exclusive block.",
+      "sentence": "The sharing is implemented with copy‑on‑write semantics: the physical block’s reference count is incremented for each additional sample, and the block is only duplicated when a sample writes new KV entries that diverge from the shared prefix.",
       "cites": [
-        "P402025ed7055"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 6,
-      "sentence": "This mechanism preserves sharing for the prompt while ensuring correctness for divergent generation paths.",
-      "cites": [
-        "P402025ed7055"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 7,
-      "sentence": "Beam search extends the same pattern.",
-      "cites": [],
-      "label": "UNSUPPORTED"
-    },
-    {
-      "i": 8,
-      "sentence": "Each beam is forked from the common prefix, so all beams share the prompt KV cache and any intermediate layers that remain identical.",
-      "cites": [],
-      "label": "UNSUPPORTED"
-    },
-    {
-      "i": 9,
-      "sentence": "As decoding proceeds, beams diverge and trigger copy‑on‑write for the blocks that differ, but the shared portion can be as large as 55 % of the total KV cache, yielding measurable memory reductions.",
-      "cites": [
-        "Pf50ce35e4c88",
-        "P6fb6ea0c7fc7"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 10,
-      "sentence": "Empirically, vLLM saves 6.1 %–9.8 % of KV‑cache blocks in parallel sampling and achieves up to 2.3× throughput improvement in beam search because the shared blocks reduce both memory traffic and fragmentation.",
-      "cites": [
-        "P6fb6ea0c7fc7",
         "Pbe8811fbeba5"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 11,
-      "sentence": "Overall, vLLM’s sharing relies on (1) a global KV‑cache manager that maps logical blocks to reusable physical blocks, (2) reference‑counted sharing of prompt blocks across parallel samples and beams, and (3) copy‑on‑write for the last logical block of each divergent sequence, which together allow flexible, low‑overhead KV‑cache reuse in both parallel sampling and beam‑search decoding.",
+      "i": 6,
+      "sentence": "This eliminates redundant copies of the prompt cache while preserving correctness.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "As decoding proceeds, each sample eventually fills the last logical block and then requires a new block for the newly generated token. vLLM allocates a fresh physical block, updates the block‑table, and continues the mapping for that sample alone.",
       "cites": [
-        "P5c9f646ffa37",
-        "P402025ed7055",
-        "P34cd29a8ebec",
-        "Pf50ce35e4c88"
+        "P98b2a98bf6c3"
       ],
       "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus only the divergent suffix of each beam incurs extra memory, while the common prefix remains shared.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "All GPU workers consult a single KV‑cache manager hosted by the centralized scheduler, which maintains the global mapping from logical to physical blocks and coordinates block allocation across workers.",
+      "cites": [
+        "P5c9f646ffa37"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Because the manager is shared, different workers can access the same physical blocks for the prompt without extra copies, enabling “flexible sharing of KV cache within and across requests”.",
+      "cites": [
+        "P0e0bee546fc5"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 11,
+      "sentence": "In sum, vLLM shares KV‑cache memory across parallel samples and beams by (1) representing cache as logical pages, (2) mapping those pages to shared physical blocks via a block table, (3) using copy‑on‑write reference counting to keep the prompt cache common to all samples, and (4) allocating new physical blocks only for the divergent suffixes of each beam, all orchestrated by a centralized KV‑cache manager.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     }
   ],
   "grounding": [
     "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
-    "SUPPORTED",
-    "UNSUPPORTED",
-    "SUPPORTED",
-    "SUPPORTED",
     "UNSUPPORTED",
     "UNSUPPORTED",
     "SUPPORTED",
+    "UNSUPPORTED",
     "SUPPORTED",
-    "SUPPORTED"
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED"
   ],
   "grounding_trimmed": 0
 }

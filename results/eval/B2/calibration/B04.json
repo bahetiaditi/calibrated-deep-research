@@ -7,50 +7,51 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "Transformer is a model architecture",
+        "text": "Transformer models have a cost that varies with sequence length.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P01 explicitly describes Transformer as a sequence-to-sequence architecture, confirming it is a model architecture.",
+        "reasoning": "Transformer attention incurs quadratic cost in sequence length, so its cost varies with length.",
         "correction": "",
         "cited_passage_ids": [
-          "Pc6d1f6892214"
+          "P88113b2fb0e5"
         ]
       },
       {
-        "text": "Mamba is a model architecture",
+        "text": "Mamba models have a cost that varies with sequence length.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P06 states that Mamba is an SSM‑based neural network architecture, confirming it is a model architecture.",
+        "reasoning": "Mamba’s computation and memory scale linearly with sequence length, indicating its cost varies with length.",
         "correction": "",
         "cited_passage_ids": [
-          "Pdf96c23bfe03"
+          "P889aede2b9cb"
         ]
       },
       {
-        "text": "The computational cost of a Transformer model grows with sequence length",
-        "centrality": "core",
+        "text": "The cost growth of Transformer models with respect to sequence length can be measured.",
+        "centrality": "incidental",
         "verdict": "SUPPORTED",
-        "reasoning": "P11 notes that the attention layer in Transformers has runtime and memory requirements quadratic in sequence length, indicating cost grows with length.",
+        "reasoning": "Studies measure Transformer runtime and memory scaling, showing the cost growth with sequence length can be quantified.",
         "correction": "",
         "cited_passage_ids": [
           "P7c916c852c55"
         ]
       },
       {
-        "text": "The computational cost of a Mamba model grows with sequence length",
-        "centrality": "core",
+        "text": "The cost growth of Mamba models with respect to sequence length can be measured.",
+        "centrality": "incidental",
         "verdict": "SUPPORTED",
-        "reasoning": "P08 reports that Mamba scales linearly in sequence length, meaning its computational cost grows with length.",
+        "reasoning": "Experiments in the Mamba paper vary sequence length and report scaling behavior, measuring its cost growth.",
         "correction": "",
         "cited_passage_ids": [
-          "P62481081f5ff"
+          "Pdac40b76b815",
+          "Peaf22a9260bc"
         ]
       }
     ],
     "grounding_score": 1.0,
     "failed": false,
     "correction": "",
-    "rationale": "all 4 presuppositions confirmed",
+    "rationale": "all 2 presuppositions confirmed",
     "error": null
   },
   "config": "B2",
@@ -62,7 +63,7 @@
   "error": null,
   "terminal_decision": "ANSWER",
   "rule": "static_always_answer",
-  "draft": "Transformer attention incurs a cost that grows quadratically with the sequence length N: both the runtime of the attention layer and the memory required to store the N × N attention matrix increase as N² [Pe2f66d5714a1][P3fc5de2a2483]. Even when memory‑saving tricks such as FlashAttention reduce the memory footprint to linear, the underlying attention computation still scales quadratically in time, making long‑range processing a bottleneck. \n\nMamba, by contrast, replaces attention with a selective state‑space model that is evaluated recurrently via a scan operation. Its design “scales linearly in sequence length, compared to pseudo‑linear for all convolution‑based SSMs” and the authors explicitly state that Mamba enjoys “linear scaling in sequence length” and fast inference that is several times higher than Transformers [P37c05e216866][P62481081f5ff]. Empirically, Mamba’s end‑to‑end inference throughput is 4–5× higher than a similarly sized Transformer because it does not need to materialize a KV cache and can use larger batch sizes, a benefit that becomes more pronounced as N grows [Pf8286b6624d3]. Benchmarks show that Mamba’s scan operation outperforms the best known attention implementation (FlashAttention‑2) beyond sequence lengths of roughly 2 K, confirming the linear cost advantage in practice [Pf8286b6624d3]. \n\nThus, while standard Transformers exhibit O(N²) time and memory growth, Mamba’s architecture achieves O(N) growth in both dimensions, enabling efficient processing of sequences up to millions of tokens where quadratic attention would become prohibitive. This fundamental difference in asymptotic cost explains the reported 5× higher throughput and the ability of Mamba to continue improving performance as context length increases, whereas Transformers face rapidly escalating resource demands.",
+  "draft": "The original Transformer relies on self‑attention, whose computation and memory both grow with the square of the sequence length n. The attention layer is identified as the main bottleneck for long sequences because its runtime and memory increase quadratically in n [P0147d8754585][P46b4ee7316e4][P2fc67106a38f]. This quadratic scaling is reflected in the per‑layer complexity O(n²·d) reported for self‑attention, in contrast to the linear cost of recurrent layers [P46b4ee7316e4]. Even recent implementations that improve constant factors, such as FlashAttention, still inherit the underlying quadratic dependence of the attention operation on n [P3fc5de2a2483][Pe2f66d5714a1][P5cf8c2ca505a].\n\nMamba, by contrast, eliminates the attention mechanism and instead uses a selective state‑space model that can be evaluated in a recurrent‑style fashion. Its design yields linear‑time scaling with sequence length: inference throughput is reported to be five times higher than that of Transformers and the model “enjoys fast inference … and linear scaling in sequence length” [P37c05e216866]. The authors explicitly describe Mamba as a “Linear‑Time Sequence Modeling” architecture, emphasizing that its cost grows only linearly with n [P812492db5982]. Consequently, while Transformers incur O(n²) cost, Mamba incurs O(n) cost for both computation and memory.\n\nThus, the fundamental difference is that Transformer cost grows quadratically with sequence length due to pairwise token interactions in self‑attention, whereas Mamba’s selective state‑space approach reduces the dependence to linear, enabling more efficient processing of very long sequences [P0147d8754585][P46b4ee7316e4][P2fc67106a38f][P812492db5982][P37c05e216866].",
   "draft_mode": "answer",
   "derived_from": "agent:calibration:B04:a0"
 }

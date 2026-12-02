@@ -5,69 +5,59 @@
   "coverage_delivered": [
     "PRESENT",
     "PRESENT",
-    "ABSENT",
+    "PRESENT",
     "PRESENT"
   ],
   "coverage_answer": [
     "PRESENT",
     "PRESENT",
-    "ABSENT",
+    "PRESENT",
     "PRESENT"
   ],
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "QLoRA extends the Low‑Rank Adaptation (LoRA) paradigm by finetuning a frozen, 4‑bit quantized pretrained language model while still inserting trainable low‑rank adapters.",
-      "cites": [],
-      "label": "UNSUPPORTED"
-    },
-    {
-      "i": 1,
-      "sentence": "In QLoRA the gradients are back‑propagated through the quantized weights into the LoRA modules, so the base model remains unchanged and only the adapters are updated.",
+      "sentence": "QLoRA extends the Low‑Rank Adaptation (LoRA) paradigm by applying it to a frozen, 4‑bit quantized pretrained language model and back‑propagating gradients through the quantized weights into the low‑rank adapters.",
       "cites": [
-        "P45d9f67ab112",
         "P58d6821b15e8"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 2,
-      "sentence": "To keep the memory footprint low enough for a single GPU, QLoRA adds three engineering innovations: (a) a 4‑bit NormalFloat (NF4) data type that is information‑theoretically optimal for normally distributed weights; (b) double quantization of the quantization constants to further shrink storage; and (c) paged optimizers that avoid out‑of‑memory spikes during gradient checkpointing.",
+      "i": 1,
+      "sentence": "The method adds a suite of memory‑saving techniques—NF4 4‑bit data type, double quantization of the quantization constants, and paged optimizers—to make it possible to fine‑tune models as large as 65 B parameters on a single 48 GB GPU while preserving the performance of full 16‑bit fine‑tuning.",
       "cites": [
-        "P45d9f67ab112",
         "P58d6821b15e8",
-        "P6bd00d9ba477",
-        "P45d9f67ab112",
-        "P58d6821b15e8",
-        "P6bd00d9ba477",
-        "P45d9f67ab112",
-        "P58d6821b15e8",
-        "P6bd00d9ba477"
+        "P45d9f67ab112"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In this setting the LoRA adapters remain the only trainable components, so the core idea of LoRA—freezing the base model and injecting low‑rank matrices—remains unchanged, but it is now compatible with aggressive quantization and extreme memory constraints.",
+      "cites": [
+        "P58d6821b15e8"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "These techniques allow QLoRA to achieve full‑precision finetuning quality on models up to 65 B parameters while using only a single 48 GB GPU.",
-      "cites": [
-        "P45d9f67ab112",
-        "P58d6821b15e8",
-        "Pe45d2650924b"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "A central empirical finding of QLoRA is that the adapters must be placed in every transformer layer to recover full‑precision performance.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 4,
-      "sentence": "The method therefore builds directly on LoRA’s low‑rank adapter formulation—\\(Y = XW + s X L_1 L_2\\)—but applies it to a quantized backbone and augments it with memory‑saving quantization and optimizer tricks.",
+      "sentence": "The authors explicitly state that they “include adapters at every network layer and thereby avoid almost all of the accuracy trade‑offs seen in prior work”, and they further report that “using LoRA on all transformer layers is critical to match 16‑bit performance”.",
       "cites": [
-        "Pd2c651aad52d",
-        "P2ad678ccb0ad"
+        "P89440251205a",
+        "P35c76980fc42"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 5,
-      "sentence": "Regarding where the adapters should be placed, the original LoRA work recommended inserting adapters into attention modules, whereas subsequent studies have argued for placement in MLP layers.",
+      "sentence": "This contrasts with earlier observations in the LoRA literature, where the original paper suggested inserting adapters only in attention modules and later work explored placement in MLP modules.",
       "cites": [
         "P73b7d07f77eb"
       ],
@@ -75,33 +65,25 @@
     },
     {
       "i": 6,
-      "sentence": "Empirical practice often follows the simpler strategy of applying adapters only to the query and value projection matrices of the attention block ( \\(W_q\\) and \\(W_v\\) ).",
+      "sentence": "QLoRA’s large‑scale study—training more than a thousand models across sizes from 80 M to 65 B parameters—confirms that universal layer‑wise adapter insertion is necessary for quantized fine‑tuning to achieve parity with full‑precision baselines.",
       "cites": [
-        "Pca6c7f9e53dc"
+        "P89440251205a",
+        "P35c76980fc42"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 7,
-      "sentence": "Because results have been mixed, recent work introduced Precise LoRA Placement (PLoP), a lightweight method that automatically identifies the most effective module types for adapter insertion, highlighting that the optimal placement remains an open research question.",
-      "cites": [
-        "P73b7d07f77eb"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 8,
-      "sentence": "Thus, QLoRA inherits LoRA’s flexibility in adapter location, typically using attention‑query/value matrices, while the broader community continues to investigate precise placement strategies.",
+      "sentence": "Thus, QLoRA builds directly on LoRA’s low‑rank adapter mechanism while demonstrating that, under quantization, adapters must be distributed throughout the entire model rather than confined to a subset of modules.",
       "cites": [],
       "label": "UNSUPPORTED"
     }
   ],
   "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
     "UNSUPPORTED",
-    "SUPPORTED",
-    "SUPPORTED",
-    "SUPPORTED",
-    "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",

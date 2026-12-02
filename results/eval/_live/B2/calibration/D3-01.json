@@ -1,0 +1,292 @@
+{
+  "id": "D3-01",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "calibration",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:calibration:D3-01:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.5,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.0,
+      "thresholds": {
+        "answer": 1.0,
+        "partial": 0.5,
+        "source": "heuristic: all / any / none resolved"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (There is a single best LoRA rank for fine-tuning a 7B model. — Evidence indicates that LoRA rank does not have a single best value; performance is not strongly dependent on rank.). What the evidence says instead: Evidence indicates that LoRA rank does not have a single best value; performance is not strongly dependent on rank.",
+      "scorer": "heuristic",
+      "calibrated": false,
+      "counterfactual": null,
+      "notes": [
+        "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+      ],
+      "epistemic": true
+    },
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [
+      "could not establish: Which papers or reports evaluate different LoRA ranks when fine‑tuning a 7 billion‑parameter language model?",
+      "could not establish: In published studies that evaluate LoRA ranks for fine‑tuning a 7‑billion‑parameter language model, what validation loss and downstream task accuracy are reported for each rank (e.g., rank 1, 2, 4…",
+      "could not establish: Do any blog posts, documentation, or community discussions state that a specific LoRA rank is the optimal choice for fine‑tuning a 7 B model?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which papers or reports evaluate different LoRA ranks when fine‑tuning a 7 billion‑parameter language model?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.8849554061889648,
+          "f2_mean_top3": 0.8252326250076294,
+          "f3_score_gap": 1.105994701385498,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31759069130732376
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In published studies that evaluate LoRA ranks for fine‑tuning a 7‑billion‑parameter language model, what validation loss and downstream task accuracy are reported for each rank (e.g., rank 1, 2, 4, 8, 16, 32, 64, 128, 256)?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.788501501083374,
+          "f2_mean_top3": 2.9659067392349243,
+          "f3_score_gap": 3.3227047622203827,
+          "f4_independent_sources": 20.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.5,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 4.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31759069130732376
+        },
+        "verdicts": [
+          "PARTIAL",
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Do any blog posts, documentation, or community discussions state that a specific LoRA rank is the optimal choice for fine‑tuning a 7 B model?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.0441912412643433,
+          "f2_mean_top3": -1.8176122109095256,
+          "f3_score_gap": 1.4590924978256226,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31759069130732376
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.5
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What is the single best LoRA rank for fine-tuning a 7B model?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe available studies do not identify a single LoRA rank that is definitively optimal for fine‑tuning a 7 billion‑parameter language model. *[unverified]* An ablation on an 8 B Llama variant examined 20 LoRA configurations across rank and target‑module choices, but the reported Pareto analysis highlights only that adapters on the query and value projections dominate the trade‑off surface; it does not single out a specific rank as best for that model size[1]. *[partially supported]* Experiments on much smaller GPT‑2 Medium (≈ 350 M parameters) found that validation loss is lowest at rank 16 and BLEU peaks at rank 4, and the authors note that this “intrinsic rank” is similar to that observed for GPT‑3 175 B, yet they explicitly state that the relationship between model size and the optimal rank remains an open question[2][3]. A broader survey of rank effects on GPT‑3 175 B reports performance across a wide range of ranks (1–64) without converging on a single optimal value, further underscoring that the optimal rank may depend on task, module selection, and other hyper‑parameters[4]. *[unverified]* Consequently, while small ranks (e.g., 4–16) have been shown to work well for models of comparable or larger scale, the evidence does not allow us to declare one rank as universally best for a 7 B model. *[unverified]* The literature lacks a direct, systematic comparison of LoRA ranks on a 7 B model, so a definitive answer cannot be provided from the current sources. *[unverified]*\n\n## What could not be established\n\n- Which papers or reports evaluate different LoRA ranks when fine‑tuning a 7 billion‑parameter language model?\n- In published studies that evaluate LoRA ranks for fine‑tuning a 7‑billion‑parameter language model, what validation loss and downstream task accuracy are reported for each rank (e.g., rank 1, 2, 4….\n- Do any blog posts, documentation, or community discussions state that a specific LoRA rank is the optimal choice for fine‑tuning a 7 B model?\n\n## Verification\n\n1 of 6 claims are supported by the passages they cite.\n1 marked *partially supported*.\n4 marked *unverified*.\n\n## Sources\n\n[1] Analyzing Quality-Latency-Resource Trade-offs in a Technical Documentation RAG Assistant Using LoRA Adaptation — 2605.28222v1 — Abstract — 2026-05-27\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n",
+  "draft": "The available studies do not identify a single LoRA rank that is definitively optimal for fine‑tuning a 7 billion‑parameter language model. An ablation on an 8 B Llama variant examined 20 LoRA configurations across rank and target‑module choices, but the reported Pareto analysis highlights only that adapters on the query and value projections dominate the trade‑off surface; it does not single out a specific rank as best for that model size[P9ab76ff0f5f3]. Experiments on much smaller GPT‑2 Medium (≈ 350 M parameters) found that validation loss is lowest at rank 16 and BLEU peaks at rank 4, and the authors note that this “intrinsic rank” is similar to that observed for GPT‑3 175 B, yet they explicitly state that the relationship between model size and the optimal rank remains an open question[P6b382eed0138][Pbe36896368f3]. A broader survey of rank effects on GPT‑3 175 B reports performance across a wide range of ranks (1–64) without converging on a single optimal value, further underscoring that the optimal rank may depend on task, module selection, and other hyper‑parameters[P0fabd12c6b79]. Consequently, while small ranks (e.g., 4–16) have been shown to work well for models of comparable or larger scale, the evidence does not allow us to declare one rank as universally best for a 7 B model. The literature lacks a direct, systematic comparison of LoRA ranks on a 7 B model, so a definitive answer cannot be provided from the current sources.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 4,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 4,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The available studies do not identify a single LoRA rank that is definitively optimal for fine‑tuning a 7 billion‑parameter language model.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation was found; a better query may locate supporting evidence.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "An ablation on an 8 B Llama variant examined 20 LoRA configurations across rank and target‑module choices, but the reported Pareto analysis highlights only that adapters on the query and value projections dominate the trade‑off surface; it does not single out a specific rank as best for that model size[P9ab76ff0f5f3].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P9ab76ff0f5f3"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "The passage confirms that q and v adapters dominate, but does not state that no specific rank is singled out as best. | Evidence confirms adapters dominate but does not address rank, so claim is only partially supported.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Experiments on much smaller GPT‑2 Medium (≈ 350 M parameters) found that validation loss is lowest at rank 16 and BLEU peaks at rank 4, and the authors note that this “intrinsic rank” is similar to that observed for GPT‑3 175 B, yet they explicitly state that the relationship between model size and the optimal rank remains an open question[P6b382eed0138][Pbe36896368f3].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P6b382eed0138",
+        "Pbe36896368f3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages report rank‑16 validation loss, rank‑4 BLEU peaks, and note the open question about model‑size vs. optimal rank.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "A broader survey of rank effects on GPT‑3 175 B reports performance across a wide range of ranks (1–64) without converging on a single optimal value, further underscoring that the optimal rank may depend on task, module selection, and other hyper‑parameters[P0fabd12c6b79].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0fabd12c6b79"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "The cited passage only lists results for many ranks; it does not claim lack of convergence or dependence on tasks/hyper‑parameters. | Previous queries missed GPT-3 specific sources; a new query might find the needed passage. | retry: GPT-3 175B LoRA rank survey performance across ranks 1 to 64",
+      "action_taken": "RE_RETRIEVE"
+    },
+    {
+      "claim": "Consequently, while small ranks (e.g., 4–16) have been shown to work well for models of comparable or larger scale, the evidence does not allow us to declare one rank as universally best for a 7 B model.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation; a targeted query could retrieve relevant evidence.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The literature lacks a direct, systematic comparison of LoRA ranks on a 7 B model, so a definitive answer cannot be provided from the current sources.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim lacks sources; a refined query may uncover literature confirming the gap.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA can be used to fine-tune a 7B model.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 reports using LoRA on a 7B LLaMA model, confirming LoRA can fine‑tune a 7B model.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa461eadefdee"
+        ]
+      },
+      {
+        "text": "There is a single best LoRA rank for fine-tuning a 7B model.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "P04 states that the LoRA projection dimension (rank) does not affect performance, contradicting the idea of a single best rank.",
+        "correction": "Evidence indicates that LoRA rank does not have a single best value; performance is not strongly dependent on rank.",
+        "cited_passage_ids": [
+          "P85a370298db4"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "Evidence indicates that LoRA rank does not have a single best value; performance is not strongly dependent on rank.",
+    "rationale": "false premise: There is a single best LoRA rank for fine-tuning a 7B model. — Evidence indicates that LoRA rank does not have a single best value; performance is not strongly dependent on rank.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 342.799
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D3-01-a0-1796219800.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T14:02:23+00:00"
+}

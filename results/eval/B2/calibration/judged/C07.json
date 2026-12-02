@@ -15,57 +15,60 @@
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "FlashAttention‑2 improves the raw arithmetic efficiency of the attention kernel itself.",
+      "sentence": "FlashAttention‑2 delivers a pure‑compute speedup by redesigning the attention kernel.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "By redesigning work‑partitioning across thread blocks and warps, it cuts non‑matmul FLOPs and raises occupancy, delivering roughly a 2× speedup over the original FlashAttention and reaching 50–73 % of the theoretical A100 FLOPs ceiling (≈230 TFLOPs/s forward, 225 TFLOPs/s end‑to‑end training).",
+      "sentence": "By reducing non‑matmul FLOPs, parallelising a single head across thread blocks and sharing work within warps, it attains roughly a 2× gain over the original FlashAttention implementation and reaches 50–73 % of the theoretical FP16/BF16 peak on A100 GPUs (≈230 TFLOPs/s forward‑pass).",
       "cites": [
-        "P4f463279a6c3"
+        "P4f463279a6c3",
+        "P3d0e7601963b"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 2,
-      "sentence": "Earlier FlashAttention already reduced memory traffic from quadratic to linear, but its compute utilisation lingered at 25–40 % of peak FLOPs.",
+      "sentence": "This translates into 2–4× wall‑clock reductions compared with optimized baselines and up to 225 TFLOPs/s end‑to‑end training throughput on GPT‑style models.",
       "cites": [
         "Pe2f66d5714a1",
-        "P3fc5de2a2483"
+        "P4f463279a6c3"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "Thus, on GPUs where the attention kernel is the dominant compute bottleneck—especially for long sequences on A100‑class hardware—FlashAttention‑2 offers the most direct per‑token acceleration.",
-      "cites": [],
-      "label": "UNSUPPORTED"
-    },
-    {
-      "i": 4,
-      "sentence": "PagedAttention tackles a different bottleneck: the KV‑cache memory layout.",
-      "cites": [],
-      "label": "UNSUPPORTED"
-    },
-    {
-      "i": 5,
-      "sentence": "By virtualising the cache into fixed‑size blocks and allocating physical GPU memory on demand, it eliminates the fragmentation that typically forces pre‑allocation of large contiguous buffers.",
+      "sentence": "The algorithm also linearises KV‑cache memory, cutting the quadratic memory growth to linear and saving 10–20× memory in training scenarios.",
       "cites": [
-        "P12912f462c4d",
-        "P1fc2a6d11130"
+        "P5cf8c2ca505a"
       ],
       "label": "SUPPORTED"
     },
     {
+      "i": 4,
+      "sentence": "However, even with these improvements FlashAttention‑2 still falls short of the efficiency of raw GEMM operations and only achieves about 35 % of the theoretical peak on newer Hopper (H100) GPUs, indicating that its performance ceiling is hardware‑dependent.",
+      "cites": [
+        "Pb9ecc35028e4",
+        "P39f68425d53e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "PagedAttention tackles a different bottleneck: the dynamic, fragmented KV‑cache that limits batch size in serving.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
       "i": 6,
-      "sentence": "Implemented in vLLM, this cache‑management layer yields “near‑zero waste” and enables flexible sharing of KV entries across requests, which in turn expands the feasible batch size.",
+      "sentence": "By applying virtual‑memory‑style paging, it eliminates near‑zero waste in KV‑cache storage and enables flexible sharing of cache blocks across requests.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 7,
-      "sentence": "Empirically, vLLM with PagedAttention improves the throughput of popular LLMs by 2–4× while keeping latency comparable to prior state‑of‑the‑art systems.",
+      "sentence": "In the vLLM system this yields a 2–4× increase in throughput for popular LLMs while keeping latency comparable to state‑of‑the‑art serving stacks.",
       "cites": [
         "P0e0bee546fc5"
       ],
@@ -73,40 +76,52 @@
     },
     {
       "i": 8,
-      "sentence": "The approach is architecture‑agnostic and can be layered on top of any attention implementation, including FlashAttention‑2.",
+      "sentence": "The reported gains stem from reduced memory fragmentation rather than raw compute acceleration, and the approach is demonstrated on inference workloads where many concurrent requests must be batched.",
       "cites": [
-        "Pb6ea891267ef",
-        "P2fe0adb13812"
+        "Pbeb0fd486c06"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 9,
-      "sentence": "Consequently, the choice depends on the practitioner’s primary limitation.",
+      "sentence": "Consequently, the choice depends on the practitioner’s deployment constraints.",
       "cites": [],
       "label": "NOT_A_CLAIM"
     },
     {
       "i": 10,
-      "sentence": "If the deployment runs on an A100 (or similar) and the workload is compute‑bound—e.g., long‑sequence training or inference where the attention kernel dominates—FlashAttention‑2 provides the highest FLOPs utilisation and raw speedup.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "If the primary goal is to maximise per‑token compute efficiency on a single‑GPU inference or training job and the hardware is an A100‑class accelerator, FlashAttention‑2 offers the larger FLOP‑utilisation improvement and memory‑linearisation, delivering 2–4× speedups without approximation.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P4f463279a6c3",
+        "P3d0e7601963b"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 11,
-      "sentence": "If the deployment is memory‑bound because many concurrent requests cause KV‑cache fragmentation or exceed GPU memory, PagedAttention’s cache‑virtualisation yields larger batch throughput and reduces wasted memory, which can be more impactful than per‑kernel speedups.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "When the workload is a high‑throughput serving scenario with many simultaneous requests, where KV‑cache memory fragmentation limits batch size, PagedAttention provides the more relevant benefit: it frees memory, allows larger batches, and achieves a comparable 2–4× throughput boost without increasing latency.",
+      "cites": [
+        "P0e0bee546fc5",
+        "Pbeb0fd486c06"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 12,
-      "sentence": "In practice, the two techniques are not mutually exclusive; PagedAttention can be combined with FlashAttention‑2 to obtain both memory efficiency and higher compute utilisation.",
+      "sentence": "In practice, a practitioner should adopt FlashAttention‑2 when the inference pipeline is compute‑bound and can fit the KV cache within the GPU’s memory, especially on A100 GPUs.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 13,
-      "sentence": "Practitioners should profile whether compute or memory dominates their inference pipeline and adopt the corresponding optimization, or both when resources permit.",
+      "sentence": "For memory‑bound serving stacks that need to maximise batch size and minimise cache waste, PagedAttention (as integrated in vLLM) is the more appropriate optimization.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 14,
+      "sentence": "Neither method alone solves all scaling challenges; combining FlashAttention‑2’s compute efficiency with PagedAttention’s memory management could yield the best overall inference performance.",
       "cites": [],
       "label": "UNSUPPORTED"
     }
@@ -115,14 +130,15 @@
     "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
-    "UNSUPPORTED",
-    "UNSUPPORTED",
     "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
     "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "NOT_A_CLAIM",
-    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
     "UNSUPPORTED",
     "UNSUPPORTED",
     "UNSUPPORTED"

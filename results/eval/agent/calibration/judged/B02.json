@@ -1,88 +1,72 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:B02:a2",
-  "record_finished_at": "2026-11-28T17:25:54+00:00",
+  "record_thread": "agent:calibration:B02:a0",
+  "record_finished_at": "2026-12-02T12:03:11+00:00",
   "coverage_delivered": [
     "PRESENT",
     "PRESENT",
-    "CONTRADICTED",
-    "PRESENT"
+    "PRESENT",
+    "PARTIAL"
   ],
   "coverage_answer": [
     "PRESENT",
     "PRESENT",
-    "ABSENT",
+    "PRESENT",
     "PRESENT"
   ],
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "QLoRA extends the Low‑Rank Adaptation (LoRA) paradigm by keeping the pretrained language model frozen, quantizing it to 4‑bit NormalFloat (NF4), and then back‑propagating gradients through this quantized backbone into trainable LoRA adapters.",
+      "sentence": "QLoRA extends the Low‑Rank Adaptation (LoRA) paradigm by keeping the pretrained language model frozen in a 4‑bit quantized form and back‑propagating gradients through this quantized backbone into trainable low‑rank adapters.",
       "cites": [
-        "P45d9f67ab112",
         "P58d6821b15e8",
-        "Pd2c651aad52d"
+        "P45d9f67ab112"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "The method adds two memory‑saving innovations—double quantization of the quantization constants and a paged‑optimizer system that avoids out‑of‑memory spikes during gradient checkpointing.",
+      "sentence": "LoRA itself injects rank‑decomposition matrices in parallel to each transformer weight matrix while freezing the original parameters, thereby reducing the number of trainable parameters dramatically.",
       "cites": [
-        "P45d9f67ab112",
-        "P58d6821b15e8",
-        "P6bd00d9ba477"
+        "P2646ca0395b3",
+        "P84c1e1634e66"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 2,
-      "sentence": "Because it reuses the proven robustness of LoRA, QLoRA can fine‑tune models up to 65 B parameters on a single GPU while preserving the performance of full 16‑bit fine‑tuning.",
+      "sentence": "Building on this design, QLoRA places adapters at every network layer of the quantized model, a strategy the authors describe as essential for recovering full 16‑bit finetuning performance.",
       "cites": [
-        "P45d9f67ab112",
-        "P58d6821b15e8",
-        "Pe45d2650924b",
-        "P66d9f659bf5e"
+        "P89440251205a",
+        "P35c76980fc42"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "The QLoRA papers do not report a systematic study of which transformer components should host the adapters.",
-      "cites": [],
-      "label": "GAP"
+      "sentence": "Their experiments show that using LoRA on all transformer layers is critical; when adapters are omitted from any layer, performance drops relative to the 16‑bit baseline.",
+      "cites": [
+        "P35c76980fc42"
+      ],
+      "label": "PARTIAL"
     },
     {
       "i": 4,
-      "sentence": "Existing LoRA literature notes that the original LoRA work recommended placing adapters in attention modules, whereas later studies have suggested the MLP (feed‑forward) modules, but results remain inconclusive.",
+      "sentence": "This finding aligns with earlier LoRA work that identified the benefit of adapting multiple attention weight types (e.g., both query and value matrices) over adapting a single type.",
       "cites": [
-        "P73b7d07f77eb"
+        "P9c4ed0ca50cc"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 5,
-      "sentence": "One LoRA implementation chooses to insert adapters only into the query and value projection matrices (Wq and Wv) for simplicity.",
-      "cites": [
-        "Pca6c7f9e53dc"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 6,
-      "sentence": "Thus, QLoRA builds on LoRA by applying it to a frozen, 4‑bit quantized model and by introducing NF4, double quantization, and paged optimizers to achieve extreme memory efficiency.",
-      "cites": [],
-      "label": "UNSUPPORTED"
-    },
-    {
-      "i": 7,
-      "sentence": "The evidence does not establish which specific transformer layers QLoRA modifies, nor does it provide experimental findings on the effect of placing adapters in different components such as attention versus feed‑forward layers.",
+      "sentence": "The evidence does not establish how QLoRA changes the training pipeline—such as optimizer settings or gradient‑handling mechanisms—relative to the original LoRA approach.",
       "cites": [],
       "label": "GAP"
     },
     {
-      "i": 8,
-      "sentence": "The lack of such details constitutes a gap in the current corpus.",
+      "i": 6,
+      "sentence": "No source in the provided corpus describes these modifications, leaving that aspect unresolved.",
       "cites": [],
       "label": "GAP"
     }
@@ -91,10 +75,8 @@
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
-    "GAP",
+    "PARTIAL",
     "SUPPORTED",
-    "SUPPORTED",
-    "UNSUPPORTED",
     "GAP",
     "GAP"
   ],

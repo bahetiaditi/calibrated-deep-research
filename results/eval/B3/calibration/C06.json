@@ -7,32 +7,40 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "Large language models were released before the Chinchilla paper.",
+        "text": "Large language models existed before Chinchilla",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P01 and P02 note that major language models existed and were trained before the Chinchilla paper.",
+        "reasoning": "P01 notes the existence of models before Chinchilla.",
         "correction": "",
         "cited_passage_ids": [
-          "Pa48e65c2d86b",
-          "P916998575d96"
+          "Pa48e65c2d86b"
         ]
       },
       {
-        "text": "The Chinchilla paper specifies an optimal amount of training data for large language models.",
+        "text": "Large language models before Chinchilla were undertrained",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P01 and P02 state that Chinchilla identifies an optimal training token‑to‑parameter ratio (about 20 tokens per parameter).",
+        "reasoning": "P01 states most models before Chinchilla were trained far below the optimal token‑per‑parameter ratio, indicating undertraining.",
         "correction": "",
         "cited_passage_ids": [
-          "Pa48e65c2d86b",
-          "P916998575d96"
+          "Pa48e65c2d86b"
         ]
       },
       {
-        "text": "Some large language models have been trained on more data than the amount identified as optimal by Chinchilla.",
+        "text": "Chinchilla defines an optimal amount of training data for large language models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 describes Chinchilla’s optimal token‑to‑parameter ratio, defining an optimal amount of training data.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa48e65c2d86b"
+        ]
+      },
+      {
+        "text": "It is possible to train large language models beyond the Chinchilla-optimal amount of data",
         "centrality": "incidental",
         "verdict": "SUPPORTED",
-        "reasoning": "P05 reports training models with token‑per‑parameter ratios far exceeding Chinchilla’s optimal 20, up to 10,000 tokens per parameter.",
+        "reasoning": "P04 reports that model quality continues to improve when scaling tokens per parameter far beyond the Chinchilla‑optimal range.",
         "correction": "",
         "cited_passage_ids": [
           "Pe44e9ae00164"
@@ -42,7 +50,7 @@
     "grounding_score": 1.0,
     "failed": false,
     "correction": "",
-    "rationale": "all 2 presuppositions confirmed",
+    "rationale": "all 3 presuppositions confirmed",
     "error": null
   },
   "config": "B3",
@@ -52,11 +60,11 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "Large language models released before the Chinchilla study were typically trained with far fewer tokens per parameter than the compute‑optimal ratio identified by Hoffmann et al. 2022. GPT‑3, for example, was trained on roughly 300 billion tokens with 175 billion parameters, yielding under two tokens per parameter [P7fa9342d0dc0][P916998575d96]. The same pattern appears in other contemporary systems: Gopher, Jurassic‑1, and MT‑NLG each used about 300 billion tokens despite having 280 billion, 178 billion, and 530 billion parameters respectively [Pf2f110744348]. By contrast, Chinchilla trained a 70 billion‑parameter model on 1.4 trillion tokens, achieving roughly twenty tokens per parameter, which the authors argue is the point where loss is minimized for a fixed compute budget [Pbcc634befd2e][Pf2f110744348]. This systematic gap indicates that pre‑Chinchilla models were undertrained relative to the scaling law that balances model size and data volume.\n\nWhether exceeding the Chinchilla‑prescribed token‑per‑parameter count is a mistake depends on the broader compute and inference context. The original Chinchilla scaling laws target the lowest loss for a given training FLOP budget, so adding data beyond that point would increase training cost without proportional loss reduction [Pca94d488b211]. However, recent work that incorporates inference demand into the scaling analysis finds that model quality keeps improving as tokens per parameter are pushed to extreme ranges (up to ten‑fold beyond the original Chinchilla optimum) [Pe44e9ae00164]. For developers expecting large inference workloads, training a slightly larger model on proportionally more data can actually reduce total FLOPs—because the cheaper inference of a bigger, better‑trained model outweighs the extra pre‑training cost [Pe44e9ae00164][Pfcb5e50ce286]. Thus, while Chinchilla’s token‑per‑parameter ratio remains the compute‑optimal baseline, training beyond it is not universally a mistake; it can be advantageous when inference demand is high or when downstream performance outweighs the marginal training expense. The evidence therefore supports the view that earlier models were undertrained, but that surpassing the Chinchilla optimum may be justified under specific deployment scenarios.",
+  "draft": "Large language models released before the Chinchilla study were generally trained on far fewer tokens than compute‑optimal scaling predicts. The Chinchilla paper shows that most prior models, such as GPT‑3, Gopher, Jurassic‑1 and MT‑NLG, were trained on roughly 300 billion tokens regardless of size, while Chinchilla used 1.4 trillion tokens for a 70 billion‑parameter model—about 20 tokens per parameter [Pf2f110744348][P916998575d96]. This contrasts sharply with GPT‑3’s ≈2 tokens per parameter, a clear under‑training relative to the 20‑token guideline later identified [P916998575d96]. The authors explicitly state that Gopher is “substantially over‑sized” and that a smaller model trained on more data would perform better, confirming that the pre‑Chinchilla generation was both over‑parameterized and under‑exposed to data [P15345e8fa52c][Pacf243238c07]. Across more than 400 training runs, the empirical scaling law derived in the Chinchilla work predicts a near‑equal scaling of parameters and tokens for a fixed FLOP budget, a pattern that earlier models violated [Pbcc634befd2e][Pca94d488b211][Pb11df698114d].\n\nWhether training beyond the Chinchilla‑optimal token‑per‑parameter ratio is a mistake depends on the downstream usage scenario. The original Chinchilla scaling law targets a compute‑optimal trade‑off for a given training budget, but a later analysis that incorporates inference cost finds that, for workloads with large inference demand (≈1 billion requests), the optimal strategy is to train “smaller and longer than Chinchilla‑optimal” [Pe44e9ae00164]. Empirical validation with 47 models shows that model quality continues to improve as tokens‑per‑parameter are increased to extreme ranges, suggesting that exceeding the 20‑token guideline can be beneficial when inference cost dominates [Pe44e9ae00164]. Reconciling earlier Kaplan scaling with Chinchilla’s coefficients does not overturn this conclusion; it merely reaffirms the Chinchilla exponents as the correct description of the compute‑optimal frontier [Pac2be391be6f].\n\nIn sum, evidence shows that pre‑Chinchilla LLMs were undertrained relative to the compute‑optimal scaling law, and that adhering to the Chinchilla‑optimal token‑per‑parameter ratio yields strong performance. However, training beyond that ratio is not universally a mistake; for high‑inference scenarios, longer training can further improve quality and reduce overall deployment cost [Pe44e9ae00164].",
   "draft_mode": "answer",
   "terminal_decision": null,
   "rule": "threshold_pending",
   "score": 0.9,
-  "confidence_reason": "The answer accurately reflects the consensus that pre‑Chinchilla models were undertrained and correctly notes that exceeding Chinchilla’s optimal token‑per‑parameter ratio can be justified in certain inference‑heavy scenarios.",
+  "confidence_reason": "The answer accurately reflects the consensus literature on pre‑Chinchilla under‑training and the nuanced view that exceeding the Chinchilla token‑per‑parameter ratio can be beneficial in certain inference‑heavy contexts",
   "derived_from": "agent:calibration:C06:a0"
 }

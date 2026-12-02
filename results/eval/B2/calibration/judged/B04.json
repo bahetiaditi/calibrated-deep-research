@@ -15,72 +15,89 @@
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "Transformer attention incurs a cost that grows quadratically with the sequence length N: both the runtime of the attention layer and the memory required to store the N × N attention matrix increase as N².",
+      "sentence": "The original Transformer relies on self‑attention, whose computation and memory both grow with the square of the sequence length n.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The attention layer is identified as the main bottleneck for long sequences because its runtime and memory increase quadratically in n.",
       "cites": [
-        "Pe2f66d5714a1",
-        "P3fc5de2a2483"
+        "P0147d8754585",
+        "P46b4ee7316e4",
+        "P2fc67106a38f"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 1,
-      "sentence": "Even when memory‑saving tricks such as FlashAttention reduce the memory footprint to linear, the underlying attention computation still scales quadratically in time, making long‑range processing a bottleneck.",
-      "cites": [],
-      "label": "UNSUPPORTED"
-    },
-    {
       "i": 2,
-      "sentence": "Mamba, by contrast, replaces attention with a selective state‑space model that is evaluated recurrently via a scan operation.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "This quadratic scaling is reflected in the per‑layer complexity O(n²·d) reported for self‑attention, in contrast to the linear cost of recurrent layers.",
+      "cites": [
+        "P46b4ee7316e4"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "Its design “scales linearly in sequence length, compared to pseudo‑linear for all convolution‑based SSMs” and the authors explicitly state that Mamba enjoys “linear scaling in sequence length” and fast inference that is several times higher than Transformers.",
+      "sentence": "Even recent implementations that improve constant factors, such as FlashAttention, still inherit the underlying quadratic dependence of the attention operation on n.",
       "cites": [
-        "P37c05e216866",
-        "P62481081f5ff"
+        "P3fc5de2a2483",
+        "Pe2f66d5714a1",
+        "P5cf8c2ca505a"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 4,
-      "sentence": "Empirically, Mamba’s end‑to‑end inference throughput is 4–5× higher than a similarly sized Transformer because it does not need to materialize a KV cache and can use larger batch sizes, a benefit that becomes more pronounced as N grows.",
-      "cites": [
-        "Pf8286b6624d3"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "Mamba, by contrast, eliminates the attention mechanism and instead uses a selective state‑space model that can be evaluated in a recurrent‑style fashion.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 5,
-      "sentence": "Benchmarks show that Mamba’s scan operation outperforms the best known attention implementation (FlashAttention‑2) beyond sequence lengths of roughly 2 K, confirming the linear cost advantage in practice.",
+      "sentence": "Its design yields linear‑time scaling with sequence length: inference throughput is reported to be five times higher than that of Transformers and the model “enjoys fast inference … and linear scaling in sequence length”.",
       "cites": [
-        "Pf8286b6624d3"
+        "P37c05e216866"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 6,
-      "sentence": "Thus, while standard Transformers exhibit O(N²) time and memory growth, Mamba’s architecture achieves O(N) growth in both dimensions, enabling efficient processing of sequences up to millions of tokens where quadratic attention would become prohibitive.",
+      "sentence": "The authors explicitly describe Mamba as a “Linear‑Time Sequence Modeling” architecture, emphasizing that its cost grows only linearly with n.",
+      "cites": [
+        "P812492db5982"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "Consequently, while Transformers incur O(n²) cost, Mamba incurs O(n) cost for both computation and memory.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
-      "i": 7,
-      "sentence": "This fundamental difference in asymptotic cost explains the reported 5× higher throughput and the ability of Mamba to continue improving performance as context length increases, whereas Transformers face rapidly escalating resource demands.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "i": 8,
+      "sentence": "Thus, the fundamental difference is that Transformer cost grows quadratically with sequence length due to pairwise token interactions in self‑attention, whereas Mamba’s selective state‑space approach reduces the dependence to linear, enabling more efficient processing of very long sequences.",
+      "cites": [
+        "P0147d8754585",
+        "P46b4ee7316e4",
+        "P2fc67106a38f",
+        "P812492db5982",
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
     }
   ],
   "grounding": [
-    "SUPPORTED",
-    "UNSUPPORTED",
     "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "UNSUPPORTED",
-    "UNSUPPORTED"
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "SUPPORTED"
   ],
   "grounding_trimmed": 0
 }

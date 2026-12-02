@@ -3,87 +3,109 @@
   "record_thread": "B2:derived:B01",
   "record_finished_at": null,
   "coverage_delivered": [
+    "ABSENT",
     "PRESENT",
     "PRESENT",
-    "PRESENT",
-    "ABSENT"
+    "PARTIAL"
   ],
   "coverage_answer": [
+    "ABSENT",
     "PRESENT",
     "PRESENT",
-    "PRESENT",
-    "ABSENT"
+    "PARTIAL"
   ],
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "FlashAttention‑2’s primary memory optimisation is to shrink the attention‑layer’s footprint from quadratic to linear in the sequence length by exploiting the asymmetric GPU memory hierarchy and tiling‑based recomputation; this reduces the amount of data that must be moved between global memory and on‑chip buffers and yields 10‑20 × memory savings compared with naïve implementations.",
-      "cites": [
-        "Pe2f66d5714a1",
-        "P5cf8c2ca505a"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "FlashAttention‑2 targets the intrinsic memory cost of the attention computation itself.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "The second‑generation system further refines that saving by redesigning the work‑partitioning across thread blocks and warps, which cuts non‑matmul FLOPs and lowers shared‑memory traffic, but it still retains the linear‑memory characteristic (memory use remains \\(O(N\\cdot d)\\)).",
+      "sentence": "By exploiting the asymmetric GPU memory hierarchy it replaces the quadratic‑size key‑value (KV) buffers with a linear‑size layout, achieving “memory saving (linear instead of quadratic)” for the attention layer.",
       "cites": [
-        "P4f463279a6c3",
-        "P6909801b5b6f"
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 2,
-      "sentence": "In short, FlashAttention‑2 targets the *algorithmic* memory consumption of the attention computation itself, aiming to minimise the total volume of data stored and transferred during the forward and backward passes.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "In addition, the paper redesigns the work partitioning so that fewer non‑matmul FLOPs are performed, thread blocks are parallelised even for a single head, and work is distributed among warps to cut shared‑memory communication.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "PagedAttention, by contrast, does not alter the algorithmic complexity of attention; instead it restructures how the key‑value (KV) cache is stored in GPU memory.",
+      "sentence": "These changes reduce the amount of on‑chip memory that must hold intermediate results and improve occupancy, but the optimisation is centred on the algorithmic footprint of attention rather than on how the KV cache is allocated across many requests.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 4,
-      "sentence": "It partitions the KV cache into fixed‑size blocks and virtualises them, separating the logical token order from the physical layout so that memory can be allocated on demand in non‑contiguous chunks.",
-      "cites": [
-        "P12912f462c4d"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "PagedAttention, by contrast, focuses on the management of the KV cache during inference serving.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 5,
-      "sentence": "A dynamic mapping table translates the virtual contiguous view into the scattered physical blocks, eliminating the need to pre‑allocate a single large contiguous buffer and thereby reducing wasted memory when sequence lengths vary at inference time.",
+      "sentence": "It treats the KV cache as non‑contiguous paged memory, borrowing virtual‑memory and paging ideas from operating systems to eliminate fragmentation and enable copy‑on‑write sharing of cache blocks.",
       "cites": [
-        "P2fe0adb13812"
+        "P8c27e92af85b",
+        "P690787fa032e"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 6,
-      "sentence": "This cache‑management layer works with any attention mechanism and can spread the KV cache across multiple GPUs, focusing on *memory‑allocation efficiency* and waste reduction rather than on the computational memory footprint.",
+      "sentence": "This yields “near‑zero waste in KV cache memory” and flexible sharing of KV entries within and across requests, allowing larger batches to fit on a GPU.",
       "cites": [
-        "Pb6ea891267ef"
+        "P0e0bee546fc5"
       ],
-      "label": "PARTIAL"
+      "label": "SUPPORTED"
     },
     {
       "i": 7,
-      "sentence": "Thus the two systems optimise different aspects of GPU memory use: FlashAttention‑2 compresses the overall memory demand of the attention operation itself, while PagedAttention streamlines the layout and allocation of the KV cache to avoid unnecessary reservation of GPU memory during dynamic‑length inference.",
+      "sentence": "The system adds specialised GPU kernels to read, write and copy these paged blocks, incurring a modest 20–26 % latency increase for the attention kernel but preserving overall throughput gains.",
+      "cites": [
+        "P20f1b50b0f8b",
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus the optimisation is not a reduction of the theoretical memory complexity of attention, but a practical improvement in how the KV cache is allocated, paged and reused during serving.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, FlashAttention‑2 optimises the algorithmic memory footprint and intra‑kernel communication of attention, while PagedAttention optimises the external memory allocation, fragmentation and sharing of the KV cache in a serving context.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "The former reduces the amount of memory required to compute attention, the latter reduces wasted memory and increases the number of requests that can be batched on a GPU.",
       "cites": [],
       "label": "UNSUPPORTED"
     }
   ],
   "grounding": [
+    "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "UNSUPPORTED",
     "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
-    "PARTIAL",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
     "UNSUPPORTED"
   ],
   "grounding_trimmed": 0

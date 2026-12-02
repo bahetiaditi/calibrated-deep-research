@@ -7,29 +7,41 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "The base Transformer architecture includes attention heads",
+        "text": "The base Transformer model has a specific number of attention heads.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "Passages state the Transformer uses multiple attention heads, e.g., the original model had 8 heads",
+        "reasoning": "Both P01 and P02 state that the original Transformer-base model uses 8 attention heads.",
         "correction": "",
         "cited_passage_ids": [
-          "Pec91280db362",
-          "P435755508a2a"
+          "P435755508a2a",
+          "P69732df2da6a"
         ]
       },
       {
-        "text": "An ablation study on the number of attention heads for the base Transformer was conducted",
+        "text": "An ablation study on the number of attention heads has been conducted for the base Transformer.",
         "centrality": "core",
-        "verdict": "UNVERIFIABLE",
-        "reasoning": "No passage reports an ablation study on head count for the base Transformer",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 describes an ablation experiment that varies the number of attention heads in the base Transformer.",
         "correction": "",
-        "cited_passage_ids": []
+        "cited_passage_ids": [
+          "P58e7cc6e15d2"
+        ]
+      },
+      {
+        "text": "The ablation study on the number of heads produced observable results.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 reports that changing the number of heads affects BLEU scores, showing observable results.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58e7cc6e15d2"
+        ]
       }
     ],
-    "grounding_score": 0.75,
+    "grounding_score": 1.0,
     "failed": false,
     "correction": "",
-    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "rationale": "all 3 presuppositions confirmed",
     "error": null
   },
   "config": "B3",
@@ -39,11 +51,11 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "The original “base” Transformer architecture employs eight parallel attention heads, i.e., h = 8 [Pb6eeca1bdcd7]. Although later work has examined the distinction between multi‑head and single‑head configurations, the passages provided do not contain a systematic ablation that varies the number of heads within the base model itself. One study contrasts multi‑head and single‑head Transformers but reports only qualitative observations about head independence rather than quantitative results from a head‑count ablation [Pd1e9a594059e]. Consequently, the number of heads is established as eight, while the specific outcomes of an ablation on head count for the base Transformer remain undocumented in the available evidence.",
+  "draft": "The original “base” Transformer model was built with eight parallel attention heads in each multi‑head attention layer [Pb6eeca1bdcd7][P435755508a2a]. In the ablation study that varied the head count, the authors found that reducing the model to a single attention head lowered translation quality by about 0.9 BLEU relative to the best‑performing configuration, while increasing the number of heads beyond the optimal point also caused a drop in performance [P58e7cc6e15d2]. Thus, the base model’s eight‑head design balances the trade‑off between under‑parameterising (single‑head loss) and over‑parameterising (excess heads degrading quality).",
   "draft_mode": "answer",
   "terminal_decision": null,
   "rule": "threshold_pending",
-  "score": 0.45,
-  "confidence_reason": "The answer correctly states the base model uses eight heads but likely omits known ablation findings, reducing confidence in its completeness.",
-  "derived_from": "agent:calibration:A06:a1"
+  "score": 0.85,
+  "confidence_reason": "The answer correctly states the base model uses eight heads and summarizes the ablation findings that fewer or more heads reduce performance",
+  "derived_from": "agent:calibration:A06:a0"
 }

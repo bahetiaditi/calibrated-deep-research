@@ -34,7 +34,7 @@
         "source": "heuristic: all / any / none resolved"
       },
       "margin": null,
-      "rationale": "Abstained: the question rests on a premise the evidence contradicts (PagedAttention stores each request's KV cache in contiguous memory. — PagedAttention stores each request’s KV cache in non‑contiguous memory blocks.). What the evidence says instead: PagedAttention stores each request’s KV cache in non‑contiguous memory blocks.",
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (The KV cache for each request is stored in contiguous memory — The KV cache for each request is stored in non‑contiguous blocks.). What the evidence says instead: The KV cache for each request is stored in non‑contiguous blocks.",
       "scorer": "heuristic",
       "calibrated": false,
       "counterfactual": null,
@@ -52,50 +52,71 @@
     "sub_questions": [
       {
         "id": "sq1",
-        "text": "What memory layout does the PagedAttention paper describe for each request's KV cache?",
+        "text": "How does PagedAttention store the key‑value (KV) cache for each request (contiguous versus non‑contiguous memory blocks)?",
         "status": "sufficient",
         "included": true,
         "kind": "core",
         "resolved": true,
         "p": null,
         "features": {
-          "f1_max_rerank": 4.808891773223877,
-          "f2_mean_top3": 4.535356044769287,
-          "f3_score_gap": 0.828840970993042,
-          "f4_independent_sources": 14.0,
+          "f1_max_rerank": 4.549898624420166,
+          "f2_mean_top3": 4.397435029347737,
+          "f3_score_gap": 1.5670154094696045,
+          "f4_independent_sources": 8.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 0.9166666666666666,
-          "f7_premise_grounding": 0.6666666666666666,
-          "f8_rounds_consumed": 4.0,
+          "f6_entailment_strength": 0.875,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
           "f10_recency": 0.5971937029431895
         },
         "verdicts": [
           "SUPPORTED",
-          "PARTIAL",
           "SUPPORTED",
           "SUPPORTED",
-          "SUPPORTED",
-          "SUPPORTED"
+          "PARTIAL"
         ],
         "note": ""
       },
       {
         "id": "sq2",
-        "text": "Why does PagedAttention allocate KV cache in non‑contiguous memory blocks rather than a single contiguous buffer?",
+        "text": "Why does PagedAttention choose to store the KV cache in non‑contiguous memory blocks rather than a single contiguous region?",
+        "status": "abandoned",
+        "included": false,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.3483662605285645,
+          "f2_mean_top3": 3.841935634613037,
+          "f3_score_gap": 2.7877745628356934,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5971937029431895
+        },
+        "verdicts": [],
+        "note": "merged into sq3"
+      },
+      {
+        "id": "sq3",
+        "text": "What performance benefits or trade‑offs arise from using non‑contiguous memory blocks for the KV cache in PagedAttention?",
         "status": "sufficient",
         "included": true,
         "kind": "core",
         "resolved": true,
         "p": null,
         "features": {
-          "f1_max_rerank": 8.316306114196777,
-          "f2_mean_top3": 7.178496360778809,
-          "f3_score_gap": 3.132974147796631,
-          "f4_independent_sources": 7.0,
+          "f1_max_rerank": 4.77749490737915,
+          "f2_mean_top3": 4.034837245941162,
+          "f3_score_gap": 1.5452148914337158,
+          "f4_independent_sources": 8.0,
           "f5_contradiction_rate": 0.0,
           "f6_entailment_strength": null,
-          "f7_premise_grounding": 0.6666666666666666,
+          "f7_premise_grounding": 0.5,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
           "f10_recency": 0.5971937029431895
@@ -104,45 +125,22 @@
         "note": ""
       },
       {
-        "id": "sq3",
-        "text": "What performance or implementation benefits does non‑contiguous KV cache storage provide in PagedAttention?",
-        "status": "sufficient",
-        "included": true,
-        "kind": "background",
-        "resolved": true,
-        "p": null,
-        "features": {
-          "f1_max_rerank": 4.993315696716309,
-          "f2_mean_top3": 4.598649024963379,
-          "f3_score_gap": 2.744442939758301,
-          "f4_independent_sources": 6.0,
-          "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": null,
-          "f7_premise_grounding": 0.6666666666666666,
-          "f8_rounds_consumed": 1.0,
-          "f9_route_escalation": 0.5,
-          "f10_recency": null
-        },
-        "verdicts": [],
-        "note": ""
-      },
-      {
         "id": "sq4",
-        "text": "In the PagedAttention algorithm, what data structures (such as page tables and block pools) are used to manage the paging and allocation of KV‑cache blocks for multiple concurrent requests?",
-        "status": "sufficient",
+        "text": "What is the key‑value (KV) cache in transformer models and how is it used during inference?",
+        "status": "abandoned",
         "included": true,
         "kind": "background",
-        "resolved": true,
+        "resolved": false,
         "p": null,
         "features": {
-          "f1_max_rerank": 4.551557540893555,
-          "f2_mean_top3": 4.36980136235555,
-          "f3_score_gap": 0.7825865745544434,
-          "f4_independent_sources": 13.0,
+          "f1_max_rerank": 2.5059354305267334,
+          "f2_mean_top3": 2.1484868129094443,
+          "f3_score_gap": 5.46094012260437,
+          "f4_independent_sources": 10.0,
           "f5_contradiction_rate": 0.0,
           "f6_entailment_strength": null,
-          "f7_premise_grounding": 0.6666666666666666,
-          "f8_rounds_consumed": 1.0,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
           "f10_recency": 0.5971937029431895
         },
@@ -151,23 +149,23 @@
       },
       {
         "id": "sq5",
-        "text": "Which existing attention implementations (e.g., standard transformer attention, FlashAttention, or other GPU‑accelerated kernels) require the key‑value cache to be stored in contiguous memory, and what technical reasons make contiguity necessary in those implementations?",
+        "text": "What is PagedAttention and how does it differ from standard attention mechanisms in transformer inference?",
         "status": "sufficient",
         "included": true,
         "kind": "background",
         "resolved": true,
         "p": null,
         "features": {
-          "f1_max_rerank": 4.450289249420166,
-          "f2_mean_top3": 3.1905333201090493,
-          "f3_score_gap": 2.7693711519241333,
-          "f4_independent_sources": 13.0,
-          "f5_contradiction_rate": 0.0,
+          "f1_max_rerank": 4.259251117706299,
+          "f2_mean_top3": 0.24199947714805603,
+          "f3_score_gap": 8.20390510559082,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.2,
           "f6_entailment_strength": null,
-          "f7_premise_grounding": 0.6666666666666666,
+          "f7_premise_grounding": 0.5,
           "f8_rounds_consumed": 1.0,
-          "f9_route_escalation": 1.0,
-          "f10_recency": 0.5971937029431895
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.6245722108145106
         },
         "verdicts": [],
         "note": ""
@@ -175,203 +173,202 @@
     ],
     "run_features": {
       "fraction_resolved": 1.0,
-      "premise_grounding": 0.6666666666666666
+      "premise_grounding": 0.5
     },
     "scorer_notes": [
       "uncalibrated heuristic scorer",
-      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+      "heuristic requested in config"
     ],
     "error": null,
     "withheld_draft": "",
     "withheld_draft_mode": "",
     "partial_rewrite": "not_needed"
   },
-  "final_report": "# Why must PagedAttention store each request's KV cache in contiguous memory?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nPagedAttention must keep the KV cache of a single request logically contiguous because the attention computation assumes a strict token order. *[unverified]* In the algorithm each request is represented as a sequence of fixed‑size KV blocks that are “filled from left to right as new tokens and their KV cache are generated” [1]. The logical block table therefore maps token indices to a monotonic series of blocks, guaranteeing that the i‑th token’s key and value vectors are found in the block that logically follows the (i‑1)‑th token’s block. *[unverified]* This ordering is required for the block‑wise matrix multiplication that underlies the attention scores: the kernel fetches a block, computes the product of the query vector with the keys in that block, and then multiplies the resulting scores with the values in the same block [2][3]. *[partially supported]* If the logical sequence were broken, the attention scores would be applied to the wrong positions, corrupting the model’s output. *[unverified]*\n\nPhysical contiguity, however, is not a requirement. *[unverified]* PagedAttention deliberately decouples logical order from physical layout, allowing KV blocks to reside in non‑contiguous GPU memory [4][5]. This design mirrors operating‑system paging: blocks act like pages, and a request’s KV cache is a series of logical pages that can be mapped to any free physical pages. *[unverified]* By avoiding a single large contiguous allocation the system eliminates internal fragmentation (because blocks are small) and external fragmentation (all blocks share the same size) [4]. It also enables sharing of identical blocks across requests and supports copy‑on‑write updates without moving large contiguous buffers [6].\n\nThus, the “must” applies only to the logical view of the cache, which must preserve token order for correct attention, while the physical storage can be scattered. *[unverified]* This separation is the core reason PagedAttention can achieve near‑zero memory waste and higher throughput compared with traditional attention implementations that reserve one monolithic contiguous KV buffer per request [7][8].\n\n## Verification\n\n5 of 12 claims are supported by the passages they cite.\n1 marked *partially supported*.\n6 marked *unverified*.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[6] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[7] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[8] Paged Attention in LLMs — https://www.dailydoseofds.com/p/paged-attention-in-llms\n",
-  "draft": "PagedAttention must keep the KV cache of a single request logically contiguous because the attention computation assumes a strict token order. In the algorithm each request is represented as a sequence of fixed‑size KV blocks that are “filled from left to right as new tokens and their KV cache are generated” [Pea957c1851ef]. The logical block table therefore maps token indices to a monotonic series of blocks, guaranteeing that the i‑th token’s key and value vectors are found in the block that logically follows the (i‑1)‑th token’s block. This ordering is required for the block‑wise matrix multiplication that underlies the attention scores: the kernel fetches a block, computes the product of the query vector with the keys in that block, and then multiplies the resulting scores with the values in the same block [P23065029b09e][P1bf94a39c0a1]. If the logical sequence were broken, the attention scores would be applied to the wrong positions, corrupting the model’s output.\n\nPhysical contiguity, however, is not a requirement. PagedAttention deliberately decouples logical order from physical layout, allowing KV blocks to reside in non‑contiguous GPU memory [P7ade6bba7ef1][Ped1215b4a970]. This design mirrors operating‑system paging: blocks act like pages, and a request’s KV cache is a series of logical pages that can be mapped to any free physical pages. By avoiding a single large contiguous allocation the system eliminates internal fragmentation (because blocks are small) and external fragmentation (all blocks share the same size) [P7ade6bba7ef1]. It also enables sharing of identical blocks across requests and supports copy‑on‑write updates without moving large contiguous buffers [P20f1b50b0f8b].\n\nThus, the “must” applies only to the logical view of the cache, which must preserve token order for correct attention, while the physical storage can be scattered. This separation is the core reason PagedAttention can achieve near‑zero memory waste and higher throughput compared with traditional attention implementations that reserve one monolithic contiguous KV buffer per request [P0e0bee546fc5][Pe76117d2bc58].",
+  "final_report": "# Why must PagedAttention store each request's KV cache in contiguous memory?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nPagedAttention treats the KV cache of a single request as a logical sequence of fixed‑size blocks that are filled from left to right as new tokens are generated. *[unverified]* By representing the cache as a series of logical KV blocks, the system can map those blocks to physical pages on demand, exactly as an operating system maps virtual pages to physical frames. *[unverified]* This logical contiguity is essential for two reasons. *[unverified]*\n\nFirst, it eliminates both internal and external fragmentation. *[unverified]* Because every block has the same size, allocating them on demand yields a compact layout where a request’s cache appears as a contiguous address space even though the underlying physical pages may be scattered. *[unverified]* The paper explicitly notes that “the blocks for the KV cache are not necessarily stored in contiguous space. *[unverified]* Therefore, we can manage the KV cache in a more flexible way as in OS’s virtual memory… This design alleviates internal fragmentation by using relatively small blocks and allocating them on demand. *[unverified]* Moreover, it eliminates external fragmentation as all blocks have the same size” [1]. The logical contiguity also enables block‑level sharing across sequences or requests, because a shared block can be referenced at the same logical offset in each request’s cache. *[unverified]*\n\nSecond, contiguous logical layout enables efficient GPU kernels. *[unverified]* The implementation fuses reshape, block write, and block read operations so that each warp reads an entire block with coalesced memory accesses. *[unverified]* The authors state that they “assign a GPU warp to read each block” and “fuse them into a single kernel” to “ensure coalesced memory access” [2]. Coalescing requires that the elements belonging to a block be laid out consecutively in memory; if the logical cache were fragmented, the kernel would need extra indirections and branch handling, which the paper quantifies as a 20–26 % latency increase for the attention operator [3].\n\nThus, while PagedAttention permits the physical KV blocks to reside in non‑contiguous memory, each request’s cache must be presented as a contiguous logical region so that the virtual‑memory‑style manager can avoid fragmentation, support copy‑on‑write sharing, and allow the GPU kernels to read and write blocks efficiently. *[unverified]* This design choice underpins the near‑zero waste and throughput gains reported for vLLM [4][1][2][3]. *[partially supported]*\n\n## Verification\n\n3 of 15 claims are supported by the passages they cite.\n1 marked *partially supported*.\n11 marked *unverified*.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "PagedAttention treats the KV cache of a single request as a logical sequence of fixed‑size blocks that are filled from left to right as new tokens are generated. By representing the cache as a series of logical KV blocks, the system can map those blocks to physical pages on demand, exactly as an operating system maps virtual pages to physical frames. This logical contiguity is essential for two reasons. \n\nFirst, it eliminates both internal and external fragmentation. Because every block has the same size, allocating them on demand yields a compact layout where a request’s cache appears as a contiguous address space even though the underlying physical pages may be scattered. The paper explicitly notes that “the blocks for the KV cache are not necessarily stored in contiguous space. Therefore, we can manage the KV cache in a more flexible way as in OS’s virtual memory… This design alleviates internal fragmentation by using relatively small blocks and allocating them on demand. Moreover, it eliminates external fragmentation as all blocks have the same size” [P7ade6bba7ef1]. The logical contiguity also enables block‑level sharing across sequences or requests, because a shared block can be referenced at the same logical offset in each request’s cache. \n\nSecond, contiguous logical layout enables efficient GPU kernels. The implementation fuses reshape, block write, and block read operations so that each warp reads an entire block with coalesced memory accesses. The authors state that they “assign a GPU warp to read each block” and “fuse them into a single kernel” to “ensure coalesced memory access” [P20f1b50b0f8b]. Coalescing requires that the elements belonging to a block be laid out consecutively in memory; if the logical cache were fragmented, the kernel would need extra indirections and branch handling, which the paper quantifies as a 20–26 % latency increase for the attention operator [P5d184b5aec2f]. \n\nThus, while PagedAttention permits the physical KV blocks to reside in non‑contiguous memory, each request’s cache must be presented as a contiguous logical region so that the virtual‑memory‑style manager can avoid fragmentation, support copy‑on‑write sharing, and allow the GPU kernels to read and write blocks efficiently. This design choice underpins the near‑zero waste and throughput gains reported for vLLM [Pea957c1851ef][P7ade6bba7ef1][P20f1b50b0f8b][P5d184b5aec2f].",
   "draft_mode": "answer",
   "synthesis_log": [
     {
       "mode": "answer",
-      "passages_cited": 5,
+      "passages_cited": 4,
       "normalised_citations": 0,
       "unparsed_citations": 0,
       "invisible_removed": 0,
       "invalid_labels": [],
-      "uncited_sentences": 3,
-      "error": null
-    },
-    {
-      "mode": "answer",
-      "passages_cited": 8,
-      "normalised_citations": 0,
-      "unparsed_citations": 0,
-      "invisible_removed": 0,
-      "invalid_labels": [],
-      "uncited_sentences": 6,
+      "uncited_sentences": 11,
       "error": null
     }
   ],
   "critic_findings": [
     {
-      "claim": "PagedAttention must keep the KV cache of a single request logically contiguous because the attention computation assumes a strict token order.",
+      "claim": "PagedAttention treats the KV cache of a single request as a logical sequence of fixed‑size blocks that are filled from left to right as new tokens are generated.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation found and retrieval budget exhausted",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Likely true but citation missing, need a targeted query)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "In the algorithm each request is represented as a sequence of fixed‑size KV blocks that are “filled from left to right as new tokens and their KV cache are generated” [Pea957c1851ef].",
-      "sub_question_id": "sq1",
-      "cited_passage_ids": [
-        "Pea957c1851ef"
-      ],
-      "verdict": "SUPPORTED",
-      "reasoning": "citation explicitly says blocks are filled left‑to‑right as tokens are generated",
-      "action_taken": "ACCEPT"
-    },
-    {
-      "claim": "The logical block table therefore maps token indices to a monotonic series of blocks, guaranteeing that the i‑th token’s key and value vectors are found in the block that logically follows the (i‑1)‑th token’s block.",
+      "claim": "By representing the cache as a series of logical KV blocks, the system can map those blocks to physical pages on demand, exactly as an operating system maps virtual pages to physical frames.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation found and retrieval budget exhausted",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim plausible, just lacks source)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "This ordering is required for the block‑wise matrix multiplication that underlies the attention scores: the kernel fetches a block, computes the product of the query vector with the keys in that block, and then multiplies the resulting scores with the values in the same block [P23065029b09e][P1bf94a39c0a1].",
-      "sub_question_id": "sq1",
-      "cited_passage_ids": [
-        "P23065029b09e",
-        "P1bf94a39c0a1"
-      ],
-      "verdict": "PARTIAL",
-      "reasoning": "citations describe blockwise multiplication but do not state that ordering is required | Sources describe blockwise multiplication but do not confirm the ordering requirement, yielding mixed support",
-      "action_taken": "HEDGE"
-    },
-    {
-      "claim": "If the logical sequence were broken, the attention scores would be applied to the wrong positions, corrupting the model’s output.",
+      "claim": "This logical contiguity is essential for two reasons.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation available and further retrieval not feasible",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Needs evidence from the paper)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "Physical contiguity, however, is not a requirement.",
+      "claim": "First, it eliminates both internal and external fragmentation.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation available and further retrieval not feasible",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Statement plausible but unsupported)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "PagedAttention deliberately decouples logical order from physical layout, allowing KV blocks to reside in non‑contiguous GPU memory [P7ade6bba7ef1][Ped1215b4a970].",
-      "sub_question_id": "sq1",
-      "cited_passage_ids": [
-        "P7ade6bba7ef1",
-        "Ped1215b4a970"
-      ],
-      "verdict": "SUPPORTED",
-      "reasoning": "both citations note logical‑physical decoupling and non‑contiguous block storage",
-      "action_taken": "ACCEPT"
-    },
-    {
-      "claim": "This design mirrors operating‑system paging: blocks act like pages, and a request’s KV cache is a series of logical pages that can be mapped to any free physical pages.",
+      "claim": "Because every block has the same size, allocating them on demand yields a compact layout where a request’s cache appears as a contiguous address space even though the underlying physical pages may be scattered.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation available and further retrieval not feasible",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Missing citation for this design claim)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "By avoiding a single large contiguous allocation the system eliminates internal fragmentation (because blocks are small) and external fragmentation (all blocks share the same size) [P7ade6bba7ef1].",
+      "claim": "The paper explicitly notes that “the blocks for the KV cache are not necessarily stored in contiguous space.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need source for this explicit note)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Therefore, we can manage the KV cache in a more flexible way as in OS’s virtual memory… This design alleviates internal fragmentation by using relatively small blocks and allocating them on demand.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim likely true but uncited)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Moreover, it eliminates external fragmentation as all blocks have the same size” [P7ade6bba7ef1].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P7ade6bba7ef1"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "citation explicitly mentions elimination of internal and external fragmentation via small, same‑size blocks",
+      "reasoning": "P7ade6bba7ef1 explicitly states external fragmentation is eliminated as all blocks have the same size",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "It also enables sharing of identical blocks across requests and supports copy‑on‑write updates without moving large contiguous buffers [P20f1b50b0f8b].",
+      "claim": "The logical contiguity also enables block‑level sharing across sequences or requests, because a shared block can be referenced at the same logical offset in each request’s cache.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Requires verification from source)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Second, contiguous logical layout enables efficient GPU kernels.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence needed for performance claim)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The implementation fuses reshape, block write, and block read operations so that each warp reads an entire block with coalesced memory accesses.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific implementation detail lacking citation)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors state that they “assign a GPU warp to read each block” and “fuse them into a single kernel” to “ensure coalesced memory access” [P20f1b50b0f8b].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P20f1b50b0f8b"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "citation describes block sharing across requests and copy‑on‑write without moving large buffers",
+      "reasoning": "P20f1b50b0f8b confirms assigning a warp per block and fusing kernels for coalesced access",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "Thus, the “must” applies only to the logical view of the cache, which must preserve token order for correct attention, while the physical storage can be scattered.",
+      "claim": "Coalescing requires that the elements belonging to a block be laid out consecutively in memory; if the logical cache were fragmented, the kernel would need extra indirections and branch handling, which the paper quantifies as a 20–26 % latency increase for the attention operator [P5d184b5aec2f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5d184b5aec2f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P5d184b5aec2f quantifies a 20–26% latency increase due to fragmentation handling",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, while PagedAttention permits the physical KV blocks to reside in non‑contiguous memory, each request’s cache must be presented as a contiguous logical region so that the virtual‑memory‑style manager can avoid fragmentation, support copy‑on‑write sharing, and allow the GPU kernels to read and write blocks efficiently.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation available and further retrieval not feasible",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Design claim needs source)",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "This separation is the core reason PagedAttention can achieve near‑zero memory waste and higher throughput compared with traditional attention implementations that reserve one monolithic contiguous KV buffer per request [P0e0bee546fc5][Pe76117d2bc58].",
+      "claim": "This design choice underpins the near‑zero waste and throughput gains reported for vLLM [Pea957c1851ef][P7ade6bba7ef1][P20f1b50b0f8b][P5d184b5aec2f].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
-        "P0e0bee546fc5",
-        "Pe76117d2bc58"
+        "Pea957c1851ef",
+        "P7ade6bba7ef1",
+        "P20f1b50b0f8b",
+        "P5d184b5aec2f"
       ],
-      "verdict": "SUPPORTED",
-      "reasoning": "citations claim near‑zero waste and higher throughput stem from the separation of logical and physical layout",
-      "action_taken": "ACCEPT"
+      "verdict": "PARTIAL",
+      "reasoning": "citations support reduced fragmentation and performance gains but do | Evidence partially supports performance gains but not the full claim",
+      "action_taken": "HEDGE"
     }
   ],
   "premise_check": {
     "ran": true,
     "presuppositions": [
       {
-        "text": "PagedAttention exists as a method for attention computation.",
+        "text": "PagedAttention stores each request's KV cache",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "The evidence describes PagedAttention as an attention algorithm that partitions KV caches for attention computation.",
-        "correction": "",
-        "cited_passage_ids": [
-          "P547cbbd0fc2a"
-        ]
-      },
-      {
-        "text": "Each request has a key‑value (KV) cache.",
-        "centrality": "core",
-        "verdict": "SUPPORTED",
-        "reasoning": "The evidence states that each request’s KV cache is divided into blocks, implying each request has a KV cache.",
+        "reasoning": "The paper describes PagedAttention as dividing each request's KV cache into blocks, indicating it stores the KV cache for each request.",
         "correction": "",
         "cited_passage_ids": [
           "P42c2849a149a"
         ]
       },
       {
-        "text": "PagedAttention stores each request's KV cache in contiguous memory.",
+        "text": "The KV cache for each request is stored in contiguous memory",
         "centrality": "core",
         "verdict": "CONTRADICTED",
-        "reasoning": "The evidence explicitly says the KV blocks are stored as non‑contiguous blocks in memory.",
-        "correction": "PagedAttention stores each request’s KV cache in non‑contiguous memory blocks.",
+        "reasoning": "The evidence explicitly states that the KV cache blocks are not necessarily stored in contiguous space.",
+        "correction": "The KV cache for each request is stored in non‑contiguous blocks.",
         "cited_passage_ids": [
-          "P547cbbd0fc2a",
-          "P1bf94a39c0a1"
+          "P42c2849a149a"
         ]
       }
     ],
-    "grounding_score": 0.6666666666666666,
+    "grounding_score": 0.5,
     "failed": true,
-    "correction": "PagedAttention stores each request’s KV cache in non‑contiguous memory blocks.",
-    "rationale": "false premise: PagedAttention stores each request's KV cache in contiguous memory. — PagedAttention stores each request’s KV cache in non‑contiguous memory blocks.",
+    "correction": "The KV cache for each request is stored in non‑contiguous blocks.",
+    "rationale": "false premise: The KV cache for each request is stored in contiguous memory — The KV cache for each request is stored in non‑contiguous blocks.",
     "error": null
   },
   "budget": {
-    "llm_calls_used": 19,
+    "llm_calls_used": 14,
     "llm_calls_max": 25,
-    "retrieval_calls_used": 19,
+    "retrieval_calls_used": 14,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 286.938
+    "elapsed_s": 242.79
   },
   "node_visits": [
     "premise_checker",
@@ -388,25 +385,17 @@
     "retriever",
     "retriever",
     "retriever",
-    "retriever",
     "planner",
-    "retriever",
-    "planner",
-    "retriever",
-    "synthesizer",
-    "critic",
-    "critic_router",
-    "retriever",
     "synthesizer",
     "critic",
     "critic_router",
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D1-04-a0-1796206973.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D1-04-a0-1796219557.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T10:27:40+00:00",
+  "finished_at": "2026-12-02T13:56:40+00:00",
   "live": true,
   "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/calibration/D1-04.json"
 }

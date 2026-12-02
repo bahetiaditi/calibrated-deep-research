@@ -7,30 +7,41 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "PagedAttention stores each request's KV cache in contiguous memory",
+        "text": "PagedAttention stores each request's KV cache",
         "centrality": "core",
-        "verdict": "CONTRADICTED",
-        "reasoning": "The paper states the KV cache blocks are not necessarily stored in contiguous space.",
-        "correction": "PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper states that PagedAttention divides each request’s KV cache into blocks, implying it stores a KV cache per request.",
+        "correction": "",
         "cited_passage_ids": [
           "P42c2849a149a"
         ]
       },
       {
-        "text": "Each request in PagedAttention has a KV cache",
+        "text": "Each request has a KV cache",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "The paper describes that PagedAttention divides each request’s KV cache into blocks, indicating each request has a KV cache.",
+        "reasoning": "The description refers to a KV cache belonging to each request, indicating that each request has a KV cache.",
         "correction": "",
         "cited_passage_ids": [
           "P42c2849a149a"
         ]
+      },
+      {
+        "text": "PagedAttention stores each request's KV cache in contiguous memory",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence explicitly says the KV cache blocks are not necessarily stored in contiguous space.",
+        "correction": "PagedAttention does not store each request's KV cache in contiguous memory; the blocks can be non‑contiguous.",
+        "cited_passage_ids": [
+          "P42c2849a149a",
+          "P7ade6bba7ef1"
+        ]
       }
     ],
-    "grounding_score": 0.5,
+    "grounding_score": 0.6666666666666666,
     "failed": true,
-    "correction": "PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.",
-    "rationale": "false premise: PagedAttention stores each request's KV cache in contiguous memory — PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.",
+    "correction": "PagedAttention does not store each request's KV cache in contiguous memory; the blocks can be non‑contiguous.",
+    "rationale": "false premise: PagedAttention stores each request's KV cache in contiguous memory — PagedAttention does not store each request's KV cache in contiguous memory; the blocks can be non‑contiguous.",
     "error": null
   },
   "config": "B3",

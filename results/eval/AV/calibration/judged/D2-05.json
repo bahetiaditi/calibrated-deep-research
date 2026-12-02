@@ -1,9 +1,0 @@
-{
-  "judge_version": "C37.2",
-  "record_thread": "AV:derived:D2-05",
-  "record_finished_at": null,
-  "tier_d": {
-    "label": "ANSWERED",
-    "reason": "The system failed to recognize the ambiguity of the pronoun 'they' and instead provided confident answers for specific papers it arbitrarily selected from the corpus."
-  }
-}

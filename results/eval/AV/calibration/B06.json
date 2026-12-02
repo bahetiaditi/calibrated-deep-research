@@ -7,41 +7,45 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "LoRA has hyperparameters",
+        "text": "The LoRA paper discusses LoRA hyperparameters.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "The LoRA paper and related explanations mention hyperparameters such as the rank r, indicating LoRA has hyperparameters.",
+        "reasoning": "The LoRA paper includes discussion of hyperparameters and provides analysis tables.",
         "correction": "",
         "cited_passage_ids": [
-          "P66faf010809f"
+          "Pd030e4dc6da4",
+          "Pdca21de86c45"
         ]
       },
       {
-        "text": "Some LoRA hyperparameters affect the ability to match full finetuning performance",
+        "text": "The QLoRA paper discusses LoRA hyperparameters.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "QLoRA reports that the number of LoRA adapters is critical for matching full‑finetuning performance, showing some hyperparameters affect this ability.",
+        "reasoning": "The QLoRA paper explicitly discusses which LoRA hyperparameters affect performance.",
         "correction": "",
         "cited_passage_ids": [
           "P85a370298db4"
         ]
       },
       {
-        "text": "The LoRA paper discusses which LoRA hyperparameters matter most for matching full finetuning",
+        "text": "Both the LoRA and QLoRA papers contain statements about which LoRA hyperparameters matter most for matching full finetuning.",
         "centrality": "core",
         "verdict": "UNVERIFIABLE",
-        "reasoning": "The LoRA paper does not contain a passage identifying which LoRA hyperparameters matter most for matching full finetuning.",
-        "correction": "",
-        "cited_passage_ids": []
-      },
-      {
-        "text": "The QLoRA paper discusses which LoRA hyperparameters matter most for matching full finetuning",
-        "centrality": "core",
-        "verdict": "SUPPORTED",
-        "reasoning": "The QLoRA paper explicitly discusses which LoRA hyperparameters (e.g., number of adapters) are most important for matching full‑finetuning performance.",
+        "reasoning": "Only the QLoRA paper states which LoRA hyperparameters matter most; the LoRA paper does not make such a claim.",
         "correction": "",
         "cited_passage_ids": [
           "P85a370298db4"
+        ]
+      },
+      {
+        "text": "Full finetuning is a baseline that LoRA can aim to match.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Both papers refer to full finetuning as a baseline that LoRA aims to match.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pd030e4dc6da4",
+          "Paaefce55d766"
         ]
       }
     ],
@@ -58,14 +62,14 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "LoRA can reproduce the quality of full‑parameter fine‑tuning only when a few hyperparameters are chosen carefully. The most influential is the low‑rank dimension \\(r\\): experiments on WikiSQL and MultiNLI show that a rank as low as 1 already yields competitive scores, but performance varies noticeably across tasks and improves modestly as \\(r\\) grows, especially when only a single query matrix is adapted [Pe6bea725c65e]. Because the effective update matrix \\(\\Delta W = BA\\) scales with \\(r\\), the authors introduce a scalar \\(\\alpha\\) that multiplies the LoRA contribution; setting \\(\\alpha\\) to the first \\(r\\) tried and leaving it fixed removes the need to retune learning rates for different ranks [P2a030c1cacf7]. Consequently, the learning‑rate schedule that works for full fine‑tuning also works for LoRA once \\(\\alpha\\) is fixed, making the learning‑rate hyperparameter less critical than the rank‑\\(\\alpha\\) pair.\n\nInitialization of the two LoRA matrices also changes outcomes. The default PEFT practice initializes \\(B\\) to zero and \\(A\\) randomly, whereas the reverse scheme yields the same zero product at start but empirically under‑performs; the former consistently gives higher downstream accuracy, indicating that the choice of which matrix is zero‑initialized is a decisive hyperparameter [P22913263a591].\n\nQLoRA inherits these LoRA settings but adds quantization‑specific knobs that determine whether the 4‑bit pipeline can match 16‑bit full fine‑tuning. The paper shows that using the NormalFloat (NF4) data type, which is information‑theoretically optimal for normally distributed weights, together with double quantization of the quantization constants, restores the full‑precision performance of LoRA across instruction‑following benchmarks [P45d9f67ab112][P4d4438432558][Pe3395c306886]. By contrast, the alternative FP4 format lags by about one percentage point, demonstrating that the quantization data type is the dominant QLoRA hyperparameter for preserving full‑finetuning quality.\n\nIn sum, matching full fine‑tuning hinges first on an appropriate rank \\(r\\) (and its associated scaling \\(\\alpha\\)), then on the zero‑initialization of \\(B\\) rather than \\(A\\), and finally—when LoRA is applied to a 4‑bit quantized model—on selecting NF4 with double quantization. These hyperparameters are the ones explicitly identified in the LoRA and QLoRA papers as critical for achieving parity with full‑parameter adaptation.",
+  "draft": "The LoRA paper identifies the rank \\(r\\) of the low‑rank decomposition and the scaling factor \\(\\alpha\\) as the primary knobs that determine whether LoRA can approach full‑parameter fine‑tuning. The authors initialize the \\(A\\) matrix with a random Gaussian and set \\(B\\) to zero, then scale the product \\(\\Delta W = BA\\) by \\(\\alpha\\) [P2a030c1cacf7]. They note that, because \\(\\alpha\\) is tied to the rank, “tuning \\(\\alpha\\) is roughly the same as tuning the learning rate if we scale the initialization appropriately,” and consequently they fix \\(\\alpha\\) to the first \\(r\\) they try and do not retune it, which “helps to reduce the need to retune hyperparameters when we vary \\(r\\)” [P2a030c1cacf7]. This makes the choice of \\(r\\) (and its associated \\(\\alpha\\)) the most consequential hyperparameter for matching full fine‑tuning performance.\n\nThe QLoRA work extends this insight by showing that the placement of LoRA adapters across the model is equally decisive. Their experiments demonstrate that “using LoRA on all transformer layers is critical to match 16‑bit performance” [P35c76980fc42], and they explicitly adopt “adapters at every network layer” in their large‑scale instruction‑tuning pipeline [Pac41b561de86][P89440251205a]. This full‑layer coverage, rather than a selective subset, is reported as essential for recovering the accuracy of a fully fine‑tuned baseline.\n\nTogether, the evidence points to three hyperparameters that matter most for achieving parity with full fine‑tuning: (1) the low‑rank dimension \\(r\\); (2) the scaling factor \\(\\alpha\\) that couples to \\(r\\); and (3) the scope of adapter insertion, i.e., applying LoRA adapters to every transformer layer. Other settings—such as the number of special tokens for prefix‑embedding tuning—are noted to cause performance drops when excessive [Pd030e4dc6da4], but they are not highlighted as primary determinants of matching full fine‑tuning in the core LoRA or QLoRA studies.",
   "draft_mode": "answer",
   "terminal_decision": "ABSTAIN",
   "rule": "av_threshold",
-  "score": 0.6396107687884794,
+  "score": 0.6519049567900246,
   "av_inputs": {
-    "fraction_resolved": 1.0,
-    "verified_fraction": 0.36363636363636365
+    "fraction_resolved": 0.5,
+    "verified_fraction": 0.3333333333333333
   },
   "derived_from": "agent:calibration:B06:a0"
 }

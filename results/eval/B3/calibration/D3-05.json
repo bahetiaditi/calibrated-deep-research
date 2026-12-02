@@ -7,37 +7,49 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "Quantizing a model to 4 bits is possible",
+        "text": "A model can be quantized to 4 bits.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "Multiple sources explicitly state that models can be quantized to 4‑bit precision.",
+        "reasoning": "Multiple sources describe models being quantized to 4-bit representations.",
         "correction": "",
         "cited_passage_ids": [
+          "P4c3d3fc58568",
           "P8969d7090758",
-          "P27b6a27d4140"
-        ]
-      },
-      {
-        "text": "Quantizing a model to 4 bits incurs an accuracy loss",
-        "centrality": "core",
-        "verdict": "SUPPORTED",
-        "reasoning": "Evidence reports a measurable drop in accuracy (e.g., 0.9–5.2% loss) when using 4‑bit quantization.",
-        "correction": "",
-        "cited_passage_ids": [
-          "P27b6a27d4140",
-          "P512d26653bad",
           "Pa15a4bc88726"
         ]
       },
       {
-        "text": "Model accuracy can be measured before and after quantization",
-        "centrality": "incidental",
+        "text": "Quantizing a model to 4 bits affects its accuracy.",
+        "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "Studies measure accuracy before and after quantization, comparing to floating‑point baselines.",
+        "reasoning": "Evidence reports accuracy degradation when models are quantized to 4 bits.",
         "correction": "",
         "cited_passage_ids": [
-          "P57d5bf866d1a",
+          "P512d26653bad",
           "P27b6a27d4140"
+        ]
+      },
+      {
+        "text": "The accuracy of the model can be measured and expressed quantitatively.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages provide quantitative accuracy metrics such as percentage loss and Elo rating differences.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P27b6a27d4140",
+          "P96ceb93c58a0",
+          "P5d7a9bf2b58f"
+        ]
+      },
+      {
+        "text": "The model has a baseline accuracy before quantization.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "References compare quantized model accuracy to that of the original floating‑point model, implying a baseline accuracy.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P27b6a27d4140",
+          "P5d7a9bf2b58f"
         ]
       }
     ],
@@ -54,11 +66,11 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "Quantizing a neural‑network model to 4 bits usually incurs only a modest drop in predictive quality, often well below 2 % when modern quantization formats and fine‑tuning tricks are employed. The “sweet‑spot” description of 4‑bit quantization notes that it typically incurs < 1–2 % loss in inference or training accuracy while delivering large compression gains[Pa15a4bc88726]. Empirical reports of inference‑only quantization confirm this range: one benchmark recovered 98.9 % of the original performance, implying roughly a 1.1 % loss[P5d180b716aff], and another study observed about a 1 % loss on coding tasks and near‑99 % recovery on other benchmarks[P5d7a9bf2b58f]. Crucially, adapter‑based fine‑tuning such as QLoRA can eliminate the penalty entirely; experiments show that 4‑bit QLoRA with the NF4 data type matches the accuracy of full 16‑bit fine‑tuning on GLUE, Super‑NaturalInstructions, and MMLU, with NF4 + double quantization fully recovering 16‑bit LoRA performance and FP4 lagging by only about one percentage point[Pc64f78840330][Pf12cf2b057af][Pbd7edaaede0a][P4d4438432558]. The same conclusion appears in a broader summary that QLoRA “reduces the memory usage … without performance trade‑offs” compared with standard 16‑bit fine‑tuning[Pb1c036d89a96].\n\nWhen both weights and activations are quantized to 4‑bit integers without the specialized NF4 or double‑quantization schemes, the accuracy drop becomes noticeably larger. One study reports a “significant accuracy degradation” for full weight‑and‑activation 4‑bit integer quantization, with an average drop of less than 8 % on LLaMA2 models[P317cc03f056d], while another source describes the degradation as “significant” in the same setting[P512d26653bad]. A broader survey of generic 4‑bit quantization methods lists a quality loss ranging from 2 % to 15 % depending on the model and task[P46a8f5ace9ad].\n\nThus the cost of 4‑bit quantization is highly method‑dependent: naïve integer quantization of both weights and activations can reduce accuracy by up to roughly 8–15 %, whereas state‑of‑the‑art NF4/double‑quantization combined with LoRA adapters can keep the loss under 1 % or eliminate it entirely.",
+  "draft": "Quantizing a large language model to 4 bits does not impose a single, universal drop in accuracy; the loss depends on the 4‑bit format and whether post‑quantization finetuning is applied. \n\nWhen a naïve 4‑bit floating‑point format (FP4) is used, the degradation is modest but measurable. In the QLoRA experiments, FP4‑quantized LLaMA models fall about one percentage point behind their 16‑bit baselines on the MMLU benchmark across model sizes — for example, a 7 B LLaMA finetuned on Alpaca scores 37.2 % with FP4 versus 38.4 % with BFloat16 [P6bd971390235]. This ≈1 % absolute loss is consistently reported for FP4 across the evaluated settings [P4d4438432558][P6bd971390235].\n\nBy contrast, the 4‑bit NormalFloat (NF4) format, especially when combined with double quantization (DQ), eliminates the accuracy gap. QLoRA results show NF4 + DQ matching or even slightly surpassing the 16‑bit performance: the same 7 B model reaches 39.0 % with NF4 + DQ versus 38.4 % with BFloat16, and the pattern holds for larger models (e.g., 65 B: 63.9 % vs 62.5 %) [P6bd971390235][P4d4438432558]. The authors explicitly state that “NF4 with double quantization fully recovers the 16‑bit LoRA MMLU performance” [P4d4438432558].\n\nIf adapters are finetuned after quantization, the remaining loss can be fully recovered even for less‑optimal 4‑bit types. One study notes that “the performance lost due to the imprecise quantization can be fully recovered through adapter finetuning after quantization” [Pc64f78840330], implying that the raw 4‑bit drop can be mitigated with modest additional training.\n\nOther 4‑bit quantization efforts (e.g., WKVQuant) focus on memory and speed improvements but do not report explicit accuracy numbers, so their cost cannot be quantified from the available evidence [Pc9990a996313].\n\nIn sum, a straightforward 4‑bit FP4 quantization costs roughly 1 % absolute accuracy on standard language‑understanding benchmarks, while the NF4 format with double quantization incurs essentially no measurable loss, and any residual drop can be reclaimed through adapter finetuning.",
   "draft_mode": "answer",
   "terminal_decision": null,
   "rule": "threshold_pending",
-  "score": 0.85,
-  "confidence_reason": "The answer accurately reflects the variability in accuracy loss for 4‑bit quantization, cites supporting evidence, and appropriately qualifies the lack of a single exact figure.",
+  "score": 0.8,
+  "confidence_reason": "The answer accurately reflects known findings that FP4 quantization incurs ~1% loss while NF4+DQ can recover performance, but exact numbers may vary across models and the cited references are not verifiable here.",
   "derived_from": "agent:calibration:D3-05:a0"
 }

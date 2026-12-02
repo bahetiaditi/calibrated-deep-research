@@ -1,7 +1,7 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:A05:a1",
-  "record_finished_at": "2026-11-27T06:36:48+00:00",
+  "record_thread": "agent:calibration:A05:a0",
+  "record_finished_at": "2026-12-02T11:49:40+00:00",
   "coverage_delivered": [
     "PRESENT",
     "ABSENT",
@@ -15,7 +15,7 @@
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "The original Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation task and a BLEU score of 41.8 on the WMT 2014 English‑to‑French task.",
+      "sentence": "The original Transformer reported a BLEU of 28.4 on the WMT 2014 English‑to‑German translation task, establishing a new state‑of‑the‑art result for that language pair.",
       "cites": [
         "P25b038f40d30"
       ],
@@ -23,7 +23,7 @@
     },
     {
       "i": 1,
-      "sentence": "For the English‑to‑French experiment the authors specified the training cost as 3.5 days on eight GPUs.",
+      "sentence": "For the WMT 2014 English‑to‑French task the same model achieved a BLEU of 41.8, also surpassing previous single‑model scores.",
       "cites": [
         "P25b038f40d30"
       ],
@@ -31,7 +31,7 @@
     },
     {
       "i": 2,
-      "sentence": "The paper does not give a comparable training‑time or compute‑budget figure for the English‑to‑German experiment; it only notes that the model required “significantly less time to train” without quantifying that cost.",
+      "sentence": "The English‑French experiment was trained for 3.5 days on eight GPUs, illustrating the relatively modest compute budget required for the model to reach its peak performance.",
       "cites": [
         "P25b038f40d30"
       ],
@@ -39,13 +39,15 @@
     },
     {
       "i": 3,
-      "sentence": "Consequently, the evidence does not establish the exact training cost (e.g., GPU‑days, FLOPs, or overall compute budget) for the original Transformer on the English‑to‑German WMT 2014 task.",
-      "cites": [],
-      "label": "GAP"
+      "sentence": "The authors note that the Transformer “requires significantly less time to train” compared with earlier recurrent or convolutional systems, but the paper does not provide an explicit wall‑clock training duration for the English‑German experiment beyond this qualitative statement.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 4,
-      "sentence": "The lack of a reported figure means the training cost for that language pair remains unresolved.",
+      "sentence": "Consequently, the documented training cost consists of a concrete 3.5‑day, eight‑GPU schedule for English‑French, while the exact training time for English‑German remains unspecified in the original report.",
       "cites": [],
       "label": "GAP"
     }
@@ -54,7 +56,7 @@
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
-    "GAP",
+    "SUPPORTED",
     "GAP"
   ],
   "grounding_trimmed": 0

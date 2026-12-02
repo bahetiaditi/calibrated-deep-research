@@ -4,24 +4,24 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 1,
-  "thread_id": "agent:calibration:A05:a1",
+  "attempt": 0,
+  "thread_id": "agent:calibration:A05:a0",
   "resumed": "",
-  "terminal_decision": "PARTIAL",
+  "terminal_decision": "ANSWER",
   "rule": "threshold",
-  "score": 0.6667,
+  "score": 1.0,
   "calibrated": false,
   "decision": {
-    "terminal": "PARTIAL",
+    "terminal": "ANSWER",
     "rule": "threshold",
-    "score": 0.6667,
+    "score": 1.0,
     "thresholds": {
       "answer": 1.0,
       "partial": 0.3333333333333333,
       "source": "heuristic: all / any / none resolved"
     },
-    "margin": 0.3333,
-    "rationale": "Partial answer: score 0.67 is between tau_partial 0.33 and tau_answer 1.00 (uncalibrated heuristic; 2 of 3 core sub-question(s) resolved). Not established: What training cost (e.g., number of GPU days, FLOPs, or compute budget) was reported for t.",
+    "margin": 0.0,
+    "rationale": "Answered: score 1.00 >= tau_answer 1.00 (uncalibrated heuristic; 3 of 3 core sub-question(s) resolved, 1 background not scored).",
     "scorer": "heuristic",
     "calibrated": false,
     "counterfactual": null,
@@ -30,9 +30,7 @@
     ],
     "epistemic": true,
     "adaptive": true,
-    "gaps": [
-      "could not establish: What training cost (e.g., number of GPU days, FLOPs, or compute budget) was reported for the original Transformer model in the paper?"
-    ],
+    "gaps": [],
     "sub_questions": [
       {
         "id": "sq1",
@@ -48,7 +46,7 @@
           "f3_score_gap": 15.401695728302002,
           "f4_independent_sources": 7.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 1.0,
+          "f6_entailment_strength": 0.875,
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 1.0,
           "f9_route_escalation": 0.5,
@@ -57,6 +55,7 @@
         "verdicts": [
           "SUPPORTED",
           "SUPPORTED",
+          "PARTIAL",
           "SUPPORTED"
         ],
         "note": ""
@@ -86,101 +85,126 @@
       },
       {
         "id": "sq3",
-        "text": "What training cost (e.g., number of GPU days, FLOPs, or compute budget) was reported for the original Transformer model in the paper?",
-        "status": "abandoned",
+        "text": "According to Vaswani et al. (2017), how many GPU‑days (total GPU time) were required to train the original Transformer model on the WMT 2014 English‑German and English‑French translation tasks?",
+        "status": "sufficient",
         "included": true,
         "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.091599464416504,
+          "f2_mean_top3": 3.5387773911158242,
+          "f3_score_gap": 4.119081377983093,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4151266255989049
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What hardware (type and number of GPUs) was used to train the original Transformer for the WMT 2014 experiments?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
         "resolved": false,
         "p": null,
         "features": {
-          "f1_max_rerank": -0.6455485820770264,
-          "f2_mean_top3": -1.2920744021733601,
-          "f3_score_gap": 2.1208336353302,
-          "f4_independent_sources": 8.0,
+          "f1_max_rerank": 2.735712766647339,
+          "f2_mean_top3": 0.21888585885365805,
+          "f3_score_gap": 5.636776685714722,
+          "f4_independent_sources": 6.0,
           "f5_contradiction_rate": 0.0,
           "f6_entailment_strength": null,
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5793976728268309
+          "f10_recency": 0.31759069130732376
         },
         "verdicts": [],
         "note": ""
       }
     ],
     "run_features": {
-      "fraction_resolved": 0.6666666666666666,
+      "fraction_resolved": 1.0,
       "premise_grounding": 1.0
     },
     "scorer_notes": [
       "uncalibrated heuristic scorer",
-      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+      "heuristic requested in config"
     ],
     "error": null,
-    "withheld_draft": "The Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation benchmark, establishing a new state‑of‑the‑art result for that language pair[P25b038f40d30]. On the WMT 2014 English‑to‑French benchmark the same architecture achieved a BLEU score of 41.8, also setting a single‑model record[P25b038f40d30]. The English‑to‑French model was trained for 3.5 days using eight GPUs, a training budget the authors describe as “significantly less time to train” than prior approaches[P25b038f40d30]. The source passage does not give an explicit training‑time figure for the English‑to‑German experiment, so the exact cost for that task is not documented in the available evidence.",
-    "withheld_draft_mode": "answer",
-    "partial_rewrite": "requested"
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
   },
-  "final_report": "# What BLEU scores did the original Transformer achieve on the WMT 2014 translation tasks, and at what training cost?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.67 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nThe original Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation task and a BLEU score of 41.8 on the WMT 2014 English‑to‑French task [1]. For the English‑to‑French experiment the authors specified the training cost as 3.5 days on eight GPUs [1]. The paper does not give a comparable training‑time or compute‑budget figure for the English‑to‑German experiment; it only notes that the model required “significantly less time to train” without quantifying that cost [1]. *[unverified]* Consequently, the evidence does not establish the exact training cost (e.g., GPU‑days, FLOPs, or overall compute budget) for the original Transformer on the English‑to‑German WMT 2014 task. The lack of a reported figure means the training cost for that language pair remains unresolved. *[unverified]*\n\n## What could not be established\n\n- What training cost (e.g., number of GPU days, FLOPs, or compute budget) was reported for the original Transformer model in the paper?\n\n## Verification\n\n2 of 4 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — Abstract — 2017-06-12\n",
-  "draft": "The original Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation task and a BLEU score of 41.8 on the WMT 2014 English‑to‑French task [P25b038f40d30]. For the English‑to‑French experiment the authors specified the training cost as 3.5 days on eight GPUs [P25b038f40d30]. The paper does not give a comparable training‑time or compute‑budget figure for the English‑to‑German experiment; it only notes that the model required “significantly less time to train” without quantifying that cost [P25b038f40d30]. Consequently, the evidence does not establish the exact training cost (e.g., GPU‑days, FLOPs, or overall compute budget) for the original Transformer on the English‑to‑German WMT 2014 task. The lack of a reported figure means the training cost for that language pair remains unresolved.",
-  "draft_mode": "partial",
+  "final_report": "# What BLEU scores did the original Transformer achieve on the WMT 2014 translation tasks, and at what training cost?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nThe original Transformer reported a BLEU of 28.4 on the WMT 2014 English‑to‑German translation task, establishing a new state‑of‑the‑art result for that language pair[1]. For the WMT 2014 English‑to‑French task the same model achieved a BLEU of 41.8, also surpassing previous single‑model scores[1]. The English‑French experiment was trained for 3.5 days on eight GPUs, illustrating the relatively modest compute budget required for the model to reach its peak performance[1]. *[partially supported]* The authors note that the Transformer “requires significantly less time to train” compared with earlier recurrent or convolutional systems, but the paper does not provide an explicit wall‑clock training duration for the English‑German experiment beyond this qualitative statement[1]. Consequently, the documented training cost consists of a concrete 3.5‑day, eight‑GPU schedule for English‑French, while the exact training time for English‑German remains unspecified in the original report. *[unverified]*\n\n## Verification\n\n3 of 5 claims are supported by the passages they cite.\n1 marked *partially supported*.\n1 marked *unverified*.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — Abstract — 2017-06-12\n",
+  "draft": "The original Transformer reported a BLEU of 28.4 on the WMT 2014 English‑to‑German translation task, establishing a new state‑of‑the‑art result for that language pair[P25b038f40d30]. For the WMT 2014 English‑to‑French task the same model achieved a BLEU of 41.8, also surpassing previous single‑model scores[P25b038f40d30]. The English‑French experiment was trained for 3.5 days on eight GPUs, illustrating the relatively modest compute budget required for the model to reach its peak performance[P25b038f40d30]. The authors note that the Transformer “requires significantly less time to train” compared with earlier recurrent or convolutional systems, but the paper does not provide an explicit wall‑clock training duration for the English‑German experiment beyond this qualitative statement[P25b038f40d30]. Consequently, the documented training cost consists of a concrete 3.5‑day, eight‑GPU schedule for English‑French, while the exact training time for English‑German remains unspecified in the original report.",
+  "draft_mode": "answer",
   "synthesis_log": [
     {
       "mode": "answer",
       "passages_cited": 1,
-      "normalised_citations": 3,
+      "normalised_citations": 4,
       "unparsed_citations": 0,
+      "invisible_removed": 0,
       "invalid_labels": [],
       "uncited_sentences": 1,
-      "error": null
-    },
-    {
-      "mode": "partial",
-      "passages_cited": 1,
-      "normalised_citations": 0,
-      "unparsed_citations": 0,
-      "invalid_labels": [],
-      "uncited_sentences": 2,
       "error": null
     }
   ],
   "critic_findings": [
     {
-      "claim": "The original Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation task and a BLEU score of 41.8 on the WMT 2014 English‑to‑French task [P25b038f40d30].",
+      "claim": "The original Transformer reported a BLEU of 28.4 on the WMT 2014 English‑to‑German translation task, establishing a new state‑of‑the‑art result for that language pair[P25b038f40d30].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P25b038f40d30"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "The cited abstract explicitly reports 28.4 BLEU for English‑German and 41.8 BLEU for English‑French.",
+      "reasoning": "Passage states the model achieves 28.4 BLEU on WMT14 English‑German, confirming the claim",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "For the English‑to‑French experiment the authors specified the training cost as 3.5 days on eight GPUs [P25b038f40d30].",
+      "claim": "For the WMT 2014 English‑to‑French task the same model achieved a BLEU of 41.8, also surpassing previous single‑model scores[P25b038f40d30].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P25b038f40d30"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "The abstract states the English‑French model was trained for 3.5 days on eight GPUs.",
+      "reasoning": "Passage reports a BLEU of 41.8 on WMT14 English‑French and notes it is state‑of‑the‑art",
       "action_taken": "ACCEPT"
     },
     {
-      "claim": "The paper does not give a comparable training‑time or compute‑budget figure for the English‑to‑German experiment; it only notes that the model required “significantly less time to train” without quantifying that cost [P25b038f40d30].",
+      "claim": "The English‑French experiment was trained for 3.5 days on eight GPUs, illustrating the relatively modest compute budget required for the model to reach its peak performance[P25b038f40d30].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P25b038f40d30"
       ],
-      "verdict": "UNSUPPORTED",
-      "reasoning": "The abstract does not say the paper lacks a training‑time figure for English‑German; it merely omits a specific number, so the claim is not directly supported. | RE_RETRIEVE unavailable (The claim lacks evidence; a targeted query may locate the paper to verify the missing training‑time figure)",
-      "action_taken": "UNRESOLVED"
+      "verdict": "PARTIAL",
+      "reasoning": "Passage confirms 3.5‑day, eight‑GPU training but does not explicitly claim the compute budget is modest | Source confirms the training details but does not state the compute budget is modest, so the claim is only partially supported.",
+      "action_taken": "HEDGE"
     },
     {
-      "claim": "The lack of a reported figure means the training cost for that language pair remains unresolved.",
+      "claim": "The authors note that the Transformer “requires significantly less time to train” compared with earlier recurrent or convolutional systems, but the paper does not provide an explicit wall‑clock training duration for the English‑German experiment beyond this qualitative statement[P25b038f40d30].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P25b038f40d30"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage includes the qualitative statement about less training time and gives no wall‑clock for English‑German",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, the documented training cost consists of a concrete 3.5‑day, eight‑GPU schedule for English‑French, while the exact training time for English‑German remains unspecified in the original report.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (No citation is provided; retrieving the paper can confirm whether the training cost is indeed unreported)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need to find whether the original report specifies the training duration for the English‑German experiment.)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -188,23 +212,24 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "The original Transformer model achieved BLEU scores on the WMT 2014 translation tasks.",
+        "text": "The original Transformer model was evaluated on the WMT 2014 translation tasks and obtained BLEU scores.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P01 reports BLEU scores of 28.4 on English‑German and 41.8 on English‑French WMT 2014 tasks.",
+        "reasoning": "The paper reports BLEU scores of 28.4 on English‑German and 41.8 on English‑French WMT 2014 tasks.",
         "correction": "",
         "cited_passage_ids": [
           "P25b038f40d30"
         ]
       },
       {
-        "text": "The original Transformer model has a reported training cost.",
+        "text": "The original Transformer model incurred a measurable training cost when trained on the WMT 2014 translation tasks.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P01 states the model was trained for 3.5 days on eight GPUs, describing the training cost as a small fraction of prior models.",
+        "reasoning": "The paper states the model was trained for 3.5 days on eight GPUs, indicating a measurable training cost.",
         "correction": "",
         "cited_passage_ids": [
-          "P25b038f40d30"
+          "P25b038f40d30",
+          "P9911d4067067"
         ]
       }
     ],
@@ -215,12 +240,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 9,
+    "llm_calls_used": 11,
     "llm_calls_max": 25,
-    "retrieval_calls_used": 6,
+    "retrieval_calls_used": 11,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 150.823
+    "elapsed_s": 184.744
   },
   "node_visits": [
     "premise_checker",
@@ -229,24 +254,20 @@
     "retriever",
     "retriever",
     "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
     "synthesizer",
     "critic",
     "critic_router",
     "decider",
-    "synthesizer",
-    "critic",
-    "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A05-a1-1795761257.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A05-a0-1796211996.jsonl",
   "error": null,
-  "finished_at": "2026-11-27T06:36:48+00:00",
-  "supersedes": {
-    "attempt": 0,
-    "thread_id": "agent:calibration:A05:a0",
-    "terminal_decision": "PARTIAL",
-    "rule": "threshold",
-    "score": 0.6667,
-    "reason": "C37.1 and C37.3: lost citations, titles and shared evidence window; calibration made homogeneous"
-  }
+  "infra_failures": [],
+  "finished_at": "2026-12-02T11:49:40+00:00"
 }

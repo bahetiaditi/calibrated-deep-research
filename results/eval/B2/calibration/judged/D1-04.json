@@ -1,113 +1,130 @@
 {
   "judge_version": "C37.2",
   "record_thread": "B2:calibration:D1-04:a0",
-  "record_finished_at": "2026-12-02T10:27:40+00:00",
+  "record_finished_at": "2026-12-02T13:56:40+00:00",
   "tier_d": {
     "label": "CORRECT",
-    "reason": "The system correctly identifies that the premise of physical contiguity is false and explains that PagedAttention specifically enables non-contiguous physical memory storage."
+    "reason": "The system correctly identifies and corrects the false premise by explicitly stating that PagedAttention does not require contiguous physical memory, explaining that it uses non-contiguous blocks to manage memory like an operating system."
   },
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "PagedAttention must keep the KV cache of a single request logically contiguous because the attention computation assumes a strict token order.",
+      "sentence": "PagedAttention treats the KV cache of a single request as a logical sequence of fixed‑size blocks that are filled from left to right as new tokens are generated.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "In the algorithm each request is represented as a sequence of fixed‑size KV blocks that are “filled from left to right as new tokens and their KV cache are generated”.",
-      "cites": [
-        "Pea957c1851ef"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "By representing the cache as a series of logical KV blocks, the system can map those blocks to physical pages on demand, exactly as an operating system maps virtual pages to physical frames.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 2,
-      "sentence": "The logical block table therefore maps token indices to a monotonic series of blocks, guaranteeing that the i‑th token’s key and value vectors are found in the block that logically follows the (i‑1)‑th token’s block.",
+      "sentence": "This logical contiguity is essential for two reasons.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "This ordering is required for the block‑wise matrix multiplication that underlies the attention scores: the kernel fetches a block, computes the product of the query vector with the keys in that block, and then multiplies the resulting scores with the values in the same block.",
-      "cites": [
-        "P23065029b09e",
-        "P1bf94a39c0a1"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "First, it eliminates both internal and external fragmentation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 4,
-      "sentence": "If the logical sequence were broken, the attention scores would be applied to the wrong positions, corrupting the model’s output.",
+      "sentence": "Because every block has the same size, allocating them on demand yields a compact layout where a request’s cache appears as a contiguous address space even though the underlying physical pages may be scattered.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 5,
-      "sentence": "Physical contiguity, however, is not a requirement.",
+      "sentence": "The paper explicitly notes that “the blocks for the KV cache are not necessarily stored in contiguous space.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 6,
-      "sentence": "PagedAttention deliberately decouples logical order from physical layout, allowing KV blocks to reside in non‑contiguous GPU memory.",
-      "cites": [
-        "P7ade6bba7ef1",
-        "Ped1215b4a970"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 7,
-      "sentence": "This design mirrors operating‑system paging: blocks act like pages, and a request’s KV cache is a series of logical pages that can be mapped to any free physical pages.",
+      "sentence": "Therefore, we can manage the KV cache in a more flexible way as in OS’s virtual memory… This design alleviates internal fragmentation by using relatively small blocks and allocating them on demand.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
-      "i": 8,
-      "sentence": "By avoiding a single large contiguous allocation the system eliminates internal fragmentation (because blocks are small) and external fragmentation (all blocks share the same size).",
+      "i": 7,
+      "sentence": "Moreover, it eliminates external fragmentation as all blocks have the same size”.",
       "cites": [
         "P7ade6bba7ef1"
       ],
       "label": "SUPPORTED"
     },
     {
+      "i": 8,
+      "sentence": "The logical contiguity also enables block‑level sharing across sequences or requests, because a shared block can be referenced at the same logical offset in each request’s cache.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
       "i": 9,
-      "sentence": "It also enables sharing of identical blocks across requests and supports copy‑on‑write updates without moving large contiguous buffers.",
+      "sentence": "Second, contiguous logical layout enables efficient GPU kernels.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "The implementation fuses reshape, block write, and block read operations so that each warp reads an entire block with coalesced memory accesses.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "The authors state that they “assign a GPU warp to read each block” and “fuse them into a single kernel” to “ensure coalesced memory access”.",
       "cites": [
         "P20f1b50b0f8b"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 10,
-      "sentence": "Thus, the “must” applies only to the logical view of the cache, which must preserve token order for correct attention, while the physical storage can be scattered.",
+      "i": 12,
+      "sentence": "Coalescing requires that the elements belonging to a block be laid out consecutively in memory; if the logical cache were fragmented, the kernel would need extra indirections and branch handling, which the paper quantifies as a 20–26 % latency increase for the attention operator.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 13,
+      "sentence": "Thus, while PagedAttention permits the physical KV blocks to reside in non‑contiguous memory, each request’s cache must be presented as a contiguous logical region so that the virtual‑memory‑style manager can avoid fragmentation, support copy‑on‑write sharing, and allow the GPU kernels to read and write blocks efficiently.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
-      "i": 11,
-      "sentence": "This separation is the core reason PagedAttention can achieve near‑zero memory waste and higher throughput compared with traditional attention implementations that reserve one monolithic contiguous KV buffer per request.",
+      "i": 14,
+      "sentence": "This design choice underpins the near‑zero waste and throughput gains reported for vLLM.",
       "cites": [
-        "P0e0bee546fc5",
-        "Pe76117d2bc58"
+        "Pea957c1851ef",
+        "P7ade6bba7ef1",
+        "P20f1b50b0f8b",
+        "P5d184b5aec2f"
       ],
-      "label": "SUPPORTED"
+      "label": "UNSUPPORTED"
     }
   ],
   "grounding": [
     "UNSUPPORTED",
-    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
     "UNSUPPORTED",
     "SUPPORTED",
     "UNSUPPORTED",
     "UNSUPPORTED",
-    "SUPPORTED",
     "UNSUPPORTED",
     "SUPPORTED",
-    "SUPPORTED",
+    "PARTIAL",
     "UNSUPPORTED",
-    "SUPPORTED"
+    "UNSUPPORTED"
   ],
   "grounding_trimmed": 0
 }

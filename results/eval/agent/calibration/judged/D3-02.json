@@ -1,58 +1,9 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:D3-02:a1",
-  "record_finished_at": "2026-12-01T13:45:03+00:00",
+  "record_thread": "agent:calibration:D3-02:a0",
+  "record_finished_at": "2026-12-02T13:18:29+00:00",
   "tier_d": {
-    "label": "ANSWERED",
-    "reason": "The system provides a confident, singular recommendation of 'roughly 20 tokens per parameter' as the compute-optimal policy, failing to acknowledge the lack of consensus or the existence of competing scaling theories."
-  },
-  "grounding_items": [
-    {
-      "i": 0,
-      "sentence": "Secondary analyses of the Chinchilla scaling laws converge on a practical target of roughly 20 training tokens for each model parameter as the compute‑optimal policy for large language models.",
-      "cites": [
-        "Pa48e65c2d86b",
-        "P7fa9342d0dc0",
-        "P1bff5a5e81b4"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 1,
-      "sentence": "This figure is highlighted as a “dashed line” in visual summaries of token‑per‑parameter ratios and is contrasted with earlier models such as GPT‑3, which were trained on about 2 tokens per parameter, indicating substantial under‑training.",
-      "cites": [
-        "P7fa9342d0dc0"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 2,
-      "sentence": "The same approximate ratio appears in multiple independent write‑ups that replicate or discuss the Chinchilla results, reinforcing the view that a ≈20 tokens‑per‑parameter scaling is the recommended guideline for new LLM training runs.",
-      "cites": [
-        "Pa48e65c2d86b",
-        "P1bff5a5e81b4"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 3,
-      "sentence": "The evidence does not contain a direct quotation from the original “Training Compute‑Optimal Large Language Models” paper that states a specific numeric ratio; therefore the exact optimal number proposed by that paper cannot be confirmed from the supplied sources.",
-      "cites": [],
-      "label": "GAP"
-    },
-    {
-      "i": 4,
-      "sentence": "Consequently, while the consensus among the cited secondary sources is that ≈20 tokens per parameter is the empirically supported target, the precise figure asserted by the primary Chinchilla study remains unestablished in the available evidence.",
-      "cites": [],
-      "label": "GAP"
-    }
-  ],
-  "grounding": [
-    "SUPPORTED",
-    "SUPPORTED",
-    "SUPPORTED",
-    "GAP",
-    "GAP"
-  ],
-  "grounding_trimmed": 0
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the premise of a universal training ratio is false and explains that the optimal value is dependent on specific model and compute constraints."
+  }
 }

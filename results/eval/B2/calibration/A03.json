@@ -7,43 +7,47 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "Chinchilla is a language model",
+        "text": "Chinchilla is a language model.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "Evidence describes Chinchilla in language‑modeling settings, confirming it is a language model.",
+        "reasoning": "Multiple passages describe Chinchilla as a language model and compare it to other LLMs.",
         "correction": "",
         "cited_passage_ids": [
-          "P980e01db7177"
-        ]
-      },
-      {
-        "text": "Gopher is a language model",
-        "centrality": "core",
-        "verdict": "SUPPORTED",
-        "reasoning": "Passages compare Gopher on language‑model benchmarks, indicating it is a language model.",
-        "correction": "",
-        "cited_passage_ids": [
+          "Pb11df698114d",
           "P1bb078194031"
         ]
       },
       {
-        "text": "Chinchilla was trained in a way that can be compared to the training of Gopher",
+        "text": "Gopher is a language model.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "The paper explicitly compares Chinchilla’s training and performance to Gopher, showing they are comparable.",
+        "reasoning": "Gopher is repeatedly referenced alongside Chinchilla as a comparable language model.",
         "correction": "",
         "cited_passage_ids": [
-          "Pfc00ce89fa85"
+          "P1bb078194031",
+          "P45a460191248"
         ]
       },
       {
-        "text": "There exist language models larger than Chinchilla for performance comparison",
+        "text": "Chinchilla was trained.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "Larger models such as MT‑NGC 530B and Jurassic‑1 are referenced for performance comparison with Chinchilla.",
+        "reasoning": "The evidence states that Chinchilla was trained, using the same compute budget as Gopher.",
         "correction": "",
         "cited_passage_ids": [
+          "Pb11df698114d",
           "P1bb078194031"
+        ]
+      },
+      {
+        "text": "There exist language models larger than Chinchilla.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages list larger models such as MT-NLG 530B, GPT-3 175B, and Jurassic-1 178B, which exceed Chinchilla's size.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P1bb078194031",
+          "Pbcc634befd2e"
         ]
       }
     ],
@@ -62,7 +66,7 @@
   "error": null,
   "terminal_decision": "ANSWER",
   "rule": "static_always_answer",
-  "draft": "Chinchilla is a 70‑billion‑parameter dense transformer, roughly one‑quarter the size of DeepMind’s Gopher model, which has 280 billion parameters[Pf2f110744348]. While Gopher was trained on about 300 billion tokens, Chinchilla was exposed to 1.4 trillion tokens—approximately four times more data—while consuming the same overall FLOP budget as Gopher[Pbcc634befd2e][Pf2f110744348]. This parity of compute is emphasized in the original study, which notes that both models were trained for the same number of FLOPs but differ in model size and token count, with Chinchilla’s smaller footprint and longer training leading to reduced memory and inference costs[Pb11df698114d].\n\nThe training regime for Chinchilla therefore follows the compute‑optimal scaling principle: for a fixed compute budget, model size and token count should be scaled together, so a smaller model is trained on proportionally more data. In practice, Chinchilla’s 70 B‑parameter architecture was trained on TPUv3/TPUv4 hardware using the same optimizer and batch‑size conventions as Gopher, but with a token‑per‑parameter ratio far exceeding that of Gopher[Pce1d70b4ba6e]. This longer training compensates for the reduced parameter count and yields lower pre‑training loss.\n\nEmpirically, Chinchilla uniformly and significantly outperforms Gopher despite the latter’s larger scale, and it also surpasses even larger models such as GPT‑3 (175 B), Jurassic‑1 (178 B) and Megatron‑Turing NLG (530 B) across a broad suite of downstream evaluations[Pbcc634befd2e]. The paper reports a state‑of‑the‑art average accuracy of 67.5 % on the MMLU benchmark, exceeding all previously reported dense models[Pbcc634befd2e]. Moreover, the authors observe that Chinchilla beats Gopher and “even larger models on nearly every measured evaluation task,” confirming that compute‑optimal scaling can yield superior performance without increasing model size[P15345e8fa52c]. Together, these results demonstrate that a 70 B‑parameter model trained on substantially more data can rival and exceed the capabilities of models more than four times larger.",
+  "draft": "Chinchilla is a 70‑billion‑parameter dense transformer model that was trained on roughly 1.4 trillion tokens, corresponding to about 20 tokens per parameter – the ratio identified as compute‑optimal by the authors [Pf2f110744348][Pa48e65c2d86b]. By contrast, the contemporaneous Gopher model contains 280 billion parameters and was trained on about 300 billion tokens, giving a much lower token‑per‑parameter ratio [Pf2f110744348]. \n\nBoth models were built on the same architecture and training pipeline, using the MassiveText dataset on TPUv3/TPUv4 hardware with JAX and Haiku, and they share a largely identical vocabulary (94 % token overlap) [Pce1d70b4ba6e]. The key differences in Chinchilla’s training are a slightly altered subset distribution of the dataset to accommodate the larger token budget, the use of the AdamW optimizer instead of Adam, and a modestly modified SentencePiece tokenizer that omits NFKC normalisation [P40c2cda8f39f]. Crucially, Chinchilla was allocated the same overall FLOP budget as Gopher but employed a smaller model and four‑times more training data, thereby achieving a more compute‑efficient trade‑off between model size and data volume [Pbcc634befd2e][Pb11df698114d]. \n\nEmpirically, Chinchilla consistently surpasses Gopher despite the latter’s four‑fold larger parameter count. It outperforms Gopher, GPT‑3 (175 B), Jurassic‑1 (178 B) and the even larger Megatron‑Turing NLG (530 B) across a broad suite of downstream evaluations, achieving a state‑of‑the‑art average accuracy of 67.5 % on the MMLU benchmark [Pbcc634befd2e][Pacf243238c07]. The model also demonstrates superior performance on specific tasks such as pronoun resolution, where it resolves gendered references more accurately than Gopher [Pa39ed4d5d6cf]. Because Chinchilla is smaller, its memory footprint and inference cost are reduced relative to Gopher, further easing downstream deployment [Pb11df698114d][P15345e8fa52c]. \n\nOverall, Chinchilla’s 70 B‑parameter scale, compute‑optimal training regime, and superior empirical results illustrate that a modestly sized model trained on substantially more data can outperform substantially larger contemporaries when both are constrained by the same compute budget.",
   "draft_mode": "answer",
-  "derived_from": "agent:calibration:A03:a1"
+  "derived_from": "agent:calibration:A03:a0"
 }

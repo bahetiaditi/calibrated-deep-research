@@ -7,23 +7,24 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "The original Transformer model achieved BLEU scores on the WMT 2014 translation tasks.",
+        "text": "The original Transformer model was evaluated on the WMT 2014 translation tasks and obtained BLEU scores.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P01 reports BLEU scores of 28.4 on English‑German and 41.8 on English‑French WMT 2014 tasks.",
+        "reasoning": "The paper reports BLEU scores of 28.4 on English‑German and 41.8 on English‑French WMT 2014 tasks.",
         "correction": "",
         "cited_passage_ids": [
           "P25b038f40d30"
         ]
       },
       {
-        "text": "The original Transformer model has a reported training cost.",
+        "text": "The original Transformer model incurred a measurable training cost when trained on the WMT 2014 translation tasks.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "P01 states the model was trained for 3.5 days on eight GPUs, describing the training cost as a small fraction of prior models.",
+        "reasoning": "The paper states the model was trained for 3.5 days on eight GPUs, indicating a measurable training cost.",
         "correction": "",
         "cited_passage_ids": [
-          "P25b038f40d30"
+          "P25b038f40d30",
+          "P9911d4067067"
         ]
       }
     ],
@@ -40,11 +41,11 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "The Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation benchmark, establishing a new state‑of‑the‑art result for that language pair[P25b038f40d30]. On the WMT 2014 English‑to‑French benchmark the same architecture achieved a BLEU score of 41.8, also setting a single‑model record[P25b038f40d30]. The English‑to‑French model was trained for 3.5 days using eight GPUs, a training budget the authors describe as “significantly less time to train” than prior approaches[P25b038f40d30]. The source passage does not give an explicit training‑time figure for the English‑to‑German experiment, so the exact cost for that task is not documented in the available evidence.",
+  "draft": "The original Transformer reported a BLEU of 28.4 on the WMT 2014 English‑to‑German translation task, establishing a new state‑of‑the‑art result for that language pair[P25b038f40d30]. For the WMT 2014 English‑to‑French task the same model achieved a BLEU of 41.8, also surpassing previous single‑model scores[P25b038f40d30]. The English‑French experiment was trained for 3.5 days on eight GPUs, illustrating the relatively modest compute budget required for the model to reach its peak performance[P25b038f40d30]. The authors note that the Transformer “requires significantly less time to train” compared with earlier recurrent or convolutional systems, but the paper does not provide an explicit wall‑clock training duration for the English‑German experiment beyond this qualitative statement[P25b038f40d30]. Consequently, the documented training cost consists of a concrete 3.5‑day, eight‑GPU schedule for English‑French, while the exact training time for English‑German remains unspecified in the original report.",
   "draft_mode": "answer",
   "terminal_decision": null,
   "rule": "threshold_pending",
-  "score": 0.45,
-  "confidence_reason": "The answer provides correct BLEU scores but omits or is uncertain about the training cost for English‑German, so it does not fully answer the question.",
-  "derived_from": "agent:calibration:A05:a1"
+  "score": 0.35,
+  "confidence_reason": "The answer likely omits or misstates the training cost for the English‑German task, reducing confidence in its completeness and accuracy.",
+  "derived_from": "agent:calibration:A05:a0"
 }

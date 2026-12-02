@@ -1,86 +1,109 @@
 {
   "judge_version": "C37.2",
   "record_thread": "agent:calibration:C08:a0",
-  "record_finished_at": "2026-11-30T07:19:03+00:00",
+  "record_finished_at": "2026-12-02T13:07:35+00:00",
   "coverage_delivered": [
     "PRESENT",
-    "ABSENT",
+    "PRESENT",
     "ABSENT",
     "ABSENT"
   ],
   "coverage_answer": [
     "PRESENT",
-    "ABSENT",
+    "PRESENT",
     "ABSENT",
     "ABSENT"
   ],
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "The Transformer architecture, introduced in 2017, replaced recurrent and convolutional networks with pure attention mechanisms and quickly became the dominant model for many sequence tasks.",
-      "cites": [
-        "P25b038f40d30"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "Mamba, an attention‑free architecture built from selective state‑space models, achieves linear‑time scaling in sequence length and reports substantially faster inference than comparable Transformers.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "Despite its success, self‑attention incurs quadratic compute and memory costs, prompting research on sparse or gated variants that still rely on attention to reduce complexity.",
-      "cites": [
-        "P0147d8754585",
-        "P74479ca06fc4"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 2,
-      "sentence": "Mamba is an attention‑free model built on selective state‑space layers that scales linearly with sequence length and omits both attention and MLP blocks, enabling a hardware‑aware parallel algorithm for recurrent‑mode inference.",
+      "sentence": "The authors state that Mamba attains “5× higher throughput than Transformers of similar size” and that its 3 B‑parameter model matches the quality of Transformers twice its size on language‑modeling benchmarks, including pre‑training perplexity and downstream evaluations on the Pile dataset.",
       "cites": [
         "P37c05e216866",
-        "P889aede2b9cb"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 3,
-      "sentence": "Empirically, a 3‑billion‑parameter Mamba matches the quality of Transformers that are twice as large while delivering roughly five times higher generation throughput.",
-      "cites": [
-        "P702fb650b24e"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
-      "i": 4,
-      "sentence": "On the Pile pre‑training benchmark, Mamba‑3B achieves lower perplexity than same‑size Transformers and comparable perplexity to Transformers with double the parameter count, and it maintains this advantage across downstream evaluations.",
-      "cites": [
-        "P37c05e216866",
+        "P702fb650b24e",
+        "Pe5e2d277c52d",
+        "Pc82a1cede949",
+        "Pea39ebcf9bf0",
         "Pf91ce1bf1f91"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 5,
-      "sentence": "Scaling experiments up to one‑million‑token contexts show that Mamba’s perplexity continues to improve, whereas quadratic‑attention Transformers become prohibitively expensive at such lengths and a competing HyenaDNA model degrades under the same conditions.",
+      "i": 2,
+      "sentence": "Additional measurements show that Mamba’s SSM scan operation outperforms the best known attention implementation (FlashAttention‑2) beyond 2 K tokens and yields 4–5× higher end‑to‑end inference throughput, partly because it can use larger batch sizes without a KV cache.",
       "cites": [
-        "Peaf22a9260bc"
+        "Pf8286b6624d3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Comparative studies also indicate that Mamba is the first attention‑free model to match a strong “Transformer++” recipe across a range of parameter scales, especially as sequence length grows.",
+      "cites": [
+        "P91eda08b7d90",
+        "P04f458f89fcb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The Transformer remains the dominant foundation model architecture, with its attention mechanism credited for enabling parallel training, high quality on diverse tasks, and widespread adoption in large‑scale language models.",
+      "cites": [
+        "P25b038f40d30",
+        "P812492db5982"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Although subquadratic alternatives such as FlashAttention‑2 reduce the quadratic memory and compute costs of attention, they still fall short of the raw FLOP efficiency of optimized matrix‑multiply kernels.",
+      "cites": [
+        "P3fc5de2a2483"
       ],
       "label": "SUPPORTED"
     },
     {
       "i": 6,
-      "sentence": "These results suggest",
+      "sentence": "No source in the provided evidence claims that attention‑free models render Transformers obsolete; rather, the literature positions Mamba as a strong candidate to complement or replace attention in specific regimes while acknowledging that Transformers continue to be the standard backbone.",
       "cites": [],
-      "label": "UNSUPPORTED"
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not establish reported FLOPs, latency, or memory usage for Mamba on large language‑modeling datasets nor how these metrics compare directly to Transformers.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "It also lacks any recent claim that attention‑free models make Transformers obsolete, and it provides no documented limitations or failure cases for Mamba in language‑modeling tasks.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 9,
+      "sentence": "Consequently, while Mamba demonstrates competitive performance and speed advantages, the question of whether it makes Transformers obsolete cannot be resolved from the available sources.",
+      "cites": [],
+      "label": "GAP"
     }
   ],
   "grounding": [
+    "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
-    "SUPPORTED",
-    "UNSUPPORTED"
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP"
   ],
   "grounding_trimmed": 0
 }

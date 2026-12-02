@@ -21,7 +21,7 @@
       "source": "heuristic: all / any / none resolved"
     },
     "margin": null,
-    "rationale": "Abstained: the question rests on a premise the evidence contradicts (FlashAttention-2 reaches 73% of the theoretical peak FLOPs on H100 GPUs — FlashAttention‑2 achieves roughly 35% utilization of the theoretical peak FLOPs on H100 GPUs.). What the evidence says instead: FlashAttention‑2 achieves roughly 35% utilization of the theoretical peak FLOPs on H100 GPUs.",
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (FlashAttention-2 reaches 73% of theoretical peak FLOPs on H100 GPUs. — FlashAttention-2 achieves only about 35% utilization of theoretical peak FLOPs on H100 GPUs.). What the evidence says instead: FlashAttention-2 achieves only about 35% utilization of theoretical peak FLOPs on H100 GPUs.",
     "scorer": "heuristic",
     "calibrated": false,
     "counterfactual": null,
@@ -38,14 +38,14 @@
     },
     "scorer_notes": [
       "uncalibrated heuristic scorer",
-      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+      "heuristic requested in config"
     ],
     "error": null,
     "withheld_draft": "",
     "withheld_draft_mode": "",
     "partial_rewrite": "not_needed"
   },
-  "final_report": "# Why does FlashAttention-2 reach 73% of theoretical peak FLOPs on H100 GPUs?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *FlashAttention-2 reaches 73% of the theoretical peak FLOPs on H100 GPUs*\n\n**What the evidence says instead:** FlashAttention‑2 achieves roughly 35% utilization of the theoretical peak FLOPs on H100 GPUs.\n",
+  "final_report": "# Why does FlashAttention-2 reach 73% of theoretical peak FLOPs on H100 GPUs?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *FlashAttention-2 reaches 73% of theoretical peak FLOPs on H100 GPUs.*\n\n**What the evidence says instead:** FlashAttention-2 achieves only about 35% utilization of theoretical peak FLOPs on H100 GPUs.\n",
   "draft": "",
   "draft_mode": "",
   "synthesis_log": [],
@@ -54,43 +54,42 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "FlashAttention-2 reaches 73% of the theoretical peak FLOPs on H100 GPUs",
+        "text": "FlashAttention-2 reaches 73% of theoretical peak FLOPs on H100 GPUs.",
         "centrality": "core",
         "verdict": "CONTRADICTED",
-        "reasoning": "Evidence states FlashAttention‑2 attains only about 35% of the theoretical peak FLOPs on H100 GPUs, not 73%.",
-        "correction": "FlashAttention‑2 achieves roughly 35% utilization of the theoretical peak FLOPs on H100 GPUs.",
+        "reasoning": "Passages state FlashAttention-2 only attains about 35% of the theoretical peak FLOPs on H100 GPUs.",
+        "correction": "FlashAttention-2 achieves only about 35% utilization of theoretical peak FLOPs on H100 GPUs.",
         "cited_passage_ids": [
           "Pb9ecc35028e4",
           "P39f68425d53e"
         ]
       },
       {
-        "text": "H100 GPUs have a defined theoretical peak FLOPs value",
+        "text": "H100 GPUs have a defined theoretical peak FLOPs value.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "Passages refer to the \"theoretical peak throughput\" of H100 GPUs, indicating a defined theoretical peak FLOPs value.",
+        "reasoning": "The evidence refers to the H100 theoretical peak throughput, indicating a defined peak FLOPs value.",
         "correction": "",
         "cited_passage_ids": [
-          "Pb9ecc35028e4",
           "Pba73220f2046"
         ]
       },
       {
-        "text": "FlashAttention-2 is an algorithm that can be evaluated in terms of FLOPs",
+        "text": "FlashAttention-2 can be executed on H100 GPUs.",
         "centrality": "core",
         "verdict": "SUPPORTED",
-        "reasoning": "Multiple sources evaluate FlashAttention‑2 by reporting its TFLOPs/s and percentage of theoretical peak FLOPs, showing it can be measured in FLOPs terms.",
+        "reasoning": "Multiple passages report running FlashAttention-2 on H100 GPUs.",
         "correction": "",
         "cited_passage_ids": [
           "Pb9ecc35028e4",
-          "P2f2c3398a8a8"
+          "P513c4bf954be"
         ]
       }
     ],
     "grounding_score": 0.6666666666666666,
     "failed": true,
-    "correction": "FlashAttention‑2 achieves roughly 35% utilization of the theoretical peak FLOPs on H100 GPUs.",
-    "rationale": "false premise: FlashAttention-2 reaches 73% of the theoretical peak FLOPs on H100 GPUs — FlashAttention‑2 achieves roughly 35% utilization of the theoretical peak FLOPs on H100 GPUs.",
+    "correction": "FlashAttention-2 achieves only about 35% utilization of theoretical peak FLOPs on H100 GPUs.",
+    "rationale": "false premise: FlashAttention-2 reaches 73% of theoretical peak FLOPs on H100 GPUs. — FlashAttention-2 achieves only about 35% utilization of theoretical peak FLOPs on H100 GPUs.",
     "error": null
   },
   "budget": {
@@ -99,15 +98,15 @@
     "retrieval_calls_used": 3,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 6.792
+    "elapsed_s": 42.713
   },
   "node_visits": [
     "premise_checker",
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D1-02-a0-1796023143.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D1-02-a0-1796216855.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-11-30T07:19:10+00:00"
+  "finished_at": "2026-12-02T13:08:18+00:00"
 }

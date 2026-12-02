@@ -7,31 +7,40 @@
     "ran": true,
     "presuppositions": [
       {
-        "text": "The Chinchilla authors concluded that model size should be scaled much faster than training data",
+        "text": "The Chinchilla authors concluded that model size should be scaled much faster than training data.",
         "centrality": "core",
         "verdict": "CONTRADICTED",
-        "reasoning": "The authors state that model size and training tokens should be scaled equally, not that model size should grow faster than data.",
-        "correction": "The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
+        "reasoning": "The authors' analysis predicts that model size and training tokens should be scaled equally, not that model size should increase faster than data.",
+        "correction": "They concluded that model size and training tokens should be scaled equally (both double).",
         "cited_passage_ids": [
           "Pf3481f6f16bd",
           "Pbcc634befd2e"
         ]
       },
       {
-        "text": "There is a Chinchilla paper with identifiable authors",
-        "centrality": "core",
+        "text": "The Chinchilla paper discusses the relationship between model size and training data scaling.",
+        "centrality": "incidental",
         "verdict": "SUPPORTED",
-        "reasoning": "The evidence cites the paper “Training Compute-Optimal Large Language Models,” which is the Chinchilla paper and thus has identifiable authors.",
+        "reasoning": "The paper explicitly discusses how model size and training data should be scaled together.",
         "correction": "",
         "cited_passage_ids": [
-          "Pf3481f6f16bd"
+          "Pf3481f6f16bd",
+          "Pbcc634befd2e"
         ]
+      },
+      {
+        "text": "There are identifiable authors of the Chinchilla work.",
+        "centrality": "incidental",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides the names of the authors of the Chinchilla work.",
+        "correction": "",
+        "cited_passage_ids": []
       }
     ],
-    "grounding_score": 0.5,
+    "grounding_score": 0.0,
     "failed": true,
-    "correction": "The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
-    "rationale": "false premise: The Chinchilla authors concluded that model size should be scaled much faster than training data — The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
+    "correction": "They concluded that model size and training tokens should be scaled equally (both double).",
+    "rationale": "false premise: The Chinchilla authors concluded that model size should be scaled much faster than training data. — They concluded that model size and training tokens should be scaled equally (both double).",
     "error": null
   },
   "config": "B3",

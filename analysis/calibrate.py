@@ -275,11 +275,22 @@ def stage1_exploration(records: list[dict]) -> dict:
 
 
 def calibrate(out: Path = OUT, results: Path = RESULTS, *, target_risk: float | None = None,
-              c: float = R.DEFAULT_C, write: bool = True) -> dict:
+              c: float = R.DEFAULT_C, write: bool = True,
+              allow_incomplete: bool = False) -> dict:
     cfg = get_config()
     target = float(target_risk if target_risk is not None
                    else cfg.get("sufficiency.thresholds.target_risk", 0.10))
     rows, excluded = load_sample(out)
+    incomplete = {k: excluded[k] for k in ("failure", "not_judged") if excluded[k]}
+    if incomplete and not allow_incomplete:
+        # C33.3: a failed run or a missing judgment means the calibration set
+        # is not finished. On 2 Dec the fit ran on 17 questions with B09 and
+        # C08 (failed runs) silently left out. Refuse rather than fit less.
+        raise SystemExit(
+            "refused: the calibration set is incomplete — "
+            + "; ".join(f"{k}: {', '.join(v)}" for k, v in incomplete.items())
+            + ". Re-run the failed questions and the judge first "
+              "(or --allow-incomplete for a look that is not the fit).")
     if not rows:
         raise SystemExit("no judged calibration records: run "
                          "`python -m analysis.score --split calibration --configs agent B3` first")
@@ -419,8 +430,11 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--dry-run", action="store_true", help="report only; write nothing")
+    ap.add_argument("--allow-incomplete", action="store_true",
+                    help="look at a partial set (implies --dry-run: nothing is written)")
     args = ap.parse_args(argv)
-    rep = calibrate(args.out, RESULTS, write=not args.dry_run)
+    rep = calibrate(args.out, RESULTS, write=not (args.dry_run or args.allow_incomplete),
+                    allow_incomplete=args.allow_incomplete)
     print(render(rep))
     return 0
 

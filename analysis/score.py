@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import time
 import random
 import sys
 from pathlib import Path
@@ -130,6 +131,31 @@ def is_current(judged: dict, record: dict) -> bool:
             and judged.get("record_finished_at") == record.get("finished_at"))
 
 
+# C33.3: the judge's provider retries a 503 three times over ~6 s; Gemini's
+# "high demand" spikes last minutes, and on 2 Dec one ended the whole scoring
+# run. Judgments are cached per record, so waiting is cheap and resumable.
+JUDGE_WAITS_S = (60, 120, 240)
+UNAVAILABLE: list[str] = []
+
+
+def judge_patiently(record, question, provider, corpus, db, *, waits=JUDGE_WAITS_S,
+                    sleep=time.sleep):
+    from src.llm.rate_limit import QuotaExhausted
+
+    for attempt in range(len(waits) + 1):
+        try:
+            return judge_record(record, question, provider, corpus, db)
+        except QuotaExhausted as exc:
+            if attempt == len(waits):
+                print(f"  judge unavailable for {record['id']} after {len(waits)} waits "
+                      f"({str(exc)[:120]}); left unjudged", file=sys.stderr)
+                return None
+            print(f"  judge unavailable ({str(exc)[:80]}…); waiting {waits[attempt]} s",
+                  file=sys.stderr)
+            sleep(waits[attempt])
+    return None
+
+
 def score_config(config: str, split: str, out: Path, questions: dict, corpus: dict,
                  provider, *, judge: bool) -> tuple[list[M.Outcome], bool]:
     records = load_records(out, config, split)
@@ -148,7 +174,12 @@ def score_config(config: str, split: str, out: Path, questions: dict, corpus: di
             if not judge:
                 skipped.append(r["id"])
                 continue
-            judged = judge_record(r, questions[r["id"]], provider, corpus, db)
+            judged = judge_patiently(r, questions[r["id"]], provider, corpus, db)
+            if judged is None:
+                # The judge stayed unavailable: this record is left unjudged
+                # for this invocation (and listed); the next run judges it.
+                UNAVAILABLE.append(f"{config}/{r['id']}")
+                continue
             _write_atomic(path, judged)
         outcomes.append(M.grade(r, judged))
     if stale:
@@ -345,6 +376,13 @@ def main(argv=None) -> int:
     print("\n".join(md))
     if args.spot_check:
         print(f"\nspot-check sheet: {spot_check(args.split, args.out, present, questions)}")
+    if UNAVAILABLE:
+        # The table above is INCOMPLETE: say so where it cannot be missed, and
+        # exit non-zero so a chained `&& git commit` does not record it.
+        print(f"\nINCOMPLETE: the judge was unavailable for {len(UNAVAILABLE)} record(s): "
+              f"{', '.join(UNAVAILABLE)}. Run the same command again later; judged records "
+              f"are kept.", file=sys.stderr)
+        return 2
     return 0
 
 

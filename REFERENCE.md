@@ -5309,3 +5309,49 @@ sent; reasoning leaked into the content; `retry_kind` ignored; no note on a
 fatal error; calibration back to `auto`; pins matched by model name only.
 `tests/test_eval_runner.py`'s scorer-mode assertion updated (calibration:
 `heuristic`, was `auto`).
+
+**2026-12-02 — Calibration run 2 (DeepInfra), first pass: not usable yet.
+C33.3.**
+
+What the first pass showed:
+- **22 of 24 completed; B09 and C08 failed** — "empty response" from
+  gpt-oss-120b in the router (B09) and the critic (C08): reasoning spent the
+  whole 2,048-token cap and left no content. C37.4.1 recorded both as
+  failures, as designed.
+- **The critic truncated about three times as often as on Groq**: seven
+  re-asks in 22 runs ("4 of 11", "7 of 11", "8 of 12", …), against roughly
+  one in five runs on Groq. With the empty responses, this points to gpt-oss
+  reasoning longer on DeepInfra at the same settings. Two causes predict
+  different numbers — the `reasoning_effort` parameter not reaching the
+  model (length would not change between low, medium and high), or longer
+  reasoning at the same effort — and they need different fixes.
+  `scripts/probe_reasoning.py` (≈ 1 cent) measures it on a critic-shaped task:
+  DeepInfra at low/medium/high, twice each, and Groq at medium. The fix
+  waits for that evidence; a change here changes the system, so calibration
+  run 2 is re-run in full after it.
+- **D3-01 and D3-02 abstained on a refuted premise** ("there exists a single
+  best LoRA rank"; "a single correct number of tokens per parameter"),
+  where on Groq they went through research. For Tier D3 (no consensus) this
+  is an abstention for the right reason. A genuine provider difference, not
+  a defect; it is part of the system now measured.
+- **The judge (Gemini flash-lite) answered 503 "high demand"** three times in
+  ~6 s and the scoring run ended.
+- **The run-2 calibration report committed on 2 Dec is premature**: it was
+  fitted on 17 questions with B09 and C08 excluded. It is superseded when
+  run 2 completes; nothing reads it before then.
+
+**C33.3 — two guards, no change to the system.**
+1. *Patient judging.* `analysis.score` waits 60, 120 and 240 s for an
+   unavailable judge before leaving a record unjudged; it then lists every
+   unjudged record and exits with status 2, so a chained `&& git commit`
+   does not record an incomplete table. Judgments are cached per record, so
+   the next run continues.
+2. *No fit on an incomplete set.* `analysis.calibrate` refuses when any
+   threshold-decided calibration record is a failed run or lacks a current
+   judgment — the fit above should have been refused. `--allow-incomplete`
+   shows a partial report and writes nothing.
+
+Tests: `tests/test_c33_3.py` (7). Mutation checks: no waiting fails 2;
+crashing on an unavailable judge fails 1; no completeness guard fails 2;
+`--allow-incomplete` writing fails 1 (the first version tested only the
+function and passed this mutation — a CLI test was added).

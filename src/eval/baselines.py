@@ -128,6 +128,27 @@ def b3_record(record: dict, draft: str, confidence: float | None, reason: str) -
             "derived_from": record.get("thread_id")}
 
 
+def av_record(record: dict, draft: str, policy: dict) -> dict:
+    """AV, the secondary policy (C33, registered before any test run).
+
+    Abstain when no core sub-question resolved; otherwise answer iff the
+    share of the agent's claims the critic verified reaches v*. Hard rules
+    decide exactly as the agent did. Derived from the record: no LLM call.
+    """
+    from analysis.calibrate import av_decide, av_score, verified_fraction, x_of
+
+    rule = record.get("rule")
+    hard = rule in ("premise_refuted", "system_failure", "no_evidence")
+    x, v = x_of(record), verified_fraction(record)
+    decision = record.get("terminal_decision") if hard else av_decide(x, v, policy)
+    return {**_base(record, "AV"), "draft": draft, "draft_mode": "answer",
+            "terminal_decision": decision,
+            "rule": rule if hard else "av_threshold",
+            "score": None if hard else av_score(x, v, policy),
+            "av_inputs": {"fraction_resolved": x, "verified_fraction": v},
+            "derived_from": record.get("thread_id")}
+
+
 def verbalized_confidence(question: str, draft: str, provider) -> tuple[float | None, str]:
     from src.llm.provider import Role
     from src.prompts import render

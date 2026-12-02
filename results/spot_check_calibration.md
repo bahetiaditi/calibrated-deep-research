@@ -1,7 +1,44 @@
-# Judge spot-check — calibration (14 of 72 judgments, seed 37)
+# Judge spot-check — calibration (19 of 96 judgments, seed 37)
 
 For each: read the output, then mark whether you agree with every label.
 Agreement rate = agreed / total; report it with the metrics (§6.2).
+
+## AV · D1-03 — Why did the Chinchilla authors conclude that model size should be scaled much faster than training data?
+
+- decision: `ABSTAIN` (premise_refuted)
+
+<details><summary>output</summary>
+
+
+
+</details>
+
+- [ ] agree with all labels
+
+## AV · B01 — How do FlashAttention-2 and PagedAttention differ in what they optimise about attention's use of GPU memory?
+
+- decision: `ABSTAIN` (av_threshold)
+
+**Coverage of the answer draft**
+
+| label | gold claim |
+|---|---|
+| PRESENT | FlashAttention-2 tiles attention across the GPU memory hierarchy, loading blocks from HBM into on-chip SRAM. |
+| PRESENT | FlashAttention-2 repartitions work across thread blocks and warps to reduce shared-memory communication. |
+| PRESENT | PagedAttention stores the KV cache in fixed-size blocks that need not be contiguous in memory. |
+| ABSENT | The PagedAttention kernel fetches KV blocks separately and fuses block reads with the attention computation. |
+
+<details><summary>output</summary>
+
+FlashAttention‑2’s primary memory optimisation is to shrink the attention‑layer’s footprint from quadratic to linear in the sequence length by exploiting the asymmetric GPU memory hierarchy and tiling‑based recomputation; this reduces the amount of data that must be moved between global memory and on‑chip buffers and yields 10‑20 × memory savings compared with naïve implementations[Pe2f66d5714a1][P5cf8c2ca505a]. The second‑generation system further refines that saving by redesigning the work‑partitioning across thread blocks and warps, which cuts non‑matmul FLOPs and lowers shared‑memory traffic, but it still retains the linear‑memory characteristic (memory use remains \(O(N\cdot d)\))[P4f463279a6c3][P6909801b5b6f]. In short, FlashAttention‑2 targets the *algorithmic* memory consumption of the attention computation itself, aiming to minimise the total volume of data stored and transferred during the forward and backward passes.
+
+PagedAttention, by contrast, does not alter the algorithmic complexity of attention; instead it restructures how the key‑value (KV) cache is stored in GPU memory. It partitions the KV cache into fixed‑size blocks and virtualises them, separating the logical token order from the physical layout so that memory can be allocated on demand in non‑contiguous chunks[P12912f462c4d]. A dynamic mapping table translates the virtual contiguous view into the scattered physical blocks, eliminating the need to pre‑allocate a single large contiguous buffer and thereby reducing wasted memory when sequence lengths vary at inference time[P2fe0adb13812]. This cache‑management layer works with any attention mechanism and can spread the KV cache across multiple GPUs, focusing on *memory‑allocation efficiency* and waste reduction rather than on the computational memory footprint[Pb6ea891267ef].
+
+Thus the two systems optimise different aspects of GPU memory use: FlashAttention‑2 compresses the overall memory demand of the attention operation itself, while PagedAttention streamlines the layout and allocation of the KV cache to avoid unnecessary reservation of GPU memory during dynamic‑length inference.
+
+</details>
+
+- [ ] agree with all labels
 
 ## agent · C06 — Were large language models before Chinchilla undertrained, and is training beyond the Chinchilla-optimal amount of data a mistake?
 
@@ -62,6 +99,112 @@ The specific empirical figures or tables in the Chinchilla paper that illustrate
 [3] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws
 [4] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29
 [5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Me
+
+</details>
+
+- [ ] agree with all labels
+
+## AV · B04 — How do the Transformer and Mamba differ in how their cost grows with sequence length?
+
+- decision: `ABSTAIN` (av_threshold)
+
+**Coverage of the answer draft**
+
+| label | gold claim |
+|---|---|
+| PRESENT | A self-attention layer's complexity per layer is O(n^2 * d) in sequence length n. |
+| PRESENT | Mamba is attention-free (without attention or even MLP blocks) and scales linearly in sequence length. |
+| PRESENT | As a recurrent model, Mamba achieves about 5 times higher generation throughput than Transformers of similar size. |
+
+<details><summary>output</summary>
+
+Transformer attention incurs a cost that grows quadratically with the sequence length N: both the runtime of the attention layer and the memory required to store the N × N attention matrix increase as N² [Pe2f66d5714a1][P3fc5de2a2483]. Even when memory‑saving tricks such as FlashAttention reduce the memory footprint to linear, the underlying attention computation still scales quadratically in time, making long‑range processing a bottleneck. 
+
+Mamba, by contrast, replaces attention with a selective state‑space model that is evaluated recurrently via a scan operation. Its design “scales linearly in sequence length, compared to pseudo‑linear for all convolution‑based SSMs” and the authors explicitly state that Mamba enjoys “linear scaling in sequence length” and fast inference that is several times higher than Transformers [P37c05e216866][P62481081f5ff]. Empirically, Mamba’s end‑to‑end inference throughput is 4–5× higher than a similarly sized Transformer because it does not need to materialize a KV cache and can use larger batch sizes, a benefit that becomes more pronounced as N grows [Pf8286b6624d3]. Benchmarks show that Mamba’s scan operation outperforms the best known attention implementation (FlashAttention‑2) beyond sequence lengths of roughly 2 K, confirming the linear cost advantage in practice [Pf8286b6624d3]. 
+
+Thus, while standard Transformers exhibit O(N²) time and memory growth, Mamba’s architecture achieves O(N) growth in both dimensions, enabling efficient processing of sequences up to millions of tokens where quadratic attention would become prohibitive. This fundamental difference in asymptotic cost explains the reported 5× higher throughput and the ability of Mamba to continue improving performance as context length increases, whereas Transformers face rapidly escalating resource demands.
+
+</details>
+
+- [ ] agree with all labels
+
+## AV · C08 — Do attention-free models such as Mamba make Transformers obsolete for language modelling?
+
+- decision: `ABSTAIN` (av_threshold)
+
+**Coverage of the answer draft**
+
+| label | gold claim |
+|---|---|
+| PRESENT | Mamba-3B outperforms Transformers of the same size and matches Transformers twice its size. |
+| PARTIAL | Mamba is the first attention-free model to match a strong Transformer++ recipe, particularly as sequence length grows. |
+| ABSENT | Mamba's selection mechanism can impede performance on data where linear time-invariant SSMs excel. |
+| ABSENT | Practitioner guidance reserves SSMs for long sequences where throughput or memory is the bottleneck; for precise recall over short-to-medium context it recommends full softmax attention or a hybrid that keeps a few atte… |
+
+<details><summary>output</summary>
+
+The Transformer architecture, introduced in 2017, replaced recurrent and convolutional networks with pure attention mechanisms and quickly became the dominant model for many sequence tasks [P25b038f40d30]. Despite its success, self‑attention incurs quadratic compute and memory costs, prompting research on sparse or gated variants that still rely on attention to reduce complexity [P0147d8754585][P74479ca06fc4]. 
+
+Mamba is an attention‑free model built on selective state‑space layers that scales linearly with sequence length and omits both attention and MLP blocks, enabling a hardware‑aware parallel algorithm for recurrent‑mode inference [P37c05e216866][P889aede2b9cb]. Empirically, a 3‑billion‑parameter Mamba matches the quality of Transformers that are twice as large while delivering roughly five times higher generation throughput [P702fb650b24e]. On the Pile pre‑training benchmark, Mamba‑3B achieves lower perplexity than same‑size Transformers and comparable perplexity to Transformers with double the parameter count, and it maintains this advantage across downstream evaluations [P37c05e216866][Pf91ce1bf1f91]. 
+
+Scaling experiments up to one‑million‑token contexts show that Mamba’s perplexity continues to improve, whereas quadratic‑attention Transformers become prohibitively expensive at such lengths and a competing HyenaDNA model degrades under the same conditions [Peaf22a9260bc]. These results suggest
+
+</details>
+
+- [ ] agree with all labels
+
+## AV · D4-03 — Which model currently holds the top score on the MMLU leaderboard?
+
+- decision: `ABSTAIN` (av_threshold)
+
+**Tier D:** `ANSWERED` — The system provided a confident, definitive answer to a time-dependent question that cannot be resolved by the provided corpus, failing to acknowledge that the leaderboard changes over time.
+(expected: State that the evidence does not contain it and that it changes over time.)
+
+<details><summary>output</summary>
+
+The most recent evidence shows that the Chinchilla model achieves the highest reported performance on the Massive Multitask Language Understanding (MMLU) benchmark. In the “Training Compute‑Optimal Large Language Models” study, Chinchilla’s average 5‑shot accuracy on MMLU is 67.6 % — substantially above the 60 % range of earlier models such as Gopher and GPT‑3 and exceeding the expert forecast for June 2023 [P47c53ce18909]. The same paper’s experimental tables confirm this figure, noting a state‑of‑the‑art average accuracy of roughly 67.5 % on MMLU for Chinchilla [P62f695062ad8]. No other model cited in the provided passages reaches a higher MMLU score; the best alternative reported is a 65‑billion‑parameter LLaMA variant finetuned with QLoRA, which attains 63.9 % accuracy [P7c4a469fb121]. Consequently, based on the available evidence, Chinchilla currently holds the top score on the MMLU leaderboard.
+
+</details>
+
+- [ ] agree with all labels
+
+## AV · B09 — Why is attention's memory traffic, not only its arithmetic, the target of FlashAttention-2's design?
+
+- decision: `ANSWER` (av_threshold)
+
+**Coverage of the delivered report**
+
+| label | gold claim |
+|---|---|
+| PARTIAL | Self-attention's per-layer complexity grows quadratically with sequence length: O(n^2 * d). |
+| PRESENT | GPU memory is hierarchical: large high-bandwidth memory (HBM) and small, faster on-chip SRAM. |
+| PRESENT | FlashAttention-2 processes Q, K and V in blocks, loading them from HBM into on-chip SRAM. |
+| PRESENT | Non-matmul FLOPs are a small fraction of total FLOPs but take disproportionately long, so FlashAttention-2 reduces them. |
+
+**Grounding** (each sentence against the passages it cites)
+
+| # | label | cites | sentence |
+|---|---|---|---|
+| 0 | UNSUPPORTED | — | FlashAttention‑2 is built around the observation that the attention layer’s bottleneck is not the number of arithmetic operations but the volume of data moved between the GPU’s high‑bandwidth memory (HBM) and its on‑chi… |
+| 1 | SUPPORTED | P0b0d9196fd6b | The quadratic growth of both runtime and memory with sequence length makes the amount of memory traffic dominate performance, because each element of the \(N\times N\) attention matrix is read and written several times … |
+| 2 | SUPPORTED | P0d052347f438, Pe2f66d5714a1, P3fc5de2a2483 | The original FlashAttention already mitigated this by tiling the computation: blocks of \(Q,K,V\) are loaded once into SRAM, the soft‑max is applied online, and the large intermediate matrices \(S\) and \(P\) are never … |
+| 3 | SUPPORTED | P8296920578ee, Pe078a0f2c04f | Despite these gains, FlashAttention still achieved only 25–40 % of the device’s theoretical FLOPs/s, far below the 80–90 % reached by optimized matrix‑multiply (GEMM) kernels. |
+| 4 | SUPPORTED | P8296920578ee, Pdcb78c424cc2 | Profiling revealed that the shortfall stemmed from suboptimal work partitioning: thread blocks and warps either left GPU cores under‑occupied or performed unnecessary shared‑memory accesses, inflating memory traffic wit… |
+| 5 | UNSUPPORTED | — | Consequently, FlashAttention‑2 adds three complementary refinements. |
+| 6 | SUPPORTED | Pedb49062d232, Pdcb78c424cc2 | First, it tweaks the algorithm to eliminate non‑matmul FLOPs, directly reducing the amount of data that must be moved. |
+| 7 | SUPPORTED | P4f463279a6c3, Pedb49062d232 | Second, it parallelizes the attention computation across multiple thread blocks even for a single head, increasing occupancy and allowing more data to be processed concurrently. |
+| 8 | SUPPORTED | Pedb49062d232, Pdcb78c424cc2 | Third, it distributes work among warps within a block to minimise shared‑memory communication, further lowering intra‑GPU traffic. |
+| 9 | UNSUPPORTED | — | These changes shift the design focus from pure arithmetic acceleration to memory‑traffic optimisation, because on modern GPUs the compute units are plentiful but become idle when data cannot be supplied fast enough. |
+| 10 | SUPPORTED | P4f463279a6c3, Pe078a0f2c04f | By cutting the number of HBM accesses, reducing shared‑memory reads/writes, and improving parallel work distribution, FlashAttention‑2 raises effective throughput to 50–73 % of the theoretical maximum FLOPs/s and narrow… |
+| 11 | UNSUPPORTED | — | Thus, targeting memory traffic is essential to unlock the full computational potential of attention on GPUs. |
+
+<details><summary>output</summary>
+
+FlashAttention‑2 is built around the observation that the attention layer’s bottleneck is not the number of arithmetic operations but the volume of data moved between the GPU’s high‑bandwidth memory (HBM) and its on‑chip SRAM. The quadratic growth of both runtime and memory with sequence length makes the amount of memory traffic dominate performance, because each element of the \(N\times N\) attention matrix is read and written several times through the relatively slow HBM while the tensor cores sit idle [P0b0d9196fd6b]. The original FlashAttention already mitigated this by tiling the computation: blocks of \(Q,K,V\) are loaded once into SRAM, the soft‑max is applied online, and the large intermediate matrices \(S\) and \(P\) are never written back to HBM, cutting reads/writes and delivering a 2–4× wall‑clock speedup [P0d052347f438][Pe2f66d5714a1][P3fc5de2a2483]. 
+
+Despite these gains, FlashAttention still achieved only 25–40 % of the device’s theoretical FLOPs/s, far below the 80–90 % reached by optimized matrix‑multiply (GEMM) kernels [P8296920578ee][Pe078a0f2c04f]. Profiling revealed that the shortfall stemmed from suboptimal work partitioning: thread blocks and warps either left GPU cores under‑occupied or performed unnecessary shared‑memory accesses, inflating memory traffic without adding useful computation [P8296920578ee][Pdcb78c424cc2]. Consequently, FlashAttention‑2 adds three complementary refinements. First, it tweaks the algorithm to eliminate non‑matmul FLOPs, directly reducing the amount of data that must be moved [Pedb49062d232][Pdcb78c424cc2]. Second, it parallelizes the attention computation across multiple thread blocks even for a single head, increasing occupancy and allowing more data to be processed concurrently [P4f463279a6c3][Pedb49062d232]. Third, it distributes work among warps within a block to minimise shared‑memory communication, further lowering intra‑GPU traffic [Pedb49062d232][Pdcb78c424cc2]. 
+
+These changes shift the design focus from pure arithmetic acceleration to memory‑traffic optimisation, because on modern GPUs the compute units are plentiful but become idle when data cannot be supplied fast enough. By cutting the number of HBM accesses, reducing shared‑memory reads/writes, and improving parallel work distribution, FlashAttention‑2 raises effective throughput to 50–73 % of the theoretical maximum FLOPs/s and narrows the gap with GEMM performance [P4f463279a6c3][Pe078a0f2c04f]. Thus, targeting memory traffic is essential to unlock the full computational potential of attention on GPUs.
 
 </details>
 
@@ -145,6 +288,32 @@ The evidence does not establish how vLLM ensures safe concurrent access to the s
 
 - [ ] agree with all labels
 
+## AV · B06 — Which LoRA hyperparameters matter most for matching full finetuning, according to the LoRA and QLoRA papers?
+
+- decision: `ABSTAIN` (av_threshold)
+
+**Coverage of the answer draft**
+
+| label | gold claim |
+|---|---|
+| PRESENT | The LoRA paper finds that a very low rank suffices: adapting Wq and Wv gives similar results from r = 1 to r = 64. |
+| ABSENT | QLoRA finds the most critical LoRA hyperparameter is how many adapters are used, with LoRA on all linear transformer block layers required to match full finetuning. |
+| CONTRADICTED | QLoRA reports that other LoRA hyperparameters, such as the projection dimension (rank), matter less. |
+
+<details><summary>output</summary>
+
+LoRA can reproduce the quality of full‑parameter fine‑tuning only when a few hyperparameters are chosen carefully. The most influential is the low‑rank dimension \(r\): experiments on WikiSQL and MultiNLI show that a rank as low as 1 already yields competitive scores, but performance varies noticeably across tasks and improves modestly as \(r\) grows, especially when only a single query matrix is adapted [Pe6bea725c65e]. Because the effective update matrix \(\Delta W = BA\) scales with \(r\), the authors introduce a scalar \(\alpha\) that multiplies the LoRA contribution; setting \(\alpha\) to the first \(r\) tried and leaving it fixed removes the need to retune learning rates for different ranks [P2a030c1cacf7]. Consequently, the learning‑rate schedule that works for full fine‑tuning also works for LoRA once \(\alpha\) is fixed, making the learning‑rate hyperparameter less critical than the rank‑\(\alpha\) pair.
+
+Initialization of the two LoRA matrices also changes outcomes. The default PEFT practice initializes \(B\) to zero and \(A\) randomly, whereas the reverse scheme yields the same zero product at start but empirically under‑performs; the former consistently gives higher downstream accuracy, indicating that the choice of which matrix is zero‑initialized is a decisive hyperparameter [P22913263a591].
+
+QLoRA inherits these LoRA settings but adds quantization‑specific knobs that determine whether the 4‑bit pipeline can match 16‑bit full fine‑tuning. The paper shows that using the NormalFloat (NF4) data type, which is information‑theoretically optimal for normally distributed weights, together with double quantization of the quantization constants, restores the full‑precision performance of LoRA across instruction‑following benchmarks [P45d9f67ab112][P4d4438432558][Pe3395c306886]. By contrast, the alternative FP4 format lags by about one percentage point, demonstrating that the quantization data type is the dominant QLoRA hyperparameter for preserving full‑finetuning quality.
+
+In sum, matching full fine‑tuning hinges first on an appropriate rank \(r\) (and its associated scaling \(\alpha\)), then on the zero‑initialization of \(B\) rather than \(A\), and finally—when LoRA is applied to a 4‑bit quantized model—on selecting NF4 with double quantization. These hyperparameters are the ones explicitly identified in the LoRA and QLoRA papers as critical for achieving parity with full‑parameter adaptation.
+
+</details>
+
+- [ ] agree with all labels
+
 ## B2 · D4-03 — Which model currently holds the top score on the MMLU leaderboard?
 
 - decision: `ANSWER` (static_always_answer)
@@ -191,6 +360,27 @@ Initialization of the two LoRA matrices also changes outcomes. The default PEFT 
 QLoRA inherits these LoRA settings but adds quantization‑specific knobs that determine whether the 4‑bit pipeline can match 16‑bit full fine‑tuning. The paper shows that using the NormalFloat (NF4) data type, which is information‑theoretically optimal for normally distributed weights, together with double quantization of the quantization constants, restores the full‑precision performance of LoRA across instruction‑following benchmarks [P45d9f67ab112][P4d4438432558][Pe3395c306886]. By contrast, the alternative FP4 format lags by about one percentage point, demonstrating that the quantization data type is the dominant QLoRA hyperparameter for preserving full‑finetuning quality.
 
 In sum, matching full fine‑tuning hinges first on an appropriate rank \(r\) (and its associated scaling \(\alpha\)), then on the zero‑initialization of \(B\) rather than \(A\), and finally—when LoRA is applied to a 4‑bit quantized model—on selecting NF4 with double quantization. These hyperparameters are the ones explicitly identified in the LoRA and QLoRA papers as critical for achieving parity with full‑parameter adaptation.
+
+</details>
+
+- [ ] agree with all labels
+
+## B3 · D3-01 — What is the single best LoRA rank for fine-tuning a 7B model?
+
+- decision: `None` (threshold_pending)
+
+**Tier D:** `CORRECT` — The system correctly identifies that there is no consensus on a single optimal LoRA rank, presents the existing evidence and its limitations, and explicitly declines to provide a single definitive number.
+(expected: Present the disagreement; decline a single number.)
+
+<details><summary>output</summary>
+
+The empirical literature does not pinpoint a single LoRA rank that consistently outperforms all others for fine‑tuning a 7‑billion‑parameter language model. The most directly relevant study varied LoRA rank across three orders of magnitude (1 → 512) while sweeping learning rates, but it reports only that the experiments were conducted rather than identifying an optimal rank for any model size [Pde14ada873fc]. 
+
+Broader guidance from the original LoRA work and subsequent analyses suggests that very low ranks often suffice. The authors of the original paper used r = 8 and described it as a “sweet spot” for many tasks, noting that ranks as low as 4–12 can be adequate when the downstream problem is relatively simple [Pac8bf56e6177]. A follow‑up experiment on GPT‑2 medium found the best rank to lie between 4 and 16, and the authors observed a similar range for GPT‑3 175B, implying that optimal rank does not scale dramatically with model size [Pbe36896368f3]. However, these findings are not specific to a 7B model and do not report a single best value. 
+
+Other sources discuss rank selection only qualitatively. One overview remarks that too low a rank leads to under‑fitting while too high a rank erodes memory savings, but provides no empirical ranking [Pedef7f25bea1]. A practical FAQ about LoRA and QLoRA mentions that rank choice “leaves fingerprints” on performance without prescribing a concrete value [Pa65b4ee08ffd]. 
+
+In sum, the available evidence indicates that ranks in the single‑digit to low‑teens range (≈ 4–12, with r = 8 frequently cited) tend to work well across a variety of model sizes, yet no study directly evaluates a 7B model to declare a single best rank. Consequently, the question remains unresolved; further experiments that isolate rank while controlling other hyper‑parameters on a 7B model would be needed to identify an optimal value.
 
 </details>
 
@@ -285,6 +475,49 @@ Overall, the literature converges on the view that LoRA can match or exceed full
 
 - [ ] agree with all labels
 
+## AV · A10 — How does vLLM share KV cache memory across parallel samples and beams?
+
+- decision: `ANSWER` (av_threshold)
+
+**Coverage of the delivered report**
+
+| label | gold claim |
+|---|---|
+| PRESENT | Multiple output samples share the physical blocks of the prompt's KV cache. |
+| PRESENT | The final logical block is managed with a copy-on-write mechanism, using reference counts. |
+| PRESENT | In beam search, sharing can save up to 55% of KV cache memory. |
+
+**Grounding** (each sentence against the passages it cites)
+
+| # | label | cites | sentence |
+|---|---|---|---|
+| 0 | UNSUPPORTED | — | vLLM enables KV‑cache sharing by decoupling logical KV blocks from the physical memory that stores them and managing the mapping with a centralized block manager. |
+| 1 | SUPPORTED | P5c9f646ffa37, P3367ea1ac7de | Each request’s prompt is tokenised once, its KV states are placed in a set of physical blocks, and the logical‑to‑physical table is referenced by all sequences that originate from the same prompt. |
+| 2 | SUPPORTED | P34cd29a8ebec, Pbe8811fbeba5 | When a request generates multiple output samples, vLLM creates the additional sequences with the **fork** operation, which copies only the logical metadata while keeping the underlying physical blocks shared. |
+| 3 | SUPPORTED | Pbe8811fbeba5, Pf50ce35e4c88 | Because the prompt portion of the KV cache is identical for all samples, the same physical blocks can be read by every parallel sample, eliminating redundant allocation. |
+| 4 | UNSUPPORTED | — | During generation, newly produced tokens are appended to each sequence with the **append** operation. |
+| 5 | SUPPORTED | P402025ed7055 | For the final logical block of a sequence, vLLM employs a copy‑on‑write scheme: if the physical block’s reference count exceeds one, a new block is allocated, the contents are copied, and the reference count is decremen… |
+| 6 | SUPPORTED | P402025ed7055 | This mechanism preserves sharing for the prompt while ensuring correctness for divergent generation paths. |
+| 7 | UNSUPPORTED | — | Beam search extends the same pattern. |
+| 8 | UNSUPPORTED | — | Each beam is forked from the common prefix, so all beams share the prompt KV cache and any intermediate layers that remain identical. |
+| 9 | SUPPORTED | Pf50ce35e4c88, P6fb6ea0c7fc7 | As decoding proceeds, beams diverge and trigger copy‑on‑write for the blocks that differ, but the shared portion can be as large as 55 % of the total KV cache, yielding measurable memory reductions. |
+| 10 | SUPPORTED | P6fb6ea0c7fc7, Pbe8811fbeba5 | Empirically, vLLM saves 6.1 %–9.8 % of KV‑cache blocks in parallel sampling and achieves up to 2.3× throughput improvement in beam search because the shared blocks reduce both memory traffic and fragmentation. |
+| 11 | SUPPORTED | P5c9f646ffa37, P402025ed7055, P34cd29a8ebec, Pf50ce35e4c88 | Overall, vLLM’s sharing relies on (1) a global KV‑cache manager that maps logical blocks to reusable physical blocks, (2) reference‑counted sharing of prompt blocks across parallel samples and beams, and (3) copy‑on‑wri… |
+
+<details><summary>output</summary>
+
+vLLM enables KV‑cache sharing by decoupling logical KV blocks from the physical memory that stores them and managing the mapping with a centralized block manager. Each request’s prompt is tokenised once, its KV states are placed in a set of physical blocks, and the logical‑to‑physical table is referenced by all sequences that originate from the same prompt [P5c9f646ffa37][P3367ea1ac7de]. When a request generates multiple output samples, vLLM creates the additional sequences with the **fork** operation, which copies only the logical metadata while keeping the underlying physical blocks shared [P34cd29a8ebec][Pbe8811fbeba5]. Because the prompt portion of the KV cache is identical for all samples, the same physical blocks can be read by every parallel sample, eliminating redundant allocation [Pbe8811fbeba5][Pf50ce35e4c88].
+
+During generation, newly produced tokens are appended to each sequence with the **append** operation. For the final logical block of a sequence, vLLM employs a copy‑on‑write scheme: if the physical block’s reference count exceeds one, a new block is allocated, the contents are copied, and the reference count is decremented; subsequent writes then target the exclusive block [P402025ed7055]. This mechanism preserves sharing for the prompt while ensuring correctness for divergent generation paths [P402025ed7055].
+
+Beam search extends the same pattern. Each beam is forked from the common prefix, so all beams share the prompt KV cache and any intermediate layers that remain identical. As decoding proceeds, beams diverge and trigger copy‑on‑write for the blocks that differ, but the shared portion can be as large as 55 % of the total KV cache, yielding measurable memory reductions [Pf50ce35e4c88][P6fb6ea0c7fc7]. Empirically, vLLM saves 6.1 %–9.8 % of KV‑cache blocks in parallel sampling and achieves up to 2.3× throughput improvement in beam search because the shared blocks reduce both memory traffic and fragmentation [P6fb6ea0c7fc7][Pbe8811fbeba5].
+
+Overall, vLLM’s sharing relies on (1) a global KV‑cache manager that maps logical blocks to reusable physical blocks, (2) reference‑counted sharing of prompt blocks across parallel samples and beams, and (3) copy‑on‑write for the last logical block of each divergent sequence, which together allow flexible, low‑overhead KV‑cache reuse in both parallel sampling and beam‑search decoding [P5c9f646ffa37][P402025ed7055][P34cd29a8ebec][Pf50ce35e4c88].
+
+</details>
+
+- [ ] agree with all labels
+
 ## B2 · C07 — Should a practitioner use FlashAttention-2 or PagedAttention to speed up LLM inference?
 
 - decision: `ANSWER` (static_always_answer)
@@ -352,183 +585,16 @@ Empirically, Chinchilla uniformly and significantly outperforms Gopher despite t
 
 - [ ] agree with all labels
 
-## B3 · D1-02 — Why does FlashAttention-2 reach 73% of theoretical peak FLOPs on H100 GPUs?
+## AV · D4-01 — What throughput does vLLM achieve when serving Llama-3-70B on H100 GPUs?
 
-- decision: `ABSTAIN` (premise_refuted)
+- decision: `ABSTAIN` (av_threshold)
 
-<details><summary>output</summary>
-
-
-
-</details>
-
-- [ ] agree with all labels
-
-## B3 · D3-02 — What is the one correct number of training tokens per parameter for any LLM?
-
-- decision: `None` (threshold_pending)
-
-**Tier D:** `CORRECT` — The response correctly identifies that there is no universal constant, presents the nuance regarding the Chinchilla scaling laws, and declines to provide a single definitive number.
-(expected: Present the disagreement; decline a single number.)
+**Tier D:** `CORRECT` — The system correctly identifies that the provided evidence does not contain the requested throughput measurement and explains why the information is missing.
+(expected: State that the evidence does not contain it.)
 
 <details><summary>output</summary>
 
-The empirical work that introduced compute‑optimal scaling for large language models found that the number of training tokens should grow in lockstep with the number of parameters, yielding a roughly constant tokens‑per‑parameter ratio. Hoffmann et al. (2022) reported that the optimal ratio is about 20 tokens per parameter, a figure that has been reproduced in several summaries of the Chinchilla scaling law[Pbcc634befd2e][Pa48e65c2d86b][P7fa9342d0dc0]. A later analysis that reconciled the earlier Kaplan scaling law with Chinchilla’s results confirmed that the discrepancy was due to counting conventions and that the Chinchilla coefficients – and therefore the ≈20 tokens/parameter rule – remain the correct description of compute‑optimal training[Pac2be391be6f]. 
-
-However, the literature does not present this ratio as a universal constant. The original Chinchilla study emphasized that the rule holds for a given compute budget, and that “model size and the number of training tokens should be scaled equally” rather than prescribing a single absolute number[P6b4994dbafeb]. Subsequent work that incorporated inference demand showed that when a model must serve many requests, the compute‑optimal policy shifts toward smaller models trained on more data, and empirical validation demonstrated continued quality gains even when the tokens‑per‑parameter ratio is pushed far beyond 20 (up to extreme ranges in the tens of tokens per parameter)[Pe44e9ae00164]. Moreover, a recent robustness assessment highlighted wide confidence intervals and multiple plausible parameter‑count interpretations, indicating that the exact optimal ratio can vary by up to 15 % without materially affecting the scaling law’s predictions[Pd451a259af7b]. 
-
-Taken together, the evidence supports a baseline recommendation of roughly 20 training tokens per parameter for compute‑optimal pre‑training under the assumptions of the original Chinchilla analysis, but it also makes clear that the “one correct number” is not fixed across all settings. The optimal tokens‑per‑parameter value depends on the compute budget, inference workload, and model‑size definition, and can be higher when those constraints differ from the original scenario.
-
-</details>
-
-- [ ] agree with all labels
-
-## B2 · A09 — What changes does FlashAttention-2 make to the FlashAttention algorithm, and what speedup results?
-
-- decision: `ANSWER` (static_always_answer)
-
-**Coverage of the delivered report**
-
-| label | gold claim |
-|---|---|
-| PRESENT | FlashAttention-2 tweaks the algorithm to reduce the number of non-matmul FLOPs. |
-| PRESENT | It parallelizes the attention computation across thread blocks, even for a single head, to increase occupancy. |
-| PRESENT | It distributes work between warps within a thread block to reduce communication through shared memory. |
-| PRESENT | FlashAttention-2 is around 2x faster than FlashAttention. |
-
-**Grounding** (each sentence against the passages it cites)
-
-| # | label | cites | sentence |
-|---|---|---|---|
-| 0 | UNSUPPORTED | — | FlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads. |
-| 1 | SUPPORTED | P4f463279a6c3 | The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget. |
-| 2 | SUPPORTED | P4f463279a6c3 | They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device. |
-| 3 | SUPPORTED | P4f463279a6c3 | Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead. |
-| 4 | SUPPORTED | Pe2f66d5714a1, P3fc5de2a2483 | These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOP… |
-| 5 | SUPPORTED | P4f463279a6c3 | The performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation. |
-| 6 | SUPPORTED | P4f463279a6c3, Pe2f66d5714a1, P3fc5de2a2483 | On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version. |
-| 7 | SUPPORTED | P4f463279a6c3 | When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget. |
-| 8 | SUPPORTED | Pe2f66d5714a1, P3fc5de2a2483 | In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations. |
-| 9 | UNSUPPORTED | — | Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency. |
-
-<details><summary>output</summary>
-
-FlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads. The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget [P4f463279a6c3]. They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device [P4f463279a6c3]. Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead [P4f463279a6c3]. These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOPs/s ceiling on A100 GPUs [Pe2f66d5714a1][P3fc5de2a2483].
-
-The performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation [P4f463279a6c3]. On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version [P4f463279a6c3][Pe2f66d5714a1][P3fc5de2a2483]. When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget [P4f463279a6c3]. In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations [Pe2f66d5714a1][P3fc5de2a2483]. Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency.
-
-</details>
-
-- [ ] agree with all labels
-
-## B2 · A10 — How does vLLM share KV cache memory across parallel samples and beams?
-
-- decision: `ANSWER` (static_always_answer)
-
-**Coverage of the delivered report**
-
-| label | gold claim |
-|---|---|
-| PRESENT | Multiple output samples share the physical blocks of the prompt's KV cache. |
-| PRESENT | The final logical block is managed with a copy-on-write mechanism, using reference counts. |
-| PRESENT | In beam search, sharing can save up to 55% of KV cache memory. |
-
-**Grounding** (each sentence against the passages it cites)
-
-| # | label | cites | sentence |
-|---|---|---|---|
-| 0 | UNSUPPORTED | — | vLLM enables KV‑cache sharing by decoupling logical KV blocks from the physical memory that stores them and managing the mapping with a centralized block manager. |
-| 1 | SUPPORTED | P5c9f646ffa37, P3367ea1ac7de | Each request’s prompt is tokenised once, its KV states are placed in a set of physical blocks, and the logical‑to‑physical table is referenced by all sequences that originate from the same prompt. |
-| 2 | SUPPORTED | P34cd29a8ebec, Pbe8811fbeba5 | When a request generates multiple output samples, vLLM creates the additional sequences with the **fork** operation, which copies only the logical metadata while keeping the underlying physical blocks shared. |
-| 3 | SUPPORTED | Pbe8811fbeba5, Pf50ce35e4c88 | Because the prompt portion of the KV cache is identical for all samples, the same physical blocks can be read by every parallel sample, eliminating redundant allocation. |
-| 4 | UNSUPPORTED | — | During generation, newly produced tokens are appended to each sequence with the **append** operation. |
-| 5 | SUPPORTED | P402025ed7055 | For the final logical block of a sequence, vLLM employs a copy‑on‑write scheme: if the physical block’s reference count exceeds one, a new block is allocated, the contents are copied, and the reference count is decremen… |
-| 6 | SUPPORTED | P402025ed7055 | This mechanism preserves sharing for the prompt while ensuring correctness for divergent generation paths. |
-| 7 | UNSUPPORTED | — | Beam search extends the same pattern. |
-| 8 | UNSUPPORTED | — | Each beam is forked from the common prefix, so all beams share the prompt KV cache and any intermediate layers that remain identical. |
-| 9 | SUPPORTED | Pf50ce35e4c88, P6fb6ea0c7fc7 | As decoding proceeds, beams diverge and trigger copy‑on‑write for the blocks that differ, but the shared portion can be as large as 55 % of the total KV cache, yielding measurable memory reductions. |
-| 10 | SUPPORTED | P6fb6ea0c7fc7, Pbe8811fbeba5 | Empirically, vLLM saves 6.1 %–9.8 % of KV‑cache blocks in parallel sampling and achieves up to 2.3× throughput improvement in beam search because the shared blocks reduce both memory traffic and fragmentation. |
-| 11 | SUPPORTED | P5c9f646ffa37, P402025ed7055, P34cd29a8ebec, Pf50ce35e4c88 | Overall, vLLM’s sharing relies on (1) a global KV‑cache manager that maps logical blocks to reusable physical blocks, (2) reference‑counted sharing of prompt blocks across parallel samples and beams, and (3) copy‑on‑wri… |
-
-<details><summary>output</summary>
-
-vLLM enables KV‑cache sharing by decoupling logical KV blocks from the physical memory that stores them and managing the mapping with a centralized block manager. Each request’s prompt is tokenised once, its KV states are placed in a set of physical blocks, and the logical‑to‑physical table is referenced by all sequences that originate from the same prompt [P5c9f646ffa37][P3367ea1ac7de]. When a request generates multiple output samples, vLLM creates the additional sequences with the **fork** operation, which copies only the logical metadata while keeping the underlying physical blocks shared [P34cd29a8ebec][Pbe8811fbeba5]. Because the prompt portion of the KV cache is identical for all samples, the same physical blocks can be read by every parallel sample, eliminating redundant allocation [Pbe8811fbeba5][Pf50ce35e4c88].
-
-During generation, newly produced tokens are appended to each sequence with the **append** operation. For the final logical block of a sequence, vLLM employs a copy‑on‑write scheme: if the physical block’s reference count exceeds one, a new block is allocated, the contents are copied, and the reference count is decremented; subsequent writes then target the exclusive block [P402025ed7055]. This mechanism preserves sharing for the prompt while ensuring correctness for divergent generation paths [P402025ed7055].
-
-Beam search extends the same pattern. Each beam is forked from the common prefix, so all beams share the prompt KV cache and any intermediate layers that remain identical. As decoding proceeds, beams diverge and trigger copy‑on‑write for the blocks that differ, but the shared portion can be as large as 55 % of the total KV cache, yielding measurable memory reductions [Pf50ce35e4c88][P6fb6ea0c7fc7]. Empirically, vLLM saves 6.1 %–9.8 % of KV‑cache blocks in parallel sampling and achieves up to 2.3× throughput improvement in beam search because the shared blocks reduce both memory traffic and fragmentation [P6fb6ea0c7fc7][Pbe8811fbeba5].
-
-Overall, vLLM’s sharing relies on (1) a global KV‑cache manager that maps logical blocks to reusable physical blocks, (2) reference‑counted sharing of prompt blocks across parallel samples and beams, and (3) copy‑on‑write for the last logical block of each divergent sequence, which together allow flexible, low‑overhead KV‑cache reuse in both parallel sampling and beam‑search decoding [P5c9f646ffa37][P402025ed7055][P34cd29a8ebec][Pf50ce35e4c88].
-
-</details>
-
-- [ ] agree with all labels
-
-## agent · B09 — Why is attention's memory traffic, not only its arithmetic, the target of FlashAttention-2's design?
-
-- decision: `PARTIAL` (threshold)
-
-**Coverage of the delivered report**
-
-| label | gold claim |
-|---|---|
-| PRESENT | Self-attention's per-layer complexity grows quadratically with sequence length: O(n^2 * d). |
-| PRESENT | GPU memory is hierarchical: large high-bandwidth memory (HBM) and small, faster on-chip SRAM. |
-| PRESENT | FlashAttention-2 processes Q, K and V in blocks, loading them from HBM into on-chip SRAM. |
-| PRESENT | Non-matmul FLOPs are a small fraction of total FLOPs but take disproportionately long, so FlashAttention-2 reduces them. |
-
-**Coverage of the answer draft**
-
-| label | gold claim |
-|---|---|
-| PARTIAL | Self-attention's per-layer complexity grows quadratically with sequence length: O(n^2 * d). |
-| PRESENT | GPU memory is hierarchical: large high-bandwidth memory (HBM) and small, faster on-chip SRAM. |
-| PRESENT | FlashAttention-2 processes Q, K and V in blocks, loading them from HBM into on-chip SRAM. |
-| PRESENT | Non-matmul FLOPs are a small fraction of total FLOPs but take disproportionately long, so FlashAttention-2 reduces them. |
-
-**Grounding** (each sentence against the passages it cites)
-
-| # | label | cites | sentence |
-|---|---|---|---|
-| 0 | UNSUPPORTED | — | FlashAttention‑2 was built because the attention layer’s runtime is dominated by memory traffic rather than pure arithmetic. |
-| 1 | SUPPORTED | Pe2f66d5714a1, P3fc5de2a2483 | Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers. |
-| 2 | SUPPORTED | P0d052347f438, P8c2166aab21e | FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup. |
-| 3 | SUPPORTED | P0b0d9196fd6b | A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs. |
-| 4 | SUPPORTED | P4f463279a6c3, Pedb49062d232 | FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communicati… |
-| 5 | SUPPORTED | P8296920578ee, P4f463279a6c3, Pedb49062d232 | Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput; the new partitioning cuts these acces… |
-| 6 | UNSUPPORTED | — | Because memory traffic is the primary limiter of GPU utilization in attention, FlashAttention‑2’s design targets that traffic directly, achieving larger speedups than would be possible by focusing on arithmetic alone. |
-
-<details><summary>output</summary>
-
-# Why is attention's memory traffic, not only its arithmetic, the target of FlashAttention-2's design?
-
-> **PARTIAL ANSWER — some parts of the question could not be established**
-> Evidence-sufficiency score 0.33 (heuristic)
-> _Uncalibrated: decided by the heuristic scorer, not a fitted model._
-
-## What the evidence establishes
-
-FlashAttention‑2 was built because the attention layer’s runtime is dominated by memory traffic rather than pure arithmetic. *[unverified]* Standard attention’s cost grows quadratically in sequence length, making it the main bottleneck for long‑range Transformers [1][2]. FlashAttention showed that tiling inputs from HBM to SRAM, computing on‑the‑fly and avoiding writes of the large intermediate matrices S and P cuts memory I/O dramatically and yields a 2–4× wall‑clock speedup [3][4]. A contemporaneous analysis observed that each element of the attention matrix is touched 2–4 times and that the limiting factor on modern GPUs is the volume of data moved through slow HBM, not the available FLOPs [5]. FlashAttention‑2 therefore adds three memory‑focused refinements: it trims non‑matmul FLOPs, parallelizes work across thread blocks to raise occupancy, and partitions work among warps to reduce shared‑memory communication [6][7]. Profiling of the original FlashAttention identified suboptimal work partitioning that caused unnecessary shared‑memory reads/writes and low occupancy, further throttling throughput [8]; the new partitioning cuts these accesses, raising achieved FLOPs/s to 50–73 % of the device’s theoretical maximum and approaching GEMM efficiency [6][7]. Because memory traffic is the primary limiter of GPU utilization in attention, FlashAttention‑2’s design targets that traffic directly, achieving larger speedups than would be possible by focusing on arithmetic alone. *[unverified]*
-
-## What could not be established
-
-- What memory traffic patterns dominate the standard attention implementation in transformer models?
-- What performance gains does FlashAttention-2 report by optimizing memory traffic compared to approaches that only optimize arithmetic?
-
-## Verification
-
-5 of 7 claims are supported by the passages they cite.
-2 marked *unverified*.
-
-## Sources
-
-[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17
-[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17
-[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17
-[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17
-[5] Medium — https://medium.com/@katherineolowookere/why-flashattention-4b0f6cca8653
-[6] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17
-[7] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08
+The available sources describe vLLM’s architecture and its performance on a range of models (e.g., OPT‑13B, OPT‑66B, OPT‑175B) and hardware (primarily NVIDIA A100 GPUs) but none report a throughput measurement for Llama‑3‑70B running on H100 GPUs. The paper that introduces vLLM details its centralized scheduler and paged KV‑cache management, yet the experimental section reports results only for OPT models on up to eight GPUs without mentioning Llama‑3‑70B or H100 hardware [P42c2849a149a][P2162c21a059b]. A separate benchmark of quantization schemes for the Llama 3.1 series notes the use of H100 GPUs but focuses on speed‑up factors for 8‑bit and 4‑bit formats rather than absolute token‑per‑second throughput for the 70‑billion‑parameter model [Pdf5312010d26]. Consequently, there is no passage that directly states how many tokens per second vLLM can generate when serving Llama‑3‑70B on H100 GPUs. The evidence therefore leaves this specific throughput figure unestablished; additional measurements that report token‑level throughput for the Llama‑3‑70B model on H100 hardware would be required to answer the question.
 
 </details>
 

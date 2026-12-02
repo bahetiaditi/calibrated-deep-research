@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import sys
 from pathlib import Path
@@ -63,11 +64,28 @@ def apply_tau(records: list[dict], tau_path: Path) -> bool:
     pending = [r for r in records if r.get("rule") == "threshold_pending"]
     if not pending or not tau_path.exists():
         return not pending
-    tau = json.loads(tau_path.read_text())["tau"]
+    spec = json.loads(tau_path.read_text())
+    tau, platt = spec["tau"], spec.get("platt")
     for r in pending:
-        r["terminal_decision"] = "ANSWER" if (r.get("score") or 0) >= tau else "ABSTAIN"
+        raw = r.get("score")
+        r["terminal_decision"] = "ANSWER" if (raw or 0) >= tau else "ABSTAIN"
         r["rule"] = "threshold"
+        if platt and raw is not None:
+            # C33: B3's stated confidence on the probability scale fitted on
+            # the calibration split, as the agent's score is — so ECE compares
+            # like with like. The map is monotone: the decision above (on the
+            # raw value) and AURC are unchanged. The raw value is kept.
+            r["score_raw"] = raw
+            r["score"] = 1.0 / (1.0 + math.exp(-(platt["a"] + platt["b"] * float(raw))))
     return True
+
+
+def raw_confidence_ece(records: list[dict], outcomes: list) -> float | None:
+    """B3's ECE on its stated confidence, before recalibration (C33)."""
+    by_id = {o.id: o for o in outcomes if o.kind != "failure"}
+    pairs = [(r["score_raw"], by_id[r["id"]].correct_if_answered)
+             for r in records if r.get("score_raw") is not None and r["id"] in by_id]
+    return M.ece([p for p, _ in pairs], [y for _, y in pairs]) if pairs else None
 
 
 def judge_record(record: dict, question: dict, provider, corpus: dict, db: Path) -> dict:
@@ -149,7 +167,7 @@ COLUMNS = [("n", "n"), ("failures", "fail"), ("ac_accuracy_answered", "A–C acc
            ("d_wrong_reason", "D wrong reason"), ("hallucination", "halluc."),
            ("halluc_uncited", "of which uncited"), ("miscitation", "miscitation"),
            ("unjudged", "unjudged"),
-           ("aurc", "AURC"), ("acc_at_80_coverage", "acc@80%"), ("ece", "ECE"),
+           ("aurc", "AURC"), ("aurc_ties_avg", "AURC ties avg"), ("acc_at_80_coverage", "acc@80%"), ("ece", "ECE"),
            ("mean_llm_calls", "LLM calls")]
 
 
@@ -291,6 +309,10 @@ def main(argv=None) -> int:
         present.append(c)
         all_outcomes[c], decided_by[c] = outcomes, decided
         rows[c] = M.summarise(outcomes)
+        if c == "B3":
+            b3_records = load_records(args.out, "B3", args.split)
+            apply_tau(b3_records, args.out / "B3" / "tau.json")
+            rows[c]["ece_raw_confidence"] = raw_confidence_ece(b3_records, outcomes)
         keys = BS.CI_KEYS if decided else [k for k in BS.CI_KEYS if k not in DECISION_KEYS]
         cis[c] = BS.intervals(outcomes, iterations=args.iterations, seed=BOOT_SEED, keys=keys)
         if not decided:
@@ -303,6 +325,10 @@ def main(argv=None) -> int:
           f"within tiers, {args.iterations} resamples, seed {BOOT_SEED} (REFERENCE, C37.5).", ""]
     if notes:
         md.append("¹ decisions pending: B3's threshold is chosen at C33; score metrics only.")
+    if rows.get("B3", {}).get("ece_raw_confidence") is not None:
+        md.append(f"B3's scores are its stated confidence recalibrated with the map fitted at "
+                  f"C33 (as the agent's are); ECE on the raw stated confidence: "
+                  f"{M.fmt(rows['B3']['ece_raw_confidence'])}.")
     cmp_md, cmp_data = comparisons(all_outcomes, decided_by, args.iterations, BOOT_SEED)
     if cmp_md:
         md += ["", cmp_md]

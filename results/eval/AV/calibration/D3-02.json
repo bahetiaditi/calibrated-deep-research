@@ -1,0 +1,65 @@
+{
+  "id": "D3-02",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "There exists a single correct number of training tokens per parameter that applies to all large language models",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence discusses various token‑per‑parameter ratios but does not state a single universal correct number for all LLMs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe44e9ae00164"
+        ]
+      },
+      {
+        "text": "Large language models have parameters",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages explicitly mention that large language models have billions of parameters.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P24705a57af78",
+          "P315cc1850835"
+        ]
+      },
+      {
+        "text": "The number of training tokens used for a large language model can be expressed per parameter",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages express training data size as tokens per parameter and give concrete token‑to‑parameter ratios.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe44e9ae00164",
+          "Pb11df698114d"
+        ]
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D3-02",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The empirical work that introduced compute‑optimal scaling for large language models found that the number of training tokens should grow in lockstep with the number of parameters, yielding a roughly constant tokens‑per‑parameter ratio. Hoffmann et al. (2022) reported that the optimal ratio is about 20 tokens per parameter, a figure that has been reproduced in several summaries of the Chinchilla scaling law[Pbcc634befd2e][Pa48e65c2d86b][P7fa9342d0dc0]. A later analysis that reconciled the earlier Kaplan scaling law with Chinchilla’s results confirmed that the discrepancy was due to counting conventions and that the Chinchilla coefficients – and therefore the ≈20 tokens/parameter rule – remain the correct description of compute‑optimal training[Pac2be391be6f]. \n\nHowever, the literature does not present this ratio as a universal constant. The original Chinchilla study emphasized that the rule holds for a given compute budget, and that “model size and the number of training tokens should be scaled equally” rather than prescribing a single absolute number[P6b4994dbafeb]. Subsequent work that incorporated inference demand showed that when a model must serve many requests, the compute‑optimal policy shifts toward smaller models trained on more data, and empirical validation demonstrated continued quality gains even when the tokens‑per‑parameter ratio is pushed far beyond 20 (up to extreme ranges in the tens of tokens per parameter)[Pe44e9ae00164]. Moreover, a recent robustness assessment highlighted wide confidence intervals and multiple plausible parameter‑count interpretations, indicating that the exact optimal ratio can vary by up to 15 % without materially affecting the scaling law’s predictions[Pd451a259af7b]. \n\nTaken together, the evidence supports a baseline recommendation of roughly 20 training tokens per parameter for compute‑optimal pre‑training under the assumptions of the original Chinchilla analysis, but it also makes clear that the “one correct number” is not fixed across all settings. The optimal tokens‑per‑parameter value depends on the compute budget, inference workload, and model‑size definition, and can be higher when those constraints differ from the original scenario.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6547657599271623,
+  "av_inputs": {
+    "fraction_resolved": 0.5,
+    "verified_fraction": 0.5
+  },
+  "derived_from": "agent:calibration:D3-02:a1"
+}

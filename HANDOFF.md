@@ -14,6 +14,21 @@ CIs) done. N2 closed without code — features are already in
 `decision.sub_questions[*].features`. Calibration: 20 of 24; D3-02, D3-05,
 D4-01, D4-03 remain (one quota day). Open: whether to add a structural
 underspecification check (D2-05 false answer), decided before C33.
+**Update 2 December 2026:** calibration complete (24/24). D2: no detector
+(user decision; reported as a limitation). C34.1 (live B2 directory) and
+C37.6 (request timeouts) fixed the two failures that blocked the C33 inputs.
+C33 is option (b): a one-predictor recalibration of the heuristic's score,
+rules pre-registered in REFERENCE before the labels existed; code done
+(`analysis/calibrate.py`). Next: user runs derive_baselines + score on
+calibration, then `python -m analysis.calibrate`; then the freeze tag.
+**C33 results (2 Dec):** x AUROC 0.64, B3 0.74, v (#14) 0.79 — none
+significantly different at n = 21; x detects missing evidence, B3 grades
+answer quality, v some of both. User chose option 3: primary deployed as
+registered (τ at x ≥ 1/3); secondary policy AV (abstain if x = 0, else
+answer iff v ≥ 0.714) registered before any test run and derived from the
+same records. C33.1 fixed derived Tier D abstentions being graded on the
+answer draft. Next: user runs calibrate → derive (AV) → score with AV →
+freeze tag → test split (C36).
 Written to start a new chat with full context. Read this first, then
 `REFERENCE.md` sections 1–13 (the design) and its dated build log (every
 commit's reasoning and live findings). REFERENCE.md is the source of truth;

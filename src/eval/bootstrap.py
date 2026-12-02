@@ -36,14 +36,14 @@ from src.eval import metrics as M
 # unjudged) are facts about the run, not estimates.
 CI_KEYS = ("ac_accuracy_answered", "ac_false_abstention", "ac_mean_coverage",
            "d_correct", "d_false_answer", "d_wrong_reason", "hallucination",
-           "halluc_uncited", "miscitation", "aurc", "acc_at_80_coverage", "ece")
+           "halluc_uncited", "miscitation", "aurc", "aurc_ties_avg", "acc_at_80_coverage", "ece")
 # For a comparison, which direction is better. Absent = higher is better.
 LOWER_IS_BETTER = {"ac_false_abstention", "d_false_answer", "d_wrong_reason",
-                   "hallucination", "halluc_uncited", "miscitation", "aurc", "ece"}
+                   "hallucination", "halluc_uncited", "miscitation", "aurc", "aurc_ties_avg", "ece"}
 # The comparisons each claim rests on (README §1.4). Every other present
 # configuration is compared with the agent on all of these.
 COMPARE_KEYS = ("d_false_answer", "d_correct", "ac_accuracy_answered", "ac_false_abstention",
-                "hallucination", "aurc", "ece")
+                "hallucination", "aurc", "aurc_ties_avg", "ece")
 DEFAULT_ITERATIONS = 1000
 DEFAULT_SEED = 20261130
 ALPHA = 0.05

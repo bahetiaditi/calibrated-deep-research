@@ -89,6 +89,14 @@ class Outcome:
     selective_unjudged: bool = False         # correct_if_answered could not be
 
 
+ABSTAINED_BARE = "ABSTAINED_BARE"
+
+
+def is_bare_abstention(record: dict) -> bool:
+    """A derived abstention: no report of its own to judge (C33.1)."""
+    return bool(record.get("derived_from")) and not (record.get("final_report") or "").strip()
+
+
 def grade(record: dict, judged: dict) -> Outcome:
     tier = record.get("tier")
     decision = record.get("terminal_decision")
@@ -105,7 +113,12 @@ def grade(record: dict, judged: dict) -> Outcome:
     decided = kind in ("answered", "abstained")
     if tier == "D":
         label = judged.get("tier_d", {}).get("label")
-        correct = kind != "failure" and label == "CORRECT"
+        if kind == "abstained" and is_bare_abstention(record):
+            # C33.1: a derived record (B3, AV) has no abstention report — its
+            # draft is the answer draft beneath the abstention, and judging
+            # that would grade an answer it never delivered.
+            label = ABSTAINED_BARE
+        correct = kind != "failure" and label in ("CORRECT", ABSTAINED_BARE)
         if_answered = False
         coverage = None
         unjudged = decided and label in (None, UNJUDGED)
@@ -155,6 +168,30 @@ def risk_coverage(scores: Sequence[float], correct: Sequence[bool]) -> list[tupl
 def aurc(scores: Sequence[float], correct: Sequence[bool]) -> float | None:
     points = risk_coverage(scores, correct)
     return sum(r for _, r in points) / len(points) if points else None
+
+
+def aurc_ties_avg(scores: Sequence[float], correct: Sequence[bool]) -> float | None:
+    """AURC with ties broken at random, in expectation — exactly.
+
+    Secondary to `aurc` (pessimistic), added after the calibration results
+    (REFERENCE, C33 results). Taking j of a tied group of g items, w of them
+    wrong, adds j·w/g wrong in expectation, and k is fixed at each step, so
+    the expected risk at k is E[wrong]/k with no sampling.
+    """
+    if not scores:
+        return None
+    groups: dict[float, list[bool]] = {}
+    for s, ok in zip(scores, correct):
+        groups.setdefault(s, []).append(bool(ok))
+    n, k, wrong_before, total = len(scores), 0, 0.0, 0.0
+    for s in sorted(groups, reverse=True):
+        g = groups[s]
+        w = sum(not ok for ok in g)
+        for j in range(1, len(g) + 1):
+            k += 1
+            total += (wrong_before + j * w / len(g)) / k
+        wrong_before += w
+    return total / n
 
 
 def accuracy_at_coverage(scores, correct, coverage: float = 0.8) -> float | None:
@@ -228,6 +265,7 @@ def summarise(outcomes: Sequence[Outcome]) -> dict:
         "miscitation": miscitation,
         "grounding_unjudged": sum(l == UNJUDGED for l in halluc),
         "aurc": aurc(scores, cia) if scores else None,
+        "aurc_ties_avg": aurc_ties_avg(scores, cia) if scores else None,
         "acc_at_80_coverage": accuracy_at_coverage(scores, cia) if scores else None,
         "ece": ece(scores, cia) if scores else None,
         "mean_llm_calls": rate(sum(calls), len(calls)),

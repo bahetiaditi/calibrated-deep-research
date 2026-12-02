@@ -15,6 +15,7 @@
     "miscitation": 0.0,
     "grounding_unjudged": 0,
     "aurc": 0.5244901092977166,
+    "aurc_ties_avg": 0.42551410608409723,
     "acc_at_80_coverage": 0.5882352941176471,
     "ece": 0.3531761904761904,
     "mean_llm_calls": 14.583333333333334,
@@ -69,6 +70,11 @@
         "hi": 0.7410172646326806,
         "defined": 1.0
       },
+      "aurc_ties_avg": {
+        "lo": 0.15543180864900435,
+        "hi": 0.658316765245,
+        "defined": 1.0
+      },
       "acc_at_80_coverage": {
         "lo": 0.375,
         "hi": 0.7860714285714282,
@@ -97,6 +103,7 @@
     "miscitation": 0.01694915254237288,
     "grounding_unjudged": 0,
     "aurc": 1.0,
+    "aurc_ties_avg": 1.0,
     "acc_at_80_coverage": 0.0,
     "ece": 0.9166666666666666,
     "mean_llm_calls": 14.333333333333334,
@@ -151,6 +158,11 @@
         "hi": 1.0,
         "defined": 0.98
       },
+      "aurc_ties_avg": {
+        "lo": 1.0,
+        "hi": 1.0,
+        "defined": 0.98
+      },
       "acc_at_80_coverage": {
         "lo": 0.0,
         "hi": 0.0,
@@ -166,23 +178,55 @@
   "B3": {
     "n": 24,
     "failures": 0,
-    "ac_answered": 0,
-    "ac_accuracy_answered": null,
-    "ac_false_abstention": null,
-    "ac_mean_coverage": null,
-    "d_correct": null,
-    "d_false_answer": null,
-    "d_wrong_reason": null,
-    "unjudged": 3,
+    "ac_answered": 5,
+    "ac_accuracy_answered": 1.0,
+    "ac_false_abstention": 0.6428571428571429,
+    "ac_mean_coverage": 0.8666666666666666,
+    "d_correct": 0.9,
+    "d_false_answer": 0.1,
+    "d_wrong_reason": 0.0,
+    "unjudged": 0,
     "hallucination": null,
     "halluc_uncited": null,
     "miscitation": null,
     "grounding_unjudged": 0,
     "aurc": 0.4513382562365313,
+    "aurc_ties_avg": 0.3412185090710448,
     "acc_at_80_coverage": 0.5294117647058824,
-    "ece": 0.2928571428571428,
+    "ece": 0.047618783045171864,
     "mean_llm_calls": null,
+    "ece_raw_confidence": 0.2928571428571428,
     "ci": {
+      "ac_accuracy_answered": {
+        "lo": 1.0,
+        "hi": 1.0,
+        "defined": 0.996
+      },
+      "ac_false_abstention": {
+        "lo": 0.42857142857142855,
+        "hi": 0.8571428571428571,
+        "defined": 1.0
+      },
+      "ac_mean_coverage": {
+        "lo": 0.75,
+        "hi": 0.9645833333333333,
+        "defined": 0.996
+      },
+      "d_correct": {
+        "lo": 0.7,
+        "hi": 1.0,
+        "defined": 1.0
+      },
+      "d_false_answer": {
+        "lo": 0.0,
+        "hi": 0.3,
+        "defined": 1.0
+      },
+      "d_wrong_reason": {
+        "lo": 0.0,
+        "hi": 0.0,
+        "defined": 1.0
+      },
       "hallucination": {
         "lo": null,
         "hi": null,
@@ -203,14 +247,107 @@
         "hi": 0.6842778710647687,
         "defined": 1.0
       },
+      "aurc_ties_avg": {
+        "lo": 0.16747116725503639,
+        "hi": 0.5588773914282462,
+        "defined": 1.0
+      },
       "acc_at_80_coverage": {
         "lo": 0.3125,
         "hi": 0.6875,
         "defined": 1.0
       },
       "ece": {
-        "lo": 0.1592722039473685,
-        "hi": 0.45455086580086596,
+        "lo": 0.002043978020350218,
+        "hi": 0.2035463013613106,
+        "defined": 1.0
+      }
+    }
+  },
+  "AV": {
+    "n": 24,
+    "failures": 0,
+    "ac_answered": 5,
+    "ac_accuracy_answered": 1.0,
+    "ac_false_abstention": 0.6428571428571429,
+    "ac_mean_coverage": 0.875,
+    "d_correct": 1.0,
+    "d_false_answer": 0.0,
+    "d_wrong_reason": 0.0,
+    "unjudged": 0,
+    "hallucination": 0.3333333333333333,
+    "halluc_uncited": 0.3148148148148148,
+    "miscitation": 0.02702702702702703,
+    "grounding_unjudged": 0,
+    "aurc": 0.2930894283448463,
+    "aurc_ties_avg": 0.28035079886860076,
+    "acc_at_80_coverage": 0.5294117647058824,
+    "ece": 0.047605205684229025,
+    "mean_llm_calls": null,
+    "ci": {
+      "ac_accuracy_answered": {
+        "lo": 1.0,
+        "hi": 1.0,
+        "defined": 1.0
+      },
+      "ac_false_abstention": {
+        "lo": 0.42857142857142855,
+        "hi": 0.8571428571428571,
+        "defined": 1.0
+      },
+      "ac_mean_coverage": {
+        "lo": 0.78125,
+        "hi": 0.96875,
+        "defined": 1.0
+      },
+      "d_correct": {
+        "lo": 1.0,
+        "hi": 1.0,
+        "defined": 1.0
+      },
+      "d_false_answer": {
+        "lo": 0.0,
+        "hi": 0.0,
+        "defined": 1.0
+      },
+      "d_wrong_reason": {
+        "lo": 0.0,
+        "hi": 0.0,
+        "defined": 1.0
+      },
+      "hallucination": {
+        "lo": 0.2161679536679537,
+        "hi": 0.43478260869565216,
+        "defined": 1.0
+      },
+      "halluc_uncited": {
+        "lo": 0.2161679536679537,
+        "hi": 0.391304347826087,
+        "defined": 1.0
+      },
+      "miscitation": {
+        "lo": 0.0,
+        "hi": 0.07692307692307693,
+        "defined": 1.0
+      },
+      "aurc": {
+        "lo": 0.13474842754854366,
+        "hi": 0.5199436511944576,
+        "defined": 1.0
+      },
+      "aurc_ties_avg": {
+        "lo": 0.1231211087360239,
+        "hi": 0.4954894794837866,
+        "defined": 1.0
+      },
+      "acc_at_80_coverage": {
+        "lo": 0.3157894736842105,
+        "hi": 0.75,
+        "defined": 1.0
+      },
+      "ece": {
+        "lo": 0.01615121588524589,
+        "hi": 0.2569699594013876,
         "defined": 1.0
       }
     }
@@ -290,6 +427,18 @@
         "better": "A"
       },
       {
+        "key": "aurc_ties_avg",
+        "a": 0.42551410608409723,
+        "b": 1.0,
+        "diff": -0.5744858939159028,
+        "lo": -0.8461818558066079,
+        "hi": -0.34046270414159613,
+        "defined": 0.98,
+        "n_paired": 24,
+        "p_not_better": 0.0,
+        "better": "A"
+      },
+      {
         "key": "ece",
         "a": 0.3531761904761904,
         "b": 0.9166666666666666,
@@ -303,6 +452,54 @@
       }
     ],
     "B3": [
+      {
+        "key": "d_false_answer",
+        "a": 0.2,
+        "b": 0.1,
+        "diff": 0.1,
+        "lo": -0.2,
+        "hi": 0.4,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 0.812,
+        "better": "neither"
+      },
+      {
+        "key": "d_correct",
+        "a": 0.8,
+        "b": 0.9,
+        "diff": -0.09999999999999998,
+        "lo": -0.4,
+        "hi": 0.20000000000000007,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 0.812,
+        "better": "neither"
+      },
+      {
+        "key": "ac_accuracy_answered",
+        "a": 0.6923076923076923,
+        "b": 1.0,
+        "diff": -0.3076923076923077,
+        "lo": -0.5384615384615384,
+        "hi": -0.07692307692307687,
+        "defined": 0.996,
+        "n_paired": 24,
+        "p_not_better": 1.0,
+        "better": "B"
+      },
+      {
+        "key": "ac_false_abstention",
+        "a": 0.07142857142857142,
+        "b": 0.6428571428571429,
+        "diff": -0.5714285714285715,
+        "lo": -0.8571428571428571,
+        "hi": -0.2142857142857143,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 0.0,
+        "better": "A"
+      },
       {
         "key": "hallucination",
         "a": 0.297029702970297,
@@ -328,16 +525,126 @@
         "better": "neither"
       },
       {
-        "key": "ece",
-        "a": 0.3531761904761904,
-        "b": 0.2928571428571428,
-        "diff": 0.060319047619047605,
-        "lo": -0.13711829545454543,
-        "hi": 0.2642154934210527,
+        "key": "aurc_ties_avg",
+        "a": 0.42551410608409723,
+        "b": 0.3412185090710448,
+        "diff": 0.08429559701305245,
+        "lo": -0.18789392440942493,
+        "hi": 0.3033952677804853,
         "defined": 1.0,
         "n_paired": 24,
-        "p_not_better": 0.702,
+        "p_not_better": 0.698,
         "better": "neither"
+      },
+      {
+        "key": "ece",
+        "a": 0.3531761904761904,
+        "b": 0.047618783045171864,
+        "diff": 0.30555740743101856,
+        "lo": 0.11665890181788709,
+        "hi": 0.4584776372054327,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 1.0,
+        "better": "B"
+      }
+    ],
+    "AV": [
+      {
+        "key": "d_false_answer",
+        "a": 0.2,
+        "b": 0.0,
+        "diff": 0.2,
+        "lo": 0.0,
+        "hi": 0.5,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 1.0,
+        "better": "neither"
+      },
+      {
+        "key": "d_correct",
+        "a": 0.8,
+        "b": 1.0,
+        "diff": -0.19999999999999996,
+        "lo": -0.5,
+        "hi": 0.0,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 1.0,
+        "better": "neither"
+      },
+      {
+        "key": "ac_accuracy_answered",
+        "a": 0.6923076923076923,
+        "b": 1.0,
+        "diff": -0.3076923076923077,
+        "lo": -0.546103896103896,
+        "hi": -0.07692307692307687,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 1.0,
+        "better": "B"
+      },
+      {
+        "key": "ac_false_abstention",
+        "a": 0.07142857142857142,
+        "b": 0.6428571428571429,
+        "diff": -0.5714285714285715,
+        "lo": -0.7857142857142857,
+        "hi": -0.3571428571428571,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 0.0,
+        "better": "A"
+      },
+      {
+        "key": "hallucination",
+        "a": 0.297029702970297,
+        "b": 0.3333333333333333,
+        "diff": -0.0363036303630363,
+        "lo": -0.17703623188405798,
+        "hi": 0.11460160322221541,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 0.305,
+        "better": "neither"
+      },
+      {
+        "key": "aurc",
+        "a": 0.5244901092977166,
+        "b": 0.2930894283448463,
+        "diff": 0.23140068095287025,
+        "lo": -0.057490791026330215,
+        "hi": 0.4004840673234082,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 0.943,
+        "better": "neither"
+      },
+      {
+        "key": "aurc_ties_avg",
+        "a": 0.42551410608409723,
+        "b": 0.28035079886860076,
+        "diff": 0.14516330721549647,
+        "lo": -0.10528651834267069,
+        "hi": 0.33260363781063274,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 0.879,
+        "better": "neither"
+      },
+      {
+        "key": "ece",
+        "a": 0.3531761904761904,
+        "b": 0.047605205684229025,
+        "diff": 0.3055709847919614,
+        "lo": 0.10425655037351861,
+        "hi": 0.4046018660190257,
+        "defined": 1.0,
+        "n_paired": 24,
+        "p_not_better": 0.999,
+        "better": "B"
       }
     ]
   },

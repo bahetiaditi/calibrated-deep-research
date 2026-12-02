@@ -39,11 +39,14 @@ def derive(split: str, out: Path, *, provider=None, live_runner=None,
         provider = LLMProvider(cfg)
     db = Path(cfg.get("run.checkpoint_db"))
 
-    summary = {"b2": 0, "b3": 0, "b3_calls": 0, "live_b2": [], "skipped": 0}
+    summary = {"b2": 0, "b3": 0, "b3_calls": 0, "av": 0, "live_b2": [], "skipped": 0}
+    # AV, the secondary policy (C33): derived only once its policy exists.
+    av_policy_path = out / "AV" / "policy.json"
+    av_policy = json.loads(av_policy_path.read_text()) if av_policy_path.exists() else None
     # Live B2 records finished by an earlier invocation are copied in first,
     # so they are not run again (C34.1).
     import_live_b2(split, out)
-    for config in ("B2", "B3"):
+    for config in ("B2", "B3") + (("AV",) if av_policy else ()):
         d = out / config / split
         d.mkdir(parents=True, exist_ok=True)
         _write_atomic(d / "manifest.json", {"config": config, "split": split,
@@ -62,6 +65,11 @@ def derive(split: str, out: Path, *, provider=None, live_runner=None,
         elif not b2_path.exists():
             _write_atomic(b2_path, bl.b2_record(record, draft))
             summary["b2"] += 1
+
+        av_path = out / "AV" / split / f"{qid}.json"
+        if av_policy and not av_path.exists():
+            _write_atomic(av_path, bl.av_record(record, draft, av_policy))
+            summary["av"] += 1
 
         b3_path = out / "B3" / split / f"{qid}.json"
         if b3_path.exists():
@@ -146,9 +154,18 @@ def main(argv=None) -> int:
 
     s = derive(args.split, args.out, live_runner=None if args.no_live else live)
     print(f"B2 derived: {s['b2']}  B3 derived: {s['b3']} ({s['b3_calls']} confidence calls)  "
-          f"already present: {s['skipped']}")
-    if s["live_b2"]:
-        print(f"B2 live: {', '.join(s['live_b2'])}" + (" (skipped: --no-live)" if args.no_live else ""))
+          f"AV derived: {s['av']}  already present: {s['skipped']}")
+    # Say what is still missing after the live runs, not what was missing
+    # before them (C33: the old line listed questions that had just finished).
+    pending = [q for q in s["live_b2"]
+               if not (args.out / "B2" / args.split / f"{q}.json").exists()]
+    if pending:
+        print(f"B2 live still pending: {', '.join(pending)}"
+              + (" (skipped: --no-live)" if args.no_live else " — run again to retry"))
+    elif s["live_b2"]:
+        print(f"B2 live: done ({', '.join(s['live_b2'])})")
+    if not (args.out / "AV" / "policy.json").exists():
+        print("AV not derived: no policy yet (run `python -m analysis.calibrate`)")
     return 0
 
 

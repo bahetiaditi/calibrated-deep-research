@@ -339,6 +339,10 @@ sources:
 sufficiency:
   # Two stages since C26 — see src/sufficiency/model.py for why one model
   # over all features cannot be fitted on 24 questions.
+  # C33: what was actually fitted — a one-predictor recalibration of the
+  # heuristic's score, with tau_answer chosen against target_risk. Loaded in
+  # preference to the two-stage files (which C33 does not produce).
+  recalibration_path: results/sufficiency_recalibration.json
   stage1_model_path: results/sufficiency_stage1.joblib   # per sub-question, f6 excluded
   stage2_model_path: results/sufficiency_stage2.joblib   # per run, four aggregates
   # auto       fitted models if both files exist, else the uncalibrated heuristic

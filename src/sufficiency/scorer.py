@@ -334,6 +334,71 @@ class CalibratedScorer:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# Recalibrated heuristic (C33)
+# ---------------------------------------------------------------------------
+
+
+class RecalibratedScorer:
+    """The heuristic's score, mapped to a probability fitted at C33.
+
+    x is computed by HeuristicScorer itself — the exact signal every
+    calibration decision used — and p = σ(a + b·x). ANSWER when
+    p ≥ τ_answer (chosen against the target risk on the calibration split);
+    PARTIAL keeps its structural meaning, "at least one core sub-question
+    resolved": τ_partial = p(1/n_core) for this question, capped at
+    τ_answer. Why one predictor and not the two-stage model: REFERENCE,
+    "C33 pre-registration".
+    """
+
+    kind = "recalibrated"
+    calibrated = True
+
+    def __init__(self, config: Config | None, recalibration, tau_answer: float,
+                 *, source: str = "C33 calibration split") -> None:
+        if not (0.0 <= tau_answer <= 1.0):
+            raise ValueError(f"tau_answer must be a probability, got {tau_answer}")
+        self.cfg = config or get_config()
+        self.recal = recalibration
+        self.tau_answer = float(tau_answer)
+        self.source = source
+        self._heuristic = HeuristicScorer(self.cfg)
+
+    def score(self, state: ResearchState) -> RunScore:
+        base = self._heuristic.score(state)
+        x = base.value
+        n_core = sum(1 for s in base.sub_questions if s.included and s.kind == "core")
+        if x is None:
+            return RunScore(value=None, thresholds=Thresholds(
+                answer=self.tau_answer, partial=self.tau_answer, source=self.source),
+                kind=self.kind, calibrated=True, sub_questions=base.sub_questions,
+                run_features=base.run_features, notes=["no sub-question to score"])
+        p = self.recal.predict(x)
+        partial = min(self.recal.predict(1.0 / n_core), self.tau_answer) if n_core else self.tau_answer
+        return RunScore(
+            value=round(p, 6),
+            thresholds=Thresholds(answer=self.tau_answer, partial=round(partial, 6),
+                                  source=self.source),
+            kind=self.kind, calibrated=True, sub_questions=base.sub_questions,
+            run_features={**(base.run_features or {}), "p": round(p, 6)},
+            notes=[f"recalibrated: p = sigma({self.recal.a:.3f} + {self.recal.b:.3f} * "
+                   f"fraction_resolved {x:.3f})"],
+        )
+
+
+def load_recalibrated(cfg: Config) -> "RecalibratedScorer | None":
+    """The C33 scorer, if its file exists. A malformed file raises."""
+    from src.sufficiency.recalibration import Recalibration, load as load_json
+
+    path = Path(cfg.path("sufficiency.recalibration_path"))
+    if not path.is_file():
+        return None
+    payload = load_json(path)
+    return RecalibratedScorer(cfg, Recalibration.from_dict(payload["model"]),
+                              float(payload["tau_answer"]),
+                              source=str(payload.get("source", "C33 calibration split")))
+
+
 def get_scorer(config: Config | None = None) -> Scorer:
     """auto | calibrated | heuristic, from `sufficiency.scorer`.
 
@@ -348,6 +413,14 @@ def get_scorer(config: Config | None = None) -> Scorer:
         return HeuristicScorer(cfg, reason="heuristic requested in config")
     if mode not in ("auto", "calibrated"):
         raise ValueError(f"sufficiency.scorer must be auto|calibrated|heuristic, got {mode!r}")
+
+    # C33: the recalibrated heuristic is what was fitted. It takes precedence
+    # over the two-stage files, which C33 does not produce (REFERENCE, "C33
+    # pre-registration").
+    if cfg.get("sufficiency.recalibration_path", None):
+        recalibrated = load_recalibrated(cfg)
+        if recalibrated is not None:
+            return recalibrated
 
     paths = [
         Path(cfg.path("sufficiency.stage1_model_path")),

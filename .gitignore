@@ -41,6 +41,10 @@ results/*
 results/eval/cache/
 results/eval/traces/
 results/eval/checkpoints.sqlite*
+# C33: live B2 runs (C34.1) keep the same three under results/eval/_live/.
+results/eval/_live/cache/
+results/eval/_live/traces/
+results/eval/_live/checkpoints.sqlite*
 results/eval/**/*.tmp
 
 # ---- os / editor ----

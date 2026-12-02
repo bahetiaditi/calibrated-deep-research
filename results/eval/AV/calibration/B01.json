@@ -1,0 +1,73 @@
+{
+  "id": "B01",
+  "tier": "B",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 exists as a method for attention",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper introduces FlashAttention-2 as an attention algorithm.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P66cf7cd37428"
+        ]
+      },
+      {
+        "text": "PagedAttention exists as a method for attention",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The work presents PagedAttention as a new attention algorithm.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P42c2849a149a"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 optimises some aspect of attention's GPU memory usage",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "FlashAttention-2 is described as reducing memory usage from quadratic to linear, optimizing GPU memory consumption.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5cf8c2ca505a"
+        ]
+      },
+      {
+        "text": "PagedAttention optimises some aspect of attention's GPU memory usage",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "PagedAttention manages the KV cache in non‑contiguous blocks to reduce memory waste, optimizing GPU memory usage.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P42c2849a149a"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B01",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "FlashAttention‑2’s primary memory optimisation is to shrink the attention‑layer’s footprint from quadratic to linear in the sequence length by exploiting the asymmetric GPU memory hierarchy and tiling‑based recomputation; this reduces the amount of data that must be moved between global memory and on‑chip buffers and yields 10‑20 × memory savings compared with naïve implementations[Pe2f66d5714a1][P5cf8c2ca505a]. The second‑generation system further refines that saving by redesigning the work‑partitioning across thread blocks and warps, which cuts non‑matmul FLOPs and lowers shared‑memory traffic, but it still retains the linear‑memory characteristic (memory use remains \\(O(N\\cdot d)\\))[P4f463279a6c3][P6909801b5b6f]. In short, FlashAttention‑2 targets the *algorithmic* memory consumption of the attention computation itself, aiming to minimise the total volume of data stored and transferred during the forward and backward passes.\n\nPagedAttention, by contrast, does not alter the algorithmic complexity of attention; instead it restructures how the key‑value (KV) cache is stored in GPU memory. It partitions the KV cache into fixed‑size blocks and virtualises them, separating the logical token order from the physical layout so that memory can be allocated on demand in non‑contiguous chunks[P12912f462c4d]. A dynamic mapping table translates the virtual contiguous view into the scattered physical blocks, eliminating the need to pre‑allocate a single large contiguous buffer and thereby reducing wasted memory when sequence lengths vary at inference time[P2fe0adb13812]. This cache‑management layer works with any attention mechanism and can spread the KV cache across multiple GPUs, focusing on *memory‑allocation efficiency* and waste reduction rather than on the computational memory footprint[Pb6ea891267ef].\n\nThus the two systems optimise different aspects of GPU memory use: FlashAttention‑2 compresses the overall memory demand of the attention operation itself, while PagedAttention streamlines the layout and allocation of the KV cache to avoid unnecessary reservation of GPU memory during dynamic‑length inference.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6656849096377889,
+  "av_inputs": {
+    "fraction_resolved": 0.6666666666666666,
+    "verified_fraction": 0.6
+  },
+  "derived_from": "agent:calibration:B01:a3"
+}

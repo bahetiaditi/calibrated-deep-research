@@ -1,0 +1,114 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:C06",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Large language models released before the Chinchilla study were typically trained with far fewer tokens per parameter than the compute‑optimal ratio identified by Hoffmann et al. 2022.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "GPT‑3, for example, was trained on roughly 300 billion tokens with 175 billion parameters, yielding under two tokens per parameter.",
+      "cites": [
+        "P7fa9342d0dc0",
+        "P916998575d96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The same pattern appears in other contemporary systems: Gopher, Jurassic‑1, and MT‑NLG each used about 300 billion tokens despite having 280 billion, 178 billion, and 530 billion parameters respectively.",
+      "cites": [
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "By contrast, Chinchilla trained a 70 billion‑parameter model on 1.4 trillion tokens, achieving roughly twenty tokens per parameter, which the authors argue is the point where loss is minimized for a fixed compute budget.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "This systematic gap indicates that pre‑Chinchilla models were undertrained relative to the scaling law that balances model size and data volume.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Whether exceeding the Chinchilla‑prescribed token‑per‑parameter count is a mistake depends on the broader compute and inference context.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The original Chinchilla scaling laws target the lowest loss for a given training FLOP budget, so adding data beyond that point would increase training cost without proportional loss reduction.",
+      "cites": [
+        "Pca94d488b211"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "However, recent work that incorporates inference demand into the scaling analysis finds that model quality keeps improving as tokens per parameter are pushed to extreme ranges (up to ten‑fold beyond the original Chinchilla optimum).",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "For developers expecting large inference workloads, training a slightly larger model on proportionally more data can actually reduce total FLOPs—because the cheaper inference of a bigger, better‑trained model outweighs the extra pre‑training cost.",
+      "cites": [
+        "Pe44e9ae00164",
+        "Pfcb5e50ce286"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Thus, while Chinchilla’s token‑per‑parameter ratio remains the compute‑optimal baseline, training beyond it is not universally a mistake; it can be advantageous when inference demand is high or when downstream performance outweighs the marginal training expense.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "The evidence therefore supports the view that earlier models were undertrained, but that surpassing the Chinchilla optimum may be justified under specific deployment scenarios.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

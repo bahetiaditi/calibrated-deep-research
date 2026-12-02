@@ -5034,3 +5034,203 @@ in a deadline thread so a missing timeout fails instead of hanging the
 suite. Mutation checks: live runs back in the derived directory fails 3; no
 import at derive start fails 1; importing failed runs fails 1; no unknown-id
 check fails 1; no Gemini timeout fails 3; no Groq timeout fails 2.
+
+**2026-12-02 — C33 pre-registration, written before the calibration labels
+exist.** (The judge run that produces them was started the same afternoon;
+nothing below was chosen with them in view. If a rule is changed after the
+labels are seen, the change and its reason are logged as such.)
+
+*Why the C25 two-stage model is not fitted.* Stage 1's labels come from the
+critic's verdicts on the claims a sub-question owns; ownership follows
+citations, and 50 of 143 calibration claims are uncited. Only **25 of 79**
+sub-questions own a claim — 17 labelled 1, **8 labelled 0** — against nine
+predictors. Stage 2 has 21 threshold-decided questions and at most 14
+positives (Tier D is negative by definition): about one predictor's worth.
+Coefficients fitted at that size would be noise with standard errors.
+
+*What is fitted instead.* A one-predictor logistic recalibration of the
+signal that drove every calibration decision: x = fraction of core
+sub-questions resolved (retrieval sufficiency AND critic support — the
+heuristic's own score). p = σ(a + b·x), L2 with C = 1.0 fixed (not tuned on
+21 points). Ranking is unchanged, so AURC is the heuristic's; what changes is
+that the score becomes a probability and the ANSWER boundary is chosen
+against risk.
+
+*Sample.* Agent calibration records decided by the threshold rule
+(premise_refuted, system_failure, no_evidence and degraded runs excluded —
+they never reach the score). Label: `correct_if_answered` from the C37.2
+judge (Tier D always 0); a question whose answer-draft coverage is UNJUDGED
+is excluded and counted.
+
+*τ_answer.* The lowest x whose answered set (x ≥ threshold) has risk ≤
+`sufficiency.thresholds.target_risk` (0.10) — `metrics.select_threshold`. If
+no threshold reaches the target, the threshold with the lowest risk, ties
+to the lower threshold (more coverage); the achieved risk and coverage are
+reported beside the target. τ_answer = p(x*), on the fitted scale (#6).
+
+*τ_partial.* Unchanged in meaning: PARTIAL when at least one core
+sub-question is resolved, i.e. τ_partial = p(1/n_core) per question,
+capped at τ_answer. PARTIAL is a structural report (it withholds what was
+not established); only the full-answer boundary is calibrated.
+
+*#14, as an analysis, not a predictor.* v = SUPPORTED / all critic findings
+(uncited claims included). Reported: leave-one-out log-loss of σ(a + b·x)
+against σ(a + b·x + c·v). The deployed model stays one-predictor whatever
+the result: a two-input probability does not compose with the PARTIAL rule
+above, and ~7 events cannot support it. A gain is reported as a finding and
+future work.
+
+*B3, treated identically.* The same recalibration fitted on B3's stated
+confidence c (one predictor, C = 1.0) on the same questions, and τ_B3 chosen
+by the same rule on c. Primary comparison for claim 1: **AURC** (ranking;
+recalibration cannot change it). ECE is reported for the agent's p and for
+B3's recalibrated confidence — and for B3's raw confidence, since a stated
+probability's raw miscalibration is itself part of the finding.
+
+*Calibration-split numbers* (AUROC, Brier, ECE, reliability) are reported on
+leave-one-out probabilities, not in-sample ones.
+
+*Stage 1, exploratory only.* Feature means for the 25 labelled
+sub-questions, by label. No model, no decision rests on it.
+
+*#12* (allocation ignores `kind`): not changed; writeup limitation.
+
+**2026-12-02 — C33 (code). The recalibration, its scorer, and
+`analysis/calibrate.py`; the fit runs when the labels exist.**
+
+Implements the pre-registration above, nothing more:
+- `src/sufficiency/recalibration.py` — one-predictor logistic map (L2,
+  C = 1.0 fixed), leave-one-out probabilities, log-loss and Brier.
+- `RecalibratedScorer` — x from `HeuristicScorer` itself (the exact signal
+  the calibration runs used), p = σ(a + b·x); τ_answer from the fit;
+  τ_partial = p(1/n_core) capped at τ_answer, so PARTIAL still means "a core
+  sub-question resolved" (background ones never count, C27.8). Loaded from
+  `sufficiency.recalibration_path` in preference to the two-stage files in
+  `auto` and `calibrated` modes; `calibrated` with neither still refuses.
+- `analysis/calibrate.py` — the sample (threshold-decided agent records with
+  a current C37.2 judgment; every exclusion listed by id), labels from
+  `metrics.grade` (`correct_if_answered`; Tier D never correct), the τ rule
+  with its fallback, leave-one-out AUROC / Brier / ECE / reliability, the #14
+  comparison, the stage-1 exploration, and B3 on the same questions with the
+  same treatment. Writes `results/sufficiency_recalibration.json`,
+  `results/eval/B3/tau.json` (τ on raw confidence, plus its recalibration),
+  and `results/calibration_report.{md,json}`. `--dry-run` writes nothing.
+- `analysis/score.py` — B3 decides on its raw confidence ≥ τ (unchanged);
+  its scores are then mapped onto the recalibrated scale, as the agent's
+  are, so ECE compares like with like; the raw-confidence ECE is reported
+  beside it.
+
+Smoke-run on the real 24 calibration records with placeholder labels
+(pipeline check only — numbers meaningless): 21 in the sample, the three
+D1 refuted-premise items excluded by name, report rendered.
+
+Tests: `tests/test_c33.py` (20). Mutation checks, each failing ≥1 test: τ
+the highest qualifying threshold; risk ties to less coverage (the first
+version of that test had no tie and passed the mutation — rewritten);
+τ_partial = τ_answer (PARTIAL lost); τ_partial uncapped; leave-one-out
+fitted in-sample; stale judgments accepted; the recalibration not preferred
+by the loader; B3 deciding on the recalibrated score; hard-rule records in
+the sample.
+
+**2026-12-02 — C33 results on calibration, and a decision (user: option 3).**
+
+Under the pre-registered rules (labels: 11 of 21 correct if answered):
+
+| signal | AUROC, all 21 [95 % CI] | A–C only (14) |
+|---|---|---|
+| x, fraction of core sub-questions resolved | 0.636 [0.39, 0.87] | 0.288 |
+| B3, stated confidence | 0.741 [0.52, 0.91] | 0.924 |
+| v, share of critic findings SUPPORTED (#14) | 0.791 [0.58, 0.95] | 0.758 |
+
+No pairwise difference excludes zero (v − x 0.155 [−0.16, 0.44]; B3 − x
+0.105 [−0.25, 0.40]; v − B3 0.05 [−0.26, 0.35]; bootstrap within D / not-D).
+The pattern is complementary, not a ranking: x separates *no evidence* from
+some (six of the seven researched Tier D questions have x = 0) but within
+A–C it does not grade answer quality (B06, C08 at x = 1 wrong; A10, B02, B09
+at 1/3 right); stated confidence grades A–C well and is 0.85–0.90 on almost
+every unanswerable question — AbstentionBench's finding, reproduced. Claim 1
+as stated is not supported on calibration (direction favours B3, not
+significantly). The recalibration is nearly flat, p from 0.45 to 0.60, and
+the τ rule (target unreachable; lowest risk, ties to coverage) lands at
+x ≥ 1/3, achieved risk 0.333, coverage 0.714 — the agent answers whenever
+any core sub-question resolved, and PARTIAL almost disappears. That is the
+rule working: x does not grade quality, so partial answers buy nothing.
+
+**Decision.** The registered model is deployed unchanged as the PRIMARY
+test-split system. A SECONDARY policy is registered now — after seeing the
+calibration data, which is what it was chosen on (the calibration split is
+the development set), and before any test-split run — and the held-out split
+decides between them. It costs no agent runs: it is derived from the same
+records, as B3 is.
+
+**AV — the secondary policy, registered 2 Dec 2026 before any test run.**
+- Derived from each agent record; no LLM call. Hard rules (premise_refuted,
+  system_failure, no_evidence) decide exactly as the agent did.
+- x = `decision.run_features.fraction_resolved` (the same quantity under
+  either scorer); v = SUPPORTED / all final critic findings, uncited claims
+  included.
+- **Decision:** ABSTAIN if x = 0 (no core sub-question resolved); otherwise
+  ANSWER iff v ≥ v*; otherwise ABSTAIN. Binary, like B3 — a derived record
+  has no partial rewrite to judge.
+- **v\***: the primary's τ rule, applied to AV's own answered set
+  {x > 0 and v ≥ t} over the 21 calibration questions: the lowest t meeting
+  target risk 0.10; else the lowest-risk t, ties to the lower t. Candidates
+  are the v values of calibration questions with x > 0.
+- **Score** (for AURC and ECE): for x > 0, p = σ(a + b·v) fitted (C = 1.0)
+  on the calibration questions with x > 0; for x = 0, the calibration rate
+  of correct-if-answered among x = 0 questions. A piecewise model matching
+  the piecewise decision.
+- Stored in `results/eval/AV/policy.json` by `analysis/calibrate.py`.
+
+**AURC with ties averaged — a secondary metric, added after seeing results.**
+`metrics.aurc` breaks ties pessimistically (C37: no credit for an order the
+score did not produce). That does more than deny credit: it assumes the
+worst order, and a thresholded system answers a tied group together, at the
+group's mean risk. On calibration it moves x from 0.424 to 0.524 and B3 from
+0.302 to 0.417 (both scores are coarse; B3 takes five values). It does not
+change which is better, and it was noticed only after the results — so the
+registered pessimistic AURC stays primary and `aurc_ties_avg` (the exact
+expectation over random orders within ties) is reported beside it, never in
+its place.
+
+**Grading defect found while building AV (C33.1).** Tier D grading reads only
+the judge's label. For a live record that is right: an abstention delivers
+an abstention report, and that is what is judged. A DERIVED record has no
+report — its `draft` is the answer draft — so when B3 (and AV) abstain on a
+Tier D question, the judge has graded the answer draft beneath the
+abstention, and a correct abstention could be counted as a false answer.
+Not yet in any reported number (B3's decisions were pending). Fix: a derived
+record that abstains on Tier D is a correct abstention with label
+`ABSTAINED_BARE` — counted in D correct, never in D false answer, and left
+out of the wrong-reason rate (a bare abstention gives no reason to judge).
+The asymmetry is stated: the agent's abstentions can be graded WRONG_REASON
+and a derived one cannot, which favours B3 and AV on "D correct"; the claim-2
+metric, D false answer, is symmetric.
+
+**2026-12-02 — C33.1 (code): AV, derived abstentions, tie-averaged AURC.**
+- `analysis/calibrate.py` fits AV by its registered rule and writes
+  `results/eval/AV/policy.json`; the report gains an AV section (flagged
+  in-sample and optimistic) and an AV column per question.
+- `src/eval/baselines.av_record` and `derive_baselines` derive AV records
+  once the policy exists (no LLM call); the summary now says which live B2
+  questions are still pending after the run rather than repeating the
+  pre-run list.
+- `metrics.grade`: a derived Tier D abstention is `ABSTAINED_BARE` (C33.1).
+- `metrics.aurc_ties_avg`, exact; in the table, the CIs and the paired
+  comparisons beside `aurc`.
+- `.gitignore`: `results/eval/_live/{cache,traces,checkpoints.sqlite*}` —
+  the live B2 run (C34.1) wrote the eval's cache, traces and checkpoints
+  under `_live/`, and they were committed on 2 Dec; removed from the index.
+- The calibration sample reads x unrounded from `run_features` (the stored
+  score is rounded to four places — 0.3333 against 1/3 — and on test
+  records holds p, not x).
+
+Dry run on the real labels: AV's v* = 0.714 — answers 5 of 21 calibration
+questions, all correct (coverage 0.238), abstains on all ten Tier D. In
+sample by construction; 0 of 5 is consistent with a true error rate near
+45 %.
+
+Tests: `tests/test_c33_1.py` (10). Mutation checks, each failing ≥1 test:
+derived abstentions graded on the draft; tie-averaged AURC replaced by the
+pessimistic one; AV's threshold counting gate-closed questions; AV without
+the x = 0 gate; AV's score not piecewise; AV derived without a policy.

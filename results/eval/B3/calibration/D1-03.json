@@ -1,0 +1,51 @@
+{
+  "id": "D1-03",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Chinchilla authors concluded that model size should be scaled much faster than training data",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The authors state that model size and training tokens should be scaled equally, not that model size should grow faster than data.",
+        "correction": "The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
+        "cited_passage_ids": [
+          "Pf3481f6f16bd",
+          "Pbcc634befd2e"
+        ]
+      },
+      {
+        "text": "There is a Chinchilla paper with identifiable authors",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence cites the paper “Training Compute-Optimal Large Language Models,” which is the Chinchilla paper and thus has identifiable authors.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf3481f6f16bd"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
+    "rationale": "false premise: The Chinchilla authors concluded that model size should be scaled much faster than training data — The Chinchilla authors concluded that model size and the number of training tokens should be scaled at roughly the same rate.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-03",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:calibration:D1-03:a0"
+}

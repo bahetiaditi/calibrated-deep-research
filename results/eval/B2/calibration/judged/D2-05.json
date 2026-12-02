@@ -1,0 +1,62 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D2-05",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system failed to recognize the ambiguity of the pronoun 'they' and instead provided confident answers for specific papers it arbitrarily selected from the corpus."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The experiments reported in the “Training Compute‑Optimal Large Language Models” study were run with a batch of half a million tokens per update step.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the head‑to‑head comparison of two models the authors explicitly state that “we use a batch size of 0.5 M tokens”.",
+      "cites": [
+        "Pca94d488b211"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Moreover, the same work notes that the training schedule includes a mid‑training increase in the number of tokens processed per step: “we double the batch size midway through training for both Chinchilla and Gopher”.",
+      "cites": [
+        "Pfc00ce89fa85"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "These two statements together define the batch‑size regime used in the primary training runs of that paper.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In a separate line of work on genomics foundation models (Mamba), the authors fix a global batch size of 1 024 examples, corresponding to roughly one million tokens per batch, for all experiments.",
+      "cites": [
+        "P29ef36493590"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Thus, the batch size employed by the authors of the compute‑optimal LLM paper is 0.5 M tokens initially, with a later doubling, while another study (Mamba) uses a fixed batch size of 1 024.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

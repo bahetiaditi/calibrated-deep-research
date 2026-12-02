@@ -1,0 +1,10 @@
+{
+  "text": "{\"action\":\"deeper\",\"route\":\"arxiv_fulltext\",\"query\":\"PagedAttention memory layout KV cache request non-contiguous layout\",\"reasoning\":\"Need full text for detailed layout description\"}",
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "prompt_tokens": 842,
+  "completion_tokens": 62,
+  "total_tokens": 904,
+  "created_at": "2026-12-02T15:53:44",
+  "version": 1
+}

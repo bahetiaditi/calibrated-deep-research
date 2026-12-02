@@ -1,7 +1,7 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:A05:a0",
-  "record_finished_at": "2026-11-26T13:14:48+00:00",
+  "record_thread": "agent:calibration:A05:a1",
+  "record_finished_at": "2026-11-27T06:36:48+00:00",
   "coverage_delivered": [
     "PRESENT",
     "ABSENT",
@@ -9,7 +9,7 @@
   ],
   "coverage_answer": [
     "PRESENT",
-    "PRESENT",
+    "ABSENT",
     "PRESENT"
   ],
   "grounding_items": [
@@ -23,7 +23,7 @@
     },
     {
       "i": 1,
-      "sentence": "For the English‑to‑French experiment the paper states that the model was trained for 3.5 days on eight GPUs.",
+      "sentence": "For the English‑to‑French experiment the authors specified the training cost as 3.5 days on eight GPUs.",
       "cites": [
         "P25b038f40d30"
       ],
@@ -31,7 +31,7 @@
     },
     {
       "i": 2,
-      "sentence": "The abstract also notes that the Transformer required “significantly less time to train” than prior models, but it does not give a precise overall training‑cost figure such as total GPU‑days, FLOPs, or a compute budget for either language pair.",
+      "sentence": "The paper does not give a comparable training‑time or compute‑budget figure for the English‑to‑German experiment; it only notes that the model required “significantly less time to train” without quantifying that cost.",
       "cites": [
         "P25b038f40d30"
       ],
@@ -39,13 +39,13 @@
     },
     {
       "i": 3,
-      "sentence": "Consequently, the evidence does not establish a complete training‑cost metric for the original Transformer model.",
+      "sentence": "Consequently, the evidence does not establish the exact training cost (e.g., GPU‑days, FLOPs, or overall compute budget) for the original Transformer on the English‑to‑German WMT 2014 task.",
       "cites": [],
       "label": "GAP"
     },
     {
       "i": 4,
-      "sentence": "The lack of reported aggregate compute usage means the training cost remains unresolved.",
+      "sentence": "The lack of a reported figure means the training cost for that language pair remains unresolved.",
       "cites": [],
       "label": "GAP"
     }

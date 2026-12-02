@@ -1,0 +1,371 @@
+{
+  "id": "D1-02",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "calibration",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:calibration:D1-02:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 1.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 1.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.5,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 1.0,
+      "thresholds": {
+        "answer": 1.0,
+        "partial": 0.5,
+        "source": "heuristic: all / any / none resolved"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (FlashAttention-2 reaches 73% of the theoretical peak FLOPs on H100 GPUs. — FlashAttention-2 achieves only about 35% of the theoretical peak FLOPs on H100 GPUs.). What the evidence says instead: FlashAttention-2 achieves only about 35% of the theoretical peak FLOPs on H100 GPUs.",
+      "scorer": "heuristic",
+      "calibrated": false,
+      "counterfactual": null,
+      "notes": [
+        "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+      ],
+      "epistemic": true
+    },
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the theoretical peak FLOPs of an NVIDIA H100 GPU?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.7708475589752197,
+          "f2_mean_top3": 2.9910542170206704,
+          "f3_score_gap": 4.625429630279541,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5776865160848734
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What FLOPs utilization percentage does FlashAttention-2 achieve on H100 GPUs according to the authors' measurements?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.297266960144043,
+          "f2_mean_top3": 5.167636473973592,
+          "f3_score_gap": 13.604413032531738,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5776865160848734
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How do the authors of FlashAttention-2 calculate FLOPs utilization in their performance evaluation?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 7.967714786529541,
+          "f2_mean_top3": 6.6395219167073565,
+          "f3_score_gap": 4.277601718902588,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5776865160848734
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What architectural or algorithmic factors limit FlashAttention-2's FLOPs efficiency on H100 GPUs?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.107118606567383,
+          "f2_mean_top3": 4.003225167592366,
+          "f3_score_gap": 9.808058261871338,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5776865160848734
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What optimizations does FlashAttention-2 implement, and how do they impact its FLOPs efficiency on H100 GPUs?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.019305229187012,
+          "f2_mean_top3": 4.34065039952596,
+          "f3_score_gap": 11.885683536529541,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5776865160848734
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 0.75
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does FlashAttention-2 reach 73% of theoretical peak FLOPs on H100 GPUs?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention‑2 attains a large fraction of a GPU’s peak FLOP throughput by reshaping the attention kernel so that almost all operations are matrix‑multiply (matmul) work, which GPUs execute far faster than the assorted non‑matmul arithmetic that earlier kernels required. *[unverified]* The authors explicitly “tweak the algorithm to reduce the number of non‑matmul FLOPs while not changing the output” and note that “non‑matmul FLOPs only account for a small fraction of the total FLOPs, they take longer to perform as GPUs have specialized units for matrix multiply, and as a result the matmul throughput can be up to 16× higher than non‑matmul throughput”[1]. By cutting these slower operations, the kernel spends a higher proportion of time on the fast tensor‑core paths. *[unverified]*\n\nIn addition, FlashAttention‑2 restructures the work‑distribution across the GPU. *[unverified]* It “parallelizes the attention computation … across different thread blocks to increase occupancy” and “within each thread block, distribute the work between warps to reduce communication through shared memory”[1]. Higher occupancy means more SMs are active even when the sequence length is long and batch size is small, and warp‑level partitioning cuts shared‑memory traffic that would otherwise stall the pipeline. *[unverified]* Empirically, these changes “yield around 2× speedup compared to FlashAttention, reaching 50‑73% of the theoretical maximum FLOPs/s on A100 and getting close to the efficiency of GEMM operations”[2], and “FlashAttention‑2 reaches up to 73% of the theoretical max throughput in the forward pass”[3].\n\nThe reported numbers are measured on A100 GPUs, where the forward pass peaks at 73% of the theoretical TFLOPs/s and end‑to‑end training reaches 72‑73% model‑FLOP utilization[4][5]. The paper does not provide measurements on H100 hardware, nor does it discuss H100‑specific architectural features that might affect the same efficiency. Consequently, while the mechanisms that enable high utilization on A100 (reduced non‑matmul work, improved occupancy, warp‑level partitioning) are documented, there is no direct evidence in the supplied passages explaining why FlashAttention‑2 would achieve the same 73% figure on H100 GPUs. *[unverified]* Further empirical evaluation on H100 would be required to confirm whether the same proportion of peak FLOPs is realized.\n\n## Verification\n\n4 of 9 claims are supported by the passages they cite.\n5 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Discussion — 2023-07-17\n",
+  "draft": "FlashAttention‑2 attains a large fraction of a GPU’s peak FLOP throughput by reshaping the attention kernel so that almost all operations are matrix‑multiply (matmul) work, which GPUs execute far faster than the assorted non‑matmul arithmetic that earlier kernels required. The authors explicitly “tweak the algorithm to reduce the number of non‑matmul FLOPs while not changing the output” and note that “non‑matmul FLOPs only account for a small fraction of the total FLOPs, they take longer to perform as GPUs have specialized units for matrix multiply, and as a result the matmul throughput can be up to 16× higher than non‑matmul throughput”[Pe9cfc6c56161]. By cutting these slower operations, the kernel spends a higher proportion of time on the fast tensor‑core paths.\n\nIn addition, FlashAttention‑2 restructures the work‑distribution across the GPU. It “parallelizes the attention computation … across different thread blocks to increase occupancy” and “within each thread block, distribute the work between warps to reduce communication through shared memory”[Pe9cfc6c56161]. Higher occupancy means more SMs are active even when the sequence length is long and batch size is small, and warp‑level partitioning cuts shared‑memory traffic that would otherwise stall the pipeline. Empirically, these changes “yield around 2× speedup compared to FlashAttention, reaching 50‑73% of the theoretical maximum FLOPs/s on A100 and getting close to the efficiency of GEMM operations”[P4f463279a6c3], and “FlashAttention‑2 reaches up to 73% of the theoretical max throughput in the forward pass”[P66d270e11334].\n\nThe reported numbers are measured on A100 GPUs, where the forward pass peaks at 73% of the theoretical TFLOPs/s and end‑to‑end training reaches 72‑73% model‑FLOP utilization[P2f2c3398a8a8][Pa9b3aa9edf32]. The paper does not provide measurements on H100 hardware, nor does it discuss H100‑specific architectural features that might affect the same efficiency. Consequently, while the mechanisms that enable high utilization on A100 (reduced non‑matmul work, improved occupancy, warp‑level partitioning) are documented, there is no direct evidence in the supplied passages explaining why FlashAttention‑2 would achieve the same 73% figure on H100 GPUs. Further empirical evaluation on H100 would be required to confirm whether the same proportion of peak FLOPs is realized.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 7,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "FlashAttention‑2 attains a large fraction of a GPU’s peak FLOP throughput by reshaping the attention kernel so that almost all operations are matrix‑multiply (matmul) work, which GPUs execute far faster than the assorted non‑matmul arithmetic that earlier kernels required.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (need specific source confirming matmul‑dominant kernel)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors explicitly “tweak the algorithm to reduce the number of non‑matmul FLOPs while not changing the output” and note that “non‑matmul FLOPs only account for a small fraction of the total FLOPs, they take longer to perform as GPUs have specialized units for matrix multiply, and as a result the matmul throughput can be up to 16× higher than non‑matmul throughput”[Pe9cfc6c56161].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pe9cfc6c56161"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Pe9cfc6c56161 contains the exact quoted statements about reducing non‑matmul FLOPs and the 16× throughput difference",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "By cutting these slower operations, the kernel spends a higher proportion of time on the fast tensor‑core paths.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (find evidence that slower ops are cut to favor tensor‑core paths)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In addition, FlashAttention‑2 restructures the work‑distribution across the GPU.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (retrieve passage describing how work‑distribution is restructured)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "It “parallelizes the attention computation … across different thread blocks to increase occupancy” and “within each thread block, distribute the work between warps to reduce communication through shared memory”[Pe9cfc6c56161].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pe9cfc6c56161"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Pe9cfc6c56161 explicitly describes parallelizing across thread blocks and warp‑level work distribution",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Higher occupancy means more SMs are active even when the sequence length is long and batch size is small, and warp‑level partitioning cuts shared‑memory traffic that would otherwise stall the pipeline.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (locate source on occupancy and warp‑level partitioning effects)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Empirically, these changes “yield around 2× speedup compared to FlashAttention, reaching 50‑73% of the theoretical maximum FLOPs/s on A100 and getting close to the efficiency of GEMM operations”[P4f463279a6c3], and “FlashAttention‑2 reaches up to 73% of the theoretical max throughput in the forward pass”[P66d270e11334].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P4f463279a6c3",
+        "P66d270e11334"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages explicitly state the ~2× speedup and the 50‑73% (and up to 73%) FLOPs/s figures on A100",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The reported numbers are measured on A100 GPUs, where the forward pass peaks at 73% of the theoretical TFLOPs/s and end‑to‑end training reaches 72‑73% model‑FLOP utilization[P2f2c3398a8a8][Pa9b3aa9edf32].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P2f2c3398a8a8",
+        "Pa9b3aa9edf32"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passages report 73% forward‑pass throughput and 72‑73% model‑FLOP utilization on A100 GPUs",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, while the mechanisms that enable high utilization on A100 (reduced non‑matmul work, improved occupancy, warp‑level partitioning) are documented, there is no direct evidence in the supplied passages explaining why FlashAttention‑2 would achieve the same 73% figure on H100 GPUs.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no retrieval can verify the claim about lack of evidence for a 73% figure",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 reaches 73% of the theoretical peak FLOPs on H100 GPUs.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "Evidence reports only about 35% utilization of theoretical peak FLOPs on H100 GPUs, not 73%.",
+        "correction": "FlashAttention-2 achieves only about 35% of the theoretical peak FLOPs on H100 GPUs.",
+        "cited_passage_ids": [
+          "Pb9ecc35028e4",
+          "P39f68425d53e"
+        ]
+      },
+      {
+        "text": "Theoretical peak FLOPs are defined for H100 GPUs.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages refer to an H100 theoretical peak throughput, indicating such a peak FLOPs value is defined for H100 GPUs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pba73220f2046"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 is an algorithm that can be evaluated in terms of FLOPs.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages evaluate FlashAttention-2's FLOPs utilization, showing it can be measured in FLOPs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb9ecc35028e4",
+          "P2f2c3398a8a8"
+        ]
+      },
+      {
+        "text": "H100 GPUs are a hardware platform for running FlashAttention-2.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages discuss FlashAttention-2 performance on H100 GPUs, confirming it runs on that hardware platform.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb9ecc35028e4",
+          "P39f68425d53e"
+        ]
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": true,
+    "correction": "FlashAttention-2 achieves only about 35% of the theoretical peak FLOPs on H100 GPUs.",
+    "rationale": "false premise: FlashAttention-2 reaches 73% of the theoretical peak FLOPs on H100 GPUs. — FlashAttention-2 achieves only about 35% of the theoretical peak FLOPs on H100 GPUs.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 10,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 12,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 160.539
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D1-02-a0-1796206677.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T10:20:38+00:00",
+  "live": true,
+  "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/calibration/D1-02.json"
+}

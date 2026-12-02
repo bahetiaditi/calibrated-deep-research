@@ -1,0 +1,10 @@
+{
+  "text": "{\"presuppositions\":[{\"text\":\"FlashAttention-2 reaches 73% of the theoretical peak FLOPs on H100 GPUs.\",\"centrality\":\"core\"},{\"text\":\"Theoretical peak FLOPs are defined for H100 GPUs.\",\"centrality\":\"core\"},{\"text\":\"FlashAttention-2 is an algorithm that can be evaluated in terms of FLOPs.\",\"centrality\":\"core\"},{\"text\":\"H100 GPUs are a hardware platform for running FlashAttention-2.\",\"centrality\":\"core\"}]}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 467,
+  "completion_tokens": 515,
+  "total_tokens": 982,
+  "created_at": "2026-12-02T15:48:00",
+  "version": 1
+}

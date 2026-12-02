@@ -1,0 +1,54 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A05",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation benchmark, establishing a new state‑of‑the‑art result for that language pair.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "On the WMT 2014 English‑to‑French benchmark the same architecture achieved a BLEU score of 41.8, also setting a single‑model record.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The English‑to‑French model was trained for 3.5 days using eight GPUs, a training budget the authors describe as “significantly less time to train” than prior approaches.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 3,
+      "sentence": "The source passage does not give an explicit training‑time figure for the English‑to‑German experiment, so the exact cost for that task is not documented in the available evidence.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

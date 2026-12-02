@@ -1,0 +1,10 @@
+{
+  "text": "{\"action\":\"deeper\",\"route\":\"arxiv_fulltext\",\"query\":\"PagedAttention KV cache block allocation paging mechanism page tables block pools\",\"reasoning\":\"Need full text for detailed paging and allocation description\"}",
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "prompt_tokens": 882,
+  "completion_tokens": 97,
+  "total_tokens": 979,
+  "created_at": "2026-12-02T15:54:04",
+  "version": 1
+}

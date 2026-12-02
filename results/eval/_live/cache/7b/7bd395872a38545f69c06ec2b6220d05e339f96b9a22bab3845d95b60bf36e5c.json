@@ -1,0 +1,10 @@
+{
+  "text": "{\"action\":\"deeper\",\"route\":\"arxiv_fulltext\",\"query\":\"NVIDIA H100 GPU theoretical peak FLOPs\",\"reasoning\":\"Need exact peak FLOPs figure from NVIDIA H100 spec or technical whitepaper\"}",
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "prompt_tokens": 940,
+  "completion_tokens": 79,
+  "total_tokens": 1019,
+  "created_at": "2026-12-02T15:48:36",
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "text": "{\"action\":\"deeper\",\"route\":\"arxiv_fulltext\",\"query\":\"PagedAttention memory layout KV cache blocks fixed number of tokens per block description\",\"reasoning\":\"Need full text to find exact layout details\"}",
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "prompt_tokens": 874,
+  "completion_tokens": 99,
+  "total_tokens": 973,
+  "created_at": "2026-12-02T15:54:01",
+  "version": 1
+}

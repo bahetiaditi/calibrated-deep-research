@@ -1,0 +1,10 @@
+{
+  "text": "{\"presuppositions\":[{\"text\":\"PagedAttention exists as a method for attention computation.\",\"centrality\":\"core\"},{\"text\":\"Each request has a key\u2011value (KV) cache.\",\"centrality\":\"core\"},{\"text\":\"PagedAttention stores each request's KV cache in contiguous memory.\",\"centrality\":\"core\"}]}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 462,
+  "completion_tokens": 543,
+  "total_tokens": 1005,
+  "created_at": "2026-12-02T15:52:57",
+  "version": 1
+}

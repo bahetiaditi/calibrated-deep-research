@@ -1,0 +1,10 @@
+{
+  "text": "{\"action\":\"REWRITE\",\"text\":\"In the PagedAttention algorithm, what data structures (such as page tables and block pools) are used to manage the paging and allocation of KV\u2011cache blocks for multiple concurrent requests?\",\"parts\":[],\"merge_into\":\"\",\"reasoning\":\"The original question is vague; a more specific phrasing targeting the described structures should retrieve relevant passages.\"}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 977,
+  "completion_tokens": 311,
+  "total_tokens": 1288,
+  "created_at": "2026-12-02T15:54:49",
+  "version": 1
+}

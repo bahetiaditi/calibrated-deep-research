@@ -1,0 +1,10 @@
+{
+  "text": "{\"action\":\"REWRITE\",\"text\":\"Which existing attention implementations (e.g., standard transformer attention, FlashAttention, or other GPU\u2011accelerated kernels) require the key\u2011value cache to be stored in contiguous memory, and what technical reasons make contiguity necessary in those implementations?\",\"parts\":[],\"merge_into\":\"\",\"reasoning\":\"The original question is vague about which implementations are meant; specifying concrete examples makes it answerable from the literature.\"}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 977,
+  "completion_tokens": 296,
+  "total_tokens": 1273,
+  "created_at": "2026-12-02T15:54:54",
+  "version": 1
+}

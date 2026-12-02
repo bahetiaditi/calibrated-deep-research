@@ -1,7 +1,7 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:A03:a0",
-  "record_finished_at": "2026-11-26T13:08:57+00:00",
+  "record_thread": "agent:calibration:A03:a1",
+  "record_finished_at": "2026-11-27T06:34:17+00:00",
   "coverage_delivered": [
     "PRESENT",
     "PRESENT",
@@ -15,61 +15,90 @@
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "Chinchilla is a dense transformer language model containing 70 billion parameters, roughly one‑quarter the size of Gopher’s 280 billion‑parameter architecture【P09†L1-L3】【P16†L1-L3】.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "Chinchilla is a 70‑billion‑parameter dense transformer, roughly one‑quarter the size of DeepMind’s Gopher model, which has 280 billion parameters.",
+      "cites": [
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 1,
-      "sentence": "It was trained on 1.4 trillion tokens—about five times the 300 billion tokens used for Gopher—while consuming the same overall FLOP budget, thereby reallocating compute from model width to data volume【P09†L4-L7】【P16†L4-L6】.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "While Gopher was trained on about 300 billion tokens, Chinchilla was exposed to 1.4 trillion tokens—approximately four times more data—while consuming the same overall FLOP budget as Gopher.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 2,
-      "sentence": "The training followed the compute‑optimal scaling policy introduced by Hoffmann et al., which prescribes that for a fixed compute budget the optimal model should be smaller and trained longer; Chinchilla implements this by keeping the hardware (TPUv3/4) and optimizer settings identical to Gopher and by adopting a token‑per‑parameter ratio of roughly 20, the value identified as optimal in the Chinchilla scaling law【P10†L1-L4】【P17†L1-L3】【P18†L1-L3】.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "This parity of compute is emphasized in the original study, which notes that both models were trained for the same number of FLOPs but differ in model size and token count, with Chinchilla’s smaller footprint and longer training leading to reduced memory and inference costs.",
+      "cites": [
+        "Pb11df698114d"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 3,
-      "sentence": "Because of its reduced parameter count, Chinchilla’s memory footprint and inference cost are substantially lower than Gopher’s, yet its extended training yields a lower pre‑training loss【P09†L7-L9】【P10†L5-L7】.",
+      "sentence": "The training regime for Chinchilla therefore follows the compute‑optimal scaling principle: for a fixed compute budget, model size and token count should be scaled together, so a smaller model is trained on proportionally more data.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 4,
-      "sentence": "Empirically, Chinchilla uniformly and significantly outperforms Gopher on a wide range of downstream benchmarks, achieving a state‑of‑the‑art average accuracy of 67.5 % on the MMLU suite and surpassing even larger models such as GPT‑3 (175 B), Jurassic‑1 (178 B) and Megatron‑Turing NLG (530 B)【P10†L1-L4】.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "In practice, Chinchilla’s 70 B‑parameter architecture was trained on TPUv3/TPUv4 hardware using the same optimizer and batch‑size conventions as Gopher, but with a token‑per‑parameter ratio far exceeding that of Gopher.",
+      "cites": [
+        "Pce1d70b4ba6e"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 5,
-      "sentence": "It also resolves pronouns better than Gopher and shows superior performance on gender‑bias challenge sets, illustrating broader quality gains【P13†L1-L4】.",
+      "sentence": "This longer training compensates for the reduced parameter count and yields lower pre‑training loss.",
       "cites": [],
       "label": "UNSUPPORTED"
     },
     {
       "i": 6,
-      "sentence": "The authors report that Chinchilla beats Gopher and the larger models on nearly every measured evaluation task, confirming that a compute‑optimal, smaller‑but‑longer‑trained model can exceed the performance of substantially larger dense transformers【P11†L1-L3】.",
-      "cites": [],
-      "label": "UNSUPPORTED"
+      "sentence": "Empirically, Chinchilla uniformly and significantly outperforms Gopher despite the latter’s larger scale, and it also surpasses even larger models such as GPT‑3 (175 B), Jurassic‑1 (178 B) and Megatron‑Turing NLG (530 B) across a broad suite of downstream evaluations.",
+      "cites": [
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
     },
     {
       "i": 7,
-      "sentence": "Thus, Chinchilla’s 70 billion‑parameter size, its training on 1.4 trillion tokens under the same FLOP budget as Gopher, and its consistent superiority over both Gopher and much larger contemporaries demonstrate the practical advantage of compute‑optimal scaling in large‑language‑model development.",
+      "sentence": "The paper reports a state‑of‑the‑art average accuracy of 67.5 % on the MMLU benchmark, exceeding all previously reported dense models.",
+      "cites": [
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Moreover, the authors observe that Chinchilla beats Gopher and “even larger models on nearly every measured evaluation task,” confirming that compute‑optimal scaling can yield superior performance without increasing model size.",
+      "cites": [
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Together, these results demonstrate that a 70 B‑parameter model trained on substantially more data can rival and exceed the capabilities of models more than four times larger.",
       "cites": [],
       "label": "UNSUPPORTED"
     }
   ],
   "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
     "UNSUPPORTED",
+    "SUPPORTED",
     "UNSUPPORTED",
-    "UNSUPPORTED",
-    "UNSUPPORTED",
-    "UNSUPPORTED",
-    "UNSUPPORTED",
-    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
     "UNSUPPORTED"
   ],
   "grounding_trimmed": 0

@@ -1,0 +1,64 @@
+{
+  "id": "C01",
+  "tier": "C",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA is a method for parameter-efficient fine‑tuning of models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P03 describe LoRA as a parameter‑efficient fine‑tuning method",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4a29096fe5ec",
+          "P12b2e107c0cc"
+        ]
+      },
+      {
+        "text": "Full fine‑tuning is a method for adapting models by updating all parameters",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P05 state that full fine‑tuning updates all model parameters",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4a29096fe5ec",
+          "Pa237e50620f9"
+        ]
+      },
+      {
+        "text": "The performance of LoRA and full fine‑tuning can be measured and compared on the same task",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P07, P08, and P10 report direct comparisons of LoRA and full fine‑tuning performance on the same tasks",
+        "correction": "",
+        "cited_passage_ids": [
+          "Paaefce55d766",
+          "Pde14ada873fc",
+          "P563dea55fc9a"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:C01",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "LoRA frequently attains the same or higher quality than full fine‑tuning while training only a tiny fraction of the parameters. The original LoRA paper reported “on‑par or better than fine‑tuning in model quality on RoBERTa” and highlighted a 10 000‑fold reduction in trainable parameters and a three‑fold drop in GPU memory use[P84c1e1634e66]. Empirical results on GPT‑3 further illustrate this trend: LoRA reaches 63.8 % validation accuracy on MNLI‑100 compared with 60.2 % for full fine‑tuning, and it surpasses the full‑fine‑tuned model on several other metrics[Pc44e138475dd]. A broader set of tasks shows the same pattern: LoRA outperforms full fine‑tuning on MNLI‑100 and MNLI‑Full and is comparable on larger MNLI subsets, with differences within the reported variance[P563dea55fc9a]. Additional experiments on DeBERTa‑XXL (1.5 B) and GPT‑2 confirm that LoRA can be a “competitive alternative to full fine‑tuning on NLU” and also works for NLG models[Pd315d43df883].\n\nThe ability of LoRA to match full fine‑tuning is not unconditional. A practical guide notes that LoRA matches full fine‑tuning when the required weight changes are well captured by low‑rank updates, but full fine‑tuning retains more freedom for large domain shifts or tasks where LoRA hits a performance ceiling[Paaefce55d766]. Theoretical analysis of LoRA’s rank shows that increasing the adapter rank to the rank of the pretrained weights lets LoRA “roughly recover the expressiveness of full fine‑tuning”[Pe8d5b646c220], implying that performance parity depends on an appropriate rank choice.\n\nQuantized LoRA (QLoRA) provides further evidence of parity: a 4‑bit QLoRA model with NF4 data type matches 16‑bit full fine‑tuning performance on the MMLU benchmark, and the authors claim it “matches 16‑bit full fine‑tuning and 16‑bit LoRA finetuning performance on academic benchmarks”[P4d4438432558]. However, the same work acknowledges that they have not yet demonstrated this match at the 33 B and 65 B scales[P4ff74dcbc924], leaving a gap for the largest models.\n\nOverall, the literature converges on the view that LoRA can match or exceed full fine‑tuning across many standard benchmarks when low‑rank updates suffice, but its performance may lag on tasks requiring extensive weight changes or on the very largest model scales where empirical confirmation is still lacking.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.85,
+  "confidence_reason": "The answer accurately reflects the consensus that LoRA often matches or exceeds full fine‑tuning, while noting important caveats and limitations.",
+  "derived_from": "agent:calibration:C01:a1"
+}

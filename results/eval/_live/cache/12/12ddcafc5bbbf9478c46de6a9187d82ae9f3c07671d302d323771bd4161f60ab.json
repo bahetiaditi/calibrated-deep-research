@@ -1,0 +1,10 @@
+{
+  "text": "{\"action\":\"deeper\",\"route\":\"arxiv_fulltext\",\"query\":\"\\\"contiguous KV cache\\\" attention implementation contiguous requirement\",\"reasoning\":\"Need full text to find specific reasons for contiguity in other attention methods\"}",
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "prompt_tokens": 911,
+  "completion_tokens": 73,
+  "total_tokens": 984,
+  "created_at": "2026-12-02T15:54:45",
+  "version": 1
+}

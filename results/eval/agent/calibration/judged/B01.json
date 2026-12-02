@@ -1,11 +1,75 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:B01:a1",
-  "record_finished_at": "2026-11-26T13:38:30+00:00",
-  "coverage_answer": [
+  "record_thread": "agent:calibration:B01:a3",
+  "record_finished_at": "2026-11-28T17:20:37+00:00",
+  "coverage_delivered": [
     "ABSENT",
     "PRESENT",
     "PRESENT",
     "ABSENT"
-  ]
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 reduces the attention memory burden by exploiting the asymmetric GPU memory hierarchy so that memory grows linearly rather than quadratically with sequence length, achieving 2–4× wall‑clock speedups and up to 10–20× memory savings compared with naïve implementations.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P5cf8c2ca505a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Its later version improves this further through better work‑partitioning: it lowers non‑matmul FLOPs, parallelises a single head across multiple thread blocks to raise occupancy, and distributes work among warps to cut shared‑memory traffic.",
+      "cites": [
+        "P4f463279a6c3",
+        "Pdcb78c424cc2",
+        "Pe078a0f2c04f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "These changes target the amount of data that must be stored and moved during the attention computation and the efficiency of that movement.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "PagedAttention is presented as a cache‑management layer that breaks the key‑value (KV) cache into fixed‑size blocks, virtualises the logical token order, and allocates physical GPU memory on demand, thereby decoupling logical continuity from physical layout and reducing memory waste for dynamic, long‑context inference.",
+      "cites": [
+        "P12912f462c4d",
+        "P2fe0adb13812",
+        "Pb6ea891267ef"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The description indicates it changes how KV memory is allocated and mapped, but the evidence does not specify which precise GPU‑memory metric (e.g., total footprint, paging overhead) is being optimised nor the exact algorithmic technique employed to achieve that optimisation【Unresolved】.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "Because the corpus does not provide a clear statement of the specific memory aspect PagedAttention optimises nor a detailed comparison of the mechanisms each method uses, the differences between FlashAttention‑2’s linear‑memory, work‑partitioning focus and PagedAttention’s block‑virtualisation approach cannot be fully resolved【Unresolved】.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
 }

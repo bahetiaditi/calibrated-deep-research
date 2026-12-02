@@ -1,0 +1,10 @@
+{
+  "text": "{\"presuppositions\":[{\"text\":\"The Chinchilla authors concluded that model size should be scaled much faster than training data\",\"centrality\":\"core\"},{\"text\":\"The Chinchilla authors performed research on scaling language model size and training data\",\"centrality\":\"incidental\"}]}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 467,
+  "completion_tokens": 407,
+  "total_tokens": 874,
+  "created_at": "2026-12-02T15:50:43",
+  "version": 1
+}

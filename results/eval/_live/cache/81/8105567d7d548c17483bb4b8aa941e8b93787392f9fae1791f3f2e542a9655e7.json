@@ -1,0 +1,10 @@
+{
+  "text": "{\"verdicts\":[{\"index\":0,\"verdict\":\"SUPPORTED\",\"reasoning\":\"Pea957c1851ef describes logical KV blocks filled left\u2011to\u2011right with logical contiguity while physical pages may be scattered\"},{\"index\":1,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"Ped1215b4a970 does not state that logical contiguity is essential for correct attention ordering\"},{\"index\":2,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"No cited passage supports the claim about block\u2011and\u2011offset calculation\"},{\"index\":3,\"verdict\":\"PARTIAL\",\"reasoning\":\"P20f1b50b0f8b and P1bf94a39c0a1 mention coalesced reads per block but do not explicitly say vectors are stored contiguously within each block\"},{\"index\":4,\"verdict\":\"PARTIAL\",\"reasoning\":\"P20f1b50b0f8b describes the fused reshape\u2011and\u2011write kernel reducing launch overhead but does not claim it would be impossible with arbitrarily fragmented KV entries\"},{\"index\":5,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"P7ade6bba7ef1 discusses non\u2011contiguous block storage and fragmentation reduction but does not mention block\u2011table simplification or bookkeeping reduction\"},{\"index\":6,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"Claim has no citation; no evidence provided to support the multiple asserted benefits\"},{\"index\":7,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"Claim lacks citation and the passages do not address logical contiguity as a prerequisite for correctness or performance\"}]}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 2531,
+  "completion_tokens": 1962,
+  "total_tokens": 4493,
+  "created_at": "2026-12-02T15:55:31",
+  "version": 1
+}

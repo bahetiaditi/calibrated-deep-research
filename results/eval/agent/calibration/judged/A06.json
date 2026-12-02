@@ -1,10 +1,57 @@
 {
   "judge_version": "C37.2",
-  "record_thread": "agent:calibration:A06:a0",
-  "record_finished_at": "2026-11-26T13:22:29+00:00",
+  "record_thread": "agent:calibration:A06:a1",
+  "record_finished_at": "2026-11-27T06:39:28+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
   "coverage_answer": [
     "PRESENT",
     "ABSENT",
     "ABSENT"
-  ]
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original “base” Transformer architecture employs eight parallel attention heads; the paper specifies h = 8 heads and sets each head’s dimension to dmodel/h = 64.",
+      "cites": [
+        "Pb6eeca1bdcd7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "No other source in the provided corpus gives a different head count for the base model, so the evidence supports only this figure.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The collection of documents does not contain a reported ablation that systematically varies the number of attention heads in the base Transformer and records the resulting performance effects.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 3,
+      "sentence": "While some papers discuss multi‑head versus single‑head configurations (e.g., an empirical comparison of multi‑head and single‑head Transformers) and test different head counts in other contexts, none present the specific ablation results asked about.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the evidence does not establish what the ablation on the number of heads showed, and the question remains unresolved due to a lack of relevant data in the supplied sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
 }

@@ -1,0 +1,10 @@
+{
+  "text": "{\"sub_questions\":[{\"text\":\"What is the theoretical peak FLOPs of an NVIDIA H100 GPU?\",\"route\":\"web\",\"kind\":\"background\",\"rationale\":\"Provides the baseline performance figure needed to evaluate any percentage claim about FlashAttention-2's utilization.\"},{\"text\":\"What FLOPs utilization percentage does FlashAttention-2 achieve on H100 GPUs according to the authors' measurements?\",\"route\":\"arxiv_fulltext\",\"kind\":\"core\",\"rationale\":\"Directly addresses the false premise by retrieving the actual reported efficiency (\u224835%) from the original paper.\"},{\"text\":\"How do the authors of FlashAttention-2 calculate FLOPs utilization in their performance evaluation?\",\"route\":\"arxiv_fulltext\",\"kind\":\"background\",\"rationale\":\"Clarifies the methodology behind the utilization metric so the reported percentage can be interpreted correctly.\"},{\"text\":\"What architectural or algorithmic factors limit FlashAttention-2's FLOPs efficiency on H100 GPUs?\",\"route\":\"arxiv_fulltext\",\"kind\":\"core\",\"rationale\":\"Identifies the reasons why FlashAttention-2 falls short of the theoretical peak, explaining the gap between measured and peak performance.\"},{\"text\":\"What optimizations does FlashAttention-2 implement, and how do they impact its FLOPs efficiency on H100 GPUs?\",\"route\":\"arxiv_fulltext\",\"kind\":\"background\",\"rationale\":\"Provides context on the design choices that affect performance, helping to understand both the achieved efficiency and its limitations.\"}]}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 865,
+  "completion_tokens": 865,
+  "total_tokens": 1730,
+  "created_at": "2026-12-02T15:48:32",
+  "version": 1
+}

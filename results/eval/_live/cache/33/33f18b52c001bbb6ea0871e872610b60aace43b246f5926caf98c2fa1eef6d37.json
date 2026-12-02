@@ -1,0 +1,10 @@
+{
+  "text": "The Chinchilla authors did not argue that model size ought to outpace data; instead, their extensive empirical study led them to a compute\u2011optimal scaling rule in which model parameters and training tokens should grow together at the same rate. By training more than four hundred language models ranging from 70\u202fmillion to over 16\u202fbillion parameters on token counts from 5\u202fbillion to 500\u202fbillion, they observed that the loss\u2011optimal configuration for a fixed compute budget occurs when each doubling of model size is matched by a doubling of the number of training tokens\u202f[P18]. This \u201cequal\u2011scaling\u201d prescription was validated by constructing the Chinchilla model, which uses the same compute as the larger Gopher model but with 70\u202fbillion parameters and roughly four times more data; Chinchilla uniformly outperformed Gopher, GPT\u20113, Jurassic\u20111 and Megatron\u2011Turing NLG across many downstream tasks\u202f[P18]. The superior performance of a modest\u2011sized model trained on proportionally more data demonstrated that allocating additional compute to parameters without a corresponding increase in data does not yield the best loss, and that the optimal trade\u2011off is to scale both dimensions in lockstep.  \n\nA later analysis that compared Chinchilla\u2019s scaling law to the earlier Kaplan law clarified that the apparent discrepancy arose from differences in how parameters were counted and from the limited scale of Kaplan\u2019s original experiments\u202f[P03]. When these factors are aligned, the Chinchilla coefficients\u2014implying equal growth of parameters and tokens\u2014remain robust, reinforcing the authors\u2019 conclusion that model size should not be accelerated relative to data but should be increased at the same pace as the training corpus.",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 4311,
+  "completion_tokens": 1373,
+  "total_tokens": 5684,
+  "created_at": "2026-12-02T15:52:17",
+  "version": 1
+}

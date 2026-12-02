@@ -1,0 +1,131 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C07",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 improves the raw arithmetic efficiency of the attention kernel itself.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By redesigning work‑partitioning across thread blocks and warps, it cuts non‑matmul FLOPs and raises occupancy, delivering roughly a 2× speedup over the original FlashAttention and reaching 50–73 % of the theoretical A100 FLOPs ceiling (≈230 TFLOPs/s forward, 225 TFLOPs/s end‑to‑end training).",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Earlier FlashAttention already reduced memory traffic from quadratic to linear, but its compute utilisation lingered at 25–40 % of peak FLOPs.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Thus, on GPUs where the attention kernel is the dominant compute bottleneck—especially for long sequences on A100‑class hardware—FlashAttention‑2 offers the most direct per‑token acceleration.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "PagedAttention tackles a different bottleneck: the KV‑cache memory layout.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "By virtualising the cache into fixed‑size blocks and allocating physical GPU memory on demand, it eliminates the fragmentation that typically forces pre‑allocation of large contiguous buffers.",
+      "cites": [
+        "P12912f462c4d",
+        "P1fc2a6d11130"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Implemented in vLLM, this cache‑management layer yields “near‑zero waste” and enables flexible sharing of KV entries across requests, which in turn expands the feasible batch size.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Empirically, vLLM with PagedAttention improves the throughput of popular LLMs by 2–4× while keeping latency comparable to prior state‑of‑the‑art systems.",
+      "cites": [
+        "P0e0bee546fc5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The approach is architecture‑agnostic and can be layered on top of any attention implementation, including FlashAttention‑2.",
+      "cites": [
+        "Pb6ea891267ef",
+        "P2fe0adb13812"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Consequently, the choice depends on the practitioner’s primary limitation.",
+      "cites": [],
+      "label": "NOT_A_CLAIM"
+    },
+    {
+      "i": 10,
+      "sentence": "If the deployment runs on an A100 (or similar) and the workload is compute‑bound—e.g., long‑sequence training or inference where the attention kernel dominates—FlashAttention‑2 provides the highest FLOPs utilisation and raw speedup.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "If the deployment is memory‑bound because many concurrent requests cause KV‑cache fragmentation or exceed GPU memory, PagedAttention’s cache‑virtualisation yields larger batch throughput and reduces wasted memory, which can be more impactful than per‑kernel speedups.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "In practice, the two techniques are not mutually exclusive; PagedAttention can be combined with FlashAttention‑2 to obtain both memory efficiency and higher compute utilisation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 13,
+      "sentence": "Practitioners should profile whether compute or memory dominates their inference pipeline and adopt the corresponding optimization, or both when resources permit.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "NOT_A_CLAIM",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

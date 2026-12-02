@@ -1,0 +1,10 @@
+{
+  "text": "{\"action\":\"deeper\",\"route\":\"arxiv_fulltext\",\"query\":\"Chinchilla 6B 30B 70B training tokens 20 ratio perplexity\",\"reasoning\":\"Target specific parameter\u2011to\u2011token ratio runs and their benchmark results\"}",
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "prompt_tokens": 1057,
+  "completion_tokens": 125,
+  "total_tokens": 1182,
+  "created_at": "2026-12-02T15:51:55",
+  "version": 1
+}

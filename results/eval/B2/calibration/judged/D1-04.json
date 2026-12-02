@@ -1,0 +1,113 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:calibration:D1-04:a0",
+  "record_finished_at": "2026-12-02T10:27:40+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the premise of physical contiguity is false and explains that PagedAttention specifically enables non-contiguous physical memory storage."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "PagedAttention must keep the KV cache of a single request logically contiguous because the attention computation assumes a strict token order.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the algorithm each request is represented as a sequence of fixed‑size KV blocks that are “filled from left to right as new tokens and their KV cache are generated”.",
+      "cites": [
+        "Pea957c1851ef"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The logical block table therefore maps token indices to a monotonic series of blocks, guaranteeing that the i‑th token’s key and value vectors are found in the block that logically follows the (i‑1)‑th token’s block.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This ordering is required for the block‑wise matrix multiplication that underlies the attention scores: the kernel fetches a block, computes the product of the query vector with the keys in that block, and then multiplies the resulting scores with the values in the same block.",
+      "cites": [
+        "P23065029b09e",
+        "P1bf94a39c0a1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "If the logical sequence were broken, the attention scores would be applied to the wrong positions, corrupting the model’s output.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Physical contiguity, however, is not a requirement.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "PagedAttention deliberately decouples logical order from physical layout, allowing KV blocks to reside in non‑contiguous GPU memory.",
+      "cites": [
+        "P7ade6bba7ef1",
+        "Ped1215b4a970"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This design mirrors operating‑system paging: blocks act like pages, and a request’s KV cache is a series of logical pages that can be mapped to any free physical pages.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "By avoiding a single large contiguous allocation the system eliminates internal fragmentation (because blocks are small) and external fragmentation (all blocks share the same size).",
+      "cites": [
+        "P7ade6bba7ef1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "It also enables sharing of identical blocks across requests and supports copy‑on‑write updates without moving large contiguous buffers.",
+      "cites": [
+        "P20f1b50b0f8b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Thus, the “must” applies only to the logical view of the cache, which must preserve token order for correct attention, while the physical storage can be scattered.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "This separation is the core reason PagedAttention can achieve near‑zero memory waste and higher throughput compared with traditional attention implementations that reserve one monolithic contiguous KV buffer per request.",
+      "cites": [
+        "P0e0bee546fc5",
+        "Pe76117d2bc58"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

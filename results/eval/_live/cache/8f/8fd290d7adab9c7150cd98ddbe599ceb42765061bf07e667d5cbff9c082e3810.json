@@ -1,0 +1,10 @@
+{
+  "text": "{\"verdicts\":[{\"index\":0,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"no cited passage supporting the claim\"},{\"index\":1,\"verdict\":\"SUPPORTED\",\"reasoning\":\"citation explicitly says blocks are filled left\u2011to\u2011right as tokens are generated\"},{\"index\":2,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"claim lacks any citation to back the guaranteed monotonic mapping\"},{\"index\":3,\"verdict\":\"PARTIAL\",\"reasoning\":\"citations describe blockwise multiplication but do not state that ordering is required\"},{\"index\":4,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"no evidence provided for the consequence of breaking logical sequence\"},{\"index\":5,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"claim has no citation; paper\u2019s statements are not referenced\"},{\"index\":6,\"verdict\":\"SUPPORTED\",\"reasoning\":\"both citations note logical\u2011physical decoupling and non\u2011contiguous block storage\"},{\"index\":7,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"analogy to OS paging is asserted without any citation\"},{\"index\":8,\"verdict\":\"SUPPORTED\",\"reasoning\":\"citation explicitly mentions elimination of internal and external fragmentation via small, same\u2011size blocks\"},{\"index\":9,\"verdict\":\"SUPPORTED\",\"reasoning\":\"citation describes block sharing across requests and copy\u2011on\u2011write without moving large buffers\"},{\"index\":10,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"no citation supporting the summary about logical vs physical requirements\"},{\"index\":11,\"verdict\":\"SUPPORTED\",\"reasoning\":\"citations claim near\u2011zero waste and higher throughput stem from the separation of logical and physical layout\"}]}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 3439,
+  "completion_tokens": 1848,
+  "total_tokens": 5287,
+  "created_at": "2026-12-02T15:57:15",
+  "version": 1
+}

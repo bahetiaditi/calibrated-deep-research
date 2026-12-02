@@ -1,0 +1,101 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:calibration:D1-02:a0",
+  "record_finished_at": "2026-12-02T10:20:38+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the 73% figure applies to A100 GPUs and explicitly states that the paper does not provide measurements for H100 hardware, thereby correcting the false premise."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 attains a large fraction of a GPU’s peak FLOP throughput by reshaping the attention kernel so that almost all operations are matrix‑multiply (matmul) work, which GPUs execute far faster than the assorted non‑matmul arithmetic that earlier kernels required.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors explicitly “tweak the algorithm to reduce the number of non‑matmul FLOPs while not changing the output” and note that “non‑matmul FLOPs only account for a small fraction of the total FLOPs, they take longer to perform as GPUs have specialized units for matrix multiply, and as a result the matmul throughput can be up to 16× higher than non‑matmul throughput”.",
+      "cites": [
+        "Pe9cfc6c56161"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "By cutting these slower operations, the kernel spends a higher proportion of time on the fast tensor‑core paths.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In addition, FlashAttention‑2 restructures the work‑distribution across the GPU.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "It “parallelizes the attention computation … across different thread blocks to increase occupancy” and “within each thread block, distribute the work between warps to reduce communication through shared memory”.",
+      "cites": [
+        "Pe9cfc6c56161"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Higher occupancy means more SMs are active even when the sequence length is long and batch size is small, and warp‑level partitioning cuts shared‑memory traffic that would otherwise stall the pipeline.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Empirically, these changes “yield around 2× speedup compared to FlashAttention, reaching 50‑73% of the theoretical maximum FLOPs/s on A100 and getting close to the efficiency of GEMM operations”, and “FlashAttention‑2 reaches up to 73% of the theoretical max throughput in the forward pass”.",
+      "cites": [
+        "P4f463279a6c3",
+        "P66d270e11334"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The reported numbers are measured on A100 GPUs, where the forward pass peaks at 73% of the theoretical TFLOPs/s and end‑to‑end training reaches 72‑73% model‑FLOP utilization.",
+      "cites": [
+        "P2f2c3398a8a8",
+        "Pa9b3aa9edf32"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The paper does not provide measurements on H100 hardware, nor does it discuss H100‑specific architectural features that might affect the same efficiency.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 9,
+      "sentence": "Consequently, while the mechanisms that enable high utilization on A100 (reduced non‑matmul work, improved occupancy, warp‑level partitioning) are documented, there is no direct evidence in the supplied passages explaining why FlashAttention‑2 would achieve the same 73% figure on H100 GPUs.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 10,
+      "sentence": "Further empirical evaluation on H100 would be required to confirm whether the same proportion of peak FLOPs is realized.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

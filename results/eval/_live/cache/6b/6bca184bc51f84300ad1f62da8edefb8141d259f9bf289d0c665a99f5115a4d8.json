@@ -1,0 +1,10 @@
+{
+  "text": "{\"verdicts\":[{\"index\":0,\"verdict\":\"SUPPORTED\",\"reasoning\":\"Both cited passages explicitly state the ~2\u00d7 speedup and the 50\u201173% (and up to 73%) FLOPs/s figures on A100\"},{\"index\":1,\"verdict\":\"SUPPORTED\",\"reasoning\":\"Cited passages report 73% forward\u2011pass throughput and 72\u201173% model\u2011FLOP utilization on A100 GPUs\"},{\"index\":2,\"verdict\":\"GAP_STATEMENT\",\"reasoning\":\"States that the paper lacks H100 measurements and discussion, which is a claim about missing evidence and has no citation\"},{\"index\":3,\"verdict\":\"UNSUPPORTED\",\"reasoning\":\"Asserts that the mechanisms are documented but provides no citation to back this claim\"},{\"index\":4,\"verdict\":\"NOT_A_CLAIM\",\"reasoning\":\"Only suggests future evaluation; it does not assert a factual claim\"}]}",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "prompt_tokens": 2071,
+  "completion_tokens": 1678,
+  "total_tokens": 3749,
+  "created_at": "2026-12-02T15:50:35",
+  "version": 1
+}

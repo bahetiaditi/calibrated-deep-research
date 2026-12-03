@@ -507,6 +507,10 @@ def classify(exc: Exception, retry_statuses: list[int]) -> str:
 
 
 CHAIN_EXHAUSTED = "llm_chain_exhausted"
+# C33.5: a node's note that an exhausted call above was made good — the
+# critic's split judged every sentence of the failed batch in two halves.
+# `degraded_calls` cancels one plain CHAIN_EXHAUSTED note per recovery.
+CHAIN_RECOVERED = "llm_chain_recovered"
 # Day-window markers (C32.1's list, shared with the eval runner): Groq's
 # "(TPD)"/"(RPD)", Gemini's "...PerDay...", the local ledger's "used today".
 DAY_QUOTA_MARKERS = ("per day", "(tpd)", "(rpd)", "perday", "used today")

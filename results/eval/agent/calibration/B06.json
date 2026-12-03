@@ -153,7 +153,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No supporting citation was found and retrieval attempts have been exhausted.",
+      "reasoning": "no citation — nothing to verify the claim against | No citation found and no retrieval attempts, so the claim cannot be verified and is treated as a gap.",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -173,7 +173,7 @@
         "P2a030c1cacf7"
       ],
       "verdict": "PARTIAL",
-      "reasoning": "Passage shows α is set to the first r and not tuned, but does not explicitly claim r is the central hyperparameter determining performance | The source only partially supports the claim, showing mixed evidence.",
+      "reasoning": "Passage shows α is set to the first r and not tuned, but does not explicitly claim r is the central hyperparameter determining performance | The passage only partially supports the claim, showing α is set to the first r but not confirming r as the central hyperparameter.",
       "action_taken": "HEDGE"
     },
     {
@@ -181,7 +181,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation was located despite attempts, leaving a verification gap.",
+      "reasoning": "no citation — nothing to verify the claim against | No citation is available, leaving the claim unverified and treated as a gap.",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -200,7 +200,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | The claim lacks any supporting source and cannot be verified.",
+      "reasoning": "no citation — nothing to verify the claim against | Without any supporting citation, the negative claim about other hyperparameters cannot be confirmed.",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -262,7 +262,7 @@
     "retrieval_calls_used": 15,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 305.34
+    "elapsed_s": 129.722
   },
   "node_visits": [
     "premise_checker",
@@ -289,8 +289,8 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B06-a0-1796213272.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B06-a0-1796226517.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T12:12:57+00:00"
+  "finished_at": "2026-12-02T15:50:47+00:00"
 }

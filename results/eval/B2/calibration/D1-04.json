@@ -64,7 +64,7 @@
           "f3_score_gap": 1.5670154094696045,
           "f4_independent_sources": 8.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 0.875,
+          "f6_entailment_strength": 1.0,
           "f7_premise_grounding": 0.5,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
@@ -74,7 +74,7 @@
           "SUPPORTED",
           "SUPPORTED",
           "SUPPORTED",
-          "PARTIAL"
+          "SUPPORTED"
         ],
         "note": ""
       },
@@ -184,7 +184,7 @@
     "withheld_draft_mode": "",
     "partial_rewrite": "not_needed"
   },
-  "final_report": "# Why must PagedAttention store each request's KV cache in contiguous memory?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nPagedAttention treats the KV cache of a single request as a logical sequence of fixed‑size blocks that are filled from left to right as new tokens are generated. *[unverified]* By representing the cache as a series of logical KV blocks, the system can map those blocks to physical pages on demand, exactly as an operating system maps virtual pages to physical frames. *[unverified]* This logical contiguity is essential for two reasons. *[unverified]*\n\nFirst, it eliminates both internal and external fragmentation. *[unverified]* Because every block has the same size, allocating them on demand yields a compact layout where a request’s cache appears as a contiguous address space even though the underlying physical pages may be scattered. *[unverified]* The paper explicitly notes that “the blocks for the KV cache are not necessarily stored in contiguous space. *[unverified]* Therefore, we can manage the KV cache in a more flexible way as in OS’s virtual memory… This design alleviates internal fragmentation by using relatively small blocks and allocating them on demand. *[unverified]* Moreover, it eliminates external fragmentation as all blocks have the same size” [1]. The logical contiguity also enables block‑level sharing across sequences or requests, because a shared block can be referenced at the same logical offset in each request’s cache. *[unverified]*\n\nSecond, contiguous logical layout enables efficient GPU kernels. *[unverified]* The implementation fuses reshape, block write, and block read operations so that each warp reads an entire block with coalesced memory accesses. *[unverified]* The authors state that they “assign a GPU warp to read each block” and “fuse them into a single kernel” to “ensure coalesced memory access” [2]. Coalescing requires that the elements belonging to a block be laid out consecutively in memory; if the logical cache were fragmented, the kernel would need extra indirections and branch handling, which the paper quantifies as a 20–26 % latency increase for the attention operator [3].\n\nThus, while PagedAttention permits the physical KV blocks to reside in non‑contiguous memory, each request’s cache must be presented as a contiguous logical region so that the virtual‑memory‑style manager can avoid fragmentation, support copy‑on‑write sharing, and allow the GPU kernels to read and write blocks efficiently. *[unverified]* This design choice underpins the near‑zero waste and throughput gains reported for vLLM [4][1][2][3]. *[partially supported]*\n\n## Verification\n\n3 of 15 claims are supported by the passages they cite.\n1 marked *partially supported*.\n11 marked *unverified*.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "final_report": "# Why must PagedAttention store each request's KV cache in contiguous memory?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nPagedAttention treats the KV cache of a single request as a logical sequence of fixed‑size blocks that are filled from left to right as new tokens are generated. *[unverified]* By representing the cache as a series of logical KV blocks, the system can map those blocks to physical pages on demand, exactly as an operating system maps virtual pages to physical frames. *[unverified]* This logical contiguity is essential for two reasons. *[unverified]*\n\nFirst, it eliminates both internal and external fragmentation. *[unverified]* Because every block has the same size, allocating them on demand yields a compact layout where a request’s cache appears as a contiguous address space even though the underlying physical pages may be scattered. *[unverified]* The paper explicitly notes that “the blocks for the KV cache are not necessarily stored in contiguous space. *[unverified]* Therefore, we can manage the KV cache in a more flexible way as in OS’s virtual memory… This design alleviates internal fragmentation by using relatively small blocks and allocating them on demand. *[unverified]* Moreover, it eliminates external fragmentation as all blocks have the same size” [1]. The logical contiguity also enables block‑level sharing across sequences or requests, because a shared block can be referenced at the same logical offset in each request’s cache. *[unverified]*\n\nSecond, contiguous logical layout enables efficient GPU kernels. *[unverified]* The implementation fuses reshape, block write, and block read operations so that each warp reads an entire block with coalesced memory accesses. *[unverified]* The authors state that they “assign a GPU warp to read each block” and “fuse them into a single kernel” to “ensure coalesced memory access” [2]. Coalescing requires that the elements belonging to a block be laid out consecutively in memory; if the logical cache were fragmented, the kernel would need extra indirections and branch handling, which the paper quantifies as a 20–26 % latency increase for the attention operator [3].\n\nThus, while PagedAttention permits the physical KV blocks to reside in non‑contiguous memory, each request’s cache must be presented as a contiguous logical region so that the virtual‑memory‑style manager can avoid fragmentation, support copy‑on‑write sharing, and allow the GPU kernels to read and write blocks efficiently. *[unverified]* This design choice underpins the near‑zero waste and throughput gains reported for vLLM [4][1][2][3].\n\n## Verification\n\n4 of 15 claims are supported by the passages they cite.\n11 marked *unverified*.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
   "draft": "PagedAttention treats the KV cache of a single request as a logical sequence of fixed‑size blocks that are filled from left to right as new tokens are generated. By representing the cache as a series of logical KV blocks, the system can map those blocks to physical pages on demand, exactly as an operating system maps virtual pages to physical frames. This logical contiguity is essential for two reasons. \n\nFirst, it eliminates both internal and external fragmentation. Because every block has the same size, allocating them on demand yields a compact layout where a request’s cache appears as a contiguous address space even though the underlying physical pages may be scattered. The paper explicitly notes that “the blocks for the KV cache are not necessarily stored in contiguous space. Therefore, we can manage the KV cache in a more flexible way as in OS’s virtual memory… This design alleviates internal fragmentation by using relatively small blocks and allocating them on demand. Moreover, it eliminates external fragmentation as all blocks have the same size” [P7ade6bba7ef1]. The logical contiguity also enables block‑level sharing across sequences or requests, because a shared block can be referenced at the same logical offset in each request’s cache. \n\nSecond, contiguous logical layout enables efficient GPU kernels. The implementation fuses reshape, block write, and block read operations so that each warp reads an entire block with coalesced memory accesses. The authors state that they “assign a GPU warp to read each block” and “fuse them into a single kernel” to “ensure coalesced memory access” [P20f1b50b0f8b]. Coalescing requires that the elements belonging to a block be laid out consecutively in memory; if the logical cache were fragmented, the kernel would need extra indirections and branch handling, which the paper quantifies as a 20–26 % latency increase for the attention operator [P5d184b5aec2f]. \n\nThus, while PagedAttention permits the physical KV blocks to reside in non‑contiguous memory, each request’s cache must be presented as a contiguous logical region so that the virtual‑memory‑style manager can avoid fragmentation, support copy‑on‑write sharing, and allow the GPU kernels to read and write blocks efficiently. This design choice underpins the near‑zero waste and throughput gains reported for vLLM [Pea957c1851ef][P7ade6bba7ef1][P20f1b50b0f8b][P5d184b5aec2f].",
   "draft_mode": "answer",
   "synthesis_log": [
@@ -205,7 +205,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Likely true but citation missing, need a targeted query)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Existing queries missed the paper's description of logical block sequencing)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -213,7 +213,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim plausible, just lacks source)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A different phrasing may locate the claim about block-to-page mapping)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -221,7 +221,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Needs evidence from the paper)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Targeted query for the paper's justification of logical contiguity)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -229,7 +229,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Statement plausible but unsupported)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific query to find the claim about fragmentation reduction)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -237,7 +237,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Missing citation for this design claim)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Rephrased query to retrieve evidence of compact layout claim)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -245,7 +245,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need source for this explicit note)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Exact phrase search may locate the supporting citation)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -253,7 +253,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim likely true but uncited)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Query targets the claim about flexible management and fragmentation alleviation)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -263,7 +263,7 @@
         "P7ade6bba7ef1"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "P7ade6bba7ef1 explicitly states external fragmentation is eliminated as all blocks have the same size",
+      "reasoning": "Citation P7ade6bba7ef1 explicitly says external fragmentation is eliminated as all blocks have the same size",
       "action_taken": "ACCEPT"
     },
     {
@@ -271,7 +271,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Requires verification from source)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Different wording to find evidence of block-level sharing)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -279,7 +279,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence needed for performance claim)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Query aims to retrieve the performance claim about GPU kernels)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -287,7 +287,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific implementation detail lacking citation)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific query to locate the implementation detail about warp reads)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -297,7 +297,7 @@
         "P20f1b50b0f8b"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "P20f1b50b0f8b confirms assigning a warp per block and fusing kernels for coalesced access",
+      "reasoning": "Citation P20f1b50b0f8b states the authors assign a warp per block and fuse kernels for coalesced access",
       "action_taken": "ACCEPT"
     },
     {
@@ -307,7 +307,7 @@
         "P5d184b5aec2f"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "P5d184b5aec2f quantifies a 20–26% latency increase due to fragmentation handling",
+      "reasoning": "Citation P5d184b5aec2f quantifies a 20–26% latency increase when cache is fragmented",
       "action_taken": "ACCEPT"
     },
     {
@@ -315,7 +315,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Design claim needs source)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Comprehensive query to capture the summary claim about logical contiguity despite physical non-contiguity)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -327,9 +327,9 @@
         "P20f1b50b0f8b",
         "P5d184b5aec2f"
       ],
-      "verdict": "PARTIAL",
-      "reasoning": "citations support reduced fragmentation and performance gains but do | Evidence partially supports performance gains but not the full claim",
-      "action_taken": "HEDGE"
+      "verdict": "SUPPORTED",
+      "reasoning": "Citations collectively show the design reduces waste (eliminates fragmentation) and yields throughput gains for vLLM",
+      "action_taken": "ACCEPT"
     }
   ],
   "premise_check": {
@@ -368,7 +368,7 @@
     "retrieval_calls_used": 14,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 242.79
+    "elapsed_s": 198.885
   },
   "node_visits": [
     "premise_checker",
@@ -392,10 +392,10 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D1-04-a0-1796219557.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D1-04-a0-1796229097.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T13:56:40+00:00",
+  "finished_at": "2026-12-02T16:34:56+00:00",
   "live": true,
   "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/calibration/D1-04.json"
 }

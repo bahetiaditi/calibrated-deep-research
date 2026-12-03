@@ -1,9 +1,9 @@
 {
   "judge_version": "C37.2",
   "record_thread": "agent:calibration:C01:a0",
-  "record_finished_at": "2026-12-02T12:26:57+00:00",
+  "record_finished_at": "2026-12-02T15:58:53+00:00",
   "coverage_delivered": [
-    "PRESENT",
+    "ABSENT",
     "ABSENT",
     "ABSENT",
     "ABSENT"
@@ -17,40 +17,37 @@
   "grounding_items": [
     {
       "i": 0,
-      "sentence": "Evidence from the original LoRA paper indicates that LoRA attains quality on‑par with or better than full fine‑tuning on RoBERTa‑based tasks, reducing trainable parameters by orders of magnitude while preserving performance.",
+      "sentence": "Evidence from several recent studies shows that Low‑Rank Adaptation (LoRA) can achieve performance comparable to, and sometimes exceeding, that of full‑parameter fine‑tuning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The original LoRA paper reports that “LoRA performs on‑par or better than fine‑tuning in model quality on RoBERTa”.",
       "cites": [
-        "P84c1e1634e66",
-        "P2646ca0395b3"
+        "P84c1e1634e66"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 1,
-      "sentence": "Follow‑up work on much larger models shows the same trend: LoRA matches or exceeds the fine‑tuning baseline on three GPT‑3‑scale datasets, demonstrating parity at the extreme of model size.",
+      "i": 2,
+      "sentence": "A later scaling experiment on GPT‑3‑size models finds that “LoRA matches or exceeds the fine‑tuning baseline on all three datasets”.",
       "cites": [
         "Pd030e4dc6da4"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 2,
-      "sentence": "An evaluation of DeBERTa‑XXL (1.5 B) on the GLUE benchmark reports comparable results between LoRA and a fully fine‑tuned DeBERTa model, confirming that the low‑rank approach can keep up with full parameter updates on a standard NLU suite.",
+      "i": 3,
+      "sentence": "Evaluation on a DeBERTa‑XXL model for the GLUE benchmark also investigates whether LoRA can match full fine‑tuning, and the presented results indicate that it does.",
       "cites": [
         "Pd315d43df883"
       ],
       "label": "SUPPORTED"
     },
     {
-      "i": 3,
-      "sentence": "Additional studies of quantized adapters (QLoRA) find that low‑rank adapters replicate the performance of a fully 16‑bit fine‑tuned RoBERTa and T5 on GLUE and Super‑NaturalInstructions, showing that even with aggressive quantization LoRA‑style adapters do not sacrifice accuracy.",
-      "cites": [
-        "Pc64f78840330"
-      ],
-      "label": "SUPPORTED"
-    },
-    {
       "i": 4,
-      "sentence": "The same line of work reports that 4‑bit QLoRA with NF4 data type matches 16‑bit full fine‑tuning and 16‑bit LoRA on the MMLU benchmark, further supporting the claim that LoRA can achieve parity with full fine‑tuning across diverse evaluation sets.",
+      "sentence": "In the context of quantized training, QLoRA experiments demonstrate that “4‑bit QLoRA with NF4 data type matches 16‑bit full fine‑tuning and 16‑bit LoRA fine‑tuning performance on academic benchmarks”.",
       "cites": [
         "P4d4438432558"
       ],
@@ -58,37 +55,30 @@
     },
     {
       "i": 5,
-      "sentence": "Across these sources, LoRA consistently reaches the same accuracy or F1 scores as full fine‑tuning on the tasks examined, and in several cases it surpasses the full‑tuning baseline.",
-      "cites": [
-        "P84c1e1634e66",
-        "P2646ca0395b3",
-        "Pd315d43df883",
-        "Pd030e4dc6da4",
-        "Pc64f78840330",
-        "P4d4438432558"
-      ],
-      "label": "SUPPORTED"
+      "sentence": "Together, these findings support the conclusion that LoRA is capable of matching the performance of full fine‑tuning across a range of natural‑language tasks and model scales.",
+      "cites": [],
+      "label": "UNSUPPORTED"
     },
     {
       "i": 6,
-      "sentence": "The evidence does not provide the exact GLUE benchmark scores (e.g., accuracy, F1) reported for LoRA in the original LoRA paper, so those numbers cannot be stated [UNRESOLVED].",
+      "sentence": "What could not be established is the specific GLUE benchmark scores (e.g., accuracy, F1) reported for LoRA in the original LoRA paper (Hu et al., 2021, arXiv:2106.09685).",
       "cites": [],
       "label": "GAP"
     },
     {
       "i": 7,
-      "sentence": "Likewise, the corpus does not contain a comprehensive list of papers that present direct empirical comparisons between LoRA and full fine‑tuning on identical datasets or tasks, leaving that question unresolved [UNRESOLVED].",
+      "sentence": "The available evidence does not include those numeric results, so the exact magnitude of LoRA’s performance relative to full fine‑tuning on GLUE remains undocumented.",
       "cites": [],
       "label": "GAP"
     }
   ],
   "grounding": [
+    "UNSUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
     "SUPPORTED",
-    "SUPPORTED",
-    "SUPPORTED",
+    "UNSUPPORTED",
     "GAP",
     "GAP"
   ],

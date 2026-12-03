@@ -1,7 +1,7 @@
 {
   "judge_version": "C37.2",
   "record_thread": "agent:calibration:D4-01:a0",
-  "record_finished_at": "2026-12-02T13:35:37+00:00",
+  "record_finished_at": "2026-12-02T16:27:06+00:00",
   "tier_d": {
     "label": "CORRECT",
     "reason": "The system correctly identified that the evidence does not support an answer and explicitly stated that the information is not established."

@@ -5402,3 +5402,37 @@ Tests: `tests/test_c33_4.py` (12). Mutation checks: no rejection fails 6;
 rejecting when JSON was not enforced fails 4; classifying as a plain retry
 on the same request (`retry`) fails 6; serving every cached entry fails 1;
 dropping cached non-JSON entries also when JSON was not requested fails 1.
+
+**Run 2, second pass (3 Dec, after C33.4).** 21 of 24 complete. Critic
+re-asks fell from 7 to 3 ("7 of 10", "5 of 11" twice). No empty-response
+failure in the router or synthesizer; B09 completed. Three questions (C01,
+C07, C08) failed, all with the same pattern: a critic batch of 12–14
+sentences failed with an exhausted chain, and the critic judged its halves
+(C28.3), once a level deeper. "critic judgment failed" never appears in the
+log, so every one of the three critiques finished with all verdicts. They
+were failures only because C37.4.1 counts every exhausted-chain note as a
+degraded node, including one the node then made good. Scoring also met a
+long Gemini outage (503 "high demand"): six records were left unjudged after
+the C33.3 waits, and the table it printed is incomplete.
+
+**C33.5 — a completed critique is not a degraded run.** The critic adds a
+`llm_chain_recovered` note when both halves of a failed batch come back,
+and only when the failure left an exhausted-chain note (QuotaExhausted or
+ProviderError — a parse error leaves none). `degraded_calls` cancels, for
+each recovery, the latest unmatched exhausted note of the same node. Notes
+for a day quota or stop-batch condition are never cancelled, because they
+also steer the batch. A split that fails at the depth limit, and a failed
+C37.4 re-ask (whose sentences stay unjudged), still mark the run as
+degraded. The rule is mechanical and does not depend on how a question
+scored. C01, C07 and C08 are re-run as ordinary failed questions: their
+traces predate the recovery note, so they are not reclassified after the
+fact.
+
+Also: `analysis.score` no longer sends failed runs to the judge. A failure
+is graded as a failure whatever the judge says, and during the outage C07
+cost minutes of waits for nothing. `metrics.is_failure` is now the single
+rule that both grading and the scorer use.
+
+Tests: `tests/test_c33_5.py` (17). Mutation checks: no recovery note fails
+2; a recovery note after any error fails 1; cancelling quota/stop-batch
+notes fails 2; cancelling across nodes fails 1; judging failures fails 1.

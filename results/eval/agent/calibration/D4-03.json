@@ -143,8 +143,8 @@
         "P47c53ce18909"
       ],
       "verdict": "PARTIAL",
-      "reasoning": "Cited passages support the accuracy and state‑of‑the‑art claim, but they are flagged as contradicted by other sources and the sentence does not acknowledge this disagreement | Sources disagree on Chinchilla's ranking and accuracy, so the claim should be hedged with noted disagreement.",
-      "action_taken": "HEDGE"
+      "reasoning": "Cited passages support the accuracy and state‑of‑the‑art claim, but they are flagged as contradicted by other sources and the sentence does not acknowledge this disagreement | REVISE_PLAN unavailable (The sub-question asks what MMLU evaluates, not which model tops the leaderboard, so the claim is misaligned with the question.)",
+      "action_taken": "UNRESOLVED"
     }
   ],
   "premise_check": {
@@ -187,7 +187,7 @@
     "retrieval_calls_used": 17,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 314.082
+    "elapsed_s": 108.962
   },
   "node_visits": [
     "premise_checker",
@@ -214,8 +214,8 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D4-03-a0-1796218537.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D4-03-a0-1796228826.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T13:40:52+00:00"
+  "finished_at": "2026-12-02T16:28:55+00:00"
 }

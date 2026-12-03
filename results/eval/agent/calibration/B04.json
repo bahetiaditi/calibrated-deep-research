@@ -228,7 +228,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation available and retrieval budget exhausted, so cannot verify the claim.",
+      "reasoning": "no citation — nothing to verify the claim against | No citation and retrieval budget exhausted, so the claim cannot be verified",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -247,7 +247,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation available and retrieval budget exhausted, so cannot verify the claim.",
+      "reasoning": "no citation — nothing to verify the claim against | No citation and retrieval budget exhausted, so the claim cannot be verified",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -255,7 +255,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation available and retrieval budget exhausted, so cannot verify the claim.",
+      "reasoning": "no citation — nothing to verify the claim against | No citation and retrieval budget exhausted, so the claim cannot be verified",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -275,7 +275,7 @@
         "P812492db5982"
       ],
       "verdict": "UNSUPPORTED",
-      "reasoning": "The abstract P812492db5982 does not contain the quoted statements about scaling better or matching Transformer++, so the claim is unsupported. | The abstract P812492db5982 lacks the quoted statements, indicating the claim is false.",
+      "reasoning": "The abstract P812492db5982 does not contain the quoted statements about scaling better or matching Transformer++, so the claim is unsupported. | The cited abstract does not contain the quoted statements, so the claim is false",
       "action_taken": "DROP_CLAIM"
     },
     {
@@ -283,7 +283,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation available and retrieval budget exhausted, so cannot verify the claim.",
+      "reasoning": "no citation — nothing to verify the claim against | No citation and retrieval budget exhausted, so the claim cannot be verified",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -344,7 +344,7 @@
     "retrieval_calls_used": 20,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 280.496
+    "elapsed_s": 127.951
   },
   "node_visits": [
     "premise_checker",
@@ -374,8 +374,8 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B04-a0-1796212991.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B04-a0-1796226389.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T12:07:52+00:00"
+  "finished_at": "2026-12-02T15:48:37+00:00"
 }

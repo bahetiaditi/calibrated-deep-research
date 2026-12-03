@@ -148,7 +148,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No retrieval attempts yielded supporting evidence and the corpus appears not to contain the ablation results.",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (previous queries were generic; a targeted search may locate the specific ablation results needed)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -166,7 +166,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No retrieval attempts yielded supporting evidence and the corpus appears not to contain the ablation results.",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (a more precise query could retrieve sources discussing the optimal head count and degradation effects)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -217,7 +217,7 @@
     "retrieval_calls_used": 9,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 143.691
+    "elapsed_s": 119.711
   },
   "node_visits": [
     "premise_checker",
@@ -238,8 +238,8 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A06-a0-1796212180.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A06-a0-1796225984.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T11:52:04+00:00"
+  "finished_at": "2026-12-02T15:41:44+00:00"
 }

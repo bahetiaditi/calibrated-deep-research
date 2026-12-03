@@ -50,7 +50,8 @@ from dataclasses import dataclass, field
 from typing import Any, Sequence
 
 from src.config import Config, get_config
-from src.llm.provider import LLMProvider, Role
+from src.llm.provider import CHAIN_RECOVERED, LLMProvider, ProviderError, Role
+from src.llm.rate_limit import QuotaExhausted
 from src.prompts import render
 from src.state import ClaimVerification, Passage, ResearchState, evidence_window, source_label
 
@@ -291,6 +292,15 @@ class Critic:
                                          contradicted, depth + 1)
             verdicts.update(self._judge_split(state, sentences[half:], evidence,
                                               contradicted, depth + 1))
+            if self.tracer is not None and isinstance(exc, (QuotaExhausted, ProviderError)):
+                # C33.5. Both halves came back, so the failed call's batch is
+                # judged in full: the exhausted-chain note the provider left
+                # for it no longer marks a degraded critique. Before this,
+                # C37.4.1 failed the run anyway — C01, C07 and C08 in run 2
+                # were recorded as failures with complete critiques. Only
+                # errors that leave such a note are paired with one.
+                self.tracer.note(CHAIN_RECOVERED, by="critic_split",
+                                 sentences=len(sentences), depth=depth + 1)
             return verdicts
 
         # C37.4. A call that SUCCEEDS can still leave sentences unjudged. When

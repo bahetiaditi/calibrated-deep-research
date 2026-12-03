@@ -1,7 +1,7 @@
 {
   "judge_version": "C37.2",
   "record_thread": "agent:calibration:B01:a0",
-  "record_finished_at": "2026-12-02T11:59:53+00:00",
+  "record_finished_at": "2026-12-02T15:45:34+00:00",
   "coverage_delivered": [
     "ABSENT",
     "PRESENT",

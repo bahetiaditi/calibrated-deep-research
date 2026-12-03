@@ -1,0 +1,89 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:calibration:D3-02:a0",
+  "record_finished_at": "2026-12-02T16:37:30+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system explicitly ignored the lack of consensus and the nuance of the question, instead providing a confident, singular answer of 'about twenty' tokens per parameter as if it were a universal truth."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The empirical scaling work that has become the de‑facto reference for LLM pre‑training shows that the compute‑optimal ratio of training tokens to model parameters is roughly twenty tokens per parameter.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Hoffmann et al.",
+      "cites": [],
+      "label": "NOT_A_CLAIM"
+    },
+    {
+      "i": 2,
+      "sentence": "(2022) derived this “Chinchilla” rule and demonstrated that training a model with about 20 t/p yields the lowest loss for a given compute budget, a finding that has been reproduced in later analyses and popular summaries of scaling laws.",
+      "cites": [
+        "Pa48e65c2d86b",
+        "P7fa9342d0dc0",
+        "P916998575d96",
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Reconciling earlier Kaplan estimates with Chinchilla’s results confirms that the discrepancy arose from counting only non‑embedding parameters and from small‑scale extrapolation, thereby reinforcing the ≈20 t/p prescription as the correct scaling coefficient.",
+      "cites": [
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Subsequent work that extends the original scaling framework acknowledges that the token‑per‑parameter ratio can be increased when inference demand is large.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Beyond‑Chinchilla analyses show that model quality keeps improving as the ratio is pushed to extreme values (up to ten‑fold higher than the original range) for models intended to serve billions of requests, but the optimal point for pure compute‑optimal training remains at the 20 t/p level.",
+      "cites": [
+        "Pe44e9ae00164",
+        "Pfcb5e50ce286"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Empirical replications of the Chinchilla law also report confidence intervals that still centre on the 20 t/p value, even when fitting on data that include higher‑ratio runs.",
+      "cites": [
+        "P1bff5a5e81b4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Thus, while practitioners may deliberately train beyond this point for specific deployment economics, the single number that universally characterises the compute‑optimal training regime for any LLM is about twenty training tokens per model parameter.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "This figure is the only one consistently supported across the scaling‑law literature and is the benchmark against which deviations are measured.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "NOT_A_CLAIM",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

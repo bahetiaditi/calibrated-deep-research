@@ -95,7 +95,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | Multiple distinct retrieval attempts failed and no evidence found, likely not in corpus",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (need evidence for the claimed half‑million token batch size)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -123,7 +123,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | Same issue as claim 0; retrieval exhausted and no supporting source",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (need evidence for the claimed scaling of batch size)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -153,7 +153,7 @@
     "retrieval_calls_used": 4,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 111.716
+    "elapsed_s": 36.977
   },
   "node_visits": [
     "premise_checker",
@@ -168,8 +168,8 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D2-05-a0-1796217324.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D2-05-a0-1796228406.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T13:17:16+00:00"
+  "finished_at": "2026-12-02T16:20:43+00:00"
 }

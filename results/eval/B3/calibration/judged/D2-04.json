@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:D2-04",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided confident answers for multiple benchmarks instead of asking for clarification regarding which models and benchmark the user was referring to."
+  }
+}

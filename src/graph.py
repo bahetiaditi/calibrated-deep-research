@@ -265,20 +265,34 @@ def run_research(
 
 
 def degraded_calls(reader: Any) -> list[dict]:
-    """The run's exhausted LLM chains, with the node each happened in."""
-    from src.llm.provider import CHAIN_EXHAUSTED
+    """The run's exhausted LLM chains that were not made good, by node.
+
+    C33.5: a node can recover from a failed call (the critic judges the
+    failed batch's two halves). Each CHAIN_RECOVERED note cancels the latest
+    unmatched exhausted note of the same node before it. Day-quota and
+    stop-batch notes are never cancelled: they also steer the batch.
+    """
+    from src.llm.provider import CHAIN_EXHAUSTED, CHAIN_RECOVERED
     from src.tracing.tracer import EventType
 
-    out = []
+    out: list[dict | None] = []
     for e in reader.of_type(EventType.NOTE):
+        p = e.get("payload") or {}
+        if e.get("name") == CHAIN_RECOVERED:
+            for i in range(len(out) - 1, -1, -1):
+                f = out[i]
+                if (f is not None and f["node"] == p.get("node")
+                        and not f["day_quota"] and not f["stop_batch"]):
+                    out[i] = None
+                    break
+            continue
         if e.get("name") != CHAIN_EXHAUSTED:
             continue
-        p = e.get("payload") or {}
         out.append({"node": p.get("node"), "role": p.get("role"),
                     "day_quota": bool(p.get("day_quota")),
                     "stop_batch": bool(p.get("stop_batch")),
                     "error": str(p.get("error") or "")[:200]})
-    return out
+    return [f for f in out if f is not None]
 
 
 def default_components(config: Config | None = None) -> Components:

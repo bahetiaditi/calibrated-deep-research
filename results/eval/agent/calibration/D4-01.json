@@ -49,14 +49,16 @@
           "f3_score_gap": 0.3124580383300781,
           "f4_independent_sources": 8.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": 1.0,
+          "f6_entailment_strength": 0.5,
           "f7_premise_grounding": 0.6666666666666666,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
           "f10_recency": 0.5971937029431895
         },
         "verdicts": [
-          "SUPPORTED"
+          "SUPPORTED",
+          "UNSUPPORTED",
+          "PARTIAL"
         ],
         "note": ""
       },
@@ -74,13 +76,15 @@
           "f3_score_gap": 2.3059448897838593,
           "f4_independent_sources": 7.0,
           "f5_contradiction_rate": 0.0,
-          "f6_entailment_strength": null,
+          "f6_entailment_strength": 1.0,
           "f7_premise_grounding": 0.6666666666666666,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
           "f10_recency": 0.5971937029431895
         },
-        "verdicts": [],
+        "verdicts": [
+          "SUPPORTED"
+        ],
         "note": ""
       },
       {
@@ -116,7 +120,7 @@
       "heuristic requested in config"
     ],
     "error": null,
-    "withheld_draft": "The available sources describe vLLM’s general performance characteristics but do not provide a concrete measurement of the request‑rate or tokens‑per‑second that vLLM attains when serving the Llama‑3‑70B model on H100 GPUs. The vLLM paper reports a 2–4× throughput gain over prior systems for a range of models and workloads, and it notes that “vLLM improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” without giving absolute numbers for any specific model‑GPU combination[P13e5ccd0a1b7]. No passage mentions Llama‑3‑70B, H100 hardware, or a quantified throughput figure for that pairing. Consequently, the precise throughput of vLLM for Llama‑3‑70B on H100 GPUs cannot be established from the provided evidence.",
+    "withheld_draft": "vLLM is reported to deliver substantially higher request‑rate throughput than earlier serving stacks, but the evidence does not contain a direct measurement for the Llama‑3‑70B model on H100 GPUs. The paper introducing vLLM states that its architecture, built on PagedAttention, “improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” and that these gains are especially strong for larger models and longer sequences[P13e5ccd0a1b7]. In a separate performance comparison, vLLM “can sustain up to 22× higher request rates” relative to FasterTransformer, which lacks the fine‑grained scheduling and memory‑management techniques of vLLM[Pe47caeb56227]. However, the experimental results presented in the paper focus on OPT models (e.g., OPT‑13B, OPT‑66B, OPT‑175B) and do not include Llama‑3‑70B or any benchmarks run on H100 hardware[P2162c21a059b]. Likewise, the discussion of FlashAttention and other kernel‑level optimizations provides FLOP‑level throughput numbers for H100 (e.g., ~740 TFLOPs/s for FP16 FlashAttention‑3) but does not translate these into end‑to‑end request‑rate figures for vLLM serving Llama‑3‑70B[Pba73220f2046][P39f68425d53e]. Consequently, while vLLM is shown to achieve multi‑fold speedups over prior systems, the precise throughput (e.g., requests per second or tokens per second) for Llama‑3‑70B on H100 GPUs is not reported in the supplied passages, and therefore cannot be established from the available evidence.",
     "withheld_draft_mode": "answer",
     "partial_rewrite": "not_needed"
   },
@@ -133,36 +137,65 @@
       "invalid_labels": [],
       "uncited_sentences": 2,
       "error": null
-    },
-    {
-      "mode": "answer",
-      "passages_cited": 1,
-      "normalised_citations": 1,
-      "unparsed_citations": 0,
-      "invisible_removed": 0,
-      "invalid_labels": [],
-      "uncited_sentences": 3,
-      "error": null
     }
   ],
   "critic_findings": [
     {
-      "claim": "The available sources describe vLLM’s general performance characteristics but do not provide a concrete measurement of the request‑rate or tokens‑per‑second that vLLM attains when serving the Llama‑3‑70B model on H100 GPUs.",
+      "claim": "vLLM is reported to deliver substantially higher request‑rate throughput than earlier serving stacks, but the evidence does not contain a direct measurement for the Llama‑3‑70B model on H100 GPUs.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | Multiple distinct retrieval attempts failed to find any source providing the requested measurement, indicating the claim cannot be verified with the available corpus.",
+      "reasoning": "no citation — nothing to verify the claim against | No retrieval attempts can verify the claim's negative statement about missing data.",
       "action_taken": "UNRESOLVED"
     },
     {
-      "claim": "The vLLM paper reports a 2–4× throughput gain over prior systems for a range of models and workloads, and it notes that “vLLM improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” without giving absolute numbers for any specific model‑GPU combination[P13e5ccd0a1b7].",
+      "claim": "The paper introducing vLLM states that its architecture, built on PagedAttention, “improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” and that these gains are especially strong for larger models and longer sequences[P13e5ccd0a1b7].",
       "sub_question_id": "sq1",
       "cited_passage_ids": [
         "P13e5ccd0a1b7"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "Cited passage explicitly states a 2‑4× throughput gain",
+      "reasoning": "the cited passage explicitly states a 2‑4× throughput improvement and stronger gains for larger models and longer sequences",
       "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In a separate performance comparison, vLLM “can sustain up to 22× higher request rates” relative to FasterTransformer, which lacks the fine‑grained scheduling and memory‑management techniques of vLLM[Pe47caeb56227].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pe47caeb56227"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage directly says vLLM can sustain up to 22× higher request rates than FasterTransformer",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, the experimental results presented in the paper focus on OPT models (e.g., OPT‑13B, OPT‑66B, OPT‑175B) and do not include Llama‑3‑70B or any benchmarks run on H100 hardware[P2162c21a059b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P2162c21a059b"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "the passage shows only OPT model results and does not confirm the absence of Llama‑3‑70B or H100 benchmarks | Evidence does not confirm the absence of Llama‑3‑70B or H100 benchmarks, so the claim remains unverified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Likewise, the discussion of FlashAttention and other kernel‑level optimizations provides FLOP‑level throughput numbers for H100 (e.g., ~740 TFLOPs/s for FP16 FlashAttention‑3) but does not translate these into end‑to‑end request‑rate figures for vLLM serving Llama‑3‑70B[Pba73220f2046][P39f68425d53e].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pba73220f2046",
+        "P39f68425d53e"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "the passages provide FLOP‑level numbers for FlashAttention‑3 but do not contain end‑to‑end request‑rate figures for vLLM serving Llama‑3‑70B | Attempts to find end‑to‑end request‑rate figures failed; the claim's negative assertion cannot be confirmed.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, while vLLM is shown to achieve multi‑fold speedups over prior systems, the precise throughput (e.g., requests per second or tokens per second) for Llama‑3‑70B on H100 GPUs is not reported in the supplied passages, and therefore cannot be established from the available evidence.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim about missing precise throughput lacks supporting citation and cannot be verified.",
+      "action_taken": "UNRESOLVED"
     }
   ],
   "premise_check": {
@@ -202,12 +235,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 17,
+    "llm_calls_used": 13,
     "llm_calls_max": 25,
     "retrieval_calls_used": 12,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 479.364
+    "elapsed_s": 107.613
   },
   "node_visits": [
     "premise_checker",
@@ -225,15 +258,11 @@
     "synthesizer",
     "critic",
     "critic_router",
-    "planner",
-    "synthesizer",
-    "critic",
-    "critic_router",
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D4-01-a0-1796218058.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D4-01-a0-1796228718.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T13:35:37+00:00"
+  "finished_at": "2026-12-02T16:27:06+00:00"
 }

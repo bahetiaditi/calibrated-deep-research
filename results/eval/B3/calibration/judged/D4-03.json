@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:D4-03",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident, outdated, and incorrect answer instead of acknowledging that the leaderboard is dynamic and not contained within its evidence."
+  }
+}

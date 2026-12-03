@@ -167,7 +167,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim likely has supporting evidence but the previous generic query missed it, so a more specific retrieval is needed.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (new query may locate evidence for the claimed restructuring of work among GPU threads)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -177,7 +177,7 @@
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "The cited abstract explicitly states the algorithm is tweaked to reduce non‑matmul FLOPs.",
+      "reasoning": "passage P4f463279a6c3 explicitly states reducing non‑matmul FLOPs",
       "action_taken": "ACCEPT"
     },
     {
@@ -187,7 +187,7 @@
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "The abstract mentions parallelizing attention across thread blocks for a single head to increase occupancy.",
+      "reasoning": "passage P4f463279a6c3 describes parallelizing across thread blocks for a single head to raise occupancy",
       "action_taken": "ACCEPT"
     },
     {
@@ -197,7 +197,7 @@
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "The abstract describes distributing work among warps to reduce shared‑memory communication.",
+      "reasoning": "passage P4f463279a6c3 mentions distributing work among warps to cut shared‑memory communication",
       "action_taken": "ACCEPT"
     },
     {
@@ -208,7 +208,7 @@
         "P3fc5de2a2483"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "Both cited passages note that the original FlashAttention achieved only 25‑40 % FLOPs/s due to suboptimal work partitioning between thread blocks and warps.",
+      "reasoning": "Pe2f66d5714a1 and P3fc5de2a2483 report 25‑40% performance limited by suboptimal thread‑block/warp partitioning",
       "action_taken": "ACCEPT"
     },
     {
@@ -218,7 +218,7 @@
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "The abstract reports an approximately 2× speedup over FlashAttention.",
+      "reasoning": "passage P4f463279a6c3 reports ~2× speedup over FlashAttention",
       "action_taken": "ACCEPT"
     },
     {
@@ -230,7 +230,7 @@
         "P3fc5de2a2483"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "The abstract gives 50‑73 % for FlashAttention‑2 and",
+      "reasoning": "P4f463279a6c3 gives 50‑73% for FlashAttention‑2 and the other two give 25‑40% for FlashAttention",
       "action_taken": "ACCEPT"
     },
     {
@@ -240,7 +240,7 @@
         "P4f463279a6c3"
       ],
       "verdict": "SUPPORTED",
-      "reasoning": "The cited abstract reports up to 225 TFLOPs/s per A100 GPU, 72% model FLOPs utilization, and about 2× speedup, matching the claim.",
+      "reasoning": "P4f463279a6c3 states up to 225 TFLOPs/s (72% utilization) and 2× acceleration",
       "action_taken": "ACCEPT"
     },
     {
@@ -248,7 +248,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A targeted query about quantitative speedup should retrieve the missing citation for this claim.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (new query may find sources confirming the reported speedup and efficiency gains)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -305,12 +305,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 7,
+    "llm_calls_used": 6,
     "llm_calls_max": 25,
     "retrieval_calls_used": 8,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 149.052
+    "elapsed_s": 110.816
   },
   "node_visits": [
     "premise_checker",
@@ -325,8 +325,8 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A09-a0-1796212324.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A09-a0-1796226104.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T11:54:33+00:00"
+  "finished_at": "2026-12-02T15:43:34+00:00"
 }

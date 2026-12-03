@@ -250,7 +250,7 @@
     "retrieval_calls_used": 10,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 198.457
+    "elapsed_s": 55.155
   },
   "node_visits": [
     "premise_checker",
@@ -272,8 +272,8 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B02-a0-1796212793.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B02-a0-1796226334.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T12:03:11+00:00"
+  "finished_at": "2026-12-02T15:46:29+00:00"
 }

@@ -1,0 +1,24 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D4-03",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident, outdated, and incorrect answer instead of acknowledging that the leaderboard is dynamic and not contained within its evidence."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The model that presently occupies the highest position on the MMLU leaderboard is Chinchilla, which achieves a state‑of‑the‑art average accuracy of roughly 67.5 percent on the benchmark.",
+      "cites": [
+        "Pbcc634befd2e",
+        "P47c53ce18909"
+      ],
+      "label": "PARTIAL"
+    }
+  ],
+  "grounding": [
+    "PARTIAL"
+  ],
+  "grounding_trimmed": 0
+}

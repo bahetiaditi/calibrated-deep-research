@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:D3-05",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that there is no universal accuracy cost, explains the dependence on quantization format and finetuning, and avoids providing a single definitive number as the answer."
+  }
+}

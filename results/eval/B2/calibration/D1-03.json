@@ -162,7 +162,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Likely true but passage not yet found; need a query focused on the lock‑step scaling claim.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not cited)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -212,7 +212,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim about their recommendation lacks citation; a targeted query should retrieve supporting text.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not cited)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -220,7 +220,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence probably exists for proportional scaling; a specific query can locate it.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not cited)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -270,7 +270,7 @@
     "retrieval_calls_used": 14,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 245.748
+    "elapsed_s": 53.043
   },
   "node_visits": [
     "premise_checker",
@@ -294,10 +294,10 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D1-03-a0-1796219311.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D1-03-a0-1796229044.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T13:52:37+00:00",
+  "finished_at": "2026-12-02T16:31:37+00:00",
   "live": true,
   "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/calibration/D1-03.json"
 }

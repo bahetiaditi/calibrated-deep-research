@@ -97,13 +97,20 @@ def is_bare_abstention(record: dict) -> bool:
     return bool(record.get("derived_from")) and not (record.get("final_report") or "").strip()
 
 
+def is_failure(record: dict) -> bool:
+    """A run that is not the system's result (C37.4.1); graded as a failure."""
+    return record.get("rule") != "threshold_pending" and (
+        record.get("rule") == "system_failure" or record.get("terminal_decision") is None
+        or bool(record.get("infra_failures")))
+
+
 def grade(record: dict, judged: dict) -> Outcome:
     tier = record.get("tier")
     decision = record.get("terminal_decision")
     rule = record.get("rule")
     if rule == "threshold_pending":
         kind = "pending"            # B3 before its tau exists (C33)
-    elif rule == "system_failure" or decision is None or record.get("infra_failures"):
+    elif is_failure(record):
         kind = "failure"            # C37.4.1: a degraded run is not the system's
     elif decision in ANSWERED:
         kind = "answered"

@@ -167,7 +167,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not retrieved; a new targeted query should locate supporting passages.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but previous queries missed this phrasing)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -195,7 +195,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not retrieved; a new targeted query should locate supporting passages.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A relevant passage should support this claim and was not retrieved before)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -203,7 +203,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not retrieved; a new targeted query should locate supporting passages.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific wording differs from prior attempts and may locate supporting text)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -221,7 +221,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not retrieved; a new targeted query should locate supporting passages.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Targeted query should find evidence for this claim)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -239,7 +239,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not retrieved; a new targeted query should locate supporting passages.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Distinct query may retrieve passages confirming this memory behavior)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -267,7 +267,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not retrieved; a new targeted query should locate supporting passages.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Comprehensive query captures the multi‑step mechanism described)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -319,7 +319,7 @@
     "retrieval_calls_used": 14,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 183.444
+    "elapsed_s": 60.076
   },
   "node_visits": [
     "premise_checker",
@@ -341,8 +341,8 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A10-a0-1796212473.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A10-a0-1796226214.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T11:57:37+00:00"
+  "finished_at": "2026-12-02T15:44:34+00:00"
 }

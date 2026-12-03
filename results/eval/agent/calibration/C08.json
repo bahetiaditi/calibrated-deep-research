@@ -207,7 +207,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Previous queries missed the specific claim about linear-time scaling and faster inference, so a new targeted query may retrieve supporting evidence)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (No evidence found yet; a targeted query may locate the claim)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -306,7 +306,7 @@
     "retrieval_calls_used": 19,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 744.194
+    "elapsed_s": 244.416
   },
   "node_visits": [
     "premise_checker",
@@ -339,7 +339,7 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C08-a0-1796216111.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C08-a0-1796228018.jsonl",
   "error": null,
   "infra_failures": [
     {
@@ -347,8 +347,8 @@
       "role": "judgment",
       "day_quota": false,
       "stop_batch": false,
-      "error": "role 'judgment': every model in the chain failed or is out of quota. Tried ['deepinfra:openai/gpt-oss-120b']. Details: ['openai/gpt-oss-120b: empty response']"
+      "error": "role 'judgment': every model in the chain failed or is out of quota. Tried ['deepinfra:openai/gpt-oss-120b']. Details: ['openai/gpt-oss-120b: DeepInfraJSONRejected: json_validate_failed (mirrored from"
     }
   ],
-  "finished_at": "2026-12-02T13:07:35+00:00"
+  "finished_at": "2026-12-02T16:17:42+00:00"
 }

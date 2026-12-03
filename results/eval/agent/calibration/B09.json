@@ -191,7 +191,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim likely true but no citation yet; a different query may retrieve supporting evidence.)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -220,7 +220,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need a citation from the FlashAttention‑2 paper confirming its purpose to alleviate memory traffic.)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -259,7 +259,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A new query should locate the paper's statement about bandwidth being the bottleneck.)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -267,7 +267,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Retrieve specific passages describing these techniques to support the claim.)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -326,12 +326,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 14,
+    "llm_calls_used": 15,
     "llm_calls_max": 25,
     "retrieval_calls_used": 17,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 268.764
+    "elapsed_s": 88.049
   },
   "node_visits": [
     "premise_checker",
@@ -357,16 +357,8 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B09-a0-1796213577.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B09-a0-1796226647.jsonl",
   "error": null,
-  "infra_failures": [
-    {
-      "node": "critic_router",
-      "role": "judgment",
-      "day_quota": false,
-      "stop_batch": false,
-      "error": "role 'judgment': every model in the chain failed or is out of quota. Tried ['deepinfra:openai/gpt-oss-120b']. Details: ['openai/gpt-oss-120b: empty response']"
-    }
-  ],
-  "finished_at": "2026-12-02T12:17:26+00:00"
+  "infra_failures": [],
+  "finished_at": "2026-12-02T15:52:15+00:00"
 }

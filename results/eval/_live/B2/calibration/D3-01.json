@@ -89,11 +89,11 @@
           "f1_max_rerank": 3.788501501083374,
           "f2_mean_top3": 2.9659067392349243,
           "f3_score_gap": 3.3227047622203827,
-          "f4_independent_sources": 20.0,
+          "f4_independent_sources": 16.0,
           "f5_contradiction_rate": 0.0,
           "f6_entailment_strength": 0.5,
           "f7_premise_grounding": 0.5,
-          "f8_rounds_consumed": 4.0,
+          "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
           "f10_recency": 0.31759069130732376
         },
@@ -154,16 +154,6 @@
       "invalid_labels": [],
       "uncited_sentences": 3,
       "error": null
-    },
-    {
-      "mode": "answer",
-      "passages_cited": 4,
-      "normalised_citations": 4,
-      "unparsed_citations": 0,
-      "invisible_removed": 0,
-      "invalid_labels": [],
-      "uncited_sentences": 3,
-      "error": null
     }
   ],
   "critic_findings": [
@@ -172,7 +162,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation was found; a better query may locate supporting evidence.)",
+      "reasoning": "no citation — nothing to verify the claim against | No sub‑question or citation; retrieval attempts already failed, so the gap cannot be filled now.",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -182,7 +172,7 @@
         "P9ab76ff0f5f3"
       ],
       "verdict": "PARTIAL",
-      "reasoning": "The passage confirms that q and v adapters dominate, but does not state that no specific rank is singled out as best. | Evidence confirms adapters dominate but does not address rank, so claim is only partially supported.",
+      "reasoning": "The passage confirms that q and v adapters dominate, but does not state that no specific rank is singled out as best. | Evidence shows q/v adapters dominate but does not definitively rule out a best rank, so the claim is only partially supported.",
       "action_taken": "HEDGE"
     },
     {
@@ -203,15 +193,15 @@
         "P0fabd12c6b79"
       ],
       "verdict": "UNSUPPORTED",
-      "reasoning": "The cited passage only lists results for many ranks; it does not claim lack of convergence or dependence on tasks/hyper‑parameters. | Previous queries missed GPT-3 specific sources; a new query might find the needed passage. | retry: GPT-3 175B LoRA rank survey performance across ranks 1 to 64",
-      "action_taken": "RE_RETRIEVE"
+      "reasoning": "The cited passage only lists results for many ranks; it does not claim lack of convergence or dependence on tasks/hyper‑parameters. | Existing passages list many ranks but do not make the claimed statement about lack of convergence or dependence, and further retrieval has been insufficient.",
+      "action_taken": "UNRESOLVED"
     },
     {
       "claim": "Consequently, while small ranks (e.g., 4–16) have been shown to work well for models of comparable or larger scale, the evidence does not allow us to declare one rank as universally best for a 7 B model.",
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation; a targeted query could retrieve relevant evidence.)",
+      "reasoning": "no citation — nothing to verify the claim against | No citation provided and no sub‑question to guide retrieval, leaving the claim unverifiable.",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -219,7 +209,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim lacks sources; a refined query may uncover literature confirming the gap.)",
+      "reasoning": "no citation — nothing to verify the claim against | Absent citation and no sub‑question, so the claim cannot be supported or refuted with current resources.",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -254,12 +244,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 16,
+    "llm_calls_used": 15,
     "llm_calls_max": 25,
-    "retrieval_calls_used": 14,
+    "retrieval_calls_used": 13,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 342.799
+    "elapsed_s": 70.522
   },
   "node_visits": [
     "premise_checker",
@@ -280,13 +270,11 @@
     "synthesizer",
     "critic",
     "critic_router",
-    "retriever",
-    "synthesizer",
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D3-01-a0-1796219800.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D3-01-a0-1796229296.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T14:02:23+00:00"
+  "finished_at": "2026-12-02T16:36:07+00:00"
 }

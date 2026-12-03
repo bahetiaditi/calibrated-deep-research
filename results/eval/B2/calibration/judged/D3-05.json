@@ -1,0 +1,105 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D3-05",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that there is no universal accuracy cost, explains the dependence on quantization format and finetuning, and avoids providing a single definitive number as the answer."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Quantizing a large language model to 4 bits does not impose a single, universal drop in accuracy; the loss depends on the 4‑bit format and whether post‑quantization finetuning is applied.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "When a naïve 4‑bit floating‑point format (FP4) is used, the degradation is modest but measurable.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In the QLoRA experiments, FP4‑quantized LLaMA models fall about one percentage point behind their 16‑bit baselines on the MMLU benchmark across model sizes — for example, a 7 B LLaMA finetuned on Alpaca scores 37.2 % with FP4 versus 38.4 % with BFloat16.",
+      "cites": [
+        "P6bd971390235"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This ≈1 % absolute loss is consistently reported for FP4 across the evaluated settings.",
+      "cites": [
+        "P4d4438432558",
+        "P6bd971390235"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "By contrast, the 4‑bit NormalFloat (NF4) format, especially when combined with double quantization (DQ), eliminates the accuracy gap.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "QLoRA results show NF4 + DQ matching or even slightly surpassing the 16‑bit performance: the same 7 B model reaches 39.0 % with NF4 + DQ versus 38.4 % with BFloat16, and the pattern holds for larger models (e.g., 65 B: 63.9 % vs 62.5 %).",
+      "cites": [
+        "P6bd971390235",
+        "P4d4438432558"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The authors explicitly state that “NF4 with double quantization fully recovers the 16‑bit LoRA MMLU performance”.",
+      "cites": [
+        "P4d4438432558"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "If adapters are finetuned after quantization, the remaining loss can be fully recovered even for less‑optimal 4‑bit types.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "One study notes that “the performance lost due to the imprecise quantization can be fully recovered through adapter finetuning after quantization”, implying that the raw 4‑bit drop can be mitigated with modest additional training.",
+      "cites": [
+        "Pc64f78840330"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Other 4‑bit quantization efforts (e.g., WKVQuant) focus on memory and speed improvements but do not report explicit accuracy numbers, so their cost cannot be quantified from the available evidence.",
+      "cites": [
+        "Pc9990a996313"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "In sum, a straightforward 4‑bit FP4 quantization costs roughly 1 % absolute accuracy on standard language‑understanding benchmarks, while the NF4 format with double quantization incurs essentially no measurable loss, and any residual drop can be reclaimed through adapter finetuning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

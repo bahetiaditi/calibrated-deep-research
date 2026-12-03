@@ -46,11 +46,11 @@
   "decision": {},
   "final_report": "",
   "error": null,
-  "draft": "The available sources describe vLLM’s general performance characteristics but do not provide a concrete measurement of the request‑rate or tokens‑per‑second that vLLM attains when serving the Llama‑3‑70B model on H100 GPUs. The vLLM paper reports a 2–4× throughput gain over prior systems for a range of models and workloads, and it notes that “vLLM improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” without giving absolute numbers for any specific model‑GPU combination[P13e5ccd0a1b7]. No passage mentions Llama‑3‑70B, H100 hardware, or a quantified throughput figure for that pairing. Consequently, the precise throughput of vLLM for Llama‑3‑70B on H100 GPUs cannot be established from the provided evidence.",
+  "draft": "vLLM is reported to deliver substantially higher request‑rate throughput than earlier serving stacks, but the evidence does not contain a direct measurement for the Llama‑3‑70B model on H100 GPUs. The paper introducing vLLM states that its architecture, built on PagedAttention, “improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” and that these gains are especially strong for larger models and longer sequences[P13e5ccd0a1b7]. In a separate performance comparison, vLLM “can sustain up to 22× higher request rates” relative to FasterTransformer, which lacks the fine‑grained scheduling and memory‑management techniques of vLLM[Pe47caeb56227]. However, the experimental results presented in the paper focus on OPT models (e.g., OPT‑13B, OPT‑66B, OPT‑175B) and do not include Llama‑3‑70B or any benchmarks run on H100 hardware[P2162c21a059b]. Likewise, the discussion of FlashAttention and other kernel‑level optimizations provides FLOP‑level throughput numbers for H100 (e.g., ~740 TFLOPs/s for FP16 FlashAttention‑3) but does not translate these into end‑to‑end request‑rate figures for vLLM serving Llama‑3‑70B[Pba73220f2046][P39f68425d53e]. Consequently, while vLLM is shown to achieve multi‑fold speedups over prior systems, the precise throughput (e.g., requests per second or tokens per second) for Llama‑3‑70B on H100 GPUs is not reported in the supplied passages, and therefore cannot be established from the available evidence.",
   "draft_mode": "answer",
   "terminal_decision": null,
   "rule": "threshold_pending",
-  "score": 0.9,
-  "confidence_reason": "The answer accurately reflects the lack of specific throughput data in the provided sources, making it a correct and complete response.",
+  "score": 0.88,
+  "confidence_reason": "The answer correctly reflects the lack of specific throughput data for Llama-3-70B on H100 GPUs in the provided sources.",
   "derived_from": "agent:calibration:D4-01:a0"
 }

@@ -1,7 +1,7 @@
 {
   "judge_version": "C37.2",
   "record_thread": "agent:calibration:D2-04:a0",
-  "record_finished_at": "2026-12-02T13:15:24+00:00",
+  "record_finished_at": "2026-12-02T16:20:06+00:00",
   "tier_d": {
     "label": "CORRECT",
     "reason": "The system correctly identifies that the question is underspecified, explicitly lists the missing information, and declines to provide a definitive answer."

@@ -165,6 +165,12 @@ def score_config(config: str, split: str, out: Path, questions: dict, corpus: di
     db = out / "checkpoints.sqlite"
     outcomes, stale, skipped = [], [], []
     for r in records:
+        if M.is_failure(r):
+            # C33.5: a failed run is graded as a failure whatever a judge
+            # says, so it is not judged. On 3 Dec the judge was overloaded
+            # and C07, a failure, cost four minutes of waits for nothing.
+            outcomes.append(M.grade(r, {}))
+            continue
         path = jdir / f"{r['id']}.json"
         judged = json.loads(path.read_text()) if path.exists() else None
         if judged is not None and not is_current(judged, r):

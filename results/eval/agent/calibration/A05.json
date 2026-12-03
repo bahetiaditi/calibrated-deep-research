@@ -186,7 +186,7 @@
         "P25b038f40d30"
       ],
       "verdict": "PARTIAL",
-      "reasoning": "Passage confirms 3.5‑day, eight‑GPU training but does not explicitly claim the compute budget is modest | Source confirms the training details but does not state the compute budget is modest, so the claim is only partially supported.",
+      "reasoning": "Passage confirms 3.5‑day, eight‑GPU training but does not explicitly claim the compute budget is modest | The source confirms the 3.5‑day, eight‑GPU training but does not substantiate the claim that this represents a modest compute budget.",
       "action_taken": "HEDGE"
     },
     {
@@ -204,7 +204,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need to find whether the original report specifies the training duration for the English‑German experiment.)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A targeted query may locate the original report to verify whether the English‑German training duration is indeed unspecified.)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -245,7 +245,7 @@
     "retrieval_calls_used": 11,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 184.744
+    "elapsed_s": 103.332
   },
   "node_visits": [
     "premise_checker",
@@ -266,8 +266,8 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A05-a0-1796211996.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A05-a0-1796225881.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T11:49:40+00:00"
+  "finished_at": "2026-12-02T15:39:44+00:00"
 }

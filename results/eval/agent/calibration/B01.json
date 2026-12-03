@@ -172,7 +172,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Targeted phrasing could retrieve evidence about on-chip memory reduction and occupancy benefits)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Rephrasing should retrieve evidence about on‑chip memory reduction and algorithmic focus)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -180,7 +180,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A precise query about KV cache management may find supporting documentation for PagedAttention)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Targeted query can find sources on PagedAttention's cache management role)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -220,7 +220,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific wording about KV cache handling could uncover relevant passages)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific terms may uncover passages on practical KV cache handling)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -228,7 +228,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A comparative query may retrieve sources contrasting the two methods' memory optimizations)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A comparative query should retrieve material summarizing their differing memory strategies)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -236,7 +236,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Combining both claims in a detailed query could locate evidence supporting each part)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Combined query can capture evidence for both memory‑reduction claims)",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -287,7 +287,7 @@
     "retrieval_calls_used": 8,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 136.235
+    "elapsed_s": 59.606
   },
   "node_visits": [
     "premise_checker",
@@ -303,8 +303,8 @@
     "decider",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B01-a0-1796212657.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B01-a0-1796226275.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T11:59:53+00:00"
+  "finished_at": "2026-12-02T15:45:34+00:00"
 }

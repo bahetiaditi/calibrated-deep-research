@@ -59,7 +59,7 @@
       },
       {
         "id": "sq2",
-        "text": "According to the Chinchilla paper, what is the scaling‑law formula that gives the optimal number of training tokens (D_opt) as a function of the model’s parameter count (N)?",
+        "text": "According to the Chinchilla paper, what is the explicit scaling‑law formula for the optimal number of training tokens D_opt as a function of the model’s parameter count N (including any constant factor)?",
         "status": "sufficient",
         "included": true,
         "kind": "background",
@@ -67,22 +67,22 @@
         "p": null,
         "features": {
           "f1_max_rerank": 5.5319061279296875,
-          "f2_mean_top3": 4.991008599599202,
-          "f3_score_gap": 2.0644850730895996,
-          "f4_independent_sources": 16.0,
+          "f2_mean_top3": 5.310539245605469,
+          "f3_score_gap": 1.1282472610473633,
+          "f4_independent_sources": 12.0,
           "f5_contradiction_rate": 0.0,
           "f6_entailment_strength": 0.75,
           "f7_premise_grounding": 1.0,
-          "f8_rounds_consumed": 2.0,
+          "f8_rounds_consumed": 4.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.5776865160848734
+          "f10_recency": 0.4151266255989049
         },
         "verdicts": [
           "SUPPORTED",
           "SUPPORTED",
           "SUPPORTED",
-          "PARTIAL",
-          "PARTIAL",
+          "UNSUPPORTED",
+          "SUPPORTED",
           "PARTIAL",
           "SUPPORTED",
           "PARTIAL"
@@ -142,6 +142,16 @@
     },
     {
       "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "answer",
       "passages_cited": 9,
       "normalised_citations": 0,
       "unparsed_citations": 0,
@@ -167,7 +177,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (previous queries missed the specific phrasing about undertraining of pre‑Chinchilla models)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Evidence likely exists in the Chinchilla paper but was not retrieved yet)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -197,8 +207,8 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | no source discusses context‑dependent merits of training beyond the optimal amount",
-      "action_taken": "UNRESOLVED"
+      "reasoning": "no citation — nothing to verify the claim against | Sources disagree on whether training beyond the optimal amount is always a mistake, so the claim should be presented with nuance",
+      "action_taken": "HEDGE"
     },
     {
       "claim": "A recent analysis that extends the Chinchilla scaling laws shows that model quality keeps improving as tokens‑per‑parameter are increased to extreme ranges (up to ten‑fold higher) and that, for workloads with large inference demand (≈1 billion requests), it is preferable to train smaller models for longer than the original Chinchilla‑optimal point [Pe44e9ae00164].",
@@ -272,12 +282,12 @@
     "error": null
   },
   "budget": {
-    "llm_calls_used": 16,
+    "llm_calls_used": 25,
     "llm_calls_max": 25,
-    "retrieval_calls_used": 13,
+    "retrieval_calls_used": 16,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 793.912
+    "elapsed_s": 484.952
   },
   "node_visits": [
     "premise_checker",
@@ -294,16 +304,25 @@
     "synthesizer",
     "critic",
     "critic_router",
+    "planner",
+    "retriever",
+    "retriever",
     "retriever",
     "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
     "decider",
     "synthesizer",
     "critic",
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C06-a0-1796214417.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C06-a0-1796227133.jsonl",
   "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-02T12:40:10+00:00"
+  "finished_at": "2026-12-02T16:06:58+00:00"
 }

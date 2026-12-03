@@ -1,0 +1,303 @@
+{
+  "id": "D1-03",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "calibration",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:calibration:D1-03:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.3333,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.3333,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.3333333333333333,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen PARTIAL (threshold).",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": {
+      "terminal": "PARTIAL",
+      "rule": "threshold",
+      "score": 0.3333,
+      "thresholds": {
+        "answer": 1.0,
+        "partial": 0.3333333333333333,
+        "source": "heuristic: all / any / none resolved"
+      },
+      "margin": 0.0,
+      "rationale": "Partial answer: score 0.33 is between tau_partial 0.33 and tau_answer 1.00 (uncalibrated heuristic; 1 of 3 core sub-question(s) resolved). Not established: What exponent did the Chinchilla authors find for the power‑law relationship between optim; According to the Chinchilla paper, what validation loss (or other performance metric) did .",
+      "scorer": "heuristic",
+      "calibrated": false,
+      "counterfactual": null,
+      "notes": [
+        "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+      ],
+      "epistemic": true
+    },
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [
+      "could not establish: What exponent did the Chinchilla authors find for the power‑law relationship between optimal model size (N) and total training compute (C) in their scaling law analysis?",
+      "could not establish: According to the Chinchilla paper, what validation loss (or other performance metric) did the authors report for each model size (e.g., 7 B, 41 B, 70 B parameters) when all were trained on the same…"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What exponent did the Chinchilla authors find for the power‑law relationship between optimal model size (N) and total training compute (C) in their scaling law analysis?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.343099594116211,
+          "f2_mean_top3": 3.0345513025919595,
+          "f3_score_gap": 3.2842183262109756,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4151266255989049
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "According to the Chinchilla paper, what validation loss (or other performance metric) did the authors report for each model size (e.g., 7 B, 41 B, 70 B parameters) when all were trained on the same fixed dataset of 1.4 trillion tokens?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.956939458847046,
+          "f2_mean_top3": 3.088125705718994,
+          "f3_score_gap": 2.365624785423279,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4151266255989049
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What argument did the Chinchilla authors give for why previous large language models were undertrained relative to their size?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.5958781242370605,
+          "f2_mean_top3": 3.2859562635421753,
+          "f3_score_gap": 3.647271990776062,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4151266255989049
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.3333333333333333,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why did the Chinchilla authors conclude that model size should be scaled much faster than training data?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe Chinchilla team did not argue that model size ought to grow faster than the amount of training data; instead their empirical analysis showed that the two should increase in lock‑step. *[unverified]* By training more than 400 models ranging from 70 M to over 16 B parameters on 5 – 500 B tokens, they observed that a compute‑optimal frontier is reached when the number of tokens doubles for every doubling of model parameters [1]. Their three predictive approaches all fitted a power‑law relationship that placed the optimal parameter‑to‑token ratio near one‑to‑one, and the fitted exponents for parameters and data were essentially equal [2][3]. Consequently they built the 70 B‑parameter “Chinchilla” model on 1.4 T tokens and showed it outperformed the larger 280 B‑parameter “Gopher” trained on far fewer tokens, confirming that a smaller model trained on proportionally more data is preferable [4][5].\n\nThe authors also highlighted that many contemporary LLMs are “significantly under‑trained” because research has emphasized scaling model size while keeping data volume roughly constant [6]. This observation reinforces their recommendation to allocate additional compute to data rather than to inflate model size alone. *[unverified]* Thus, the evidence indicates that the Chinchilla authors concluded model size should be scaled **in proportion** to training data, not faster than it. *[unverified]* No passage supports a claim that they advocated a faster‑than‑data scaling of model size.\n\n## What could not be established\n\n- What exponent did the Chinchilla authors find for the power‑law relationship between optimal model size (N) and total training compute (C) in their scaling law analysis?\n- According to the Chinchilla paper, what validation loss (or other performance metric) did the authors report for each model size (e.g., 7 B, 41 B, 70 B parameters) when all were trained on the same….\n\n## Verification\n\n4 of 7 claims are supported by the passages they cite.\n3 marked *unverified*.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[3] Training Compute-Optimal Large Language Models — 2203.15556v1 — Related Work — 2022-03-29\n[4] Training Compute-Optimal Large Language Models — 2203.15556v1 — Discussion — 2022-03-29\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[6] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n",
+  "draft": "The Chinchilla team did not argue that model size ought to grow faster than the amount of training data; instead their empirical analysis showed that the two should increase in lock‑step. By training more than 400 models ranging from 70 M to over 16 B parameters on 5 – 500 B tokens, they observed that a compute‑optimal frontier is reached when the number of tokens doubles for every doubling of model parameters [Pbcc634befd2e]. Their three predictive approaches all fitted a power‑law relationship that placed the optimal parameter‑to‑token ratio near one‑to‑one, and the fitted exponents for parameters and data were essentially equal [Pe87619086cea][P4c2158190f5c]. Consequently they built the 70 B‑parameter “Chinchilla” model on 1.4 T tokens and showed it outperformed the larger 280 B‑parameter “Gopher” trained on far fewer tokens, confirming that a smaller model trained on proportionally more data is preferable [P15345e8fa52c][Pb11df698114d]. \n\nThe authors also highlighted that many contemporary LLMs are “significantly under‑trained” because research has emphasized scaling model size while keeping data volume roughly constant [P1826d72a8cac]. This observation reinforces their recommendation to allocate additional compute to data rather than to inflate model size alone. Thus, the evidence indicates that the Chinchilla authors concluded model size should be scaled **in proportion** to training data, not faster than it. No passage supports a claim that they advocated a faster‑than‑data scaling of model size.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The Chinchilla team did not argue that model size ought to grow faster than the amount of training data; instead their empirical analysis showed that the two should increase in lock‑step.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Likely true but passage not yet found; need a query focused on the lock‑step scaling claim.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "By training more than 400 models ranging from 70 M to over 16 B parameters on 5 – 500 B tokens, they observed that a compute‑optimal frontier is reached when the number of tokens doubles for every doubling of model parameters [Pbcc634befd2e].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pbcc634befd2e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passage explicitly states token count doubles with each model‑size doubling",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Their three predictive approaches all fitted a power‑law relationship that placed the optimal parameter‑to‑token ratio near one‑to‑one, and the fitted exponents for parameters and data were essentially equal [Pe87619086cea][P4c2158190f5c].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pe87619086cea",
+        "P4c2158190f5c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Combined citations show three approaches using a power‑law fit and report near‑equal exponents for parameters and data",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently they built the 70 B‑parameter “Chinchilla” model on 1.4 T tokens and showed it outperformed the larger 280 B‑parameter “Gopher” trained on far fewer tokens, confirming that a smaller model trained on proportionally more data is preferable [P15345e8fa52c][Pb11df698114d].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P15345e8fa52c",
+        "Pb11df698114d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passages report training Chinchilla (70B, 1.4 T tokens) and its superior performance to Gopher",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The authors also highlighted that many contemporary LLMs are “significantly under‑trained” because research has emphasized scaling model size while keeping data volume roughly constant [P1826d72a8cac].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P1826d72a8cac"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage notes current LLMs are significantly under‑trained because scaling size kept data constant",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This observation reinforces their recommendation to allocate additional compute to data rather than to inflate model size alone.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim about their recommendation lacks citation; a targeted query should retrieve supporting text.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Thus, the evidence indicates that the Chinchilla authors concluded model size should be scaled **in proportion** to training data, not faster than it.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence probably exists for proportional scaling; a specific query can locate it.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Chinchilla authors concluded that model size should be scaled much faster than training data.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly states the authors concluded that model size should increase faster than training data as compute budget increases.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf3481f6f16bd"
+        ]
+      },
+      {
+        "text": "The Chinchilla paper has identifiable authors.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P03 and P05 refer to the work as \"Hoffmann et al. (2022)\", indicating identifiable authors.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P916998575d96"
+        ]
+      },
+      {
+        "text": "The Chinchilla work discusses scaling model size relative to training data.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Both P01 and P02 discuss how model size should be scaled relative to the number of training tokens.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf3481f6f16bd"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 14,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 245.748
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-calibration-D1-03-a0-1796219311.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T13:52:37+00:00",
+  "live": true,
+  "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/calibration/D1-03.json"
+}

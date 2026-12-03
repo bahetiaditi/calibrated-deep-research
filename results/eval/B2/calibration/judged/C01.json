@@ -1,0 +1,129 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C01",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PARTIAL",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PARTIAL",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA achieves a dramatic reduction in trainable parameters—about 10 000‑fold fewer than full fine‑tuning—and cuts GPU memory use by roughly three times, yet its model quality is reported to be on‑par with or better than conventional fine‑tuning.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Across a range of downstream tasks this parity holds.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "On the GLUE benchmark LoRA matches the performance of a fully fine‑tuned DeBERTa XXL (1.5 B) model, and similar results are observed for GPT‑2 medium and large when evaluated on the E2E NLG Challenge.",
+      "cites": [
+        "Pd315d43df883",
+        "Pd315d43df883"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "For the largest publicly studied model, GPT‑3 (175 B), LoRA matches or exceeds the fine‑tuning baseline on all three tested datasets.",
+      "cites": [
+        "Pd030e4dc6da4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Additional experiments on RoBERTa base and large confirm that LoRA outperforms several baselines while using comparable or fewer trainable parameters, effectively reproducing the full‑fine‑tuned scores.",
+      "cites": [
+        "Pb1a6d142ca97"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Quantized variants of LoRA further reinforce this conclusion.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "QLoRA, which back‑propagates through a frozen 4‑bit quantized model, attains the same performance as 16‑bit full fine‑tuning on GLUE, Super‑NaturalInstructions, and MMLU benchmarks.",
+      "cites": [
+        "Pc64f78840330",
+        "Pf12cf2b057af",
+        "P4d4438432558",
+        "P35c76980fc42"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The authors note that using the NF4 data type and double quantization preserves the 16‑bit results, showing that even with aggressive quantization LoRA can fully recover the full‑fine‑tuning performance.",
+      "cites": [
+        "Pf12cf2b057af",
+        "P4d4438432558"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Nevertheless, the evidence also highlights conditions that affect the match.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 9,
+      "sentence": "Excessive rank or an overabundance of special‑token embeddings can cause a noticeable performance drop, indicating that careful hyper‑parameter selection is required.",
+      "cites": [
+        "P8035ae5c2aed",
+        "Pd030e4dc6da4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Studies of adapter placement suggest that LoRA’s effectiveness can vary with the choice of modules (attention versus MLP), though results are not yet conclusive.",
+      "cites": [
+        "P73b7d07f77eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Overall, the collected results demonstrate that, when appropriately configured, LoRA reliably matches the performance of full fine‑tuning across diverse model sizes and tasks, while offering substantial efficiency gains.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

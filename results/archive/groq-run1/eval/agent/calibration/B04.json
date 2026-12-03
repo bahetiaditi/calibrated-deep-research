@@ -1,0 +1,325 @@
+{
+  "id": "B04",
+  "tier": "B",
+  "subtype": null,
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:B04:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.5,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.5,
+    "rationale": "Abstained: score 0.00 < tau_partial 0.50 (uncalibrated heuristic; 0 of 2 core sub-question(s) resolved, 2 background not scored). Not established: According to the original \"Attention Is All You Need\" paper, what is the asymptotic comput; What is the asymptotic computational complexity (in terms of sequence length N) of the cor.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: According to the original \"Attention Is All You Need\" paper, what is the asymptotic computational complexity (in terms of sequence length N) of the self‑attention operation in a standard Transformer…",
+      "could not establish: What is the asymptotic computational complexity (in terms of sequence length N) of the core operations in the Mamba model (e.g., its state‑space convolution) as described in the original Mamba paper?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "According to the original \"Attention Is All You Need\" paper, what is the asymptotic computational complexity (in terms of sequence length N) of the self‑attention operation in a standard Transformer layer?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.554107904434204,
+          "f2_mean_top3": 1.8335895538330078,
+          "f3_score_gap": 1.457283854484558,
+          "f4_independent_sources": 16.0,
+          "f5_contradiction_rate": 0.07692307692307693,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.0
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is the asymptotic computational complexity (in terms of sequence length N) of the core operations in the Mamba model (e.g., its state‑space convolution) as described in the original Mamba paper?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.013791322708129883,
+          "f2_mean_top3": -0.289919912815094,
+          "f3_score_gap": 0.6033200025558472,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6259411362080767
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "According to the Mamba paper, what empirical runtime or FLOP scaling does Mamba exhibit compared to a Transformer across different sequence lengths?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.0456247329711914,
+          "f2_mean_top3": 1.982089360555013,
+          "f3_score_gap": 0.9611173868179321,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6259411362080767
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 4 supported, entailment 1.00, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq4",
+        "text": "What algorithmic mechanisms (e.g., quadratic attention vs linear‑time state‑space recurrence) cause the differing cost scaling between Transformers and Mamba?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.493079423904419,
+          "f2_mean_top3": 2.1173634131749473,
+          "f3_score_gap": 2.518357515335083,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6259411362080767
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "Transformer attention incurs a cost that grows quadratically with the sequence length N: both the runtime of the attention layer and the memory required to store the N × N attention matrix increase as N² [Pe2f66d5714a1][P3fc5de2a2483]. Even when memory‑saving tricks such as FlashAttention reduce the memory footprint to linear, the underlying attention computation still scales quadratically in time, making long‑range processing a bottleneck. \n\nMamba, by contrast, replaces attention with a selective state‑space model that is evaluated recurrently via a scan operation. Its design “scales linearly in sequence length, compared to pseudo‑linear for all convolution‑based SSMs” and the authors explicitly state that Mamba enjoys “linear scaling in sequence length” and fast inference that is several times higher than Transformers [P37c05e216866][P62481081f5ff]. Empirically, Mamba’s end‑to‑end inference throughput is 4–5× higher than a similarly sized Transformer because it does not need to materialize a KV cache and can use larger batch sizes, a benefit that becomes more pronounced as N grows [Pf8286b6624d3]. Benchmarks show that Mamba’s scan operation outperforms the best known attention implementation (FlashAttention‑2) beyond sequence lengths of roughly 2 K, confirming the linear cost advantage in practice [Pf8286b6624d3]. \n\nThus, while standard Transformers exhibit O(N²) time and memory growth, Mamba’s architecture achieves O(N) growth in both dimensions, enabling efficient processing of sequences up to millions of tokens where quadratic attention would become prohibitive. This fundamental difference in asymptotic cost explains the reported 5× higher throughput and the ability of Mamba to continue improving performance as context length increases, whereas Transformers face rapidly escalating resource demands.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How do the Transformer and Mamba differ in how their cost grows with sequence length?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Why there is no answer\n\nAbstained: score 0.00 < tau_partial 0.50 (uncalibrated heuristic; 0 of 2 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- According to the original \"Attention Is All You Need\" paper, what is the asymptotic computational complexity (in terms of sequence length N) of the self‑attention operation in a standard Transformer….\n- What is the asymptotic computational complexity (in terms of sequence length N) of the core operations in the Mamba model (e.g., its state‑space convolution) as described in the original Mamba paper?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Transformer attention incurs a cost that grows quadratically with the sequence length N: both the runtime of the attention layer and the memory required to store the N × N attention matrix increase as N² [Pe2f66d5714a1][P3fc5de2a2483].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages state runtime and memory increase quadratically with sequence length",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Even when memory‑saving tricks such as FlashAttention reduce the memory footprint to linear, the underlying attention computation still scales quadratically in time, making long‑range processing a bottleneck.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but prior queries missed the FlashAttention angle)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Mamba, by contrast, replaces attention with a selective state‑space model that is evaluated recurrently via a scan operation.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A specific query should retrieve the Mamba paper description of its scan‑based recurrence)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Its design “scales linearly in sequence length, compared to pseudo‑linear for all convolution‑based SSMs” and the authors explicitly state that Mamba enjoys “linear scaling in sequence length” and fast inference that is several times higher than Transformers [P37c05e216866][P62481081f5ff].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P37c05e216866",
+        "P62481081f5ff"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passages explicitly mention linear scaling and inference several times faster than Transformers",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Empirically, Mamba’s end‑to‑end inference throughput is 4–5× higher than a similarly sized Transformer because it does not need to materialize a KV cache and can use larger batch sizes, a benefit that becomes more pronounced as N grows [Pf8286b6624d3].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pf8286b6624d3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage reports 4–5× higher throughput and attributes it to lack of KV cache and larger batch sizes",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Benchmarks show that Mamba’s scan operation outperforms the best known attention implementation (FlashAttention‑2) beyond sequence lengths of roughly 2 K, confirming the linear cost advantage in practice [Pf8286b6624d3].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pf8286b6624d3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage states the SSM scan outperforms FlashAttention‑2 beyond ~2K sequence length",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, while standard Transformers exhibit O(N²) time and memory growth, Mamba’s architecture achieves O(N) growth in both dimensions, enabling efficient processing of sequences up to millions of tokens where quadratic attention would become prohibitive.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Targeted search can find the claimed linear scaling in the Mamba architecture)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "This fundamental difference in asymptotic cost explains the reported 5× higher throughput and the ability of Mamba to continue improving performance as context length increases, whereas Transformers face rapidly escalating resource demands.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A focused query should locate the reported throughput improvement supporting the claim)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Transformer is a model architecture",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly describes Transformer as a sequence-to-sequence architecture, confirming it is a model architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc6d1f6892214"
+        ]
+      },
+      {
+        "text": "Mamba is a model architecture",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 states that Mamba is an SSM‑based neural network architecture, confirming it is a model architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pdf96c23bfe03"
+        ]
+      },
+      {
+        "text": "The computational cost of a Transformer model grows with sequence length",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P11 notes that the attention layer in Transformers has runtime and memory requirements quadratic in sequence length, indicating cost grows with length.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P7c916c852c55"
+        ]
+      },
+      {
+        "text": "The computational cost of a Mamba model grows with sequence length",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P08 reports that Mamba scales linearly in sequence length, meaning its computational cost grows with length.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P62481081f5ff"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 17,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 169.204
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B04-a0-1795886754.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-11-28T17:28:43+00:00"
+}

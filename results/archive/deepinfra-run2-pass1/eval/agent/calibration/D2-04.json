@@ -1,0 +1,277 @@
+{
+  "id": "D2-04",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D2-04:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5,
+  "calibrated": false,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.5,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.50 is between tau_partial 0.50 and tau_answer 1.00 (uncalibrated heuristic; 1 of 2 core sub-question(s) resolved, 1 background not scored). Not established: What models have reported results on the benchmark?.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What performance metric does the benchmark use to evaluate models?",
+      "could not establish: What models have reported results on the benchmark?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What models have reported results on the benchmark?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.2681815028190613,
+          "f2_mean_top3": -0.6243126591046652,
+          "f3_score_gap": 2.4079849123954773,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5971937029431895
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What performance metric does the benchmark use to evaluate models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.5018036365509033,
+          "f2_mean_top3": 1.401086722811063,
+          "f3_score_gap": 2.8141949474811554,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31759069130732376
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What are the reported performance scores for each model on the benchmark?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.58488655090332,
+          "f2_mean_top3": 4.627366383870442,
+          "f3_score_gap": 3.304701805114746,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5588637919233401
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "The recurrent neural network language model achieves the lowest perplexity on the One‑Billion‑Word benchmark, beating the strong Kneser‑Ney 5‑gram baseline (perplexity 67.6) that the paper reports for the unpruned model [P6a7935d937a3]. \n\nOn the Vicuna benchmark, the openly released Guanaco family finetuned with QLoRA dominates the competition: the 33 B and 65 B variants win the most pairwise matches, while the 13 B version also scores higher than Bard [P82aacfa1585c]. \n\nFor the Massive Multitask Language Understanding (MMLU) benchmark, performance rises with model size when using QLoRA‑finetuned LLaMA: the 65 B model reaches 62.2 % accuracy, surpassing the 57.0 % of the 33 B model and the lower scores of smaller variants [P7c4a469fb121]. In a separate comparison, the compute‑optimal Chinchilla model outperforms Gopher, achieving 67.6 % average 5‑shot accuracy versus Gopher’s 60.0 % on the same benchmark [P47c53ce18909][P62f695062ad8]. \n\nThus, across the three benchmarks considered, the recurrent neural network is best on the One‑Billion‑Word task, the Guanaco 33 B/65 B models are best on Vicuna, and Chinchilla exceeds Gopher on MMLU, while larger QLoRA‑finetuned LLaMA models also show superior MMLU scores.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Which model performs better on the benchmark?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.50 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nThe evidence shows that, on the specific benchmarks for which results are reported, certain models clearly outperform others. *[unverified]* For the One‑Billion‑Word benchmark, a recurrent neural‑network language model achieved the lowest perplexity, beating the baseline unpruned Kneser‑Ney 5‑gram model (perplexity 67.6) and the best combined‑technique system, which reduced perplexity by 35 % relative to the baseline [1]. On the Massive Multitask Language Understanding (MMLU) benchmark, the Chinchilla model attained a higher average 5‑shot accuracy (67.6 %) than the larger Gopher model (60.0 %) and exceeded the expert forecast for June 2023 [2][3]. In the Vicuna instruction‑following benchmark, the Guanaco family of models (33 B and 65 B) won the most pairwise matches according to Elo‑style ratings, outperforming other openly released models [4] and were described as “outperforming all previous openly released models” [5][6].\n\nThe question cannot be answered more generally because the evidence does not establish what performance metric the benchmark uses overall, nor does it list all models that have been evaluated on that benchmark. The corpus provides metric details only for particular benchmarks (perplexity for One‑Billion‑Word, accuracy for MMLU, Elo ratings for Vicuna), but it does not give a single, unified metric or a complete roster of models for the unspecified benchmark. The evidence therefore supports the comparative statements above while acknowledging these unresolved gaps. *[unverified]*\n\n## What could not be established\n\n- What performance metric does the benchmark use to evaluate models?\n- What models have reported results on the benchmark?\n\n## Verification\n\n3 of 5 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] One Billion Word Benchmark for Measuring Progress in Statistical Language Modeling — 1312.3005v3 — Abstract — 2013-12-11\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[3] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Introduction — 2023-05-23\n[5] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n[6] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n",
+  "draft": "The evidence shows that, on the specific benchmarks for which results are reported, certain models clearly outperform others. For the One‑Billion‑Word benchmark, a recurrent neural‑network language model achieved the lowest perplexity, beating the baseline unpruned Kneser‑Ney 5‑gram model (perplexity 67.6) and the best combined‑technique system, which reduced perplexity by 35 % relative to the baseline [P6a7935d937a3]. On the Massive Multitask Language Understanding (MMLU) benchmark, the Chinchilla model attained a higher average 5‑shot accuracy (67.6 %) than the larger Gopher model (60.0 %) and exceeded the expert forecast for June 2023 [P47c53ce18909][P62f695062ad8]. In the Vicuna instruction‑following benchmark, the Guanaco family of models (33 B and 65 B) won the most pairwise matches according to Elo‑style ratings, outperforming other openly released models [P82aacfa1585c] and were described as “outperforming all previous openly released models” [P45d9f67ab112][P58d6821b15e8].\n\nThe question cannot be answered more generally because the evidence does not establish what performance metric the benchmark uses overall, nor does it list all models that have been evaluated on that benchmark. The corpus provides metric details only for particular benchmarks (perplexity for One‑Billion‑Word, accuracy for MMLU, Elo ratings for Vicuna), but it does not give a single, unified metric or a complete roster of models for the unspecified benchmark [UNRESOLVED]. The evidence therefore supports the comparative statements above while acknowledging these unresolved gaps.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 3,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The evidence shows that, on the specific benchmarks for which results are reported, certain models clearly outperform others.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (likely true but citation missing, need a passage comparing model results)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "For the One‑Billion‑Word benchmark, a recurrent neural‑network language model achieved the lowest perplexity, beating the baseline unpruned Kneser‑Ney 5‑gram model (perplexity 67.6) and the best combined‑technique system, which reduced perplexity by 35 % relative to the baseline [P6a7935d937a3].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P6a7935d937a3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage states RNN achieved best perplexity, baseline 67.6 and combined technique 35% reduction, implying RNN beats both",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "On the Massive Multitask Language Understanding (MMLU) benchmark, the Chinchilla model attained a higher average 5‑shot accuracy (67.6 %) than the larger Gopher model (60.0 %) and exceeded the expert forecast for June 2023 [P47c53ce18909][P62f695062ad8].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P47c53ce18909",
+        "P62f695062ad8"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passages give Chinchilla 67.6% vs Gopher 60.0% and exceed June‑2023 forecast",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In the Vicuna instruction‑following benchmark, the Guanaco family of models (33 B and 65 B) won the most pairwise matches according to Elo‑style ratings, outperforming other openly released models [P82aacfa1585c] and were described as “outperforming all previous openly released models” [P45d9f67ab112][P58d6821b15e8].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P82aacfa1585c",
+        "P45d9f67ab112",
+        "P58d6821b15e8"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passages show Guanaco 33B/65B win most Elo matches and are described as outperforming all previous openly released models",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The evidence therefore supports the comparative statements above while acknowledging these unresolved gaps.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (claim summarizes evidence, retrieve source that discusses gaps and comparisons)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A benchmark exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe the Vicuna and OA benchmarks, confirming that a benchmark exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3ad9deba2816"
+        ]
+      },
+      {
+        "text": "At least two models have been evaluated on the benchmark.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence shows multiple models (e.g., Guanaco 65B, 33B, and ChatGPT-3.5) were evaluated on the benchmarks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P96ceb93c58a0"
+        ]
+      },
+      {
+        "text": "The evaluated models have performance scores on the benchmark.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evaluations report quantitative scores such as GPT‑4 assigned scores and Elo ratings for the models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3ad9deba2816",
+          "P96ceb93c58a0"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 12,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 327.318
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D2-04-a0-1796216997.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T13:15:24+00:00"
+}

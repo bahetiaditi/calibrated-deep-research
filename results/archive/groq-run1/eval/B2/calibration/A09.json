@@ -1,0 +1,58 @@
+{
+  "id": "A09",
+  "tier": "A",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper titled \"FlashAttention-2...\" clearly introduces FlashAttention-2",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc3529585d6e9"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 modifies the FlashAttention algorithm",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract states FlashAttention-2 tweaks the algorithm and changes work partitioning",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4f463279a6c3"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 yields a speedup compared to the original FlashAttention algorithm",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Benchmark results show FlashAttention-2 is 1.7‑3.0× faster than FlashAttention",
+        "correction": "",
+        "cited_passage_ids": [
+          "P2f2c3398a8a8"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:A09",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "FlashAttention‑2 revises the original FlashAttention kernel by redesigning how work is divided among GPU threads. The authors first cut the number of non‑matrix‑multiply floating‑point operations, which had previously consumed a sizable fraction of the compute budget [P4f463279a6c3]. They then change the partitioning strategy so that the attention computation can be spread across multiple thread blocks even when a single attention head is processed, thereby raising occupancy on the device [P4f463279a6c3]. Within each block the work is further split among warps, which lessens the amount of data that must pass through shared memory and reduces inter‑warp communication overhead [P4f463279a6c3]. These modifications directly address the inefficiencies noted in the original design, namely sub‑optimal work distribution between thread blocks and warps that limited performance to only 25‑40 % of the theoretical FLOPs/s ceiling on A100 GPUs [Pe2f66d5714a1][P3fc5de2a2483].\n\nThe performance impact of the new partitioning is reported as roughly a two‑fold speedup over the prior FlashAttention implementation [P4f463279a6c3]. On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, a substantial jump from the 25‑40 % achieved by the earlier version [P4f463279a6c3][Pe2f66d5714a1][P3fc5de2a2483]. When integrated end‑to‑end in GPT‑style training, the kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % utilization of the model’s FLOPs budget [P4f463279a6c3]. In contrast, the original FlashAttention already provided a 2‑4× runtime advantage over optimized baselines but remained far from the efficiency of pure GEMM operations [Pe2f66d5714a1][P3fc5de2a2483]. Thus, FlashAttention‑2’s algorithmic tweaks and finer‑grained parallelism translate into a consistent ≈2× acceleration and markedly higher hardware efficiency.",
+  "draft_mode": "answer",
+  "derived_from": "agent:calibration:A09:a4"
+}

@@ -1,0 +1,105 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A03",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Chinchilla is a 70‑billion‑parameter dense transformer, roughly one‑quarter the size of DeepMind’s Gopher model, which has 280 billion parameters.",
+      "cites": [
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "While Gopher was trained on about 300 billion tokens, Chinchilla was exposed to 1.4 trillion tokens—approximately four times more data—while consuming the same overall FLOP budget as Gopher.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This parity of compute is emphasized in the original study, which notes that both models were trained for the same number of FLOPs but differ in model size and token count, with Chinchilla’s smaller footprint and longer training leading to reduced memory and inference costs.",
+      "cites": [
+        "Pb11df698114d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The training regime for Chinchilla therefore follows the compute‑optimal scaling principle: for a fixed compute budget, model size and token count should be scaled together, so a smaller model is trained on proportionally more data.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In practice, Chinchilla’s 70 B‑parameter architecture was trained on TPUv3/TPUv4 hardware using the same optimizer and batch‑size conventions as Gopher, but with a token‑per‑parameter ratio far exceeding that of Gopher.",
+      "cites": [
+        "Pce1d70b4ba6e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This longer training compensates for the reduced parameter count and yields lower pre‑training loss.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Empirically, Chinchilla uniformly and significantly outperforms Gopher despite the latter’s larger scale, and it also surpasses even larger models such as GPT‑3 (175 B), Jurassic‑1 (178 B) and Megatron‑Turing NLG (530 B) across a broad suite of downstream evaluations.",
+      "cites": [
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The paper reports a state‑of‑the‑art average accuracy of 67.5 % on the MMLU benchmark, exceeding all previously reported dense models.",
+      "cites": [
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Moreover, the authors observe that Chinchilla beats Gopher and “even larger models on nearly every measured evaluation task,” confirming that compute‑optimal scaling can yield superior performance without increasing model size.",
+      "cites": [
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Together, these results demonstrate that a 70 B‑parameter model trained on substantially more data can rival and exceed the capabilities of models more than four times larger.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

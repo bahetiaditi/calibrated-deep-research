@@ -1,0 +1,75 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:calibration:D1-02:a0",
+  "record_finished_at": "2026-12-02T13:48:31+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified the false premise regarding the H100 GPU utilization and provided the accurate context regarding the A100 versus H100 performance metrics."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 does not actually achieve 73 % of the theoretical FLOP peak on Hopper‑generation H100 GPUs; the reported 73 % figure applies to the earlier Ampere‑generation A100.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "On A100 hardware the authors measured forward‑pass throughput between 50 % and 73 % of the device’s peak FP16/BF16 FLOPs/s, reaching up to 230 TFLOP/s and about 72 % model‑level FLOP utilization during end‑to‑end GPT‑style training.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "When the same kernel is run on an H100, the utilization drops dramatically.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Independent measurements show that FlashAttention‑2 attains only roughly 35 % of the H100’s theoretical FLOP ceiling.",
+      "cites": [
+        "P39f68425d53e",
+        "Pb9ecc35028e4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The authors attribute this shortfall to the fact that FlashAttention‑2 was designed before Hopper‑specific architectural features were available, so it does not exploit the new asynchronous Tensor‑Core pipelines, the Tile‑Mapping‑Accelerator (TMA) data‑movement paths, or warp‑specialization techniques that can overlap computation and memory traffic on H100.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, the kernel’s work‑partitioning and shared‑memory communication patterns remain suboptimal for the Hopper microarchitecture, limiting occupancy and leaving a large fraction of the device’s compute capacity idle.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Thus, the reason FlashAttention‑2 reaches only about 35 % of peak FLOPs on H100 is that it was not updated to leverage Hopper’s enhanced asynchrony and data‑movement capabilities, whereas its design improvements (reducing non‑matmul FLOPs, better thread‑block and warp partitioning) were sufficient to push utilization up to 73 % on the older A100.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence therefore does not support a claim that FlashAttention‑2 reaches 73 % of peak FLOPs on H100; instead, the lower figure reflects the gap between the algorithm’s original work‑partitioning strategy and the newer hardware features of the H100.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

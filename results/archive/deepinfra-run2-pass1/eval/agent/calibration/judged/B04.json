@@ -1,0 +1,83 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:B04:a0",
+  "record_finished_at": "2026-12-02T12:07:52+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Transformers rely on self‑attention, whose compute grows quadratically with the sequence length n.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The Routing‑Transformer paper notes that “self‑attention suffers from quadratic compute and memory requirements with respect to sequence length”, and the original Transformer analysis lists the per‑layer complexity as O(n²·d) where d is the representation dimension.",
+      "cites": [
+        "P0147d8754585",
+        "P46b4ee7316e4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, as n increases the amount of arithmetic required by a self‑attention layer rises as n².",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Mamba replaces attention with a selective state‑space model and is reported to scale linearly in n.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The Mamba abstract describes the model as “Linear‑Time Sequence Modeling” and states that it “enjoys fast inference (5× higher throughput than Transformers) and linear scaling in sequence length”.",
+      "cites": [
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The earlier Mamba paper also emphasizes that the architecture “scales better than all other attention‑free models” and is “the first to match the performance of a very strong ‘Transformer++’ recipe… particularly as the sequence length grows”.",
+      "cites": [
+        "P812492db5982"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Thus, the established evidence shows a clear divergence: Transformer self‑attention incurs O(n²) compute growth, whereas Mamba’s design yields O(n) growth.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The papers do not provide a formal asymptotic expression for the computational complexity of a Mamba state‑space layer, nor do they give precise memory‑complexity formulas for either model; those aspects remain unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

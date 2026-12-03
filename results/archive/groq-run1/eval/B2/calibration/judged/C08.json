@@ -1,0 +1,86 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C08",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PARTIAL",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Transformer architecture, introduced in 2017, replaced recurrent and convolutional networks with pure attention mechanisms and quickly became the dominant model for many sequence tasks.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Despite its success, self‑attention incurs quadratic compute and memory costs, prompting research on sparse or gated variants that still rely on attention to reduce complexity.",
+      "cites": [
+        "P0147d8754585",
+        "P74479ca06fc4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Mamba is an attention‑free model built on selective state‑space layers that scales linearly with sequence length and omits both attention and MLP blocks, enabling a hardware‑aware parallel algorithm for recurrent‑mode inference.",
+      "cites": [
+        "P37c05e216866",
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Empirically, a 3‑billion‑parameter Mamba matches the quality of Transformers that are twice as large while delivering roughly five times higher generation throughput.",
+      "cites": [
+        "P702fb650b24e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "On the Pile pre‑training benchmark, Mamba‑3B achieves lower perplexity than same‑size Transformers and comparable perplexity to Transformers with double the parameter count, and it maintains this advantage across downstream evaluations.",
+      "cites": [
+        "P37c05e216866",
+        "Pf91ce1bf1f91"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Scaling experiments up to one‑million‑token contexts show that Mamba’s perplexity continues to improve, whereas quadratic‑attention Transformers become prohibitively expensive at such lengths and a competing HyenaDNA model degrades under the same conditions.",
+      "cites": [
+        "Peaf22a9260bc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "These results suggest",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

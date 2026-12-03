@@ -1,0 +1,84 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:B02:a0",
+  "record_finished_at": "2026-12-02T12:03:11+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA extends the Low‑Rank Adaptation (LoRA) paradigm by keeping the pretrained language model frozen in a 4‑bit quantized form and back‑propagating gradients through this quantized backbone into trainable low‑rank adapters.",
+      "cites": [
+        "P58d6821b15e8",
+        "P45d9f67ab112"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "LoRA itself injects rank‑decomposition matrices in parallel to each transformer weight matrix while freezing the original parameters, thereby reducing the number of trainable parameters dramatically.",
+      "cites": [
+        "P2646ca0395b3",
+        "P84c1e1634e66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Building on this design, QLoRA places adapters at every network layer of the quantized model, a strategy the authors describe as essential for recovering full 16‑bit finetuning performance.",
+      "cites": [
+        "P89440251205a",
+        "P35c76980fc42"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Their experiments show that using LoRA on all transformer layers is critical; when adapters are omitted from any layer, performance drops relative to the 16‑bit baseline.",
+      "cites": [
+        "P35c76980fc42"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 4,
+      "sentence": "This finding aligns with earlier LoRA work that identified the benefit of adapting multiple attention weight types (e.g., both query and value matrices) over adapting a single type.",
+      "cites": [
+        "P9c4ed0ca50cc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The evidence does not establish how QLoRA changes the training pipeline—such as optimizer settings or gradient‑handling mechanisms—relative to the original LoRA approach.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "No source in the provided corpus describes these modifications, leaving that aspect unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

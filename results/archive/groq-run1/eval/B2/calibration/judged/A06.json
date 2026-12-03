@@ -1,0 +1,52 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A06",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original “base” Transformer architecture employs eight parallel attention heads, i.e., h = 8.",
+      "cites": [
+        "Pb6eeca1bdcd7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Although later work has examined the distinction between multi‑head and single‑head configurations, the passages provided do not contain a systematic ablation that varies the number of heads within the base model itself.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 2,
+      "sentence": "One study contrasts multi‑head and single‑head Transformers but reports only qualitative observations about head independence rather than quantitative results from a head‑count ablation.",
+      "cites": [
+        "Pd1e9a594059e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, the number of heads is established as eight, while the specific outcomes of an ablation on head count for the base Transformer remain undocumented in the available evidence.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,13 @@
+{
+  "config": "agent",
+  "isolates": "the full system",
+  "overrides": {},
+  "pins": {
+    "llm.pin.judgment": "deepinfra:openai/gpt-oss-120b",
+    "llm.pin.mechanical": "deepinfra:openai/gpt-oss-20b"
+  },
+  "split": "calibration",
+  "split_hash": "708266628ff97636c41d50093666d898bf77076b5d4c0e8049fe825d7d707e21",
+  "scorer": "heuristic",
+  "started_at": "2026-12-02T11:39:39+00:00"
+}

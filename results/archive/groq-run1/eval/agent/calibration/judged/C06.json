@@ -1,0 +1,102 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:C06:a0",
+  "record_finished_at": "2026-11-30T07:10:57+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Large language models released before the Chinchilla study were typically trained on far fewer tokens per parameter than the compute‑optimal prescription later identified.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "GPT‑3, for example, used about 300 billion tokens for 175 billion parameters—roughly 1.7 tokens per parameter—while most other pre‑Chinchilla models also fell near the 1–2 tokens/parameter range.",
+      "cites": [
+        "Pf2f110744348",
+        "P7fa9342d0dc0",
+        "P916998575d96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Chinchilla demonstrated that training a 70 billion‑parameter model on 1.4 trillion tokens (≈20 tokens/parameter) yields substantially better loss and downstream performance than larger models trained on the traditional ≈300 billion‑token budget.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pf2f110744348",
+        "Pf21da1904113"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This evidence supports the view that earlier models were undertrained relative to the scaling law that balances parameters and data.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Whether training beyond the Chinchilla‑optimal token count is a mistake is not settled by the available data.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "The “Beyond Chinchilla‑Optimal” analysis shows that model quality keeps improving as tokens per parameter are increased to extreme levels (up to ten‑fold higher).",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Moreover, when inference demand is high, the same work argues that the compute‑optimal strategy may shift toward training smaller models for longer than the original Chinchilla prescription, suggesting that exceeding the original token budget can be beneficial under certain deployment scenarios.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Thus, extending training past the Chinchilla‑optimal point is not categorically erroneous; it can yield higher quality at the cost of additional compute, and may even be preferred for models expected to serve massive inference workloads.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The specific empirical figures or tables in the Chinchilla paper that illustrate how performance changes when a model is trained on more tokens than the optimal amount could not be located in the provided evidence [UNRESOLVED].",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

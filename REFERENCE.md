@@ -5436,3 +5436,19 @@ rule that both grading and the scorer use.
 Tests: `tests/test_c33_5.py` (17). Mutation checks: no recovery note fails
 2; a recovery note after any error fails 1; cancelling quota/stop-batch
 notes fails 2; cancelling across nodes fails 1; judging failures fails 1.
+
+**Run 2 complete (3 Dec).** After C33.5, C01, C07 and C08 re-ran cleanly
+(the critic split recovered twice more; one re-ask, "3 of 12"). Calibration:
+24/24 agent records, no failures, nothing unjudged. B2 and B3 derived for all
+24. This is the set `analysis.calibrate` fits on, by the C33 rules
+unchanged.
+
+**C33.6 — the archive was never in git.** `.gitignore` re-includes
+`results/*.json` and `results/eval/`, but not `results/archive/`, so
+`results/*` ignored it. C33.2 meant archived runs to keep their records in
+git. In fact, archiving deleted them from the tree and added nothing (the
+C33.5 commit shows the deletions only). Run 1 (Groq) and run 2's first pass
+were left only on the laptop, and in git history before the move. Fix:
+`!results/archive/`. Checkpoints stay ignored. Checked with
+`git check-ignore`: a record under the archive is tracked, a checkpoint
+is not.

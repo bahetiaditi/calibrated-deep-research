@@ -1,0 +1,116 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:A10:a0",
+  "record_finished_at": "2026-12-02T11:57:37+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "vLLM’s ability to share KV‑cache memory across parallel samples and beams stems from its paged‑memory design and a centralized cache manager.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The system treats the KV cache as a set of fixed‑size “KV blocks” that are analogous to OS pages: a request’s cache is expressed as a sequence of logical blocks, each of which is mapped to one or more physical blocks stored on the GPUs.",
+      "cites": [
+        "Pea957c1851ef"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "A block‑table entry records which physical block backs a logical block and how many positions in that block are already filled.",
+      "cites": [
+        "P184fd9d93740"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "When a request is decoded with multiple samples (e.g., beam search or parallel sampling), all samples share the same prompt tokens.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Because the prompt’s KV entries occupy the same logical blocks, vLLM maps those logical blocks to a single set of physical blocks that are referenced by every sample.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The sharing is implemented with copy‑on‑write semantics: the physical block’s reference count is incremented for each additional sample, and the block is only duplicated when a sample writes new KV entries that diverge from the shared prefix.",
+      "cites": [
+        "Pbe8811fbeba5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "This eliminates redundant copies of the prompt cache while preserving correctness.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "As decoding proceeds, each sample eventually fills the last logical block and then requires a new block for the newly generated token. vLLM allocates a fresh physical block, updates the block‑table, and continues the mapping for that sample alone.",
+      "cites": [
+        "P98b2a98bf6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus only the divergent suffix of each beam incurs extra memory, while the common prefix remains shared.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "All GPU workers consult a single KV‑cache manager hosted by the centralized scheduler, which maintains the global mapping from logical to physical blocks and coordinates block allocation across workers.",
+      "cites": [
+        "P5c9f646ffa37"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Because the manager is shared, different workers can access the same physical blocks for the prompt without extra copies, enabling “flexible sharing of KV cache within and across requests”.",
+      "cites": [
+        "P0e0bee546fc5"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 11,
+      "sentence": "In sum, vLLM shares KV‑cache memory across parallel samples and beams by (1) representing cache as logical pages, (2) mapping those pages to shared physical blocks via a block table, (3) using copy‑on‑write reference counting to keep the prompt cache common to all samples, and (4) allocating new physical blocks only for the divergent suffixes of each beam, all orchestrated by a centralized KV‑cache manager.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

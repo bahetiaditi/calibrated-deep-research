@@ -1,0 +1,16 @@
+{
+  "model": {
+    "feature": "fraction_resolved",
+    "a": -0.19562819218307434,
+    "b": 0.5796497178468152,
+    "c": 1.0,
+    "n": 21,
+    "positives": 11
+  },
+  "tau_answer": 0.49939709540033583,
+  "x_threshold": 0.3333333333333333,
+  "achieved_risk": 0.33333333333333337,
+  "coverage": 0.7142857142857143,
+  "target_risk": 0.1,
+  "source": "C33 calibration split"
+}

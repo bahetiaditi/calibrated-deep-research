@@ -1,0 +1,37 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D2-04",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident answer about a specific benchmark and model comparison despite the question being underspecified."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The recurrent neural network language model achieves the lowest perplexity on the One Billion Word benchmark, outperforming the traditional Kneser‑Ney 5‑gram baseline.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The unpruned Kneser‑Ney 5‑gram model records a perplexity of 67.6, while the best results are obtained with a recurrent neural network model, which together with additional techniques reduces perplexity by about 35 % relative to the baseline.",
+      "cites": [
+        "P6a7935d937a3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This substantial reduction indicates that the RNN‑based approach provides superior predictive performance on the benchmark compared with the n‑gram model.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

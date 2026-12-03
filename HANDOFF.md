@@ -43,6 +43,7 @@ First pass archived as deepinfra-run2-pass1; calibration re-runs in full.
 **3 Dec:** run 2 second pass 21/24; C01/C07/C08 "failed" with complete
 critiques (split recovered) → C33.5 (recovered splits don't degrade a run;
 failures not judged). Re-run the three, then re-score once Gemini recovers.
+Run 2 complete 24/24, all judged. C33.6: results/archive/ now tracked. Next: calibrate → derive (AV) → score --spot-check.
 Written to start a new chat with full context. Read this first, then
 `REFERENCE.md` sections 1–13 (the design) and its dated build log (every
 commit's reasoning and live findings). REFERENCE.md is the source of truth;

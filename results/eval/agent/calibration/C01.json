@@ -4,8 +4,8 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 0,
-  "thread_id": "agent:calibration:C01:a0",
+  "attempt": 1,
+  "thread_id": "agent:calibration:C01:a1",
   "resumed": "",
   "terminal_decision": "PARTIAL",
   "rule": "threshold",
@@ -52,7 +52,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.31759069130732376
+          "f10_recency": 0.31724845995893225
         },
         "verdicts": [],
         "note": ""
@@ -75,7 +75,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.31759069130732376
+          "f10_recency": 0.31724845995893225
         },
         "verdicts": [
           "PARTIAL",
@@ -105,7 +105,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.31759069130732376
+          "f10_recency": 0.31724845995893225
         },
         "verdicts": [
           "SUPPORTED",
@@ -131,7 +131,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.31759069130732376
+          "f10_recency": 0.31724845995893225
         },
         "verdicts": [],
         "note": ""
@@ -181,7 +181,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation or source was found to verify the claim.",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting citation and no contradictory evidence, indicating a gap.",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -191,7 +191,7 @@
         "P84c1e1634e66"
       ],
       "verdict": "PARTIAL",
-      "reasoning": "citation states the claim but the passage is marked contradicted by other sources | One source supports the claim while other sources contradict it, so the evidence is mixed.",
+      "reasoning": "citation states the claim but the passage is marked contradicted by other sources | Sources both support and contradict the claim, so it should be presented with noted disagreement.",
       "action_taken": "HEDGE"
     },
     {
@@ -211,8 +211,8 @@
         "Pd315d43df883"
       ],
       "verdict": "PARTIAL",
-      "reasoning": "citation reports an evaluation but does not explicitly state that LoRA matches full fine‑tuning | The cited study evaluates LoRA but does not explicitly confirm it matches full fine‑tuning, making the claim only partially supported.",
-      "action_taken": "HEDGE"
+      "reasoning": "citation reports an evaluation but does not explicitly state that LoRA matches full fine‑tuning | The cited study does not explicitly confirm the claim, leaving it unverified.",
+      "action_taken": "UNRESOLVED"
     },
     {
       "claim": "In the context of quantized training, QLoRA experiments demonstrate that “4‑bit QLoRA with NF4 data type matches 16‑bit full fine‑tuning and 16‑bit LoRA fine‑tuning performance on academic benchmarks” [P4d4438432558].",
@@ -229,7 +229,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | No citation or source was found to verify the claim.",
+      "reasoning": "no citation — nothing to verify the claim against | Lacks any citation, making the claim unsupported and a gap.",
       "action_taken": "UNRESOLVED"
     }
   ],
@@ -281,7 +281,7 @@
     "retrieval_calls_used": 18,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 397.658
+    "elapsed_s": 427.54
   },
   "node_visits": [
     "premise_checker",
@@ -312,16 +312,8 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C01-a0-1796226735.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C01-a1-1796287026.jsonl",
   "error": null,
-  "infra_failures": [
-    {
-      "node": "critic",
-      "role": "judgment",
-      "day_quota": false,
-      "stop_batch": false,
-      "error": "role 'judgment': every model in the chain failed or is out of quota. Tried ['deepinfra:openai/gpt-oss-120b']. Details: ['openai/gpt-oss-120b: DeepInfraJSONRejected: json_validate_failed (mirrored from"
-    }
-  ],
-  "finished_at": "2026-12-02T15:58:53+00:00"
+  "infra_failures": [],
+  "finished_at": "2026-12-03T08:44:15+00:00"
 }

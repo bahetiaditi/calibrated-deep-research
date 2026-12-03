@@ -1,0 +1,60 @@
+{
+  "id": "C01",
+  "tier": "C",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA is a parameter-efficient fine-tuning technique for neural models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages describe LoRA as a parameter-efficient fine‑tuning method that reduces trainable parameters.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc11459fb8e94",
+          "P84c1e1634e66"
+        ]
+      },
+      {
+        "text": "Full fine-tuning is a standard method for adapting neural models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explicitly defines full fine‑tuning as updating all model parameters, indicating it is a standard adaptation method.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4a29096fe5ec"
+        ]
+      },
+      {
+        "text": "Performance metrics exist for evaluating and comparing LoRA and full fine-tuning",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Several passages report performance comparisons (e.g., model quality, MNLI results) between LoRA and full fine‑tuning, implying the use of evaluation metrics.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4a29096fe5ec",
+          "P563dea55fc9a"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:C01",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "LoRA achieves a dramatic reduction in trainable parameters—about 10 000‑fold fewer than full fine‑tuning—and cuts GPU memory use by roughly three times, yet its model quality is reported to be on‑par with or better than conventional fine‑tuning [P84c1e1634e66][P2646ca0395b3]. Across a range of downstream tasks this parity holds. On the GLUE benchmark LoRA matches the performance of a fully fine‑tuned DeBERTa XXL (1.5 B) model [Pd315d43df883], and similar results are observed for GPT‑2 medium and large when evaluated on the E2E NLG Challenge [Pd315d43df883]. For the largest publicly studied model, GPT‑3 (175 B), LoRA matches or exceeds the fine‑tuning baseline on all three tested datasets [Pd030e4dc6da4]. Additional experiments on RoBERTa base and large confirm that LoRA outperforms several baselines while using comparable or fewer trainable parameters, effectively reproducing the full‑fine‑tuned scores [Pb1a6d142ca97].\n\nQuantized variants of LoRA further reinforce this conclusion. QLoRA, which back‑propagates through a frozen 4‑bit quantized model, attains the same performance as 16‑bit full fine‑tuning on GLUE, Super‑NaturalInstructions, and MMLU benchmarks [Pc64f78840330][Pf12cf2b057af][P4d4438432558][P35c76980fc42]. The authors note that using the NF4 data type and double quantization preserves the 16‑bit results, showing that even with aggressive quantization LoRA can fully recover the full‑fine‑tuning performance [Pf12cf2b057af][P4d4438432558].\n\nNevertheless, the evidence also highlights conditions that affect the match. Excessive rank or an overabundance of special‑token embeddings can cause a noticeable performance drop, indicating that careful hyper‑parameter selection is required [P8035ae5c2aed][Pd030e4dc6da4]. Studies of adapter placement suggest that LoRA’s effectiveness can vary with the choice of modules (attention versus MLP), though results are not yet conclusive [P73b7d07f77eb]. Overall, the collected results demonstrate that, when appropriately configured, LoRA reliably matches the performance of full fine‑tuning across diverse model sizes and tasks, while offering substantial efficiency gains.",
+  "draft_mode": "answer",
+  "derived_from": "agent:calibration:C01:a0"
+}

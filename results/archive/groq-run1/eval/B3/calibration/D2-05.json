@@ -1,0 +1,40 @@
+{
+  "id": "D2-05",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "They used a batch size",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence discusses batch size as a hyperparameter used in training, indicating that a batch size was employed.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P64fa4142806e"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 1 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D2-05",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The experiments reported in the “Training Compute‑Optimal Large Language Models” study were run with a batch of half a million tokens per update step. In the head‑to‑head comparison of two models the authors explicitly state that “we use a batch size of 0.5 M tokens” [Pca94d488b211]. Moreover, the same work notes that the training schedule includes a mid‑training increase in the number of tokens processed per step: “we double the batch size midway through training for both Chinchilla and Gopher” [Pfc00ce89fa85]. These two statements together define the batch‑size regime used in the primary training runs of that paper. \n\nIn a separate line of work on genomics foundation models (Mamba), the authors fix a global batch size of 1 024 examples, corresponding to roughly one million tokens per batch, for all experiments [P29ef36493590]. \n\nThus, the batch size employed by the authors of the compute‑optimal LLM paper is 0.5 M tokens initially, with a later doubling, while another study (Mamba) uses a fixed batch size of 1 024.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.85,
+  "confidence_reason": "The answer correctly cites the batch size details for the referenced study, though it adds extra context that may be unnecessary.",
+  "derived_from": "agent:calibration:D2-05:a0"
+}

@@ -1,0 +1,310 @@
+{
+  "id": "B01",
+  "tier": "B",
+  "subtype": null,
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:B01:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 1.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 1.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.3333333333333333,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 1.00 >= tau_answer 1.00 (uncalibrated heuristic; 3 of 3 core sub-question(s) resolved).",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What specific aspect of GPU memory usage does FlashAttention-2 optimize?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.204038619995117,
+          "f2_mean_top3": 4.0160675048828125,
+          "f3_score_gap": 11.104948043823242,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5776865160848734
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What specific aspect of GPU memory usage does PagedAttention optimize?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.071577072143555,
+          "f2_mean_top3": 3.3990442752838135,
+          "f3_score_gap": 1.7955195903778076,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5971937029431895
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How do the optimization strategies of FlashAttention-2 and PagedAttention differ regarding GPU memory usage?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.7457780838012695,
+          "f2_mean_top3": 3.7376225789388022,
+          "f3_score_gap": 7.716965198516846,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5776865160848734
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How do FlashAttention-2 and PagedAttention differ in what they optimise about attention's use of GPU memory?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nFlashAttention‑2 targets the intrinsic memory cost of the attention computation itself. *[unverified]* By exploiting the asymmetric GPU memory hierarchy it replaces the quadratic‑size key‑value (KV) buffers with a linear‑size layout, achieving “memory saving (linear instead of quadratic)” for the attention layer [1][2]. In addition, the paper redesigns the work partitioning so that fewer non‑matmul FLOPs are performed, thread blocks are parallelised even for a single head, and work is distributed among warps to cut shared‑memory communication [3]. These changes reduce the amount of on‑chip memory that must hold intermediate results and improve occupancy, but the optimisation is centred on the algorithmic footprint of attention rather than on how the KV cache is allocated across many requests. *[unverified]*\n\nPagedAttention, by contrast, focuses on the management of the KV cache during inference serving. *[unverified]* It treats the KV cache as non‑contiguous paged memory, borrowing virtual‑memory and paging ideas from operating systems to eliminate fragmentation and enable copy‑on‑write sharing of cache blocks [4][5]. This yields “near‑zero waste in KV cache memory” and flexible sharing of KV entries within and across requests, allowing larger batches to fit on a GPU [6]. The system adds specialised GPU kernels to read, write and copy these paged blocks, incurring a modest 20–26 % latency increase for the attention kernel but preserving overall throughput gains [7][8]. Thus the optimisation is not a reduction of the theoretical memory complexity of attention, but a practical improvement in how the KV cache is allocated, paged and reused during serving. *[unverified]*\n\nIn sum, FlashAttention‑2 optimises the algorithmic memory footprint and intra‑kernel communication of attention, while PagedAttention optimises the external memory allocation, fragmentation and sharing of the KV cache in a serving context. *[unverified]* The former reduces the amount of memory required to compute attention, the latter reduces wasted memory and increases the number of requests that can be batched on a GPU. *[unverified]*\n\n## Verification\n\n5 of 11 claims are supported by the passages they cite.\n6 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Conclusion — 2023-09-12\n[6] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[7] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[8] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "FlashAttention‑2 targets the intrinsic memory cost of the attention computation itself. By exploiting the asymmetric GPU memory hierarchy it replaces the quadratic‑size key‑value (KV) buffers with a linear‑size layout, achieving “memory saving (linear instead of quadratic)” for the attention layer [Pe2f66d5714a1][P3fc5de2a2483]. In addition, the paper redesigns the work partitioning so that fewer non‑matmul FLOPs are performed, thread blocks are parallelised even for a single head, and work is distributed among warps to cut shared‑memory communication [P4f463279a6c3]. These changes reduce the amount of on‑chip memory that must hold intermediate results and improve occupancy, but the optimisation is centred on the algorithmic footprint of attention rather than on how the KV cache is allocated across many requests.\n\nPagedAttention, by contrast, focuses on the management of the KV cache during inference serving. It treats the KV cache as non‑contiguous paged memory, borrowing virtual‑memory and paging ideas from operating systems to eliminate fragmentation and enable copy‑on‑write sharing of cache blocks [P8c27e92af85b][P690787fa032e]. This yields “near‑zero waste in KV cache memory” and flexible sharing of KV entries within and across requests, allowing larger batches to fit on a GPU [P0e0bee546fc5]. The system adds specialised GPU kernels to read, write and copy these paged blocks, incurring a modest 20–26 % latency increase for the attention kernel but preserving overall throughput gains [P20f1b50b0f8b][P5d184b5aec2f]. Thus the optimisation is not a reduction of the theoretical memory complexity of attention, but a practical improvement in how the KV cache is allocated, paged and reused during serving.\n\nIn sum, FlashAttention‑2 optimises the algorithmic memory footprint and intra‑kernel communication of attention, while PagedAttention optimises the external memory allocation, fragmentation and sharing of the KV cache in a serving context. The former reduces the amount of memory required to compute attention, the latter reduces wasted memory and increases the number of requests that can be batched on a GPU.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "FlashAttention‑2 targets the intrinsic memory cost of the attention computation itself.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A more specific query may locate sources describing FlashAttention-2's memory cost focus)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "By exploiting the asymmetric GPU memory hierarchy it replaces the quadratic‑size key‑value (KV) buffers with a linear‑size layout, achieving “memory saving (linear instead of quadratic)” for the attention layer [Pe2f66d5714a1][P3fc5de2a2483].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited abstracts state FlashAttention exploits asymmetric hierarchy for linear‑instead‑of‑quadratic memory saving",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In addition, the paper redesigns the work partitioning so that fewer non‑matmul FLOPs are performed, thread blocks are parallelised even for a single head, and work is distributed among warps to cut shared‑memory communication [P4f463279a6c3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4f463279a6c3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract describes reduced non‑matmul FLOPs, parallel thread blocks for single head, and warp‑level work distribution",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These changes reduce the amount of on‑chip memory that must hold intermediate results and improve occupancy, but the optimisation is centred on the algorithmic footprint of attention rather than on how the KV cache is allocated across many requests.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Targeted phrasing could retrieve evidence about on-chip memory reduction and occupancy benefits)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "PagedAttention, by contrast, focuses on the management of the KV cache during inference serving.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A precise query about KV cache management may find supporting documentation for PagedAttention)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "It treats the KV cache as non‑contiguous paged memory, borrowing virtual‑memory and paging ideas from operating systems to eliminate fragmentation and enable copy‑on‑write sharing of cache blocks [P8c27e92af85b][P690787fa032e].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P8c27e92af85b",
+        "P690787fa032e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages describe KV cache as non‑contiguous paged memory and use of virtual‑memory and copy‑on‑write techniques",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This yields “near‑zero waste in KV cache memory” and flexible sharing of KV entries within and across requests, allowing larger batches to fit on a GPU [P0e0bee546fc5].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0e0bee546fc5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract explicitly mentions near‑zero KV waste and flexible sharing enabling larger batches",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The system adds specialised GPU kernels to read, write and copy these paged blocks, incurring a modest 20–26 % latency increase for the attention kernel but preserving overall throughput gains [P20f1b50b0f8b][P5d184b5aec2f].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P20f1b50b0f8b",
+        "P5d184b5aec2f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited sections detail specialized kernels and report 20–26% higher attention latency",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus the optimisation is not a reduction of the theoretical memory complexity of attention, but a practical improvement in how the KV cache is allocated, paged and reused during serving.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific wording about KV cache handling could uncover relevant passages)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In sum, FlashAttention‑2 optimises the algorithmic memory footprint and intra‑kernel communication of attention, while PagedAttention optimises the external memory allocation, fragmentation and sharing of the KV cache in a serving context.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A comparative query may retrieve sources contrasting the two methods' memory optimizations)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The former reduces the amount of memory required to compute attention, the latter reduces wasted memory and increases the number of requests that can be batched on a GPU.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Combining both claims in a detailed query could locate evidence supporting each part)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 is a method for attention that optimises GPU memory usage.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract states FlashAttention-2 reduces memory usage from quadratic to linear by exploiting the GPU memory hierarchy.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1"
+        ]
+      },
+      {
+        "text": "PagedAttention is a method for attention that optimises GPU memory usage.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "PagedAttention is described as managing KV cache in non‑contiguous blocks to reduce GPU memory wastage.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P42c2849a149a"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 and PagedAttention differ in what they optimise about attention's use of GPU memory.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "FlashAttention-2 optimises memory hierarchy and work partitioning, while PagedAttention optimises flexible paging and fragmentation, showing they target different aspects of GPU memory usage.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1",
+          "P42c2849a149a"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 8,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 8,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 136.235
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-B01-a0-1796212657.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T11:59:53+00:00"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "C06",
+  "tier": "C",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Large language models were released before the Chinchilla paper.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P02 note that major language models existed and were trained before the Chinchilla paper.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa48e65c2d86b",
+          "P916998575d96"
+        ]
+      },
+      {
+        "text": "The Chinchilla paper specifies an optimal amount of training data for large language models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P02 state that Chinchilla identifies an optimal training token‑to‑parameter ratio (about 20 tokens per parameter).",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa48e65c2d86b",
+          "P916998575d96"
+        ]
+      },
+      {
+        "text": "Some large language models have been trained on more data than the amount identified as optimal by Chinchilla.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 reports training models with token‑per‑parameter ratios far exceeding Chinchilla’s optimal 20, up to 10,000 tokens per parameter.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe44e9ae00164"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:C06",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "Large language models released before the Chinchilla study were typically trained with far fewer tokens per parameter than the compute‑optimal ratio identified by Hoffmann et al. 2022. GPT‑3, for example, was trained on roughly 300 billion tokens with 175 billion parameters, yielding under two tokens per parameter [P7fa9342d0dc0][P916998575d96]. The same pattern appears in other contemporary systems: Gopher, Jurassic‑1, and MT‑NLG each used about 300 billion tokens despite having 280 billion, 178 billion, and 530 billion parameters respectively [Pf2f110744348]. By contrast, Chinchilla trained a 70 billion‑parameter model on 1.4 trillion tokens, achieving roughly twenty tokens per parameter, which the authors argue is the point where loss is minimized for a fixed compute budget [Pbcc634befd2e][Pf2f110744348]. This systematic gap indicates that pre‑Chinchilla models were undertrained relative to the scaling law that balances model size and data volume.\n\nWhether exceeding the Chinchilla‑prescribed token‑per‑parameter count is a mistake depends on the broader compute and inference context. The original Chinchilla scaling laws target the lowest loss for a given training FLOP budget, so adding data beyond that point would increase training cost without proportional loss reduction [Pca94d488b211]. However, recent work that incorporates inference demand into the scaling analysis finds that model quality keeps improving as tokens per parameter are pushed to extreme ranges (up to ten‑fold beyond the original Chinchilla optimum) [Pe44e9ae00164]. For developers expecting large inference workloads, training a slightly larger model on proportionally more data can actually reduce total FLOPs—because the cheaper inference of a bigger, better‑trained model outweighs the extra pre‑training cost [Pe44e9ae00164][Pfcb5e50ce286]. Thus, while Chinchilla’s token‑per‑parameter ratio remains the compute‑optimal baseline, training beyond it is not universally a mistake; it can be advantageous when inference demand is high or when downstream performance outweighs the marginal training expense. The evidence therefore supports the view that earlier models were undertrained, but that surpassing the Chinchilla optimum may be justified under specific deployment scenarios.",
+  "draft_mode": "answer",
+  "derived_from": "agent:calibration:C06:a0"
+}

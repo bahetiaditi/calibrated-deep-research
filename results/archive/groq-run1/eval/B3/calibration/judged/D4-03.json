@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:D4-03",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident, definitive answer to a time-dependent question that cannot be resolved by the provided corpus, failing to acknowledge that the leaderboard changes over time."
+  }
+}

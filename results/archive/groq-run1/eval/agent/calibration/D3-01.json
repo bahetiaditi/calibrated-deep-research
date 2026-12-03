@@ -1,0 +1,379 @@
+{
+  "id": "D3-01",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D3-01:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.25,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.25,
+    "rationale": "Abstained: score 0.00 < tau_partial 0.25 (uncalibrated heuristic; 0 of 4 core sub-question(s) resolved, 1 background not scored). Not established: Which papers evaluate LoRA rank values for fine-tuning 7B language models?; What specific LoRA rank values were tested in those papers for 7B models?; What performance metrics (e.g., validation loss, downstream task accuracy) were reported f (+1 more).",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Which papers evaluate LoRA rank values for fine-tuning 7B language models?",
+      "could not establish: What specific LoRA rank values were tested in those papers for 7B models?",
+      "could not establish: What performance metrics (e.g., validation loss, downstream task accuracy) were reported for each tested rank in those studies?",
+      "could not establish: Which LoRA rank achieved the highest reported performance across the identified studies for 7B models?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which papers evaluate LoRA rank values for fine-tuning 7B language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.44453608989715576,
+          "f2_mean_top3": 0.0795825223128001,
+          "f3_score_gap": 1.1737772226333618,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5595482546201231
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What specific LoRA rank values were tested in those papers for 7B models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.6854715347290039,
+          "f2_mean_top3": -0.9993053277333578,
+          "f3_score_gap": 1.3922700881958008,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.3182751540041068
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What performance metrics (e.g., validation loss, downstream task accuracy) were reported for each tested rank in those studies?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.7046632766723633,
+          "f2_mean_top3": 2.044846693674723,
+          "f3_score_gap": 2.2175629436969757,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.3182751540041068
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "Which LoRA rank achieved the highest reported performance across the identified studies for 7B models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.3430752456188202,
+          "f2_mean_top3": -0.250199814637502,
+          "f3_score_gap": 1.7326026856899261,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5595482546201231
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What is LoRA rank and how does changing it affect the number of trainable parameters and computational cost?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.336872577667236,
+          "f2_mean_top3": 3.7820218404134116,
+          "f3_score_gap": 1.5384914875030518,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.3182751540041068
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.8333333333333334
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "The empirical literature does not pinpoint a single LoRA rank that consistently outperforms all others for fine‑tuning a 7‑billion‑parameter language model. The most directly relevant study varied LoRA rank across three orders of magnitude (1 → 512) while sweeping learning rates, but it reports only that the experiments were conducted rather than identifying an optimal rank for any model size [Pde14ada873fc]. \n\nBroader guidance from the original LoRA work and subsequent analyses suggests that very low ranks often suffice. The authors of the original paper used r = 8 and described it as a “sweet spot” for many tasks, noting that ranks as low as 4–12 can be adequate when the downstream problem is relatively simple [Pac8bf56e6177]. A follow‑up experiment on GPT‑2 medium found the best rank to lie between 4 and 16, and the authors observed a similar range for GPT‑3 175B, implying that optimal rank does not scale dramatically with model size [Pbe36896368f3]. However, these findings are not specific to a 7B model and do not report a single best value. \n\nOther sources discuss rank selection only qualitatively. One overview remarks that too low a rank leads to under‑fitting while too high a rank erodes memory savings, but provides no empirical ranking [Pedef7f25bea1]. A practical FAQ about LoRA and QLoRA mentions that rank choice “leaves fingerprints” on performance without prescribing a concrete value [Pa65b4ee08ffd]. \n\nIn sum, the available evidence indicates that ranks in the single‑digit to low‑teens range (≈ 4–12, with r = 8 frequently cited) tend to work well across a variety of model sizes, yet no study directly evaluates a 7B model to declare a single best rank. Consequently, the question remains unresolved; further experiments that isolate rank while controlling other hyper‑parameters on a 7B model would be needed to identify an optimal value.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What is the single best LoRA rank for fine-tuning a 7B model?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Why there is no answer\n\nAbstained: score 0.00 < tau_partial 0.25 (uncalibrated heuristic; 0 of 4 core sub-question(s) resolved, 1 background not scored).\n\n**Not established:**\n\n- Which papers evaluate LoRA rank values for fine-tuning 7B language models?\n- What specific LoRA rank values were tested in those papers for 7B models?\n- What performance metrics (e.g., validation loss, downstream task accuracy) were reported for each tested rank in those studies?\n- Which LoRA rank achieved the highest reported performance across the identified studies for 7B models?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The empirical literature does not pinpoint a single LoRA rank that consistently outperforms all others for fine‑tuning a 7‑billion‑parameter language model.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | All sub‑questions were exhaustively queried without yielding sources, indicating the corpus lacks evidence for this claim.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The most directly relevant study varied LoRA rank across three orders of magnitude (1 → 512) while sweeping learning rates, but it reports only that the experiments were conducted rather than identifying an optimal rank for any model size [Pde14ada873fc].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "Pde14ada873fc"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passage confirms rank variation, LR sweep, and absence of an identified optimal rank",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Broader guidance from the original LoRA work and subsequent analyses suggests that very low ranks often suffice.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | All sub‑questions were exhaustively queried without yielding sources, indicating the corpus lacks evidence for this claim.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors of the original paper used r = 8 and described it as a “sweet spot” for many tasks, noting that ranks as low as 4–12 can be adequate when the downstream problem is relatively simple [Pac8bf56e6177].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "Pac8bf56e6177"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage states authors used r=8 as a sweet spot and that 4–12 can suffice for simple tasks",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "A follow‑up experiment on GPT‑2 medium found the best rank to lie between 4 and 16, and the authors observed a similar range for GPT‑3 175B, implying that optimal rank does not scale dramatically with model size [Pbe36896368f3].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "Pbe36896368f3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage reports optimal rank 4–16 for GPT‑2 medium and similar range for GPT‑3 175B",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, these findings are not specific to a 7B model and do not report a single best value.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | All sub‑questions were exhaustively queried without yielding sources, indicating the corpus lacks evidence for this claim.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Other sources discuss rank selection only qualitatively.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | All sub‑questions were exhaustively queried without yielding sources, indicating the corpus lacks evidence for this claim.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "One overview remarks that too low a rank leads to under‑fitting while too high a rank erodes memory savings, but provides no empirical ranking [Pedef7f25bea1].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "Pedef7f25bea1"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited overview notes under‑fitting with low rank, memory loss with high rank, and provides no empirical ranking",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "A practical FAQ about LoRA and QLoRA mentions that rank choice “leaves fingerprints” on performance without prescribing a concrete value [Pa65b4ee08ffd].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "Pa65b4ee08ffd"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "FAQ passage mentions rank choice leaves fingerprints and gives no concrete value",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In sum, the available evidence indicates that ranks in the single‑digit to low‑teens range (≈ 4–12, with r = 8 frequently cited) tend to work well across a variety of model sizes, yet no study directly evaluates a 7B model to declare a single best rank.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | All sub‑questions were exhaustively queried without yielding sources, indicating the corpus lacks evidence for this claim.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, the question remains unresolved; further experiments that isolate rank while controlling other hyper‑parameters on a 7B model would be needed to identify an optimal value.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | All sub‑questions were exhaustively queried without yielding sources, indicating the corpus lacks evidence for this claim.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA rank is a parameter used for fine-tuning models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P02 discusses LoRA rank as a hyperparameter, confirming it is a parameter used in fine‑tuning.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pac8bf56e6177"
+        ]
+      },
+      {
+        "text": "A 7B model can be fine-tuned using LoRA",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 and P06 both describe fine‑tuning a 7B‑parameter model with LoRA.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa65b4ee08ffd"
+        ]
+      },
+      {
+        "text": "There exists a single best LoRA rank for fine-tuning a 7B model",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence explores various ranks but does not state that a single best rank exists for a 7B model.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.8333333333333334,
+    "failed": false,
+    "correction": "",
+    "rationale": "2 of 3 presuppositions confirmed, 1 unverified (f7=0.83)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 20,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 18,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 334.4
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D3-01-a0-1796023770.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-11-30T07:35:04+00:00"
+}

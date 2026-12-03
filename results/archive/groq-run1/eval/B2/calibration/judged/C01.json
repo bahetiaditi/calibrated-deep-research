@@ -1,0 +1,115 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C01",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PARTIAL",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA frequently attains the same or higher quality than full fine‑tuning while training only a tiny fraction of the parameters.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The original LoRA paper reported “on‑par or better than fine‑tuning in model quality on RoBERTa” and highlighted a 10 000‑fold reduction in trainable parameters and a three‑fold drop in GPU memory use.",
+      "cites": [
+        "P84c1e1634e66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Empirical results on GPT‑3 further illustrate this trend: LoRA reaches 63.8 % validation accuracy on MNLI‑100 compared with 60.2 % for full fine‑tuning, and it surpasses the full‑fine‑tuned model on several other metrics.",
+      "cites": [
+        "Pc44e138475dd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "A broader set of tasks shows the same pattern: LoRA outperforms full fine‑tuning on MNLI‑100 and MNLI‑Full and is comparable on larger MNLI subsets, with differences within the reported variance.",
+      "cites": [
+        "P563dea55fc9a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Additional experiments on DeBERTa‑XXL (1.5 B) and GPT‑2 confirm that LoRA can be a “competitive alternative to full fine‑tuning on NLU” and also works for NLG models.",
+      "cites": [
+        "Pd315d43df883"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The ability of LoRA to match full fine‑tuning is not unconditional.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "A practical guide notes that LoRA matches full fine‑tuning when the required weight changes are well captured by low‑rank updates, but full fine‑tuning retains more freedom for large domain shifts or tasks where LoRA hits a performance ceiling.",
+      "cites": [
+        "Paaefce55d766"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Theoretical analysis of LoRA’s rank shows that increasing the adapter rank to the rank of the pretrained weights lets LoRA “roughly recover the expressiveness of full fine‑tuning”, implying that performance parity depends on an appropriate rank choice.",
+      "cites": [
+        "Pe8d5b646c220"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Quantized LoRA (QLoRA) provides further evidence of parity: a 4‑bit QLoRA model with NF4 data type matches 16‑bit full fine‑tuning performance on the MMLU benchmark, and the authors claim it “matches 16‑bit full fine‑tuning and 16‑bit LoRA finetuning performance on academic benchmarks”.",
+      "cites": [
+        "P4d4438432558"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "However, the same work acknowledges that they have not yet demonstrated this match at the 33 B and 65 B scales, leaving a gap for the largest models.",
+      "cites": [
+        "P4ff74dcbc924"
+      ],
+      "label": "GAP"
+    },
+    {
+      "i": 10,
+      "sentence": "Overall, the literature converges on the view that LoRA can match or exceed full fine‑tuning across many standard benchmarks when low‑rank updates suffice, but its performance may lag on tasks requiring extensive weight changes or on the very largest model scales where empirical confirmation is still lacking.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

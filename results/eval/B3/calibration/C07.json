@@ -1,0 +1,66 @@
+{
+  "id": "C07",
+  "tier": "C",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 can be used to speed up LLM inference.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly states FlashAttention-2 will speed up inference of existing models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc3529585d6e9"
+        ]
+      },
+      {
+        "text": "PagedAttention can be used to speed up LLM inference.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 explains that PagedAttention reduces computation and speeds up inference.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P2fdaa16609d0"
+        ]
+      },
+      {
+        "text": "A practitioner performs LLM inference.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage mentions a practitioner performing LLM inference.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "A practitioner wants to speed up LLM inference.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage mentions a practitioner wanting to speed up LLM inference.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "2 of 4 presuppositions confirmed, 2 unverified (f7=0.75)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:C07",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "FlashAttention‑2 delivers a substantial per‑token compute speedup by redesigning the attention kernel. By reducing non‑matmul FLOPs, parallelising a single head across thread blocks and partitioning work among warps, it attains roughly a 2× improvement over the original FlashAttention and reaches 50–73 % of the theoretical FLOPs ceiling on A100 GPUs, corresponding to up to 225 TFLOPs / s per GPU in end‑to‑end training of GPT‑style models[P4f463279a6c3]. Benchmarks show 1.7–3.0× faster runtime than FlashAttention and 3–10× faster than a naïve PyTorch implementation, with forward‑pass throughput of 73 % of the hardware limit and backward‑pass throughput of 63 %[P66d270e11334][P2f2c3398a8a8]. These gains stem from better occupancy on long sequences, where batch size is often small[P66d270e11334], and from reduced shared‑memory traffic within each thread block[P66282ab29328]. The evidence, however, focuses on training workloads; inference speedups are implied by the same kernel efficiencies but are not quantified separately.\n\nPagedAttention tackles a different bottleneck that dominates high‑throughput serving: the KV‑cache memory layout. By applying virtual‑memory‑style paging, it eliminates fragmentation and enables flexible sharing of cache slots across requests, thereby allowing far larger batch sizes. In the vLLM system built on this algorithm, throughput for popular LLMs improves by 2–4× while latency remains comparable to state‑of‑the‑art servers[P0e0bee546fc5]. The primary benefit is memory‑usage efficiency rather than raw compute speed, and the reported gains are measured on inference serving workloads.\n\nFor a practitioner whose primary goal is to maximise inference throughput in a serving environment with many concurrent requests, PagedAttention offers the larger, empirically demonstrated improvement because it directly expands the effective batch size and reduces memory waste[P0e0bee546fc5]. If the use case involves long‑sequence or low‑batch inference where compute per token dominates, FlashAttention‑2’s kernel‑level acceleration can provide a 2× speedup and higher hardware utilisation[P4f463279a6c3][P66d270e11334]. Consequently, the choice should be guided by the deployment context: adopt PagedAttention for high‑throughput, memory‑constrained serving, and consider FlashAttention‑2 when per‑token compute efficiency on long sequences is the limiting factor.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.88,
+  "confidence_reason": "The answer accurately distinguishes the contexts where FlashAttention-2 and PagedAttention excel, cites supporting evidence, and directly addresses the practitioner's decision for inference speedup",
+  "derived_from": "agent:calibration:C07:a1"
+}

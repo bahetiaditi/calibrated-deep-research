@@ -1,0 +1,309 @@
+{
+  "id": "D3-02",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 1,
+  "thread_id": "agent:calibration:D3-02:a1",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5,
+  "calibrated": false,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.5,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.50 is between tau_partial 0.50 and tau_answer 1.00 (uncalibrated heuristic; 1 of 2 core sub-question(s) resolved, 2 background not scored). Not established: What optimal training tokens per parameter ratio does the Chinchilla paper \"Training Compu.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What optimal training tokens per parameter ratio does the Chinchilla paper \"Training Compute-Optimal Large Language Models\" propose?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What optimal training tokens per parameter ratio does the Chinchilla paper \"Training Compute-Optimal Large Language Models\" propose?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.4725914001464844,
+          "f2_mean_top3": 2.6601815621058145,
+          "f3_score_gap": 4.18541157245636,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5780287474332648
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In the Chinchilla paper (arXiv:2203.15556), what exact numeric value is reported for the optimal number of training tokens per model parameter?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.9922776222229,
+          "f2_mean_top3": 4.55075216293335,
+          "f3_score_gap": 1.0635042190551758,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4154688569472964
+        },
+        "verdicts": [
+          "PARTIAL",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What token‑per‑parameter ratio is reported in the GPT‑3 paper, and what token‑per‑parameter ratio is reported in the PaLM paper?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.622641086578369,
+          "f2_mean_top3": 3.374980847040812,
+          "f3_score_gap": 3.8930903673171997,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4154688569472964
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "How do the cited papers define and calculate \"training tokens per parameter\" for large language models?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.2287379503250122,
+          "f2_mean_top3": 0.7033656736214956,
+          "f3_score_gap": 1.2631808146834373,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6351813826146475
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 0.75
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "The empirical work that introduced compute‑optimal scaling for large language models found that the number of training tokens should grow in lockstep with the number of parameters, yielding a roughly constant tokens‑per‑parameter ratio. Hoffmann et al. (2022) reported that the optimal ratio is about 20 tokens per parameter, a figure that has been reproduced in several summaries of the Chinchilla scaling law[Pbcc634befd2e][Pa48e65c2d86b][P7fa9342d0dc0]. A later analysis that reconciled the earlier Kaplan scaling law with Chinchilla’s results confirmed that the discrepancy was due to counting conventions and that the Chinchilla coefficients – and therefore the ≈20 tokens/parameter rule – remain the correct description of compute‑optimal training[Pac2be391be6f]. \n\nHowever, the literature does not present this ratio as a universal constant. The original Chinchilla study emphasized that the rule holds for a given compute budget, and that “model size and the number of training tokens should be scaled equally” rather than prescribing a single absolute number[P6b4994dbafeb]. Subsequent work that incorporated inference demand showed that when a model must serve many requests, the compute‑optimal policy shifts toward smaller models trained on more data, and empirical validation demonstrated continued quality gains even when the tokens‑per‑parameter ratio is pushed far beyond 20 (up to extreme ranges in the tens of tokens per parameter)[Pe44e9ae00164]. Moreover, a recent robustness assessment highlighted wide confidence intervals and multiple plausible parameter‑count interpretations, indicating that the exact optimal ratio can vary by up to 15 % without materially affecting the scaling law’s predictions[Pd451a259af7b]. \n\nTaken together, the evidence supports a baseline recommendation of roughly 20 training tokens per parameter for compute‑optimal pre‑training under the assumptions of the original Chinchilla analysis, but it also makes clear that the “one correct number” is not fixed across all settings. The optimal tokens‑per‑parameter value depends on the compute budget, inference workload, and model‑size definition, and can be higher when those constraints differ from the original scenario.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# What is the one correct number of training tokens per parameter for any LLM?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.50 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nSecondary analyses of the Chinchilla scaling laws converge on a practical target of roughly 20 training tokens for each model parameter as the compute‑optimal policy for large language models[1][2][3]. This figure is highlighted as a “dashed line” in visual summaries of token‑per‑parameter ratios and is contrasted with earlier models such as GPT‑3, which were trained on about 2 tokens per parameter, indicating substantial under‑training[2]. *[partially supported]* The same approximate ratio appears in multiple independent write‑ups that replicate or discuss the Chinchilla results, reinforcing the view that a ≈20 tokens‑per‑parameter scaling is the recommended guideline for new LLM training runs[1][3].\n\nThe evidence does not contain a direct quotation from the original “Training Compute‑Optimal Large Language Models” paper that states a specific numeric ratio; therefore the exact optimal number proposed by that paper cannot be confirmed from the supplied sources. Consequently, while the consensus among the cited secondary sources is that ≈20 tokens per parameter is the empirically supported target, the precise figure asserted by the primary Chinchilla study remains unestablished in the available evidence. *[unverified]*\n\n## What could not be established\n\n- What optimal training tokens per parameter ratio does the Chinchilla paper \"Training Compute-Optimal Large Language Models\" propose?\n\n## Verification\n\n2 of 4 claims are supported by the passages they cite.\n1 marked *partially supported*.\n1 marked *unverified*.\n\n## Sources\n\n[1] Chinchilla Scaling Laws: Compute-Optimal LLM Training - Interactive — https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training\n[2] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[3] Chinchilla scaling: A replication attempt | Epoch AI — https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt\n",
+  "draft": "Secondary analyses of the Chinchilla scaling laws converge on a practical target of roughly 20 training tokens for each model parameter as the compute‑optimal policy for large language models[Pa48e65c2d86b][P7fa9342d0dc0][P1bff5a5e81b4]. This figure is highlighted as a “dashed line” in visual summaries of token‑per‑parameter ratios and is contrasted with earlier models such as GPT‑3, which were trained on about 2 tokens per parameter, indicating substantial under‑training[P7fa9342d0dc0]. The same approximate ratio appears in multiple independent write‑ups that replicate or discuss the Chinchilla results, reinforcing the view that a ≈20 tokens‑per‑parameter scaling is the recommended guideline for new LLM training runs[Pa48e65c2d86b][P1bff5a5e81b4]. \n\nThe evidence does not contain a direct quotation from the original “Training Compute‑Optimal Large Language Models” paper that states a specific numeric ratio; therefore the exact optimal number proposed by that paper cannot be confirmed from the supplied sources. Consequently, while the consensus among the cited secondary sources is that ≈20 tokens per parameter is the empirically supported target, the precise figure asserted by the primary Chinchilla study remains unestablished in the available evidence.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 7,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 7,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 3,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Secondary analyses of the Chinchilla scaling laws converge on a practical target of roughly 20 training tokens for each model parameter as the compute‑optimal policy for large language models[Pa48e65c2d86b][P7fa9342d0dc0][P1bff5a5e81b4].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pa48e65c2d86b",
+        "P7fa9342d0dc0",
+        "P1bff5a5e81b4"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "All three cited passages state or imply an optimal ratio of about 20 tokens per parameter",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This figure is highlighted as a “dashed line” in visual summaries of token‑per‑parameter ratios and is contrasted with earlier models such as GPT‑3, which were trained on about 2 tokens per parameter, indicating substantial under‑training[P7fa9342d0dc0].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P7fa9342d0dc0"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "The citation supports the GPT‑3 token ratio but does not mention the figure being shown as a dashed line | Sources confirm the token‑per‑parameter ratio but do not mention the figure being shown as a dashed line",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "The same approximate ratio appears in multiple independent write‑ups that replicate or discuss the Chinchilla results, reinforcing the view that a ≈20 tokens‑per‑parameter scaling is the recommended guideline for new LLM training runs[Pa48e65c2d86b][P1bff5a5e81b4].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pa48e65c2d86b",
+        "P1bff5a5e81b4"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited write‑ups report an approximate 20‑token‑per‑parameter ratio, matching the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, while the consensus among the cited secondary sources is that ≈20 tokens per parameter is the empirically supported target, the precise figure asserted by the primary Chinchilla study remains unestablished in the available evidence.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation or evidence is available to verify the claim about consensus and the primary Chinchilla figure",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "There exists a single correct number of training tokens per parameter that applies to all large language models",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence discusses various token‑per‑parameter ratios but does not state a single universal correct number for all LLMs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe44e9ae00164"
+        ]
+      },
+      {
+        "text": "Large language models have parameters",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages explicitly mention that large language models have billions of parameters.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P24705a57af78",
+          "P315cc1850835"
+        ]
+      },
+      {
+        "text": "The number of training tokens used for a large language model can be expressed per parameter",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages express training data size as tokens per parameter and give concrete token‑to‑parameter ratios.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe44e9ae00164",
+          "Pb11df698114d"
+        ]
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 18,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 16,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 219.266
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D3-02-a1-1796132482.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-01T13:45:03+00:00"
+}

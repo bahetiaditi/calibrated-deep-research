@@ -4,8 +4,8 @@
   "subtype": null,
   "split": "calibration",
   "config": "agent",
-  "attempt": 0,
-  "thread_id": "agent:calibration:C08:a0",
+  "attempt": 1,
+  "thread_id": "agent:calibration:C08:a1",
   "resumed": "",
   "terminal_decision": "PARTIAL",
   "rule": "threshold",
@@ -54,7 +54,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.6245722108145106
+          "f10_recency": 0.624229979466119
         },
         "verdicts": [
           "SUPPORTED",
@@ -88,7 +88,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.6245722108145106
+          "f10_recency": 0.624229979466119
         },
         "verdicts": [],
         "note": ""
@@ -111,7 +111,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 3.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.6245722108145106
+          "f10_recency": 0.624229979466119
         },
         "verdicts": [],
         "note": ""
@@ -134,7 +134,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.6245722108145106
+          "f10_recency": 0.624229979466119
         },
         "verdicts": [],
         "note": ""
@@ -157,7 +157,7 @@
           "f7_premise_grounding": 1.0,
           "f8_rounds_consumed": 2.0,
           "f9_route_escalation": 1.0,
-          "f10_recency": 0.6245722108145106
+          "f10_recency": 0.624229979466119
         },
         "verdicts": [],
         "note": ""
@@ -207,7 +207,7 @@
       "sub_question_id": "",
       "cited_passage_ids": [],
       "verdict": "UNSUPPORTED",
-      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (No evidence found yet; a targeted query may locate the claim)",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (The claim is plausible but lacks citation, so a targeted new query may retrieve supporting evidence.)",
       "action_taken": "UNRESOLVED"
     },
     {
@@ -306,7 +306,7 @@
     "retrieval_calls_used": 19,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 244.416
+    "elapsed_s": 232.597
   },
   "node_visits": [
     "premise_checker",
@@ -339,16 +339,8 @@
     "critic_router",
     "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C08-a0-1796228018.jsonl",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C08-a1-1796288625.jsonl",
   "error": null,
-  "infra_failures": [
-    {
-      "node": "critic",
-      "role": "judgment",
-      "day_quota": false,
-      "stop_batch": false,
-      "error": "role 'judgment': every model in the chain failed or is out of quota. Tried ['deepinfra:openai/gpt-oss-120b']. Details: ['openai/gpt-oss-120b: DeepInfraJSONRejected: json_validate_failed (mirrored from"
-    }
-  ],
-  "finished_at": "2026-12-02T16:17:42+00:00"
+  "infra_failures": [],
+  "finished_at": "2026-12-03T09:07:37+00:00"
 }

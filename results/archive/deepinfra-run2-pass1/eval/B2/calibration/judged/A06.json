@@ -1,0 +1,46 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A06",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original “base” Transformer model was built with eight parallel attention heads in each multi‑head attention layer.",
+      "cites": [
+        "Pb6eeca1bdcd7",
+        "P435755508a2a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the ablation study that varied the head count, the authors found that reducing the model to a single attention head lowered translation quality by about 0.9 BLEU relative to the best‑performing configuration, while increasing the number of heads beyond the optimal point also caused a drop in performance.",
+      "cites": [
+        "P58e7cc6e15d2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Thus, the base model’s eight‑head design balances the trade‑off between under‑parameterising (single‑head loss) and over‑parameterising (excess heads degrading quality).",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

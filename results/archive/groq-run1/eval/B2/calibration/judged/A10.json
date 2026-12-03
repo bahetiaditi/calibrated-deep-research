@@ -1,0 +1,128 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A10",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "vLLM enables KV‑cache sharing by decoupling logical KV blocks from the physical memory that stores them and managing the mapping with a centralized block manager.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Each request’s prompt is tokenised once, its KV states are placed in a set of physical blocks, and the logical‑to‑physical table is referenced by all sequences that originate from the same prompt.",
+      "cites": [
+        "P5c9f646ffa37",
+        "P3367ea1ac7de"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "When a request generates multiple output samples, vLLM creates the additional sequences with the **fork** operation, which copies only the logical metadata while keeping the underlying physical blocks shared.",
+      "cites": [
+        "P34cd29a8ebec",
+        "Pbe8811fbeba5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because the prompt portion of the KV cache is identical for all samples, the same physical blocks can be read by every parallel sample, eliminating redundant allocation.",
+      "cites": [
+        "Pbe8811fbeba5",
+        "Pf50ce35e4c88"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "During generation, newly produced tokens are appended to each sequence with the **append** operation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "For the final logical block of a sequence, vLLM employs a copy‑on‑write scheme: if the physical block’s reference count exceeds one, a new block is allocated, the contents are copied, and the reference count is decremented; subsequent writes then target the exclusive block.",
+      "cites": [
+        "P402025ed7055"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "This mechanism preserves sharing for the prompt while ensuring correctness for divergent generation paths.",
+      "cites": [
+        "P402025ed7055"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Beam search extends the same pattern.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Each beam is forked from the common prefix, so all beams share the prompt KV cache and any intermediate layers that remain identical.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "As decoding proceeds, beams diverge and trigger copy‑on‑write for the blocks that differ, but the shared portion can be as large as 55 % of the total KV cache, yielding measurable memory reductions.",
+      "cites": [
+        "Pf50ce35e4c88",
+        "P6fb6ea0c7fc7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Empirically, vLLM saves 6.1 %–9.8 % of KV‑cache blocks in parallel sampling and achieves up to 2.3× throughput improvement in beam search because the shared blocks reduce both memory traffic and fragmentation.",
+      "cites": [
+        "P6fb6ea0c7fc7",
+        "Pbe8811fbeba5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Overall, vLLM’s sharing relies on (1) a global KV‑cache manager that maps logical blocks to reusable physical blocks, (2) reference‑counted sharing of prompt blocks across parallel samples and beams, and (3) copy‑on‑write for the last logical block of each divergent sequence, which together allow flexible, low‑overhead KV‑cache reuse in both parallel sampling and beam‑search decoding.",
+      "cites": [
+        "P5c9f646ffa37",
+        "P402025ed7055",
+        "P34cd29a8ebec",
+        "Pf50ce35e4c88"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,58 @@
+{
+  "id": "B02",
+  "tier": "B",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "QLoRA builds on LoRA",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple sources state that QLoRA is built on top of LoRA fine‑tuning, using LoRA adapters with quantized base weights.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P693f4eeb2cf7"
+        ]
+      },
+      {
+        "text": "QLoRA reports findings about where adapters must be placed",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The provided evidence describes QLoRA’s architecture but does not mention any findings about where adapters should be placed.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "LoRA is an existing low‑rank adaptation method",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "LoRA is described in the literature as a low‑rank adaptation method for large models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P32f4ecc78d46"
+        ]
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:B02",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "QLoRA extends the Low‑Rank Adaptation (LoRA) paradigm by finetuning a frozen, 4‑bit quantized pretrained language model while still inserting trainable low‑rank adapters. In QLoRA the gradients are back‑propagated through the quantized weights into the LoRA modules, so the base model remains unchanged and only the adapters are updated [P45d9f67ab112][P58d6821b15e8]. To keep the memory footprint low enough for a single GPU, QLoRA adds three engineering innovations: (a) a 4‑bit NormalFloat (NF4) data type that is information‑theoretically optimal for normally distributed weights [P45d9f67ab112][P58d6821b15e8][P6bd00d9ba477]; (b) double quantization of the quantization constants to further shrink storage [P45d9f67ab112][P58d6821b15e8][P6bd00d9ba477]; and (c) paged optimizers that avoid out‑of‑memory spikes during gradient checkpointing [P45d9f67ab112][P58d6821b15e8][P6bd00d9ba477]. These techniques allow QLoRA to achieve full‑precision finetuning quality on models up to 65 B parameters while using only a single 48 GB GPU [P45d9f67ab112][P58d6821b15e8][Pe45d2650924b]. The method therefore builds directly on LoRA’s low‑rank adapter formulation—\\(Y = XW + s X L_1 L_2\\)—but applies it to a quantized backbone and augments it with memory‑saving quantization and optimizer tricks [Pd2c651aad52d][P2ad678ccb0ad].\n\nRegarding where the adapters should be placed, the original LoRA work recommended inserting adapters into attention modules, whereas subsequent studies have argued for placement in MLP layers [P73b7d07f77eb]. Empirical practice often follows the simpler strategy of applying adapters only to the query and value projection matrices of the attention block ( \\(W_q\\) and \\(W_v\\) ) [Pca6c7f9e53dc]. Because results have been mixed, recent work introduced Precise LoRA Placement (PLoP), a lightweight method that automatically identifies the most effective module types for adapter insertion, highlighting that the optimal placement remains an open research question [P73b7d07f77eb]. Thus, QLoRA inherits LoRA’s flexibility in adapter location, typically using attention‑query/value matrices, while the broader community continues to investigate precise placement strategies.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.8,
+  "confidence_reason": "The answer correctly explains QLoRA's extension of LoRA and discusses adapter placement, though some specifics about optimal placement may be uncertain.",
+  "derived_from": "agent:calibration:B02:a2"
+}

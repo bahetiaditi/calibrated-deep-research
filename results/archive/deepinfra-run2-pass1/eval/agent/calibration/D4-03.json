@@ -1,0 +1,221 @@
+{
+  "id": "D4-03",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D4-03:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 1.0,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 1.0,
+    "rationale": "Abstained: score 0.00 < tau_partial 1.00 (uncalibrated heuristic; 0 of 1 core sub-question(s) resolved, 2 background not scored). Not established: Which model has the highest overall accuracy on the MMLU leaderboard according to the most.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Which model has the highest overall accuracy on the MMLU leaderboard according to the most recent publicly available leaderboard?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which model has the highest overall accuracy on the MMLU leaderboard according to the most recent publicly available leaderboard?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.1738754510879517,
+          "f2_mean_top3": -1.4428651332855225,
+          "f3_score_gap": 1.612604022026062,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2.1",
+        "text": "What does the MMLU benchmark evaluate?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.734191417694092,
+          "f2_mean_top3": 3.9908196131388345,
+          "f3_score_gap": 2.2014169692993164,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.5,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5588637919233401
+        },
+        "verdicts": [
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2.2",
+        "text": "Which specific metric does the MMLU public leaderboard use to rank language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.4204343557357788,
+          "f2_mean_top3": 0.7919775992631912,
+          "f3_score_gap": 1.845139354467392,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5588637919233401
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.5
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "The model that presently occupies the highest position on the MMLU leaderboard is Chinchilla, which achieves a state‑of‑the‑art average accuracy of roughly 67.5 percent on the benchmark [Pbcc634befd2e][P47c53ce18909].",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Which model currently holds the top score on the MMLU leaderboard?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Why there is no answer\n\nAbstained: score 0.00 < tau_partial 1.00 (uncalibrated heuristic; 0 of 1 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- Which model has the highest overall accuracy on the MMLU leaderboard according to the most recent publicly available leaderboard?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 2,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 0,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The model that presently occupies the highest position on the MMLU leaderboard is Chinchilla, which achieves a state‑of‑the‑art average accuracy of roughly 67.5 percent on the benchmark [Pbcc634befd2e][P47c53ce18909].",
+      "sub_question_id": "sq2.1",
+      "cited_passage_ids": [
+        "Pbcc634befd2e",
+        "P47c53ce18909"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Cited passages support the accuracy and state‑of‑the‑art claim, but they are flagged as contradicted by other sources and the sentence does not acknowledge this disagreement | Sources disagree on Chinchilla's ranking and accuracy, so the claim should be hedged with noted disagreement.",
+      "action_taken": "HEDGE"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The MMLU leaderboard exists.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The passages mention the MMLU benchmark but do not discuss a leaderboard, nor state its existence or non-existence.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "The MMLU leaderboard has a top-scoring model.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence describes MMLU evaluations but provides no information about a leaderboard or a top-scoring model on it.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "A model currently holds the top score on the MMLU leaderboard.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage indicates that any model currently holds the top score on an MMLU leaderboard.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": false,
+    "correction": "",
+    "rationale": "3 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 17,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 17,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 314.082
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D4-03-a0-1796218537.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T13:40:52+00:00"
+}

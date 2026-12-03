@@ -1,0 +1,82 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:C06:a0",
+  "record_finished_at": "2026-12-02T12:40:10+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Large language models released before Chinchilla were trained on far fewer tokens per parameter than the compute‑optimal ratio identified by Chinchilla.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Table 1 in the Chinchilla study lists GPT‑3, Jurassic‑1, Gopher and MT‑NLG as having been trained on roughly 300 billion tokens each, while Chinchilla used 1.4 trillion tokens for a 70 billion‑parameter model, corresponding to about 20 tokens per parameter.",
+      "cites": [
+        "Pf2f110744348",
+        "P916998575d96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "By contrast, the earlier models operated at under two tokens per parameter, indicating they were undertrained relative to the scaling law that predicts optimal performance when tokens and parameters grow proportionally.",
+      "cites": [
+        "P916998575d96",
+        "P916998575d96",
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Whether training beyond the Chinchilla‑optimal amount of data is a mistake depends on the deployment context.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "A recent analysis that extends the Chinchilla scaling laws shows that model quality keeps improving as tokens‑per‑parameter are increased to extreme ranges (up to ten‑fold higher) and that, for workloads with large inference demand (≈1 billion requests), it is preferable to train smaller models for longer than the original Chinchilla‑optimal point.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Thus, exceeding the Chinchilla‑optimal data budget is not universally detrimental; it can yield better performance when inference costs dominate.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The evidence does not allow us to state what the Chinchilla paper itself claims about the training data usage of large language models released before Chinchilla, because that specific claim is not addressed in the available sources [UNRESOLVED].",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

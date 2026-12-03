@@ -1,0 +1,107 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B06",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "CONTRADICTED"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "CONTRADICTED"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA can reproduce the quality of full‑parameter fine‑tuning only when a few hyperparameters are chosen carefully.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The most influential is the low‑rank dimension \\(r\\): experiments on WikiSQL and MultiNLI show that a rank as low as 1 already yields competitive scores, but performance varies noticeably across tasks and improves modestly as \\(r\\) grows, especially when only a single query matrix is adapted.",
+      "cites": [
+        "Pe6bea725c65e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Because the effective update matrix \\(\\Delta W = BA\\) scales with \\(r\\), the authors introduce a scalar \\(\\alpha\\) that multiplies the LoRA contribution; setting \\(\\alpha\\) to the first \\(r\\) tried and leaving it fixed removes the need to retune learning rates for different ranks.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, the learning‑rate schedule that works for full fine‑tuning also works for LoRA once \\(\\alpha\\) is fixed, making the learning‑rate hyperparameter less critical than the rank‑\\(\\alpha\\) pair.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Initialization of the two LoRA matrices also changes outcomes.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The default PEFT practice initializes \\(B\\) to zero and \\(A\\) randomly, whereas the reverse scheme yields the same zero product at start but empirically under‑performs; the former consistently gives higher downstream accuracy, indicating that the choice of which matrix is zero‑initialized is a decisive hyperparameter.",
+      "cites": [
+        "P22913263a591"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "QLoRA inherits these LoRA settings but adds quantization‑specific knobs that determine whether the 4‑bit pipeline can match 16‑bit full fine‑tuning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The paper shows that using the NormalFloat (NF4) data type, which is information‑theoretically optimal for normally distributed weights, together with double quantization of the quantization constants, restores the full‑precision performance of LoRA across instruction‑following benchmarks.",
+      "cites": [
+        "P45d9f67ab112",
+        "P4d4438432558",
+        "Pe3395c306886"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "By contrast, the alternative FP4 format lags by about one percentage point, demonstrating that the quantization data type is the dominant QLoRA hyperparameter for preserving full‑finetuning quality.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, matching full fine‑tuning hinges first on an appropriate rank \\(r\\) (and its associated scaling \\(\\alpha\\)), then on the zero‑initialization of \\(B\\) rather than \\(A\\), and finally—when LoRA is applied to a 4‑bit quantized model—on selecting NF4 with double quantization.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "These hyperparameters are the ones explicitly identified in the LoRA and QLoRA papers as critical for achieving parity with full‑parameter adaptation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:D1-03:a0",
+  "record_finished_at": "2026-12-02T13:09:09+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified that the question was based on a false premise, rejected it, and provided the accurate finding from the Chinchilla paper."
+  }
+}

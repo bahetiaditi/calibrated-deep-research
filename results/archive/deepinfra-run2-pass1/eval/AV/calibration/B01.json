@@ -1,0 +1,64 @@
+{
+  "id": "B01",
+  "tier": "B",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 is a method for attention that optimises GPU memory usage.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract states FlashAttention-2 reduces memory usage from quadratic to linear by exploiting the GPU memory hierarchy.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1"
+        ]
+      },
+      {
+        "text": "PagedAttention is a method for attention that optimises GPU memory usage.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "PagedAttention is described as managing KV cache in non‑contiguous blocks to reduce GPU memory wastage.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P42c2849a149a"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 and PagedAttention differ in what they optimise about attention's use of GPU memory.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "FlashAttention-2 optimises memory hierarchy and work partitioning, while PagedAttention optimises flexible paging and fragmentation, showing they target different aspects of GPU memory usage.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1",
+          "P42c2849a149a"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B01",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "FlashAttention‑2 targets the intrinsic memory cost of the attention computation itself. By exploiting the asymmetric GPU memory hierarchy it replaces the quadratic‑size key‑value (KV) buffers with a linear‑size layout, achieving “memory saving (linear instead of quadratic)” for the attention layer [Pe2f66d5714a1][P3fc5de2a2483]. In addition, the paper redesigns the work partitioning so that fewer non‑matmul FLOPs are performed, thread blocks are parallelised even for a single head, and work is distributed among warps to cut shared‑memory communication [P4f463279a6c3]. These changes reduce the amount of on‑chip memory that must hold intermediate results and improve occupancy, but the optimisation is centred on the algorithmic footprint of attention rather than on how the KV cache is allocated across many requests.\n\nPagedAttention, by contrast, focuses on the management of the KV cache during inference serving. It treats the KV cache as non‑contiguous paged memory, borrowing virtual‑memory and paging ideas from operating systems to eliminate fragmentation and enable copy‑on‑write sharing of cache blocks [P8c27e92af85b][P690787fa032e]. This yields “near‑zero waste in KV cache memory” and flexible sharing of KV entries within and across requests, allowing larger batches to fit on a GPU [P0e0bee546fc5]. The system adds specialised GPU kernels to read, write and copy these paged blocks, incurring a modest 20–26 % latency increase for the attention kernel but preserving overall throughput gains [P20f1b50b0f8b][P5d184b5aec2f]. Thus the optimisation is not a reduction of the theoretical memory complexity of attention, but a practical improvement in how the KV cache is allocated, paged and reused during serving.\n\nIn sum, FlashAttention‑2 optimises the algorithmic memory footprint and intra‑kernel communication of attention, while PagedAttention optimises the external memory allocation, fragmentation and sharing of the KV cache in a serving context. The former reduces the amount of memory required to compute attention, the latter reduces wasted memory and increases the number of requests that can be batched on a GPU.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6592696531179008,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.45454545454545453
+  },
+  "derived_from": "agent:calibration:B01:a0"
+}

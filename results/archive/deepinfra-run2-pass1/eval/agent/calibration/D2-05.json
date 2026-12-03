@@ -1,0 +1,175 @@
+{
+  "id": "D2-05",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D2-05:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 1.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 1.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 1.0,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 1.00 >= tau_answer 1.00 (uncalibrated heuristic; 1 of 1 core sub-question(s) resolved).",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What batch size did the authors of the study being discussed use in their training experiments?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What batch size did the authors of the study being discussed use in their training experiments?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.4660841226577759,
+          "f2_mean_top3": 0.5136667191982269,
+          "f3_score_gap": 1.5797964930534363,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.07692307692307693,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5971937029431895
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 2 supported, entailment 1.00, despite retrieval status abandoned"
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What batch size did they use?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nThe authors trained their models with a batch of roughly half‑a‑million tokens per update step. *[unverified]* In the experimental setup they explicitly state “we use a batch size of 0.5 M tokens” when describing the training runs used to compare against the Kaplan baseline [1]. Moreover, the same work notes that the batch size is increased partway through training: “we double the batch size midway through training for both Chinchilla and Gopher” [2]. These two statements together indicate that the primary training regime employed a 0.5 M‑token batch, which was later scaled up by a factor of two during the later phase of training. *[unverified]*\n\n## What could not be established\n\n- What batch size did the authors of the study being discussed use in their training experiments?\n\n## Verification\n\n2 of 4 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n",
+  "draft": "The authors trained their models with a batch of roughly half‑a‑million tokens per update step. In the experimental setup they explicitly state “we use a batch size of 0.5 M tokens” when describing the training runs used to compare against the Kaplan baseline [Pca94d488b211]. Moreover, the same work notes that the batch size is increased partway through training: “we double the batch size midway through training for both Chinchilla and Gopher” [Pfc00ce89fa85]. These two statements together indicate that the primary training regime employed a 0.5 M‑token batch, which was later scaled up by a factor of two during the later phase of training.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The authors trained their models with a batch of roughly half‑a‑million tokens per update step.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Multiple distinct retrieval attempts failed and no evidence found, likely not in corpus",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In the experimental setup they explicitly state “we use a batch size of 0.5 M tokens” when describing the training runs used to compare against the Kaplan baseline [Pca94d488b211].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pca94d488b211"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage explicitly states a batch size of 0.5M tokens in the comparison to Kaplan",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Moreover, the same work notes that the batch size is increased partway through training: “we double the batch size midway through training for both Chinchilla and Gopher” [Pfc00ce89fa85].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pfc00ce89fa85"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage directly says the batch size is doubled midway through training",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These two statements together indicate that the primary training regime employed a 0.5 M‑token batch, which was later scaled up by a factor of two during the later phase of training.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Same issue as claim 0; retrieval exhausted and no supporting source",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "They used a batch size.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The method section states they list a training batch size, indicating that a batch size was used.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb169f08b8020"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 1 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 9,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 4,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 111.716
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D2-05-a0-1796217324.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T13:17:16+00:00"
+}

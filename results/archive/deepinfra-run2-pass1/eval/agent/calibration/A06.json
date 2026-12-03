@@ -1,0 +1,245 @@
+{
+  "id": "A06",
+  "tier": "A",
+  "subtype": null,
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:A06:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5,
+  "calibrated": false,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.5,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.50 is between tau_partial 0.50 and tau_answer 1.00 (uncalibrated heuristic; 1 of 2 core sub-question(s) resolved). Not established: What were the results of the ablation study that varied the number of attention heads in t.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What were the results of the ablation study that varied the number of attention heads in the base Transformer model?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "According to the original \"Attention Is All You Need\" paper, how many attention heads are used in each multi‑head attention sub‑layer of the base Transformer model?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.852805137634277,
+          "f2_mean_top3": 5.618923823038737,
+          "f3_score_gap": 3.5892386436462402,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.0
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What were the results of the ablation study that varied the number of attention heads in the base Transformer model?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.8003503084182739,
+          "f2_mean_top3": -0.06300535798072815,
+          "f3_score_gap": 1.7579214572906494,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.47809719370294324
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "The original “base” Transformer model was built with eight parallel attention heads in each multi‑head attention layer [Pb6eeca1bdcd7][P435755508a2a]. In the ablation study that varied the head count, the authors found that reducing the model to a single attention head lowered translation quality by about 0.9 BLEU relative to the best‑performing configuration, while increasing the number of heads beyond the optimal point also caused a drop in performance [P58e7cc6e15d2]. Thus, the base model’s eight‑head design balances the trade‑off between under‑parameterising (single‑head loss) and over‑parameterising (excess heads degrading quality).",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How many attention heads does the base Transformer use, and what did the ablation on the number of heads show?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.50 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nThe original “base” Transformer architecture employs eight parallel attention heads in each multi‑head attention layer [1]. This configuration is also noted in descriptions of the original model, which state that the Transformer used eight heads [2].\n\nAn ablation that varied the number of attention heads while keeping overall computation constant reported that performance is sensitive to head count. *[unverified]* A single‑head configuration was about 0.9 BLEU lower than the best‑performing setting, and increasing the head count beyond a moderate number also caused quality to drop [3]. Thus, the study showed that both too few and too many heads degrade model quality, with an intermediate number (the original eight) yielding the highest performance. *[unverified]*\n\nWhat could not be established from the available evidence is the full set of quantitative results of that ablation study. The cited passage only mentions the relative degradation for a single head and for “too many” heads, without providing the exact performance values for each head count tested, the precise head count at which performance peaks, or statistical significance measures. Consequently, a complete picture of the ablation’s outcomes remains unavailable.\n\n## What could not be established\n\n- What were the results of the ablation study that varied the number of attention heads in the base Transformer model?\n\n## Verification\n\n3 of 5 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[2] Multi-Head Attention in Transformers — https://outcomeschool.com/blog/multi-head-attention-in-transformers\n[3] Attention Is All You Need — 1706.03762v7 — Method — 2017-06-12\n",
+  "draft": "The original “base” Transformer architecture employs eight parallel attention heads in each multi‑head attention layer [Pb6eeca1bdcd7]. This configuration is also noted in descriptions of the original model, which state that the Transformer used eight heads [P435755508a2a].\n\nAn ablation that varied the number of attention heads while keeping overall computation constant reported that performance is sensitive to head count. A single‑head configuration was about 0.9 BLEU lower than the best‑performing setting, and increasing the head count beyond a moderate number also caused quality to drop [P58e7cc6e15d2]. Thus, the study showed that both too few and too many heads degrade model quality, with an intermediate number (the original eight) yielding the highest performance.\n\nWhat could not be established from the available evidence is the full set of quantitative results of that ablation study. The cited passage only mentions the relative degradation for a single head and for “too many” heads, without providing the exact performance values for each head count tested, the precise head count at which performance peaks, or statistical significance measures. Consequently, a complete picture of the ablation’s outcomes remains unavailable.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The original “base” Transformer architecture employs eight parallel attention heads in each multi‑head attention layer [Pb6eeca1bdcd7].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pb6eeca1bdcd7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage explicitly states h = 8 parallel attention heads.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This configuration is also noted in descriptions of the original model, which state that the Transformer used eight heads [P435755508a2a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P435755508a2a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited blog passage says the original Transformer used 8 heads.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "An ablation that varied the number of attention heads while keeping overall computation constant reported that performance is sensitive to head count.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No retrieval attempts yielded supporting evidence and the corpus appears not to contain the ablation results.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "A single‑head configuration was about 0.9 BLEU lower than the best‑performing setting, and increasing the head count beyond a moderate number also caused quality to drop [P58e7cc6e15d2].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P58e7cc6e15d2"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage reports single‑head is 0.9 BLEU worse and quality drops with too many heads.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, the study showed that both too few and too many heads degrade model quality, with an intermediate number (the original eight) yielding the highest performance.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No retrieval attempts yielded supporting evidence and the corpus appears not to contain the ablation results.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The base Transformer model has a specific number of attention heads.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Both P01 and P02 state that the original Transformer-base model uses 8 attention heads.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P435755508a2a",
+          "P69732df2da6a"
+        ]
+      },
+      {
+        "text": "An ablation study on the number of attention heads has been conducted for the base Transformer.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 describes an ablation experiment that varies the number of attention heads in the base Transformer.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58e7cc6e15d2"
+        ]
+      },
+      {
+        "text": "The ablation study on the number of heads produced observable results.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 reports that changing the number of heads affects BLEU scores, showing observable results.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58e7cc6e15d2"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 13,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 9,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 143.691
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-A06-a0-1796212180.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T11:52:04+00:00"
+}

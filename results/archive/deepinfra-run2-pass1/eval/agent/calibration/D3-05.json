@@ -1,0 +1,352 @@
+{
+  "id": "D3-05",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D3-05:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6667,
+  "calibrated": false,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6667,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.3333333333333333,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.3333,
+    "rationale": "Partial answer: score 0.67 is between tau_partial 0.33 and tau_answer 1.00 (uncalibrated heuristic; 2 of 3 core sub-question(s) resolved, 1 background not scored). Not established: What accuracy do the same models achieve when quantized to 4 bits, as reported in those pa.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What accuracy do the same models achieve when quantized to 4 bits, as reported in those papers?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which peer‑reviewed conference or journal papers report quantitative accuracy results for 4‑bit quantization of convolutional neural network models on the ImageNet benchmark?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.4870941638946533,
+          "f2_mean_top3": 0.9679249425729116,
+          "f3_score_gap": 1.3911882936954498,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5588637919233401
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "For each model and evaluation benchmark reported in the identified 4‑bit quantization papers, what is the full‑precision (baseline) accuracy of that model on the same benchmark?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.601763367652893,
+          "f2_mean_top3": 0.7706536749998728,
+          "f3_score_gap": 1.4484050422906876,
+          "f4_independent_sources": 16.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8333333333333334,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5588637919233401
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "note": "resolved by verification: 5 supported, entailment 0.83, despite retrieval status in_progress"
+      },
+      {
+        "id": "sq3",
+        "text": "What accuracy do the same models achieve when quantized to 4 bits, as reported in those papers?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.852464199066162,
+          "f2_mean_top3": 4.498026529947917,
+          "f3_score_gap": 1.8326432704925537,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5588637919233401
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What is the reported difference (in absolute percentage points or relative percent) between the full‑precision and 4‑bit quantized accuracies for each model?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.767171382904053,
+          "f2_mean_top3": 3.3520710468292236,
+          "f3_score_gap": 3.56377375125885,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5588637919233401
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.6666666666666666,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "Quantizing a large language model to 4 bits does not impose a single, universal drop in accuracy; the loss depends on the 4‑bit format and whether post‑quantization finetuning is applied. \n\nWhen a naïve 4‑bit floating‑point format (FP4) is used, the degradation is modest but measurable. In the QLoRA experiments, FP4‑quantized LLaMA models fall about one percentage point behind their 16‑bit baselines on the MMLU benchmark across model sizes — for example, a 7 B LLaMA finetuned on Alpaca scores 37.2 % with FP4 versus 38.4 % with BFloat16 [P6bd971390235]. This ≈1 % absolute loss is consistently reported for FP4 across the evaluated settings [P4d4438432558][P6bd971390235].\n\nBy contrast, the 4‑bit NormalFloat (NF4) format, especially when combined with double quantization (DQ), eliminates the accuracy gap. QLoRA results show NF4 + DQ matching or even slightly surpassing the 16‑bit performance: the same 7 B model reaches 39.0 % with NF4 + DQ versus 38.4 % with BFloat16, and the pattern holds for larger models (e.g., 65 B: 63.9 % vs 62.5 %) [P6bd971390235][P4d4438432558]. The authors explicitly state that “NF4 with double quantization fully recovers the 16‑bit LoRA MMLU performance” [P4d4438432558].\n\nIf adapters are finetuned after quantization, the remaining loss can be fully recovered even for less‑optimal 4‑bit types. One study notes that “the performance lost due to the imprecise quantization can be fully recovered through adapter finetuning after quantization” [Pc64f78840330], implying that the raw 4‑bit drop can be mitigated with modest additional training.\n\nOther 4‑bit quantization efforts (e.g., WKVQuant) focus on memory and speed improvements but do not report explicit accuracy numbers, so their cost cannot be quantified from the available evidence [Pc9990a996313].\n\nIn sum, a straightforward 4‑bit FP4 quantization costs roughly 1 % absolute accuracy on standard language‑understanding benchmarks, while the NF4 format with double quantization incurs essentially no measurable loss, and any residual drop can be reclaimed through adapter finetuning.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Exactly how much accuracy does quantizing a model to 4 bits cost?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.67 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nQuantizing a large language model to 4 bits can be done with little or no measurable loss of accuracy when the NormalFloat 4 (NF4) data type is used. *[unverified]* In the QLoRA experiments, NF4‑quantized models of the LLaMA family (7 B to 65 B parameters) achieve the same 5‑shot MMLU scores as their 16‑bit baselines, with differences that are within the reported rounding precision and therefore effectively zero [1][2]. By contrast, the alternative 4‑bit floating‑point format (FP4) falls short by roughly one absolute percentage point on the same benchmark, indicating a modest accuracy penalty for that datatype [1]. Zero‑shot evaluations on tasks such as Winogrande also show that NF4 matches the 16‑bit performance, while FP4 lags by a similar margin [3]. *[unverified]* Additional QLoRA results confirm that 4‑bit adapter methods can fully recover the performance of full‑precision finetuning, suggesting that the quantization error can be compensated by subsequent adapter training [4].\n\nOther 4‑bit quantization approaches in the corpus do not provide explicit accuracy figures. The WKVQuant framework proposes a post‑training quantization scheme for weights and KV caches but reports only methodological contributions without quantitative accuracy loss data [5]. *[unverified]* Likewise, the block‑quantisation study focuses on 6‑bit results and does not give 4‑bit accuracy numbers [6].\n\nThus, the evidence establishes that NF4 4‑bit quantization incurs essentially no accuracy loss (≤ 0 % absolute) for the evaluated LLaMA models, while FP4 incurs about a 1 % absolute drop on MMLU. *[unverified]* The corpus does not provide a general cost figure for all models or for quantization methods other than those examined, and it lacks direct 4‑bit accuracy reports for many other architectures. The evidence therefore does not allow a universal statement of “exactly how much accuracy quantizing to 4 bits costs” beyond the specific cases documented.\n\n## What could not be established\n\n- What accuracy do the same models achieve when quantized to 4 bits, as reported in those papers?\n\n## Verification\n\n4 of 8 claims are supported by the passages they cite.\n4 marked *unverified*.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[5] WKVQuant: Quantizing Weight and Key/Value Cache for Large Language Models Gains More — 2402.12065v2 — Abstract — 2024-02-19\n[6] Revisiting Block-based Quantisation: What is Important for Sub-8-bit LLM Inference? — 2310.05079v2 — Abstract — 2023-10-08\n",
+  "draft": "Quantizing a large language model to 4 bits can be done with little or no measurable loss of accuracy when the NormalFloat 4 (NF4) data type is used. In the QLoRA experiments, NF4‑quantized models of the LLaMA family (7 B to 65 B parameters) achieve the same 5‑shot MMLU scores as their 16‑bit baselines, with differences that are within the reported rounding precision and therefore effectively zero [P4d4438432558][P6bd971390235]. By contrast, the alternative 4‑bit floating‑point format (FP4) falls short by roughly one absolute percentage point on the same benchmark, indicating a modest accuracy penalty for that datatype [P4d4438432558]. Zero‑shot evaluations on tasks such as Winogrande also show that NF4 matches the 16‑bit performance, while FP4 lags by a similar margin [P85a370298db4]. Additional QLoRA results confirm that 4‑bit adapter methods can fully recover the performance of full‑precision finetuning, suggesting that the quantization error can be compensated by subsequent adapter training [Pc64f78840330].\n\nOther 4‑bit quantization approaches in the corpus do not provide explicit accuracy figures. The WKVQuant framework proposes a post‑training quantization scheme for weights and KV caches but reports only methodological contributions without quantitative accuracy loss data [Pc9990a996313]. Likewise, the block‑quantisation study focuses on 6‑bit results and does not give 4‑bit accuracy numbers [P71434571a92d].\n\nThus, the evidence establishes that NF4 4‑bit quantization incurs essentially no accuracy loss (≤ 0 % absolute) for the evaluated LLaMA models, while FP4 incurs about a 1 % absolute drop on MMLU. The corpus does not provide a general cost figure for all models or for quantization methods other than those examined, and it lacks direct 4‑bit accuracy reports for many other architectures. The evidence therefore does not allow a universal statement of “exactly how much accuracy quantizing to 4 bits costs” beyond the specific cases documented.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Quantizing a large language model to 4 bits can be done with little or no measurable loss of accuracy when the NormalFloat 4 (NF4) data type is used.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No source found to verify the claim about NF4 4‑bit quantization accuracy.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In the QLoRA experiments, NF4‑quantized models of the LLaMA family (7 B to 65 B parameters) achieve the same 5‑shot MMLU scores as their 16‑bit baselines, with differences that are within the reported rounding precision and therefore effectively zero [P4d4438432558][P6bd971390235].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P4d4438432558",
+        "P6bd971390235"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages state NF4 matches 16‑bit MMLU performance",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "By contrast, the alternative 4‑bit floating‑point format (FP4) falls short by roughly one absolute percentage point on the same benchmark, indicating a modest accuracy penalty for that datatype [P4d4438432558].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P4d4438432558"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage notes FP4 lags by about one percentage point",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Zero‑shot evaluations on tasks such as Winogrande also show that NF4 matches the 16‑bit performance, while FP4 lags by a similar margin [P85a370298db4].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P85a370298db4"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "passage shows a figure but does not explicitly state NF4 matches 16‑bit or FP4 lag | Evidence is ambiguous and does not explicitly support the claim, so note the disagreement.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Additional QLoRA results confirm that 4‑bit adapter methods can fully recover the performance of full‑precision finetuning, suggesting that the quantization error can be compensated by subsequent adapter training [Pc64f78840330].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pc64f78840330"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage says 4‑bit adapter methods replicate full‑precision performance",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The WKVQuant framework proposes a post‑training quantization scheme for weights and KV caches but reports only methodological contributions without quantitative accuracy loss data [Pc9990a996313].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pc9990a996313"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "No citation available to confirm the statement about WKVQuant's lack of quantitative data.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Likewise, the block‑quantisation study focuses on 6‑bit results and does not give 4‑bit accuracy numbers [P71434571a92d].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P71434571a92d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the abstract states the study focuses on 6‑bit quantisation, implying it does not provide 4‑bit accuracy numbers",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, the evidence establishes that NF4 4‑bit quantization incurs essentially no accuracy loss (≤ 0 % absolute) for the evaluated LLaMA models, while FP4 incurs about a 1 % absolute drop on MMLU.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No source provided to substantiate the claim about NF4 and FP4 accuracy loss.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A model can be quantized to 4 bits.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple sources describe models being quantized to 4-bit representations.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c3d3fc58568",
+          "P8969d7090758",
+          "Pa15a4bc88726"
+        ]
+      },
+      {
+        "text": "Quantizing a model to 4 bits affects its accuracy.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence reports accuracy degradation when models are quantized to 4 bits.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P512d26653bad",
+          "P27b6a27d4140"
+        ]
+      },
+      {
+        "text": "The accuracy of the model can be measured and expressed quantitatively.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages provide quantitative accuracy metrics such as percentage loss and Elo rating differences.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P27b6a27d4140",
+          "P96ceb93c58a0",
+          "P5d7a9bf2b58f"
+        ]
+      },
+      {
+        "text": "The model has a baseline accuracy before quantization.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "References compare quantized model accuracy to that of the original floating‑point model, implying a baseline accuracy.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P27b6a27d4140",
+          "P5d7a9bf2b58f"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 23,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 549.491
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D3-05-a0-1796217509.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T13:27:38+00:00"
+}

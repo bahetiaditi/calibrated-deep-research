@@ -1,0 +1,54 @@
+{
+  "id": "A05",
+  "tier": "A",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model was evaluated on the WMT 2014 translation tasks and obtained BLEU scores.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper reports BLEU scores of 28.4 on English‑German and 41.8 on English‑French WMT 2014 tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P25b038f40d30"
+        ]
+      },
+      {
+        "text": "The original Transformer model incurred a measurable training cost when trained on the WMT 2014 translation tasks.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper states the model was trained for 3.5 days on eight GPUs, indicating a measurable training cost.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P25b038f40d30",
+          "P9911d4067067"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:A05",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The original Transformer reported a BLEU of 28.4 on the WMT 2014 English‑to‑German translation task, establishing a new state‑of‑the‑art result for that language pair[P25b038f40d30]. For the WMT 2014 English‑to‑French task the same model achieved a BLEU of 41.8, also surpassing previous single‑model scores[P25b038f40d30]. The English‑French experiment was trained for 3.5 days on eight GPUs, illustrating the relatively modest compute budget required for the model to reach its peak performance[P25b038f40d30]. The authors note that the Transformer “requires significantly less time to train” compared with earlier recurrent or convolutional systems, but the paper does not provide an explicit wall‑clock training duration for the English‑German experiment beyond this qualitative statement[P25b038f40d30]. Consequently, the documented training cost consists of a concrete 3.5‑day, eight‑GPU schedule for English‑French, while the exact training time for English‑German remains unspecified in the original report.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6680065781416606,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.6
+  },
+  "derived_from": "agent:calibration:A05:a0"
+}

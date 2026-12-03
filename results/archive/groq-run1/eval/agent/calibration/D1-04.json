@@ -1,0 +1,100 @@
+{
+  "id": "D1-04",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D1-04:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "premise_refuted",
+    "score": null,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 1.0,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": null,
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (PagedAttention stores each request's KV cache in contiguous memory — PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.). What the evidence says instead: PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [],
+    "run_features": {
+      "fraction_resolved": null,
+      "premise_grounding": 0.5
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why must PagedAttention store each request's KV cache in contiguous memory?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *PagedAttention stores each request's KV cache in contiguous memory*\n\n**What the evidence says instead:** PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.\n",
+  "draft": "",
+  "draft_mode": "",
+  "synthesis_log": [],
+  "critic_findings": [],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "PagedAttention stores each request's KV cache in contiguous memory",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The paper states the KV cache blocks are not necessarily stored in contiguous space.",
+        "correction": "PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.",
+        "cited_passage_ids": [
+          "P42c2849a149a"
+        ]
+      },
+      {
+        "text": "Each request in PagedAttention has a KV cache",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper describes that PagedAttention divides each request’s KV cache into blocks, indicating each request has a KV cache.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P42c2849a149a"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.",
+    "rationale": "false premise: PagedAttention stores each request's KV cache in contiguous memory — PagedAttention does not store each request's KV cache in contiguous memory; it stores blocks that may be noncontiguous.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 2,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 2,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 62.096
+  },
+  "node_visits": [
+    "premise_checker",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D1-04-a0-1796023213.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-11-30T07:21:15+00:00"
+}

@@ -1,0 +1,194 @@
+{
+  "id": "D2-05",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D2-05:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 1.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 1.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 1.0,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 1.00 >= tau_answer 1.00 (uncalibrated heuristic; 1 of 1 core sub-question(s) resolved).",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What batch size did the authors use in their experiments?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What batch size did the authors use in their experiments?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.6015874147415161,
+          "f2_mean_top3": 1.0607383251190186,
+          "f3_score_gap": 3.3020756244659424,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4158110882956879
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 3 supported, entailment 1.00, despite retrieval status abandoned"
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What batch size did they use?\n\n> **ANSWERED**\n> Evidence-sufficiency score 1.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Answer\n\nThe experiments reported in the “Training Compute‑Optimal Large Language Models” study were run with a batch of half a million tokens per update step. *[unverified]* In the head‑to‑head comparison of two models the authors explicitly state that “we use a batch size of 0.5 M tokens” [1]. Moreover, the same work notes that the training schedule includes a mid‑training increase in the number of tokens processed per step: “we double the batch size midway through training for both Chinchilla and Gopher” [2]. These two statements together define the batch‑size regime used in the primary training runs of that paper. *[unverified]*\n\nIn a separate line of work on genomics foundation models (Mamba), the authors fix a global batch size of 1 024 examples, corresponding to roughly one million tokens per batch, for all experiments [3].\n\nThus, the batch size employed by the authors of the compute‑optimal LLM paper is 0.5 M tokens initially, with a later doubling, while another study (Mamba) uses a fixed batch size of 1 024. *[unverified]*\n\n## What could not be established\n\n- What batch size did the authors use in their experiments?\n\n## Verification\n\n3 of 6 claims are supported by the passages they cite.\n3 marked *unverified*.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n",
+  "draft": "The experiments reported in the “Training Compute‑Optimal Large Language Models” study were run with a batch of half a million tokens per update step. In the head‑to‑head comparison of two models the authors explicitly state that “we use a batch size of 0.5 M tokens” [Pca94d488b211]. Moreover, the same work notes that the training schedule includes a mid‑training increase in the number of tokens processed per step: “we double the batch size midway through training for both Chinchilla and Gopher” [Pfc00ce89fa85]. These two statements together define the batch‑size regime used in the primary training runs of that paper. \n\nIn a separate line of work on genomics foundation models (Mamba), the authors fix a global batch size of 1 024 examples, corresponding to roughly one million tokens per batch, for all experiments [P29ef36493590]. \n\nThus, the batch size employed by the authors of the compute‑optimal LLM paper is 0.5 M tokens initially, with a later doubling, while another study (Mamba) uses a fixed batch size of 1 024.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The experiments reported in the “Training Compute‑Optimal Large Language Models” study were run with a batch of half a million tokens per update step.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim likely true but prior queries were too generic; a title‑specific query may retrieve the needed passage.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In the head‑to‑head comparison of two models the authors explicitly state that “we use a batch size of 0.5 M tokens” [Pca94d488b211].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pca94d488b211"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage explicitly says a batch size of 0.5M tokens is used",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Moreover, the same work notes that the training schedule includes a mid‑training increase in the number of tokens processed per step: “we double the batch size midway through training for both Chinchilla and Gopher” [Pfc00ce89fa85].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pfc00ce89fa85"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage states the batch size is doubled midway through training",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These two statements together define the batch‑size regime used in the primary training runs of that paper.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim likely true but prior queries were too generic; a title‑specific query may retrieve the needed passage.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In a separate line of work on genomics foundation models (Mamba), the authors fix a global batch size of 1 024 examples, corresponding to roughly one million tokens per batch, for all experiments [P29ef36493590].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P29ef36493590"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage notes a fixed global batch size of 1024 (~1M tokens) per batch",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, the batch size employed by the authors of the compute‑optimal LLM paper is 0.5 M tokens initially, with a later doubling, while another study (Mamba) uses a fixed batch size of 1 024.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim likely true but prior queries were too generic; a title‑specific query may retrieve the needed passage.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "They used a batch size",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence discusses batch size as a hyperparameter used in training, indicating that a batch size was employed.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P64fa4142806e"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 1 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 9,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 4,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 117.173
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D2-05-a0-1796023653.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-11-30T07:29:30+00:00"
+}

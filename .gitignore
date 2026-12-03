@@ -46,6 +46,9 @@ results/eval/_live/cache/
 results/eval/_live/traces/
 results/eval/_live/checkpoints.sqlite*
 # C33.2: archived runs keep their records in git, not their checkpoints.
+# C33.6: `results/*` above ignored the whole archive, so C33.2's intent
+# never held; re-include it (checkpoints stay out, next line).
+!results/archive/
 results/archive/**/checkpoints.sqlite*
 results/eval/**/*.tmp
 

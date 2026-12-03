@@ -1,0 +1,47 @@
+{
+  "id": "A06",
+  "tier": "A",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The base Transformer architecture includes attention heads",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages state the Transformer uses multiple attention heads, e.g., the original model had 8 heads",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pec91280db362",
+          "P435755508a2a"
+        ]
+      },
+      {
+        "text": "An ablation study on the number of attention heads for the base Transformer was conducted",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage reports an ablation study on head count for the base Transformer",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:A06",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "The original “base” Transformer architecture employs eight parallel attention heads, i.e., h = 8 [Pb6eeca1bdcd7]. Although later work has examined the distinction between multi‑head and single‑head configurations, the passages provided do not contain a systematic ablation that varies the number of heads within the base model itself. One study contrasts multi‑head and single‑head Transformers but reports only qualitative observations about head independence rather than quantitative results from a head‑count ablation [Pd1e9a594059e]. Consequently, the number of heads is established as eight, while the specific outcomes of an ablation on head count for the base Transformer remain undocumented in the available evidence.",
+  "draft_mode": "answer",
+  "derived_from": "agent:calibration:A06:a1"
+}

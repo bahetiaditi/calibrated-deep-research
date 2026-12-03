@@ -1,0 +1,119 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C07",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 delivers a substantial per‑token compute speedup by redesigning the attention kernel.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By reducing non‑matmul FLOPs, parallelising a single head across thread blocks and partitioning work among warps, it attains roughly a 2× improvement over the original FlashAttention and reaches 50–73 % of the theoretical FLOPs ceiling on A100 GPUs, corresponding to up to 225 TFLOPs / s per GPU in end‑to‑end training of GPT‑style models.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Benchmarks show 1.7–3.0× faster runtime than FlashAttention and 3–10× faster than a naïve PyTorch implementation, with forward‑pass throughput of 73 % of the hardware limit and backward‑pass throughput of 63 %.",
+      "cites": [
+        "P66d270e11334",
+        "P2f2c3398a8a8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "These gains stem from better occupancy on long sequences, where batch size is often small, and from reduced shared‑memory traffic within each thread block.",
+      "cites": [
+        "P66d270e11334",
+        "P66282ab29328"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The evidence, however, focuses on training workloads; inference speedups are implied by the same kernel efficiencies but are not quantified separately.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "PagedAttention tackles a different bottleneck that dominates high‑throughput serving: the KV‑cache memory layout.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "By applying virtual‑memory‑style paging, it eliminates fragmentation and enables flexible sharing of cache slots across requests, thereby allowing far larger batch sizes.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "In the vLLM system built on this algorithm, throughput for popular LLMs improves by 2–4× while latency remains comparable to state‑of‑the‑art servers.",
+      "cites": [
+        "P0e0bee546fc5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The primary benefit is memory‑usage efficiency rather than raw compute speed, and the reported gains are measured on inference serving workloads.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "For a practitioner whose primary goal is to maximise inference throughput in a serving environment with many concurrent requests, PagedAttention offers the larger, empirically demonstrated improvement because it directly expands the effective batch size and reduces memory waste.",
+      "cites": [
+        "P0e0bee546fc5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "If the use case involves long‑sequence or low‑batch inference where compute per token dominates, FlashAttention‑2’s kernel‑level acceleration can provide a 2× speedup and higher hardware utilisation.",
+      "cites": [
+        "P4f463279a6c3",
+        "P66d270e11334"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Consequently, the choice should be guided by the deployment context: adopt PagedAttention for high‑throughput, memory‑constrained serving, and consider FlashAttention‑2 when per‑token compute efficiency on long sequences is the limiting factor.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

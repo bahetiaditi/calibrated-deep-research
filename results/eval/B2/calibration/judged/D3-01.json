@@ -1,0 +1,63 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:calibration:D3-01:a0",
+  "record_finished_at": "2026-12-02T16:36:07+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that there is no consensus on a single optimal LoRA rank and explicitly declines to provide one, citing the lack of evidence in the literature."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The available studies do not identify a single LoRA rank that is definitively optimal for fine‑tuning a 7 billion‑parameter language model.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 1,
+      "sentence": "An ablation on an 8 B Llama variant examined 20 LoRA configurations across rank and target‑module choices, but the reported Pareto analysis highlights only that adapters on the query and value projections dominate the trade‑off surface; it does not single out a specific rank as best for that model size.",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Experiments on much smaller GPT‑2 Medium (≈ 350 M parameters) found that validation loss is lowest at rank 16 and BLEU peaks at rank 4, and the authors note that this “intrinsic rank” is similar to that observed for GPT‑3 175 B, yet they explicitly state that the relationship between model size and the optimal rank remains an open question.",
+      "cites": [
+        "P6b382eed0138",
+        "Pbe36896368f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "A broader survey of rank effects on GPT‑3 175 B reports performance across a wide range of ranks (1–64) without converging on a single optimal value, further underscoring that the optimal rank may depend on task, module selection, and other hyper‑parameters.",
+      "cites": [
+        "P0fabd12c6b79"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, while small ranks (e.g., 4–16) have been shown to work well for models of comparable or larger scale, the evidence does not allow us to declare one rank as universally best for a 7 B model.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "The literature lacks a direct, systematic comparison of LoRA ranks on a 7 B model, so a definitive answer cannot be provided from the current sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

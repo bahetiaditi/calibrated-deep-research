@@ -1,0 +1,83 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:B06:a0",
+  "record_finished_at": "2026-12-02T12:12:57+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "CONTRADICTED",
+    "PRESENT",
+    "CONTRADICTED"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The LoRA paper highlights the rank \\(r\\) of the low‑rank decomposition and the scaling factor \\(\\alpha\\) (which is tied to the learning‑rate) as the primary knobs that influence how closely LoRA can reproduce full‑finetuning quality.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors note that \\(\\alpha\\) is set once for a given \\(r\\) and “helps to reduce the need to retune hyperparameters when we vary \\(r\\)”.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "They also state that they “simply set \\(\\alpha\\) to the first \\(r\\) we try and do not tune it,” implying that \\(r\\) is the central hyperparameter whose value determines performance, while \\(\\alpha\\) compensates for it.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The QLoRA paper adds that applying LoRA adapters to **all** transformer layers is essential for matching the 16‑bit full‑finetuning baseline.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In their ablation they write that “Using LoRA on all transformer layers is critical to match 16‑bit performance”, and they further emphasize that their improved LoRA approach “includes adapters at every network layer”.",
+      "cites": [
+        "P35c76980fc42",
+        "P89440251205a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "No other LoRA hyperparameters (e.g., learning‑rate schedules, token‑embedding counts) are identified in the cited passages as decisive for achieving parity with full finetuning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Consequently, the evidence does not establish which hyperparameters the LoRA paper itself labels as most important for matching full‑finetuning performance.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not address that specific question, so it remains unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

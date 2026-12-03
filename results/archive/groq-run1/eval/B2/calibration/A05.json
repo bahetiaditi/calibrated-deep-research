@@ -1,0 +1,48 @@
+{
+  "id": "A05",
+  "tier": "A",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model achieved BLEU scores on the WMT 2014 translation tasks.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 reports BLEU scores of 28.4 on English‑German and 41.8 on English‑French WMT 2014 tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P25b038f40d30"
+        ]
+      },
+      {
+        "text": "The original Transformer model has a reported training cost.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states the model was trained for 3.5 days on eight GPUs, describing the training cost as a small fraction of prior models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P25b038f40d30"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:A05",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "The Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation benchmark, establishing a new state‑of‑the‑art result for that language pair[P25b038f40d30]. On the WMT 2014 English‑to‑French benchmark the same architecture achieved a BLEU score of 41.8, also setting a single‑model record[P25b038f40d30]. The English‑to‑French model was trained for 3.5 days using eight GPUs, a training budget the authors describe as “significantly less time to train” than prior approaches[P25b038f40d30]. The source passage does not give an explicit training‑time figure for the English‑to‑German experiment, so the exact cost for that task is not documented in the available evidence.",
+  "draft_mode": "answer",
+  "derived_from": "agent:calibration:A05:a1"
+}

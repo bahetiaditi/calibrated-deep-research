@@ -1,0 +1,73 @@
+{
+  "id": "D4-03",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A MMLU leaderboard exists",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence mentions the MMLU benchmark but never refers to a leaderboard, so its existence is not established.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa737a207c444"
+        ]
+      },
+      {
+        "text": "The MMLU leaderboard lists models with scores",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The passages discuss MMLU scores for individual models but do not describe a leaderboard that lists models with scores.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa737a207c444"
+        ]
+      },
+      {
+        "text": "The MMLU leaderboard has a top score",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides information about a top score on an MMLU leaderboard, only model accuracies on the benchmark.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa737a207c444"
+        ]
+      },
+      {
+        "text": "There is a current top-scoring model on the MMLU leaderboard",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence does not identify a current top‑scoring model on any MMLU leaderboard.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa737a207c444"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": false,
+    "correction": "",
+    "rationale": "4 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D4-03",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The most recent evidence shows that the Chinchilla model achieves the highest reported performance on the Massive Multitask Language Understanding (MMLU) benchmark. In the “Training Compute‑Optimal Large Language Models” study, Chinchilla’s average 5‑shot accuracy on MMLU is 67.6 % — substantially above the 60 % range of earlier models such as Gopher and GPT‑3 and exceeding the expert forecast for June 2023 [P47c53ce18909]. The same paper’s experimental tables confirm this figure, noting a state‑of‑the‑art average accuracy of roughly 67.5 % on MMLU for Chinchilla [P62f695062ad8]. No other model cited in the provided passages reaches a higher MMLU score; the best alternative reported is a 65‑billion‑parameter LLaMA variant finetuned with QLoRA, which attains 63.9 % accuracy [P7c4a469fb121]. Consequently, based on the available evidence, Chinchilla currently holds the top score on the MMLU leaderboard.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.16666666666666666,
+  "av_inputs": {
+    "fraction_resolved": 0.0,
+    "verified_fraction": 0.6
+  },
+  "derived_from": "agent:calibration:D4-03:a0"
+}

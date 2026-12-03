@@ -1,0 +1,55 @@
+{
+  "id": "C08",
+  "tier": "C",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba is an attention-free model.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P04 explicitly describe Mamba as an attention‑free architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P8d8ea25ec594",
+          "P37c05e216866"
+        ]
+      },
+      {
+        "text": "Transformers are used for language modelling.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 and P06 state that Transformers are employed for language modeling tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc6d1f6892214",
+          "Pfc3b0312cbfc"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:C08",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The Transformer architecture, introduced in 2017, replaced recurrent and convolutional networks with pure attention mechanisms and quickly became the dominant model for many sequence tasks [P25b038f40d30]. Despite its success, self‑attention incurs quadratic compute and memory costs, prompting research on sparse or gated variants that still rely on attention to reduce complexity [P0147d8754585][P74479ca06fc4]. \n\nMamba is an attention‑free model built on selective state‑space layers that scales linearly with sequence length and omits both attention and MLP blocks, enabling a hardware‑aware parallel algorithm for recurrent‑mode inference [P37c05e216866][P889aede2b9cb]. Empirically, a 3‑billion‑parameter Mamba matches the quality of Transformers that are twice as large while delivering roughly five times higher generation throughput [P702fb650b24e]. On the Pile pre‑training benchmark, Mamba‑3B achieves lower perplexity than same‑size Transformers and comparable perplexity to Transformers with double the parameter count, and it maintains this advantage across downstream evaluations [P37c05e216866][Pf91ce1bf1f91]. \n\nScaling experiments up to one‑million‑token contexts show that Mamba’s perplexity continues to improve, whereas quadratic‑attention Transformers become prohibitively expensive at such lengths and a competing HyenaDNA model degrades under the same conditions [Peaf22a9260bc]. These results suggest",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6728678182869423,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.6666666666666666
+  },
+  "derived_from": "agent:calibration:C08:a0"
+}

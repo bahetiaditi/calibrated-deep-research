@@ -1,0 +1,72 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:D2-04:a0",
+  "record_finished_at": "2026-12-02T13:15:24+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the question is underspecified, explicitly lists the missing information, and declines to provide a definitive answer."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The evidence shows that, on the specific benchmarks for which results are reported, certain models clearly outperform others.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "For the One‑Billion‑Word benchmark, a recurrent neural‑network language model achieved the lowest perplexity, beating the baseline unpruned Kneser‑Ney 5‑gram model (perplexity 67.6) and the best combined‑technique system, which reduced perplexity by 35 % relative to the baseline.",
+      "cites": [
+        "P6a7935d937a3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "On the Massive Multitask Language Understanding (MMLU) benchmark, the Chinchilla model attained a higher average 5‑shot accuracy (67.6 %) than the larger Gopher model (60.0 %) and exceeded the expert forecast for June 2023.",
+      "cites": [
+        "P47c53ce18909",
+        "P62f695062ad8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In the Vicuna instruction‑following benchmark, the Guanaco family of models (33 B and 65 B) won the most pairwise matches according to Elo‑style ratings, outperforming other openly released models  and were described as “outperforming all previous openly released models”.",
+      "cites": [
+        "P82aacfa1585c",
+        "P45d9f67ab112",
+        "P58d6821b15e8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The question cannot be answered more generally because the evidence does not establish what performance metric the benchmark uses overall, nor does it list all models that have been evaluated on that benchmark.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "The corpus provides metric details only for particular benchmarks (perplexity for One‑Billion‑Word, accuracy for MMLU, Elo ratings for Vicuna), but it does not give a single, unified metric or a complete roster of models for the unspecified benchmark [UNRESOLVED].",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "The evidence therefore supports the comparative statements above while acknowledging these unresolved gaps.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

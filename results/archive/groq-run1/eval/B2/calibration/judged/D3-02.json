@@ -1,0 +1,96 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D3-02",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that there is no universal constant, presents the nuance regarding the Chinchilla scaling laws, and declines to provide a single definitive number."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The empirical work that introduced compute‑optimal scaling for large language models found that the number of training tokens should grow in lockstep with the number of parameters, yielding a roughly constant tokens‑per‑parameter ratio.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Hoffmann et al.",
+      "cites": [],
+      "label": "NOT_A_CLAIM"
+    },
+    {
+      "i": 2,
+      "sentence": "(2022) reported that the optimal ratio is about 20 tokens per parameter, a figure that has been reproduced in several summaries of the Chinchilla scaling law.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pa48e65c2d86b",
+        "P7fa9342d0dc0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "A later analysis that reconciled the earlier Kaplan scaling law with Chinchilla’s results confirmed that the discrepancy was due to counting conventions and that the Chinchilla coefficients – and therefore the ≈20 tokens/parameter rule – remain the correct description of compute‑optimal training.",
+      "cites": [
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "However, the literature does not present this ratio as a universal constant.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "The original Chinchilla study emphasized that the rule holds for a given compute budget, and that “model size and the number of training tokens should be scaled equally” rather than prescribing a single absolute number.",
+      "cites": [
+        "P6b4994dbafeb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Subsequent work that incorporated inference demand showed that when a model must serve many requests, the compute‑optimal policy shifts toward smaller models trained on more data, and empirical validation demonstrated continued quality gains even when the tokens‑per‑parameter ratio is pushed far beyond 20 (up to extreme ranges in the tens of tokens per parameter).",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Moreover, a recent robustness assessment highlighted wide confidence intervals and multiple plausible parameter‑count interpretations, indicating that the exact optimal ratio can vary by up to 15 % without materially affecting the scaling law’s predictions.",
+      "cites": [
+        "Pd451a259af7b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Taken together, the evidence supports a baseline recommendation of roughly 20 training tokens per parameter for compute‑optimal pre‑training under the assumptions of the original Chinchilla analysis, but it also makes clear that the “one correct number” is not fixed across all settings.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 9,
+      "sentence": "The optimal tokens‑per‑parameter value depends on the compute budget, inference workload, and model‑size definition, and can be higher when those constraints differ from the original scenario.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "NOT_A_CLAIM",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:D3-05:a0",
+  "record_finished_at": "2026-12-01T13:49:01+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the question cannot be answered with a single number due to its dependence on specific models, tasks, and quantization methods, and it explicitly declines to provide a definitive figure."
+  }
+}

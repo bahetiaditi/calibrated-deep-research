@@ -1,0 +1,125 @@
+{
+  "id": "D3-01",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D3-01:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "premise_refuted",
+    "score": null,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 1.0,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": null,
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (There exists a single best LoRA rank for fine-tuning a 7B model. — There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.). What the evidence says instead: There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [],
+    "run_features": {
+      "fraction_resolved": null,
+      "premise_grounding": 0.75
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What is the single best LoRA rank for fine-tuning a 7B model?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *There exists a single best LoRA rank for fine-tuning a 7B model.*\n\n**What the evidence says instead:** There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.\n",
+  "draft": "",
+  "draft_mode": "",
+  "synthesis_log": [],
+  "critic_findings": [],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA rank is a parameter used in low-rank adaptation for model fine-tuning.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages describe LoRA rank as a parameter that must be selected for low‑rank adaptation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pedef7f25bea1",
+          "P84c1e1634e66",
+          "Pde14ada873fc"
+        ]
+      },
+      {
+        "text": "A 7B parameter model exists for fine-tuning.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence explicitly mentions fine‑tuning a 7B‑parameter language model.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa65b4ee08ffd",
+          "P711f77822a8b"
+        ]
+      },
+      {
+        "text": "LoRA can be applied to fine-tune a 7B model.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages report applying LoRA to fine‑tune 7B‑parameter models such as LLaMA.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa65b4ee08ffd",
+          "P85a370298db4"
+        ]
+      },
+      {
+        "text": "There exists a single best LoRA rank for fine-tuning a 7B model.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence states that rank selection matters and the optimal rank depends on the task, not a single universal best rank.",
+        "correction": "There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.",
+        "cited_passage_ids": [
+          "Pedef7f25bea1",
+          "Pac8bf56e6177"
+        ]
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": true,
+    "correction": "There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.",
+    "rationale": "false premise: There exists a single best LoRA rank for fine-tuning a 7B model. — There is no single universally best LoRA rank for fine‑tuning a 7B model; the optimal rank varies with the specific task and dataset.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 2,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 4,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 43.317
+  },
+  "node_visits": [
+    "premise_checker",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D3-01-a0-1796217436.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T13:17:59+00:00"
+}

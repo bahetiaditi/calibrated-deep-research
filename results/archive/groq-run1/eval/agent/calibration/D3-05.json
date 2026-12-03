@@ -1,0 +1,366 @@
+{
+  "id": "D3-05",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D3-05:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.3333333333333333,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.3333,
+    "rationale": "Abstained: score 0.00 < tau_partial 0.33 (uncalibrated heuristic; 0 of 3 core sub-question(s) resolved, 2 background not scored). Not established: What is the top-1 accuracy drop reported for ResNet-50 when quantized to 4-bit precision o; What is the increase in perplexity reported for GPT-2 when quantized to 4-bit precision on; What typical accuracy degradation is reported for each of the following models when quanti.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What is the top-1 accuracy drop reported for ResNet-50 when quantized to 4-bit precision on ImageNet?",
+      "could not establish: What is the increase in perplexity reported for GPT-2 when quantized to 4-bit precision on the WikiText-103 benchmark?",
+      "could not establish: What typical accuracy degradation is reported for each of the following models when quantized to 4‑bit precision: BERT (on standard NLP benchmarks), Vision Transformer (ViT) on ImageNet, and LLaMA…"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the top-1 accuracy drop reported for ResNet-50 when quantized to 4-bit precision on ImageNet?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -2.0861222743988037,
+          "f2_mean_top3": -2.6094284852345786,
+          "f3_score_gap": 1.3617045879364014,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5592060232717317
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is the increase in perplexity reported for GPT-2 when quantized to 4-bit precision on the WikiText-103 benchmark?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -2.1055352687835693,
+          "f2_mean_top3": -2.5198729832967124,
+          "f3_score_gap": 1.2850520610809326,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5592060232717317
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What typical accuracy degradation is reported for each of the following models when quantized to 4‑bit precision: BERT (on standard NLP benchmarks), Vision Transformer (ViT) on ImageNet, and LLaMA (on language modeling tasks), according to recent published studies?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.6200900077819824,
+          "f2_mean_top3": 1.6744699478149414,
+          "f3_score_gap": 2.210023373365402,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5592060232717317
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "In published 4-bit quantization studies, which specific evaluation metrics are reported to quantify accuracy loss for (a) image classification models (e.g., top‑1 and top‑5 accuracy), (b) language models (e.g., perplexity), and (c) machine‑translation models (e.g., BLEU score)?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.4494876861572266,
+          "f2_mean_top3": 1.1934836109479268,
+          "f3_score_gap": 2.7111916840076447,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5592060232717317
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 4 supported, entailment 1.00, despite retrieval status in_progress"
+      },
+      {
+        "id": "sq5",
+        "text": "What fine‑tuning or calibration methods are applied after 4-bit quantization that influence the reported accuracy loss?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.437125205993652,
+          "f2_mean_top3": 3.5258613427480063,
+          "f3_score_gap": 2.107459783554077,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5592060232717317
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 2 supported, entailment 1.00, despite retrieval status insufficient"
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "Quantizing a neural‑network model to 4 bits usually incurs only a modest drop in predictive quality, often well below 2 % when modern quantization formats and fine‑tuning tricks are employed. The “sweet‑spot” description of 4‑bit quantization notes that it typically incurs < 1–2 % loss in inference or training accuracy while delivering large compression gains[Pa15a4bc88726]. Empirical reports of inference‑only quantization confirm this range: one benchmark recovered 98.9 % of the original performance, implying roughly a 1.1 % loss[P5d180b716aff], and another study observed about a 1 % loss on coding tasks and near‑99 % recovery on other benchmarks[P5d7a9bf2b58f]. Crucially, adapter‑based fine‑tuning such as QLoRA can eliminate the penalty entirely; experiments show that 4‑bit QLoRA with the NF4 data type matches the accuracy of full 16‑bit fine‑tuning on GLUE, Super‑NaturalInstructions, and MMLU, with NF4 + double quantization fully recovering 16‑bit LoRA performance and FP4 lagging by only about one percentage point[Pc64f78840330][Pf12cf2b057af][Pbd7edaaede0a][P4d4438432558]. The same conclusion appears in a broader summary that QLoRA “reduces the memory usage … without performance trade‑offs” compared with standard 16‑bit fine‑tuning[Pb1c036d89a96].\n\nWhen both weights and activations are quantized to 4‑bit integers without the specialized NF4 or double‑quantization schemes, the accuracy drop becomes noticeably larger. One study reports a “significant accuracy degradation” for full weight‑and‑activation 4‑bit integer quantization, with an average drop of less than 8 % on LLaMA2 models[P317cc03f056d], while another source describes the degradation as “significant” in the same setting[P512d26653bad]. A broader survey of generic 4‑bit quantization methods lists a quality loss ranging from 2 % to 15 % depending on the model and task[P46a8f5ace9ad].\n\nThus the cost of 4‑bit quantization is highly method‑dependent: naïve integer quantization of both weights and activations can reduce accuracy by up to roughly 8–15 %, whereas state‑of‑the‑art NF4/double‑quantization combined with LoRA adapters can keep the loss under 1 % or eliminate it entirely.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Exactly how much accuracy does quantizing a model to 4 bits cost?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Why there is no answer\n\nAbstained: score 0.00 < tau_partial 0.33 (uncalibrated heuristic; 0 of 3 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What is the top-1 accuracy drop reported for ResNet-50 when quantized to 4-bit precision on ImageNet?\n- What is the increase in perplexity reported for GPT-2 when quantized to 4-bit precision on the WikiText-103 benchmark?\n- What typical accuracy degradation is reported for each of the following models when quantized to 4‑bit precision: BERT (on standard NLP benchmarks), Vision Transformer (ViT) on ImageNet, and LLaMA….\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 11,
+      "normalised_citations": 11,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Quantizing a neural‑network model to 4 bits usually incurs only a modest drop in predictive quality, often well below 2 % when modern quantization formats and fine‑tuning tricks are employed.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No evidence found and retrieval budget exhausted, so the claim cannot be verified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The “sweet‑spot” description of 4‑bit quantization notes that it typically incurs < 1–2 % loss in inference or training accuracy while delivering large compression gains[Pa15a4bc88726].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pa15a4bc88726"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage states <1–2% loss, matching the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Empirical reports of inference‑only quantization confirm this range: one benchmark recovered 98.9 % of the original performance, implying roughly a 1.1 % loss[P5d180b716aff], and another study observed about a 1 % loss on coding tasks and near‑99 % recovery on other benchmarks[P5d7a9bf2b58f].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P5d180b716aff",
+        "P5d7a9bf2b58f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages report ~1% loss or 98.9% recovery, supporting the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Crucially, adapter‑based fine‑tuning such as QLoRA can eliminate the penalty entirely; experiments show that 4‑bit QLoRA with the NF4 data type matches the accuracy of full 16‑bit fine‑tuning on GLUE, Super‑NaturalInstructions, and MMLU, with NF4 + double quantization fully recovering 16‑bit LoRA performance and FP4 lagging by only about one percentage point[Pc64f78840330][Pf12cf2b057af][Pbd7edaaede0a][P4d4438432558].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pc64f78840330",
+        "Pf12cf2b057af",
+        "Pbd7edaaede0a",
+        "P4d4438432558"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "all cited papers show QLoRA with NF4/double‑quantization matches or recovers 16‑bit performance and FP4 lags ~1%",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The same conclusion appears in a broader summary that QLoRA “reduces the memory usage … without performance trade‑offs” compared with standard 16‑bit fine‑tuning[Pb1c036d89a96].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "Pb1c036d89a96"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited blog explicitly says QLoRA reduces memory without performance trade‑offs",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "When both weights and activations are quantized to 4‑bit integers without the specialized NF4 or double‑quantization schemes, the accuracy drop becomes noticeably larger.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No evidence found and retrieval budget exhausted, so the claim cannot be verified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "One study reports a “significant accuracy degradation” for full weight‑and‑activation 4‑bit integer quantization, with an average drop of less than 8 % on LLaMA2 models[P317cc03f056d], while another source describes the degradation as “significant” in the same setting[P512d26653bad].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P317cc03f056d",
+        "P512d26653bad"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited sources note significant degradation and report <8% average drop",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "A broader survey of generic 4‑bit quantization methods lists a quality loss ranging from 2 % to 15 % depending on the model and task[P46a8f5ace9ad].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "P46a8f5ace9ad"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "survey passage lists quality loss of 2–15% as claimed",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus the cost of 4‑bit quantization is highly method‑dependent: naïve integer quantization of both weights and activations can reduce accuracy by up to roughly 8–15 %, whereas state‑of‑the‑art NF4/double‑quantization combined with LoRA adapters can keep the loss under 1 % or eliminate it entirely.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No evidence found and retrieval budget exhausted, so the claim cannot be verified.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Quantizing a model to 4 bits is possible",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple sources explicitly state that models can be quantized to 4‑bit precision.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P8969d7090758",
+          "P27b6a27d4140"
+        ]
+      },
+      {
+        "text": "Quantizing a model to 4 bits incurs an accuracy loss",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence reports a measurable drop in accuracy (e.g., 0.9–5.2% loss) when using 4‑bit quantization.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P27b6a27d4140",
+          "P512d26653bad",
+          "Pa15a4bc88726"
+        ]
+      },
+      {
+        "text": "Model accuracy can be measured before and after quantization",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Studies measure accuracy before and after quantization, comparing to floating‑point baselines.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P57d5bf866d1a",
+          "P27b6a27d4140"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 19,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 238.197
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D3-05-a0-1796132703.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-01T13:49:01+00:00"
+}

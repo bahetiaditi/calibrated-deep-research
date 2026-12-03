@@ -1,0 +1,75 @@
+{
+  "id": "B06",
+  "tier": "B",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The LoRA paper discusses LoRA hyperparameters.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The LoRA paper includes discussion of hyperparameters and provides analysis tables.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pd030e4dc6da4",
+          "Pdca21de86c45"
+        ]
+      },
+      {
+        "text": "The QLoRA paper discusses LoRA hyperparameters.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The QLoRA paper explicitly discusses which LoRA hyperparameters affect performance.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P85a370298db4"
+        ]
+      },
+      {
+        "text": "Both the LoRA and QLoRA papers contain statements about which LoRA hyperparameters matter most for matching full finetuning.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "Only the QLoRA paper states which LoRA hyperparameters matter most; the LoRA paper does not make such a claim.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P85a370298db4"
+        ]
+      },
+      {
+        "text": "Full finetuning is a baseline that LoRA can aim to match.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Both papers refer to full finetuning as a baseline that LoRA aims to match.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pd030e4dc6da4",
+          "Paaefce55d766"
+        ]
+      }
+    ],
+    "grounding_score": 0.875,
+    "failed": false,
+    "correction": "",
+    "rationale": "3 of 4 presuppositions confirmed, 1 unverified (f7=0.88)",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B06",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The LoRA paper identifies the rank \\(r\\) of the low‑rank decomposition and the scaling factor \\(\\alpha\\) as the primary knobs that determine whether LoRA can approach full‑parameter fine‑tuning. The authors initialize the \\(A\\) matrix with a random Gaussian and set \\(B\\) to zero, then scale the product \\(\\Delta W = BA\\) by \\(\\alpha\\) [P2a030c1cacf7]. They note that, because \\(\\alpha\\) is tied to the rank, “tuning \\(\\alpha\\) is roughly the same as tuning the learning rate if we scale the initialization appropriately,” and consequently they fix \\(\\alpha\\) to the first \\(r\\) they try and do not retune it, which “helps to reduce the need to retune hyperparameters when we vary \\(r\\)” [P2a030c1cacf7]. This makes the choice of \\(r\\) (and its associated \\(\\alpha\\)) the most consequential hyperparameter for matching full fine‑tuning performance.\n\nThe QLoRA work extends this insight by showing that the placement of LoRA adapters across the model is equally decisive. Their experiments demonstrate that “using LoRA on all transformer layers is critical to match 16‑bit performance” [P35c76980fc42], and they explicitly adopt “adapters at every network layer” in their large‑scale instruction‑tuning pipeline [Pac41b561de86][P89440251205a]. This full‑layer coverage, rather than a selective subset, is reported as essential for recovering the accuracy of a fully fine‑tuned baseline.\n\nTogether, the evidence points to three hyperparameters that matter most for achieving parity with full fine‑tuning: (1) the low‑rank dimension \\(r\\); (2) the scaling factor \\(\\alpha\\) that couples to \\(r\\); and (3) the scope of adapter insertion, i.e., applying LoRA adapters to every transformer layer. Other settings—such as the number of special tokens for prefix‑embedding tuning—are noted to cause performance drops when excessive [Pd030e4dc6da4], but they are not highlighted as primary determinants of matching full fine‑tuning in the core LoRA or QLoRA studies.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6519049567900246,
+  "av_inputs": {
+    "fraction_resolved": 0.5,
+    "verified_fraction": 0.3333333333333333
+  },
+  "derived_from": "agent:calibration:B06:a0"
+}

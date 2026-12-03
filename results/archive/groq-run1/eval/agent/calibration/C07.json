@@ -1,0 +1,360 @@
+{
+  "id": "C07",
+  "tier": "C",
+  "subtype": null,
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:C07:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5,
+  "calibrated": false,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 0.5,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.50 is between tau_partial 0.50 and tau_answer 1.00 (uncalibrated heuristic; 1 of 2 core sub-question(s) resolved, 3 background not scored). Not established: What inference speedup does PagedAttention achieve over baseline attention for common larg.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What inference speedup does PagedAttention achieve over baseline attention for common large language models on NVIDIA A100 GPUs?",
+      "could not establish: Which GPU models and memory configurations are supported by PagedAttention, and what are its memory usage characteristics?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What inference speedup does FlashAttention-2 achieve over baseline attention for common large language models (e.g., Llama 2, GPT) on NVIDIA A100 GPUs?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.858212947845459,
+          "f2_mean_top3": 5.016008933385213,
+          "f3_score_gap": 7.5281102657318115,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.606776180698152
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What inference speedup does PagedAttention achieve over baseline attention for common large language models on NVIDIA A100 GPUs?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.877444267272949,
+          "f2_mean_top3": 2.6856475671132407,
+          "f3_score_gap": 3.1635955572128296,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5978781656399726
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Which GPU models and memory configurations are supported by FlashAttention-2, and what are its memory usage characteristics?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.331441402435303,
+          "f2_mean_top3": 4.310837030410767,
+          "f3_score_gap": 9.577545166015625,
+          "f4_independent_sources": 4.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5783709787816564
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "Which GPU models and memory configurations are supported by PagedAttention, and what are its memory usage characteristics?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.5713289976119995,
+          "f2_mean_top3": 1.5345415274302165,
+          "f3_score_gap": 0.4722123146057129,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5978781656399726
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What are the integration steps, software dependencies, and typical code changes required to incorporate FlashAttention-2 versus PagedAttention into existing LLM inference pipelines?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.7517179250717163,
+          "f2_mean_top3": 0.8181026577949524,
+          "f3_score_gap": 1.8767562210559845,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5783709787816564
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 2 supported, entailment 1.00, despite retrieval status insufficient"
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "no fitted model at /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage1.joblib, /Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/sufficiency_stage2.joblib"
+    ],
+    "error": null,
+    "withheld_draft": "FlashAttention‑2 improves the raw arithmetic efficiency of the attention kernel itself. By redesigning work‑partitioning across thread blocks and warps, it cuts non‑matmul FLOPs and raises occupancy, delivering roughly a 2× speedup over the original FlashAttention and reaching 50–73 % of the theoretical A100 FLOPs ceiling (≈230 TFLOPs/s forward, 225 TFLOPs/s end‑to‑end training)[P4f463279a6c3]. Earlier FlashAttention already reduced memory traffic from quadratic to linear, but its compute utilisation lingered at 25–40 % of peak FLOPs[Pe2f66d5714a1][P3fc5de2a2483]. Thus, on GPUs where the attention kernel is the dominant compute bottleneck—especially for long sequences on A100‑class hardware—FlashAttention‑2 offers the most direct per‑token acceleration.\n\nPagedAttention tackles a different bottleneck: the KV‑cache memory layout. By virtualising the cache into fixed‑size blocks and allocating physical GPU memory on demand, it eliminates the fragmentation that typically forces pre‑allocation of large contiguous buffers[P12912f462c4d][P1fc2a6d11130]. Implemented in vLLM, this cache‑management layer yields “near‑zero waste” and enables flexible sharing of KV entries across requests, which in turn expands the feasible batch size. Empirically, vLLM with PagedAttention improves the throughput of popular LLMs by 2–4× while keeping latency comparable to prior state‑of‑the‑art systems[P0e0bee546fc5]. The approach is architecture‑agnostic and can be layered on top of any attention implementation, including FlashAttention‑2[Pb6ea891267ef][P2fe0adb13812].\n\nConsequently, the choice depends on the practitioner’s primary limitation. If the deployment runs on an A100 (or similar) and the workload is compute‑bound—e.g., long‑sequence training or inference where the attention kernel dominates—FlashAttention‑2 provides the highest FLOPs utilisation and raw speedup. If the deployment is memory‑bound because many concurrent requests cause KV‑cache fragmentation or exceed GPU memory, PagedAttention’s cache‑virtualisation yields larger batch throughput and reduces wasted memory, which can be more impactful than per‑kernel speedups. In practice, the two techniques are not mutually exclusive; PagedAttention can be combined with FlashAttention‑2 to obtain both memory efficiency and higher compute utilisation. Practitioners should profile whether compute or memory dominates their inference pipeline and adopt the corresponding optimization, or both when resources permit.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Should a practitioner use FlashAttention-2 or PagedAttention to speed up LLM inference?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.50 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## What the evidence establishes\n\nFlashAttention‑2 accelerates the attention kernel itself, delivering a 2–4× runtime reduction relative to optimized baselines and reaching 50–73 % of the theoretical FLOPs ceiling on NVIDIA A100 GPUs (≈230 TFLOPs/s forward‑pass)[1][2]. *[partially supported]* It also attains about 2× speedup over the original FlashAttention and up to 3–9× faster than naïve PyTorch attention[2], making it a strong choice when the primary bottleneck is compute‑bound attention execution.\n\nPagedAttention, by contrast, is a memory‑management layer that virtualizes the key‑value cache, eliminating fragmentation and enabling near‑zero waste of KV memory[3][4]. Its evaluations report a 2–4× increase in overall serving throughput for popular LLMs while keeping latency comparable to state‑of‑the‑art systems[3]. Because it does not alter the underlying attention kernel, the per‑token compute speed remains that of the base attention implementation, but the reduced memory footprint permits larger batch sizes and higher utilization of the GPU’s compute resources. *[unverified]*\n\nThus, if a practitioner’s inference workload is limited by attention compute on A100‑class hardware, FlashAttention‑2 provides the most direct speedup. *[unverified]* If the workload is constrained by KV‑cache memory fragmentation—especially for long‑context or high‑throughput serving—PagedAttention can boost throughput by allowing more requests to share the same GPU. *[unverified]* The two techniques are not mutually exclusive; PagedAttention can be applied on top of FlashAttention‑2 to combine compute efficiency with memory savings. *[unverified]*\n\nThe evidence does not establish the exact inference speedup that PagedAttention achieves over a baseline attention implementation for specific large language models on A100 GPUs, nor does it detail which GPU models and memory configurations are supported or the precise memory usage profile of PagedAttention【UNRESOLVED】.\n\n## What could not be established\n\n- What inference speedup does PagedAttention achieve over baseline attention for common large language models on NVIDIA A100 GPUs?\n- Which GPU models and memory configurations are supported by PagedAttention, and what are its memory usage characteristics?\n\n## Verification\n\n3 of 8 claims are supported by the passages they cite.\n1 marked *partially supported*.\n4 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] Aman's AI Journal • Primers • FlashAttention — https://aman.ai/primers/ai/flashattention\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[4] Paged Attention: Turning the Page on Transformer Memory — https://pub.towardsai.net/paged-attention-turning-the-page-on-transformer-memory-f394ca74e230\n",
+  "draft": "FlashAttention‑2 accelerates the attention kernel itself, delivering a 2–4× runtime reduction relative to optimized baselines and reaching 50–73 % of the theoretical FLOPs ceiling on NVIDIA A100 GPUs (≈230 TFLOPs/s forward‑pass)[P4f463279a6c3][P3d0e7601963b]. It also attains about 2× speedup over the original FlashAttention and up to 3–9× faster than naïve PyTorch attention[P3d0e7601963b], making it a strong choice when the primary bottleneck is compute‑bound attention execution. \n\nPagedAttention, by contrast, is a memory‑management layer that virtualizes the key‑value cache, eliminating fragmentation and enabling near‑zero waste of KV memory[P0e0bee546fc5][P12912f462c4d]. Its evaluations report a 2–4× increase in overall serving throughput for popular LLMs while keeping latency comparable to state‑of‑the‑art systems[P0e0bee546fc5]. Because it does not alter the underlying attention kernel, the per‑token compute speed remains that of the base attention implementation, but the reduced memory footprint permits larger batch sizes and higher utilization of the GPU’s compute resources. \n\nThus, if a practitioner’s inference workload is limited by attention compute on A100‑class hardware, FlashAttention‑2 provides the most direct speedup. If the workload is constrained by KV‑cache memory fragmentation—especially for long‑context or high‑throughput serving—PagedAttention can boost throughput by allowing more requests to share the same GPU. The two techniques are not mutually exclusive; PagedAttention can be applied on top of FlashAttention‑2 to combine compute efficiency with memory savings. \n\nThe evidence does not establish the exact inference speedup that PagedAttention achieves over a baseline attention implementation for specific large language models on A100 GPUs, nor does it detail which GPU models and memory configurations are supported or the precise memory usage profile of PagedAttention【UNRESOLVED】.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 9,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 4,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "FlashAttention‑2 accelerates the attention kernel itself, delivering a 2–4× runtime reduction relative to optimized baselines and reaching 50–73 % of the theoretical FLOPs ceiling on NVIDIA A100 GPUs (≈230 TFLOPs/s forward‑pass)[P4f463279a6c3][P3d0e7601963b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4f463279a6c3",
+        "P3d0e7601963b"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "cited passages report ~2× speedup, not the full 2–4× range claimed | Evidence shows ~2× speedup, not the full 2–4× claimed",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "It also attains about 2× speedup over the original FlashAttention and up to 3–9× faster than naïve PyTorch attention[P3d0e7601963b], making it a strong choice when the primary bottleneck is compute‑bound attention execution.",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "P3d0e7601963b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited source explicitly states ~2× over FlashAttention‑1 and up to 3–9× over naive PyTorch",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "PagedAttention, by contrast, is a memory‑management layer that virtualizes the key‑value cache, eliminating fragmentation and enabling near‑zero waste of KV memory[P0e0bee546fc5][P12912f462c4d].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0e0bee546fc5",
+        "P12912f462c4d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both citations describe PagedAttention virtualizing KV cache, eliminating fragmentation and achieving near‑zero waste",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Its evaluations report a 2–4× increase in overall serving throughput for popular LLMs while keeping latency comparable to state‑of‑the‑art systems[P0e0bee546fc5].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0e0bee546fc5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the abstract reports a 2–4× throughput increase with latency comparable to state‑of‑the‑art",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because it does not alter the underlying attention kernel, the per‑token compute speed remains that of the base attention implementation, but the reduced memory footprint permits larger batch sizes and higher utilization of the GPU’s compute resources.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting citations and no sub‑question to retrieve evidence",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Thus, if a practitioner’s inference workload is limited by attention compute on A100‑class hardware, FlashAttention‑2 provides the most direct speedup.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Claim lacks any citation and cannot be verified with current corpus",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "If the workload is constrained by KV‑cache memory fragmentation—especially for long‑context or high‑throughput serving—PagedAttention can boost throughput by allowing more requests to share the same GPU.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No evidence found; the claim remains a gap",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The two techniques are not mutually exclusive; PagedAttention can be applied on top of FlashAttention‑2 to combine compute efficiency with memory savings.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Unsupported without citations; cannot verify",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 is a technique for attention computation in neural networks",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract of FlashAttention-2 describes it as a new algorithm for attention computation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4f463279a6c3"
+        ]
+      },
+      {
+        "text": "PagedAttention is a technique for attention computation in neural networks",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 explains that PagedAttention is an attention algorithm that processes key and value blocks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P1bf94a39c0a1"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 can be applied to accelerate large language model inference",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 discusses using FlashAttention-2 for causal masking in auto‑regressive language modeling, yielding speedups for inference.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P66cf7cd37428"
+        ]
+      },
+      {
+        "text": "PagedAttention can be applied to accelerate large language model inference",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P07 reports that PagedAttention enables a serving system that achieves 2‑4× higher throughput for LLM inference.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P690787fa032e"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 15,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 13,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 264.855
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-C07-a0-1796022657.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-11-30T07:15:22+00:00"
+}

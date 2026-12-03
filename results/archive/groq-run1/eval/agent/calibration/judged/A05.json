@@ -1,0 +1,61 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:calibration:A05:a1",
+  "record_finished_at": "2026-11-27T06:36:48+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original Transformer reported a BLEU score of 28.4 on the WMT 2014 English‑to‑German translation task and a BLEU score of 41.8 on the WMT 2014 English‑to‑French task.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "For the English‑to‑French experiment the authors specified the training cost as 3.5 days on eight GPUs.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The paper does not give a comparable training‑time or compute‑budget figure for the English‑to‑German experiment; it only notes that the model required “significantly less time to train” without quantifying that cost.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, the evidence does not establish the exact training cost (e.g., GPU‑days, FLOPs, or overall compute budget) for the original Transformer on the English‑to‑German WMT 2014 task.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "The lack of a reported figure means the training cost for that language pair remains unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

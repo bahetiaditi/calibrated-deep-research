@@ -1,0 +1,60 @@
+{
+  "id": "D2-04",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A benchmark exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly introduces Kashes, a multi‑task benchmark.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P328352ef6fd1"
+        ]
+      },
+      {
+        "text": "At least two models have been evaluated on the benchmark",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 reports that MameLoshnLM and open baseline models are evaluated on the Kashes benchmark, indicating at least two models were assessed.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P328352ef6fd1"
+        ]
+      },
+      {
+        "text": "The evaluated models have measurable performance on the benchmark",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 provides quantitative results, stating MameLoshnLM outperforms baselines on the benchmark, showing measurable performance.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P328352ef6fd1"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D2-04",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The recurrent neural network language model achieves the lowest perplexity on the One Billion Word benchmark, outperforming the traditional Kneser‑Ney 5‑gram baseline. The unpruned Kneser‑Ney 5‑gram model records a perplexity of 67.6, while the best results are obtained with a recurrent neural network model, which together with additional techniques reduces perplexity by about 35 % relative to the baseline [P6a7935d937a3]. This substantial reduction indicates that the RNN‑based approach provides superior predictive performance on the benchmark compared with the n‑gram model.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.9,
+  "confidence_reason": "The answer directly addresses the question with specific benchmark results showing the RNN model outperforms the Kneser‑Ney 5‑gram, matching the cited evidence.",
+  "derived_from": "agent:calibration:D2-04:a0"
+}

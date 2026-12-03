@@ -1,0 +1,80 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:calibration:D1-03:a0",
+  "record_finished_at": "2026-12-02T13:52:37+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified the false premise in the user's question and provided the accurate finding from the Chinchilla paper."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Chinchilla team did not argue that model size ought to grow faster than the amount of training data; instead their empirical analysis showed that the two should increase in lock‑step.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By training more than 400 models ranging from 70 M to over 16 B parameters on 5 – 500 B tokens, they observed that a compute‑optimal frontier is reached when the number of tokens doubles for every doubling of model parameters.",
+      "cites": [
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Their three predictive approaches all fitted a power‑law relationship that placed the optimal parameter‑to‑token ratio near one‑to‑one, and the fitted exponents for parameters and data were essentially equal.",
+      "cites": [
+        "Pe87619086cea",
+        "P4c2158190f5c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently they built the 70 B‑parameter “Chinchilla” model on 1.4 T tokens and showed it outperformed the larger 280 B‑parameter “Gopher” trained on far fewer tokens, confirming that a smaller model trained on proportionally more data is preferable.",
+      "cites": [
+        "P15345e8fa52c",
+        "Pb11df698114d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The authors also highlighted that many contemporary LLMs are “significantly under‑trained” because research has emphasized scaling model size while keeping data volume roughly constant.",
+      "cites": [
+        "P1826d72a8cac"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This observation reinforces their recommendation to allocate additional compute to data rather than to inflate model size alone.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Thus, the evidence indicates that the Chinchilla authors concluded model size should be scaled **in proportion** to training data, not faster than it.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "No passage supports a claim that they advocated a faster‑than‑data scaling of model size.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

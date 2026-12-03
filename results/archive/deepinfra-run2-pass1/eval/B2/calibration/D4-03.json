@@ -1,0 +1,52 @@
+{
+  "id": "D4-03",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The MMLU leaderboard exists.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The passages mention the MMLU benchmark but do not discuss a leaderboard, nor state its existence or non-existence.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "The MMLU leaderboard has a top-scoring model.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence describes MMLU evaluations but provides no information about a leaderboard or a top-scoring model on it.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "A model currently holds the top score on the MMLU leaderboard.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage indicates that any model currently holds the top score on an MMLU leaderboard.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": false,
+    "correction": "",
+    "rationale": "3 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:D4-03",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "The model that presently occupies the highest position on the MMLU leaderboard is Chinchilla, which achieves a state‑of‑the‑art average accuracy of roughly 67.5 percent on the benchmark [Pbcc634befd2e][P47c53ce18909].",
+  "draft_mode": "answer",
+  "derived_from": "agent:calibration:D4-03:a0"
+}

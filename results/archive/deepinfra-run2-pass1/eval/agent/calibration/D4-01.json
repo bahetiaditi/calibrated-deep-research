@@ -1,0 +1,239 @@
+{
+  "id": "D4-01",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "calibration",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:calibration:D4-01:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.0,
+  "calibrated": false,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.0,
+    "thresholds": {
+      "answer": 1.0,
+      "partial": 1.0,
+      "source": "heuristic: all / any / none resolved"
+    },
+    "margin": 1.0,
+    "rationale": "Abstained: score 0.00 < tau_partial 1.00 (uncalibrated heuristic; 0 of 1 core sub-question(s) resolved, 2 background not scored). Not established: What throughput (e.g., requests per second) does vLLM achieve when serving the Llama-3-70B.",
+    "scorer": "heuristic",
+    "calibrated": false,
+    "counterfactual": null,
+    "notes": [
+      "UNCALIBRATED: decided by the heuristic scorer, not a fitted model. Not reportable as a result of the abstention layer."
+    ],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What batch size or request pattern was used in the vLLM benchmark that measured throughput for Llama-3-70B on H100 GPUs?",
+      "could not establish: What throughput (e.g., requests per second) does vLLM achieve when serving the Llama-3-70B model on H100 GPUs?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What throughput (e.g., requests per second) does vLLM achieve when serving the Llama-3-70B model on H100 GPUs?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.0896726846694946,
+          "f2_mean_top3": -1.1667385498682659,
+          "f3_score_gap": 0.3124580383300781,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5971937029431895
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What batch size or request pattern was used in the vLLM benchmark that measured throughput for Llama-3-70B on H100 GPUs?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.088992118835449,
+          "f2_mean_top3": 1.4425417582194011,
+          "f3_score_gap": 2.3059448897838593,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5971937029431895
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How many H100 GPUs and what memory configuration were employed in the vLLM performance test for Llama-3-70B?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.2250256538391113,
+          "f2_mean_top3": 1.372748335202535,
+          "f3_score_gap": 1.9204651713371277,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5971937029431895
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.6666666666666666
+    },
+    "scorer_notes": [
+      "uncalibrated heuristic scorer",
+      "heuristic requested in config"
+    ],
+    "error": null,
+    "withheld_draft": "The available sources describe vLLM’s general performance characteristics but do not provide a concrete measurement of the request‑rate or tokens‑per‑second that vLLM attains when serving the Llama‑3‑70B model on H100 GPUs. The vLLM paper reports a 2–4× throughput gain over prior systems for a range of models and workloads, and it notes that “vLLM improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” without giving absolute numbers for any specific model‑GPU combination[P13e5ccd0a1b7]. No passage mentions Llama‑3‑70B, H100 hardware, or a quantified throughput figure for that pairing. Consequently, the precise throughput of vLLM for Llama‑3‑70B on H100 GPUs cannot be established from the provided evidence.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What throughput does vLLM achieve when serving Llama-3-70B on H100 GPUs?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.00 (heuristic)\n> _Uncalibrated: decided by the heuristic scorer, not a fitted model._\n\n## Why there is no answer\n\nAbstained: score 0.00 < tau_partial 1.00 (uncalibrated heuristic; 0 of 1 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What batch size or request pattern was used in the vLLM benchmark that measured throughput for Llama-3-70B on H100 GPUs?\n- What throughput (e.g., requests per second) does vLLM achieve when serving the Llama-3-70B model on H100 GPUs?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 5,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 1,
+      "normalised_citations": 1,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The available sources describe vLLM’s general performance characteristics but do not provide a concrete measurement of the request‑rate or tokens‑per‑second that vLLM attains when serving the Llama‑3‑70B model on H100 GPUs.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Multiple distinct retrieval attempts failed to find any source providing the requested measurement, indicating the claim cannot be verified with the available corpus.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The vLLM paper reports a 2–4× throughput gain over prior systems for a range of models and workloads, and it notes that “vLLM improves the LLM serving throughput by 2‑4× compared to the state‑of‑the‑art systems” without giving absolute numbers for any specific model‑GPU combination[P13e5ccd0a1b7].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P13e5ccd0a1b7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passage explicitly states a 2‑4× throughput gain",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "vLLM can be used to serve Llama-3-70B",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence lists models vLLM supports but does not mention Llama-3-70B.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "Llama-3-70B can be run on H100 GPUs",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage explicitly states that Llama-3-70B can run on H100 GPUs.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "H100 GPUs are available for inference",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages discuss using H100 GPUs for inference workloads such as FlashAttention-2.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P39f68425d53e"
+        ]
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 17,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 12,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 479.364
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-calibration-D4-01-a0-1796218058.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-02T13:35:37+00:00"
+}

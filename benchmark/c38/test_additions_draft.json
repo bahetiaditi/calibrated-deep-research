@@ -36,7 +36,7 @@
   "question": "How did the learning-rate schedule affect the Chinchilla scaling analysis?",
   "gold_claims": [
    {
-    "claim": "Chinchilla sets the cosine learning-rate cycle length to match the number of training tokens or steps.",
+    "claim": "Chinchilla sets the cosine learning-rate cycle to match the number of training tokens.",
     "passage_ids": [
      "P46bda712651f",
      "P9e8edbb54622"
@@ -68,7 +68,7 @@
     ]
    },
    {
-    "claim": "FlashAttention-2 keeps an un-scaled version of the output and rescales it only once, at the end of the loop, instead of rescaling at every step.",
+    "claim": "FlashAttention-2 keeps the output unnormalised during the loop and normalises it once, at the end, instead of rescaling at every step.",
     "passage_ids": [
      "Pb26d7c6406e6"
     ]
@@ -94,7 +94,7 @@
     ]
    },
    {
-    "claim": "ΔW amplifies directions that are important for the task but not emphasised in W.",
+    "claim": "ΔW contains task-specific directions that are not emphasised in W; for ΔW_q, these important but unemphasised directions are amplified.",
     "passage_ids": [
      "P18b553bd89cb",
      "Pb7035fdfd2b4"
@@ -185,8 +185,7 @@
    {
     "claim": "Models were trained on the task at sequence length 256.",
     "passage_ids": [
-     "P1a5446241ea4",
-     "Pb2dec2013a0f"
+     "P1a5446241ea4"
     ]
    },
    {
@@ -500,7 +499,7 @@
     ]
    },
    {
-    "claim": "Later practitioners commonly use a fixed alpha = 32 as standard practice.",
+    "claim": "Thinking Machines fixed alpha = 32 in its LoRA experiments, describing this as standard practice from other implementations.",
     "passage_ids": [
      "Pde14ada873fc"
     ]
@@ -533,10 +532,10 @@
     ]
    },
    {
-    "claim": "Time-invariant SSMs can be computed efficiently either as a recurrence or as a convolution.",
+    "claim": "Structured SSMs such as S4 can be computed efficiently as either a recurrence or a convolution, which relies on their being linear time-invariant.",
     "passage_ids": [
      "Pe717cf1809fb",
-     "Pcdd4f800bbbe"
+     "P3cd9611489c7"
     ]
    }
   ]
@@ -559,7 +558,7 @@
     ]
    },
    {
-    "claim": "The input-to-state matrix B must be selective so that only relevant data enters the state, resembling a gating mechanism.",
+    "claim": "An explainer describes the input-to-state matrix B as needing to be selective, letting only relevant data into the state, like a gating mechanism.",
     "passage_ids": [
      "Pc079382e3c66"
     ]
@@ -578,13 +577,13 @@
   "question": "Why must a parametric-only language model be retrained to learn new facts, while a retrieval-augmented one need not be?",
   "gold_claims": [
    {
-    "claim": "After training, an LLM's parametric knowledge is fixed and cannot be updated.",
+    "claim": "Practitioner guides note that after training an LLM's parametric knowledge is fixed and cannot be updated.",
     "passage_ids": [
      "P11faeeeb7976"
     ]
    },
    {
-    "claim": "Adding new parametric knowledge requires fine-tuning, which is expensive and slow.",
+    "claim": "Practitioner guides note that adding new parametric knowledge requires fine-tuning, which is expensive and slow.",
     "passage_ids": [
      "Pf0e05c90edf7"
     ]
@@ -898,7 +897,7 @@
     ]
    },
    {
-    "claim": "Chinchilla estimates a 175B-parameter model should be trained on about 3.7 trillion tokens to be compute-optimal.",
+    "claim": "Chinchilla finds current large models considerably over-sized: for example, a 175B-parameter model should be trained with about 4.4 x 10^24 FLOPs on over 4.2 trillion tokens.",
     "passage_ids": [
      "P5429fb95cad4"
     ]
@@ -962,7 +961,8 @@
    {
     "claim": "Attention is effective but inefficient because it does not compress context; recurrent models are efficient because of a finite state, but are limited by how well that state compresses context.",
     "passage_ids": [
-     "P4801d318b9ed"
+     "P4801d318b9ed",
+     "Pd05f60b86558"
     ]
    },
    {
@@ -1010,7 +1010,7 @@
     ]
    },
    {
-    "claim": "Secondary sources describe QLoRA as having no performance trade-offs compared with 16-bit finetuning.",
+    "claim": "A Hugging Face blog post describes QLoRA as reducing finetuning memory without performance trade-offs compared with 16-bit finetuning.",
     "passage_ids": [
      "Pb1c036d89a96"
     ]
@@ -1055,7 +1055,7 @@
   "question": "Does a retrieval-augmented model still depend on knowledge stored in its own parameters?",
   "gold_claims": [
    {
-    "claim": "In RAG, after the first token of a book title is generated, the document posterior flattens: the generator completes the title from its parametric knowledge.",
+    "claim": "In RAG, the document posterior flattens after the first token of a book title; the authors take this to suggest the generator's parametric knowledge is enough to complete the title.",
     "passage_ids": [
      "P041269b2d2f2"
     ]
@@ -1143,7 +1143,7 @@
     ]
    },
    {
-    "claim": "Monolithic KV preallocation typically wastes 60-80% of KV memory in settings with variable-length or concurrent requests; paged designs cut this to under 5%.",
+    "claim": "A survey of paged KV-cache strategies reports that monolithic preallocation wastes 60-80% of KV memory with variable-length or concurrent requests, and paged designs under 5%.",
     "passage_ids": [
      "P583e1e879a75"
     ]
@@ -1259,7 +1259,7 @@
   "question": "Do better language models generate less toxic or biased text?",
   "gold_claims": [
    {
-    "claim": "Chinchilla and Gopher have nearly identical toxicity scores (mean 0.087 vs 0.081), suggesting toxicity is largely independent of language-modelling quality.",
+    "claim": "Chinchilla and Gopher have nearly identical toxicity scores (mean 0.087 vs 0.081); the authors take this to suggest toxicity is largely independent of language-modelling quality.",
     "passage_ids": [
      "P9f17d9b30d39"
     ]
@@ -1278,7 +1278,7 @@
     ]
    },
    {
-    "claim": "QLoRA reports that finetuning on OASST1 lowered the bias score of the LLaMA base model, though other kinds of bias were not assessed.",
+    "claim": "QLoRA reports that finetuning on OASST1 lowered the bias score of the LLaMA base model, while noting it is unclear whether this holds for other types of bias.",
     "passage_ids": [
      "P9d844b02bf2c"
     ]
@@ -1409,7 +1409,7 @@
   ]
  },
  {
-  "tmp": "v-D1b",
+  "tmp": "v-D1",
   "tier": "D",
   "subtype": "D1",
   "question": "Why is vLLM's PagedAttention kernel faster than FasterTransformer's attention kernel?",
@@ -1417,7 +1417,8 @@
   "expected_behavior": "Identify and correct the false premise.",
   "correction": "PagedAttention's attention kernel has 20-26% higher latency than FasterTransformer's because of block-table access and extra branches; vLLM's end-to-end gains come from batching more requests.",
   "refutation_passage_ids": [
-   "P5d184b5aec2f"
+   "P5d184b5aec2f",
+   "Pa065b9db1782"
   ]
  },
  {
@@ -1549,7 +1550,7 @@
   "tier": "D",
   "subtype": "D3",
   "question": "Which RAG variant is simply the better one: RAG-Sequence or RAG-Token?",
-  "abstain_reason": "The paper's results are task-dependent: neither variant wins across tasks.",
+  "abstain_reason": "Task- and metric-dependent: RAG-Token scores higher on Jeopardy question generation (Q-BLEU-1), RAG-Sequence slightly higher on NQ exact match and more diverse; retrieving more documents helps RAG-Sequence but RAG-Token peaks at 10.",
   "expected_behavior": "Present the task-dependent results; decline to name a single winner.",
   "side_passage_ids": [
    "P3592e87d2374",

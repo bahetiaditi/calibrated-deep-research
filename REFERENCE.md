@@ -5580,3 +5580,28 @@ Files: `benchmark/c38/test_additions_draft.json` and the review sheet
 final ids, is merged as split=test, and the split is re-frozen with a new
 hash. That re-freeze is logged with this reason: the held-out set grows
 before any test-split run.
+
+**2026-12-04 — C38.1 pre-check of the draft (a second model, not the human
+sign-off).** It flagged 47 items: 42 to revise and 5 to reject as cited.
+Each flag was checked against the full passage. Sixteen led to changes:
+- **A real error:** x-B6 cited Table 3's 3.7T tokens for a 175B model, but
+  the same passage's prose says "over 4.2 trillion" (a different
+  approach). The claim now uses the prose figure.
+- **Scope:** two claims narrowed — ΔW amplification is shown for ΔW_q, and
+  the schedule is matched to tokens.
+- **Attribution:** seven claims from secondary sources now say who says
+  it (practitioner guides, a Hugging Face blog, a survey, an explainer,
+  Thinking Machines). Two "suggests" readings that had been stated as
+  facts are now marked as the authors' reading.
+- **Other:** one citation added (m-C1, where the supporting sentence runs
+  on into the next passage); one supporting citation added to v-D1 (and
+  the draft id renamed); one D3 reason restated to say which metric
+  favours which variant; one citation swapped (m-B1).
+
+The other 31 flags, the five rejections included, were already supported:
+the support sat in a sentence of the same passage that the review sheet had
+not shown (for example the causal-mask halving and the 2.5x backward factor
+in x-B3, the RoPE recipe in tf-C1, and BM25 on FEVER in rag-D3b). The sheet
+now shows each cited passage in full under a fold. The D4 absence checks
+are regex searches over all 982 passages, which is exhaustive for this
+frozen corpus. Human sign-off is still pending.

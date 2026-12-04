@@ -5556,3 +5556,27 @@ numbers. A first pass by a second LLM (GPT) agreed with 11 of 14. It is
 recorded, but it is not the human figure; its two extra disagreements
 (B06, A03) were reviewed and the judge's labels kept. The test split gets
 its own spot-check under the same procedure.
+
+**2026-12-04 — C38.1 draft: 72 new test questions, for review.** Written
+from the frozen corpus (982 passages) alone. No configuration has been run
+on any of them, and none will be until they are reviewed and frozen.
+15 A, 15 B, 12 C, 30 D (8 D1, 7 D2, 7 D3, 8 D4). Added to the 24 frozen test
+questions, the test split becomes 96; calibration is unchanged. RAG, which
+had one question, now has eleven; 14 questions span two papers.
+
+Structural checks pass: 3–5 claims per A–C question; every cited id exists;
+every B and C question cites at least two sources; every D4 absence
+pattern matches no passage. Removed while drafting:
+- questions too close to development items: a heads-count question
+  (retrieval sub-question rq07 and calibration A06), a PagedAttention
+  memory premise (calibration D1-04), and the "What X did they use?"
+  template (calibration D2-05);
+- one claim that said QLoRA matched full finetuning up to 65B. The paper
+  shows this for 16-bit LoRA; for full finetuning it states it did not
+  establish it at 33B and 65B, so the claim was narrowed.
+
+Files: `benchmark/c38/test_additions_draft.json` and the review sheet
+`benchmark/c38/review_c38_draft.md`. After review, the reviewed set gets
+final ids, is merged as split=test, and the split is re-frozen with a new
+hash. That re-freeze is logged with this reason: the held-out set grows
+before any test-split run.

@@ -46,6 +46,7 @@ failures not judged). Re-run the three, then re-score once Gemini recovers.
 Run 2 complete 24/24, all judged. C33.6: results/archive/ now tracked. Next: calibrate → derive (AV) → score --spot-check.
 **3 Dec, evening:** run 2 calibrated (τ x≥1.0, B3 c≥0.92, AV v*≥0.667). C38: claims registered (H1 agent<B2 on D false answers; H2 AV<B3 on AURC); AV now scored. Next: human spot-check; draft ~72 test questions (C38.1).
 **4 Dec:** human spot-check 13/14 (judge lenient on coverage, B09). Next: C38.1 test questions.
+C38.1 draft written (72 questions, benchmark/c38/); awaiting review. Then: merge + refreeze (new tooling), freeze tag, test runs.
 Written to start a new chat with full context. Read this first, then
 `REFERENCE.md` sections 1–13 (the design) and its dated build log (every
 commit's reasoning and live findings). REFERENCE.md is the source of truth;

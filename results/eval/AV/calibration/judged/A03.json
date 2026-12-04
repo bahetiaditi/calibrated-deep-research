@@ -1,0 +1,110 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:A03",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Chinchilla is a 70‑billion‑parameter dense transformer model that was trained on roughly 1.4 trillion tokens, corresponding to about 20 tokens per parameter – the ratio identified as compute‑optimal by the authors.",
+      "cites": [
+        "Pf2f110744348",
+        "Pa48e65c2d86b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By contrast, the contemporaneous Gopher model contains 280 billion parameters and was trained on about 300 billion tokens, giving a much lower token‑per‑parameter ratio.",
+      "cites": [
+        "Pf2f110744348"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Both models were built on the same architecture and training pipeline, using the MassiveText dataset on TPUv3/TPUv4 hardware with JAX and Haiku, and they share a largely identical vocabulary (94 % token overlap).",
+      "cites": [
+        "Pce1d70b4ba6e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The key differences in Chinchilla’s training are a slightly altered subset distribution of the dataset to accommodate the larger token budget, the use of the AdamW optimizer instead of Adam, and a modestly modified SentencePiece tokenizer that omits NFKC normalisation.",
+      "cites": [
+        "P40c2cda8f39f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Crucially, Chinchilla was allocated the same overall FLOP budget as Gopher but employed a smaller model and four‑times more training data, thereby achieving a more compute‑efficient trade‑off between model size and data volume.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pb11df698114d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Empirically, Chinchilla consistently surpasses Gopher despite the latter’s four‑fold larger parameter count.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "It outperforms Gopher, GPT‑3 (175 B), Jurassic‑1 (178 B) and the even larger Megatron‑Turing NLG (530 B) across a broad suite of downstream evaluations, achieving a state‑of‑the‑art average accuracy of 67.5 % on the MMLU benchmark.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pacf243238c07"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The model also demonstrates superior performance on specific tasks such as pronoun resolution, where it resolves gendered references more accurately than Gopher.",
+      "cites": [
+        "Pa39ed4d5d6cf"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Because Chinchilla is smaller, its memory footprint and inference cost are reduced relative to Gopher, further easing downstream deployment.",
+      "cites": [
+        "Pb11df698114d",
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Overall, Chinchilla’s 70 B‑parameter scale, compute‑optimal training regime, and superior empirical results illustrate that a modestly sized model trained on substantially more data can outperform substantially larger contemporaries when both are constrained by the same compute budget.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

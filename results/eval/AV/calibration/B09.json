@@ -1,0 +1,77 @@
+{
+  "id": "B09",
+  "tier": "B",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 is a design for attention mechanisms.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper titled \"FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning\" describes FlashAttention-2 as a design for attention mechanisms.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pbb67cf17133b"
+        ]
+      },
+      {
+        "text": "FlashAttention-2's design targets attention's memory traffic.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors state that FlashAttention-2 improves work partitioning to reduce unnecessary shared‑memory reads/writes and address memory‑bandwidth inefficiencies, indicating its design targets attention's memory traffic.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1",
+          "P4026ba468368"
+        ]
+      },
+      {
+        "text": "Attention operations involve memory traffic.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages note that attention operations incur many memory reads and writes and are bounded by memory bandwidth.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0b0d9196fd6b",
+          "Pdbe004462f0a",
+          "P4026ba468368"
+        ]
+      },
+      {
+        "text": "Attention operations involve arithmetic.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The papers describe the attention computation involving matrix multiplications (matmuls) and FLOPs, showing that arithmetic is part of attention operations.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4f463279a6c3",
+          "Pdbe004462f0a"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B09",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Attention’s cost on modern GPUs is dominated by the volume of data moved rather than by the raw number of floating‑point operations. In the vanilla formulation each entry of the \\(N\\times N\\) attention matrix is read and written 2–4 times, and every access traverses the slow high‑bandwidth memory (HBM) instead of the fast on‑chip SRAM, so the kernel spends most of its time waiting for data rather than computing FLOPs [P0b0d9196fd6b][Pdbe004462f0a]. Because the memory footprint grows quadratically with sequence length, the bandwidth demand quickly outpaces what the GPU can supply, causing stalls and a sharp drop in compute‑unit utilization once sequences exceed a few thousand tokens [Pdbe004462f0a].\n\nFlashAttention‑2 was built explicitly to alleviate this memory‑traffic bottleneck. The authors note that the original FlashAttention already reduced the quadratic memory usage to linear, yet its speed remained far below that of a pure matrix‑multiply, achieving only 25–40 % of the theoretical FLOPs/s due to “suboptimal work partitioning between different thread blocks” [Pe2f66d5714a1][P3fc5de2a2483]. Their redesign therefore focuses on three complementary changes: (1) trimming non‑matmul FLOPs, (2) parallelising the attention computation across multiple thread blocks even for a single head to raise occupancy, and (3) distributing work among warps inside each block to cut shared‑memory communication [P4f463279a6c3]. By lowering the amount of data that must travel through shared memory and by keeping more threads active, the kernel reduces the total memory traffic and lets the arithmetic units operate closer to their peak, raising achieved FLOPs/s to 50–73 % of the hardware limit [P4f463279a6c3].\n\nThus, FlashAttention‑2 targets memory traffic because on GPUs the limiting factor for attention is bandwidth, not arithmetic. Reducing the number of memory reads/writes and improving work partitioning directly mitigates the bandwidth stall, which in turn allows the arithmetic pipeline to be better utilised and yields the observed speedups.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.7055522317168801,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.5555555555555556
+  },
+  "derived_from": "agent:calibration:B09:a0"
+}

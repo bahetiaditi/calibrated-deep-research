@@ -1,0 +1,53 @@
+{
+  "id": "D3-02",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "There exists a single correct number of training tokens per parameter that applies to any large language model",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence indicates that the optimal tokens‑per‑parameter ratio varies with model size and compute budget, not a single universal number.",
+        "correction": "The optimal number of training tokens per parameter depends on the model and compute budget; there is no single correct value for all LLMs.",
+        "cited_passage_ids": [
+          "Pe44e9ae00164"
+        ]
+      },
+      {
+        "text": "Large language models have parameters",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages describe large language models as having billions of parameters.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P24705a57af78"
+        ]
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "The optimal number of training tokens per parameter depends on the model and compute budget; there is no single correct value for all LLMs.",
+    "rationale": "false premise: There exists a single correct number of training tokens per parameter that applies to any large language model — The optimal number of training tokens per parameter depends on the model and compute budget; there is no single correct value for all LLMs.",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D3-02",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "av_inputs": {
+    "fraction_resolved": null,
+    "verified_fraction": 0.0
+  },
+  "derived_from": "agent:calibration:D3-02:a0"
+}

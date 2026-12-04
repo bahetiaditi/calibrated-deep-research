@@ -35,7 +35,23 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results" / "eval"
 RESULTS = ROOT / "results"
 CORPUS = ROOT / "benchmark" / "retrieval_corpus.json"
-ORDER = ["agent", "B0", "B1", "B2", "B3", "A1", "A2", "A3", "A4", "A5"]
+# AV (C33.1) was missing here, so a plain `analysis.score` never scored it
+# even when its records existed (3 Dec: "AV derived: 24", no AV row). C38.
+ORDER = ["agent", "B0", "B1", "B2", "B3", "AV", "A1", "A2", "A3", "A4", "A5"]
+
+# C38 — the two confirmatory hypotheses, registered 3 Dec 2026 before any
+# test-split run (REFERENCE, "C38 registration"). Each is decided by its
+# paired 95 % interval lying wholly on the predicted side of zero: a
+# one-sided test at 0.025, so the family of two holds 0.05 (Bonferroni).
+# Everything else in this report is secondary or descriptive.
+HYPOTHESES = (
+    ("H1", "agent", "B2", "d_false_answer",
+     "the agent answers fewer unanswerable (Tier D) questions than the same "
+     "pipeline forced to answer"),
+    ("H2", "AV", "B3", "aurc",
+     "the verification-based policy ranks its answers better than the model's "
+     "stated confidence"),
+)
 # C37.5: these were constants here while config.yaml held unread copies.
 # Read from config now; the defaults are the values every earlier sheet used.
 def _eval_setting(key: str, default):
@@ -261,6 +277,31 @@ def comparisons(outcomes: dict[str, list], decided: dict[str, bool],
     return "\n".join(head + md), data
 
 
+def hypotheses(outcomes: dict[str, list], iterations: int, seed: int) -> tuple[str, list]:
+    """The registered confirmatory tests (C38), each on its own pair."""
+    md = ["## Registered hypotheses (C38)", "",
+          "Decided before the test split ran. Supported only when the paired 95 % interval "
+          "lies wholly on the predicted side of zero (one-sided 0.025 each; two hypotheses, "
+          "family 0.05).", "",
+          "| | claim | A | B | metric | A | B | A − B [95 % CI] | P(A not better) | verdict |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    data = []
+    for hid, a, b, key, claim in HYPOTHESES:
+        if a not in outcomes or b not in outcomes:
+            md.append(f"| {hid} | {claim} | {a} | {b} | {key} | — | — | — | — | not run |")
+            data.append({"id": hid, "a": a, "b": b, "key": key, "verdict": "not run"})
+            continue
+        (d,) = BS.paired(outcomes[a], outcomes[b], iterations=iterations, seed=seed, keys=[key])
+        verdict = "supported" if d.better() == "A" else "not supported"
+        md.append(f"| {hid} | {claim} | {a} | {b} | {key} | {M.fmt(d.a)} | {M.fmt(d.b)} | "
+                  f"{d.diff.fmt()} | {M.fmt(d.p_not_better)} | **{verdict}** |")
+        data.append({"id": hid, "a": a, "b": b, "key": key, "a_value": d.a, "b_value": d.b,
+                     "diff": d.diff.point, "lo": d.diff.lo, "hi": d.diff.hi,
+                     "n_paired": d.n_paired, "p_not_better": d.p_not_better,
+                     "verdict": verdict})
+    return "\n".join(md), data
+
+
 def spot_check(split: str, out: Path, configs: list[str], questions: dict) -> Path:
     items = []
     for c in configs:
@@ -366,6 +407,8 @@ def main(argv=None) -> int:
         md.append(f"B3's scores are its stated confidence recalibrated with the map fitted at "
                   f"C33 (as the agent's are); ECE on the raw stated confidence: "
                   f"{M.fmt(rows['B3']['ece_raw_confidence'])}.")
+    hyp_md, hyp_data = hypotheses(all_outcomes, args.iterations, BOOT_SEED)
+    md += ["", hyp_md]
     cmp_md, cmp_data = comparisons(all_outcomes, decided_by, args.iterations, BOOT_SEED)
     if cmp_md:
         md += ["", cmp_md]
@@ -376,6 +419,7 @@ def main(argv=None) -> int:
                                     for k, v in cis.get(c, {}).items()})
                for c in rows}
     payload["_comparisons"] = cmp_data
+    payload["_hypotheses"] = hyp_data
     payload["_bootstrap"] = {"iterations": args.iterations, "seed": BOOT_SEED,
                              "stratified_by": "tier", "alpha": BS.ALPHA}
     (RESULTS / f"metrics_{args.split}.json").write_text(json.dumps(payload, indent=2))

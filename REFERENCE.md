@@ -50,6 +50,8 @@ That last point is the entire justification for this project's architecture. If 
 
 Claim 3 is the one that answers "is this real agency or just orchestration?" — and it is the one most portfolio projects cannot make, because they never test it.
 
+> **Revised 3 Dec 2026:** the claims the test split decides are registered in the build log, "C38 registration". This section is kept as the original plan.
+
 ---
 
 ## 2. The agency contract
@@ -5452,3 +5454,90 @@ were left only on the laptop, and in git history before the move. Fix:
 `!results/archive/`. Checkpoints stay ignored. Checked with
 `git check-ignore`: a record under the archive is tracked, a checkpoint
 is not.
+
+**2026-12-03 — C33 results on calibration, run 2 (DeepInfra), by the
+registered rules unchanged.** Sample: 19 threshold-decided questions, 12
+correct if answered. Five were excluded by hard rules: the premise checker
+abstained on D1-02, D1-03, D1-04, D3-01 and D3-02, half of Tier D. No other
+exclusions.
+
+| signal | AUROC, run 1 (Groq, 21) | AUROC, run 2 (DeepInfra, 19) |
+|---|---|---|
+| x, fraction of core sub-questions resolved | 0.636 | 0.714 |
+| B3, stated confidence | 0.741 | 0.804 |
+| v, share of critic findings SUPPORTED | 0.791 | 0.839 |
+
+The same order on two providers: v > B3 > x. No pairwise difference was
+significant in run 1, and none is claimed here. Within A–C (2 negatives
+only): x 0.667, v 0.917. Run 1's complementarity reading (x separates
+Tier D, B3 grades A–C) does not replicate clearly. Only 2 of the 5
+researched Tier D questions reach x = 0. It stays descriptive.
+
+Fitted and registered for the test split:
+- Agent: p = σ(−0.003 + 0.827·x); τ at x ≥ 1.0 (p ≥ 0.695). The target is
+  not reachable; this is the lowest-risk threshold: risk 0.125, coverage
+  0.421. Run 1 put τ at x ≥ 1/3. At this size the boundary on x is
+  unstable, and that is reported.
+- B3: p = σ(0.064 + 0.609·c); τ at c ≥ 0.92 (target met, coverage 0.105).
+  Its decisions will abstain almost always (A–C false abstention 0.857 on
+  calibration), so B3's decision metrics compare a near-abstain-everything
+  policy. Its ranking (AURC) is the fair comparison.
+- AV: v* = 0.667 (run 1: 0.714); score σ(0.537 + 0.607·v) for x > 0.
+  In-sample AUROC 0.851, AURC 0.160 — optimistic by construction.
+- #14: LOO log-loss x 0.685 vs x + v 0.642. Analysis only, as registered.
+
+**LOO AUROC is not a ranking measure at this size (found 3 Dec, after the
+results).** The report printed x 0.714 → 0.488 LOO and B3 0.804 → 0.214. A
+simulation with the same code (19 questions, a real but weak signal, 300
+draws) gives 0.64 in-sample and 0.21 LOO. Leaving a positive out lowers that
+fold's intercept, and so its own prediction. The column was registered, so
+it stays, now with a footnote. The score's own AUROC is the ranking measure.
+LOO log-loss, Brier and ECE are unaffected in kind.
+
+**C38 registration — the claims the test split decides. Written 3 Dec
+2026, after the calibration split (the development set) and before any
+test-split run or test question exists.** It replaces §1.4. That section
+stays as written, as the plan these claims grew from.
+
+*What the calibration runs changed.* §1.4 claim 1 (x is better calibrated
+than stated confidence) is not supported in either run; the direction
+favours B3 both times. It is reported as a secondary comparison and not
+claimed. §1.4 claim 3 (ablations) is deferred. If it is run, it gets its
+own registration before its runs. §1.4 claim 2 becomes H1.
+
+*Confirmatory (two).* Each is decided on the frozen test split by the paired
+bootstrap (within tiers, 1000 resamples, seed 20261130). A hypothesis is
+**supported** only when the 95 % interval of A − B lies wholly on the
+predicted side of zero. That is one-sided at 0.025 each, so the family of
+two holds 0.05 (Bonferroni). Computed by `analysis.score` in a "Registered
+hypotheses" section; nothing else in the report is a claim.
+- **H1 — abstention.** Tier D false-answer rate: agent (registered system,
+  calibrated scorer, τ above) < B2 (the same runs forced to answer).
+- **H2 — ranking.** AURC (pessimistic ties, as registered): AV < B3.
+
+*Reported beside H1, always: its price.* A–C coverage, A–C false
+abstention and A–C accuracy-when-answered, agent vs B2. An abstention gain
+bought by refusing answerable questions is stated as such. With τ at
+x ≥ 1.0, a large coverage cost is expected.
+
+*Secondary (reported with intervals; described, not claimed):* AV vs agent
+AURC; agent vs B3 AURC (old claim 1); Tier D false answers for AV vs B2,
+agent vs B0, and agent vs B3; ECE for every configuration and B3's raw
+ECE; AURC with ties averaged; whether the AUROC order v > B3 > x holds a
+third time; the share of Tier D stopped by hard rules; hallucination split
+into uncited vs miscited; judge agreement from the human spot-check.
+
+*The test split.* Expanded from 24 to about 96 questions (C38.1) before any
+test run. A–C questions must be answerable from the frozen corpus. They are
+written without running any configuration on them, and frozen (tag) before
+the first test run. If a test question is later found defective, it is
+reported and kept. It is excluded only by a rule written down before its
+results are read.
+
+**C38 (code).** `analysis.score` adds AV to its default configurations (it
+was missing from ORDER, so AV was derived but never scored — the 3 Dec run
+printed "AV derived: 24" and no AV row) and prints the "Registered
+hypotheses" section before the comparisons. `analysis.calibrate` footnotes
+LOO AUROC. Tests: `tests/test_c38.py` (7). Mutation checks: counting
+"neither" as support fails 2; counting B better as support fails 1; H2
+against the agent instead of AV fails 1.

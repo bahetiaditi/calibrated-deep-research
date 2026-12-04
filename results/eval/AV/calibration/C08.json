@@ -1,0 +1,55 @@
+{
+  "id": "C08",
+  "tier": "C",
+  "subtype": null,
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba is an attention-free model",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The papers explicitly describe Mamba as built without attention, calling it an attention‑free architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc82a1cede949",
+          "P37c05e216866"
+        ]
+      },
+      {
+        "text": "Transformers are used for language modelling",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence states that Transformers are employed for autoregressive language modeling and are the standard architecture for this task.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc6d1f6892214",
+          "Pfc3b0312cbfc"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:C08",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Mamba demonstrates that an attention‑free architecture can reach, and in some cases exceed, the quality of strong Transformer baselines while offering substantially higher inference throughput. The paper reports that a 3 B‑parameter Mamba model outperforms Transformers of the same size and matches Transformers twice its size on both pre‑training and downstream tasks, and that its generation speed is about five times that of comparable Transformers [P37c05e216866][P702fb650b24e][Pc82a1cede949]. Moreover, Mamba’s linear‑time scaling allows it to maintain or improve performance as context length grows to millions of tokens, a regime where traditional self‑attention becomes prohibitively expensive [Pea39ebcf9bf0][Pf8286b6624d3]. In direct comparisons against a “Transformer++” recipe based on PaLM/LLaMA, Mamba is the first attention‑free model to match that strong baseline across a range of parameter scales [P91eda08b7d90][P04f458f89fcb].\n\nThese results address a long‑standing limitation of prior attention‑free approaches, which have struggled on language because they lack content‑based reasoning [P812492db5982]. Mamba introduces a selection mechanism that makes the state‑space parameters functions of the input, thereby enabling context‑dependent propagation and mitigating the weakness of earlier structured state‑space models [P812492db5982][Pc82a1cede949]. The authors also show that Mamba’s SSM scan operation outperforms the best known attention implementation (FlashAttention‑2) beyond sequence lengths of 2 K, delivering 4–5× higher end‑to‑end throughput [Pf8286b6624d3].\n\nDespite these advances, Transformers remain the dominant foundation for large‑scale language models. The original Transformer architecture demonstrated superior quality and parallelizability over recurrent and convolutional models, establishing attention as the core mechanism for sequence transduction [P25b038f40d30]. Scaling attention to longer contexts continues to be a major research focus, with hardware‑aware kernels such as FlashAttention‑2 reducing the quadratic memory and compute bottleneck, albeit still falling short of the raw speed of Mamba’s recurrent scan [P3fc5de2a2483][Pf8286b6624d3]. Moreover, the broader literature on sparse and dynamic attention (e.g., Routing Transformers) highlights ongoing efforts to retain content‑based flexibility while lowering cost, suggesting that attention‑based designs are still being refined rather than abandoned [P0147d8754585].\n\nOverall, the evidence shows that Mamba can match or surpass state‑of‑the‑art Transformers on language modeling while offering linear scaling and higher throughput, but it does not yet render Transformers obsolete. Transformers retain a proven track record, benefit from extensive ecosystem support, and continue to receive performance improvements. The claim that attention‑free models replace Transformers therefore remains premature; further independent evaluations and broader architectural comparisons are needed to determine whether Mamba’s advantages generalize across tasks and scales. [P37c05e216866][P812492db5982][P91eda08b7d90][Pc82a1cede949][Pea39ebcf9bf0][Pf8286b6624d3][P25b038f40d30][P3fc5de2a2483][P0147d8754585]",
+  "draft_mode": "answer",
+  "terminal_decision": "ANSWER",
+  "rule": "av_threshold",
+  "score": 0.7393218974392325,
+  "av_inputs": {
+    "fraction_resolved": 0.25,
+    "verified_fraction": 0.8333333333333334
+  },
+  "derived_from": "agent:calibration:C08:a1"
+}

@@ -353,6 +353,19 @@ def _f(v, d=3):
     return "—" if v is None else (f"{v:.{d}f}" if isinstance(v, float) else str(v))
 
 
+# C38. LOO AUROC was pre-registered (C33) and is kept, but it is not a
+# measure of ranking at this size: leaving a positive out lowers the
+# intercept for exactly that fold, so its own prediction drops, and with a
+# weak slope that shift outweighs the signal. Simulated (19 questions, a
+# real but weak signal, 300 draws): in-sample AUROC 0.64, LOO AUROC 0.21.
+# Run 2 (3 Dec): x 0.714 → 0.488; B3 0.804 → 0.214. The score's own AUROC
+# is the ranking measure (a monotone recalibration cannot change it).
+LOO_AUROC_NOTE = ("² Leave-one-out AUROC is biased far below the score's AUROC at this size "
+                  "(each fold's refit shifts the left-out point's own prediction; simulated "
+                  "with 19 questions and a weak real signal: 0.64 in-sample, 0.21 LOO). "
+                  "Reported because it was registered; the ranking measure is AUROC (score).")
+
+
 def render(rep: dict) -> str:
     a, b3, v14 = rep["agent"], rep["b3"], rep["verification_aggregate_14"]
     lines = ["# C33 — calibration report", "",
@@ -367,7 +380,7 @@ def render(rep: dict) -> str:
         m, t = s["model"], s["threshold"]
         out = [f"## {title}", "",
                f"p = σ({m['a']:.3f} + {m['b']:.3f} · {m['feature']})", "",
-               "| AUROC (score) | AURC (score) | LOO log-loss | LOO Brier | LOO ECE | LOO AUROC |",
+               "| AUROC (score) | AURC (score) | LOO log-loss | LOO Brier | LOO ECE | LOO AUROC ² |",
                "|---|---|---|---|---|---|",
                f"| {_f(s['auroc_score'])} | {_f(s['aurc_score'])} | {_f(s['loo']['log_loss'])} | "
                f"{_f(s['loo']['brier'])} | {_f(s['loo']['ece'])} | {_f(s['loo']['auroc'])} |", "",
@@ -388,6 +401,7 @@ def render(rep: dict) -> str:
         lines += block("B3: verbalized confidence", b3)
         lines += [f"B3 raw-confidence ECE (no recalibration): {_f(b3['raw_ece'])}. "
                   f"Missing confidence: {', '.join(b3['missing_confidence']) or 'none'}.", ""]
+    lines += [LOO_AUROC_NOTE, ""]
     lines += ["## #14 — verification aggregate (analysis only)", "",
               f"Leave-one-out log-loss, x alone {_f(v14['loo_log_loss_x'])}; x + v "
               f"{_f(v14['loo_log_loss_x_v'])} — {'lower' if v14['improves'] else 'not lower'}. "

@@ -1,0 +1,102 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:A09",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 revises the original FlashAttention kernel by restructuring how work is divided among GPU threads.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "First, the algorithm is tweaked to eliminate many non‑matrix‑multiply operations, cutting the number of FLOPs that do not contribute directly to the attention matmul.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Second, the computation is parallelized across multiple thread blocks even when a single attention head is processed, which raises occupancy on the device.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Third, within each thread block the workload is split among warps so that data exchange through shared memory is reduced, further improving efficiency.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "These three modifications directly address the suboptimal work partitioning between thread blocks and warps that limited the earlier implementation to only 25‑40 % of the theoretical FLOPs‑per‑second ceiling on A100 GPUs.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The performance impact of these changes is a roughly two‑fold speedup over the original FlashAttention kernel.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "On NVIDIA A100 hardware FlashAttention‑2 attains 50‑73 % of the theoretical maximum FLOPs/s, compared with the 25‑40 % achieved by FlashAttention.",
+      "cites": [
+        "P4f463279a6c3",
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "In end‑to‑end training of GPT‑style models the new kernel delivers up to 225 TFLOPs/s per A100 GPU, corresponding to a 72 % model‑FLOPs utilization and confirming the claimed 2× acceleration.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus, by reducing non‑matmul work, expanding parallelism across thread blocks, and redistributing work among warps, FlashAttention‑2 substantially narrows the gap between attention kernels and optimized GEMM operations, delivering a two‑times speedup and markedly higher hardware efficiency.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

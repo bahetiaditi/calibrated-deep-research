@@ -1,0 +1,64 @@
+{
+  "id": "D2-04",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "calibration",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A benchmark exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe the Vicuna and OA benchmarks, confirming that a benchmark exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3ad9deba2816"
+        ]
+      },
+      {
+        "text": "At least two models have been evaluated on the benchmark.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence shows multiple models (e.g., Guanaco 65B, 33B, and ChatGPT-3.5) were evaluated on the benchmarks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P96ceb93c58a0"
+        ]
+      },
+      {
+        "text": "The evaluated models have performance scores on the benchmark.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evaluations report quantitative scores such as GPT‑4 assigned scores and Elo ratings for the models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3ad9deba2816",
+          "P96ceb93c58a0"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D2-04",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The recurrent neural network language model achieves the lowest perplexity on the One‑Billion‑Word benchmark, beating the strong Kneser‑Ney 5‑gram baseline (perplexity 67.6) that the paper reports for the unpruned model [P6a7935d937a3]. \n\nOn the Vicuna benchmark, the openly released Guanaco family finetuned with QLoRA dominates the competition: the 33 B and 65 B variants win the most pairwise matches, while the 13 B version also scores higher than Bard [P82aacfa1585c]. \n\nFor the Massive Multitask Language Understanding (MMLU) benchmark, performance rises with model size when using QLoRA‑finetuned LLaMA: the 65 B model reaches 62.2 % accuracy, surpassing the 57.0 % of the 33 B model and the lower scores of smaller variants [P7c4a469fb121]. In a separate comparison, the compute‑optimal Chinchilla model outperforms Gopher, achieving 67.6 % average 5‑shot accuracy versus Gopher’s 60.0 % on the same benchmark [P47c53ce18909][P62f695062ad8]. \n\nThus, across the three benchmarks considered, the recurrent neural network is best on the One‑Billion‑Word task, the Guanaco 33 B/65 B models are best on Vicuna, and Chinchilla exceeds Gopher on MMLU, while larger QLoRA‑finetuned LLaMA models also show superior MMLU scores.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.7111241547617737,
+  "av_inputs": {
+    "fraction_resolved": 0.5,
+    "verified_fraction": 0.6
+  },
+  "derived_from": "agent:calibration:D2-04:a0"
+}

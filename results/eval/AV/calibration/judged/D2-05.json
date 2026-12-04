@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:D2-05",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident answer by assuming a specific context ('they') instead of clarifying that the batch size varies across different papers in the corpus."
+  }
+}

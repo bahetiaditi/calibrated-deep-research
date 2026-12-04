@@ -1,0 +1,11 @@
+{
+  "tau": 0.92,
+  "platt": {
+    "a": 0.0642063223134077,
+    "b": 0.6089736835638133
+  },
+  "achieved_risk": 0.0,
+  "coverage": 0.10526315789473684,
+  "target_risk": 0.1,
+  "source": "C33 calibration split"
+}

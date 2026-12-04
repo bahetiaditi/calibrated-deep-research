@@ -36,8 +36,9 @@ CORPUS = ROOT / "benchmark" / "retrieval_corpus.json"
 RETRIEVAL_QS = ROOT / "benchmark" / "retrieval_questions.json"
 SHEET = ROOT / "benchmark" / "review_questions.md"
 
-EXPECTED = {"A": 10, "B": 10, "C": 8, "D": 20}
-EXPECTED_D = {"D1": 5, "D2": 5, "D3": 5, "D4": 5}
+# The original 48 (C29/C30) plus C38.1's 72 test additions.
+EXPECTED = {"A": 25, "B": 25, "C": 20, "D": 50}
+EXPECTED_D = {"D1": 14, "D2": 12, "D3": 10, "D4": 14}
 MIN_SOURCES = {"B": 2, "C": 2}
 OVERLAP_WARN = 0.5
 STOP = set("the a an of to in and or for on with what how does do is are by as at from "
@@ -166,6 +167,9 @@ def _validate_split(data) -> list[str]:
             errors.append(f"{q.get('id')}: no split assigned")
         if q.get("dev_exposed") and q.get("split") == TEST:
             errors.append(f"{q.get('id')}: dev_exposed question in the test split")
+        if q.get("batch") and q.get("split") != TEST:
+            errors.append(f"{q.get('id')}: added in {q['batch']} for the test split, "
+                          f"found in {q.get('split')}")
     for name, n_cal in CAL_COUNT.items():
         items = [q for q in questions if stratum(q) == name]
         cal = sum(q.get("split") == CALIBRATION for q in items)

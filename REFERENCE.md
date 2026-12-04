@@ -5605,3 +5605,49 @@ in x-B3, the RoPE recipe in tf-C1, and BM25 on FEVER in rag-D3b). The sheet
 now shows each cited passage in full under a fold. The D4 absence checks
 are regex searches over all 982 passages, which is exhaustive for this
 frozen corpus. Human sign-off is still pending.
+
+**2026-12-04 — C38.1 merge: the test split is 96 questions.** Signed off by
+Aditi on 4 Dec. While merging, the benchmark validator (C30's D3 rule:
+"no single answer" must rest on sides from at least two sources) rejected
+four D3 drafts whose "it depends" came from a single paper: RAG-Sequence vs
+RAG-Token, dense vs BM25, swap vs recompute, and Guanaco vs ChatGPT. They
+are dropped; within one paper, "it depends" is an answerable conditional
+rather than a disagreement. Four replacements were added (listed for
+sign-off with this commit):
+- D3-06: has FlashAttention-2 closed the gap with GEMM efficiency? (the
+  A100 paper says close; the FA3 blog says 35% on H100);
+- D3-10: is lower perplexity reliable evidence that one model is better?
+  (three sources on comparability);
+- D1-12: why does RAG perform worst on FEVER with BM25? (it performs best);
+- D4-11: Guanaco vs Llama-3-Instruct (absent).
+
+Final additions: 15 A, 15 B, 12 C, 30 D (9 D1, 7 D2, 5 D3, 9 D4). Test
+split: 20 A, 20 B, 16 C, 40 D (D1 11, D2 10, D3 7, D4 12). Calibration is
+untouched: 24, with the same ids and content, so the fitted scorer, B3's tau
+and AV's policy stand.
+
+`scripts/add_test_questions.py` gives the new questions ids that continue
+each tier's numbering (A11–A25, B11–B25, C09–C20, D1-06–D1-14, D2-06–D2-12,
+D3-06–D3-10, D4-06–D4-14). Each gets `split: test`, `batch: C38.1` and its
+`draft_id`; the map is in `benchmark/c38/id_map.json`. The script refuses
+to run if any test-split record exists, or if any question is already
+present. `make_split.assign` places batch questions in test outside the
+seeded draw, so the original 48 split exactly as before; a test checks this.
+The validator now also rejects a batch question found in calibration. The
+split is re-frozen; the old freeze (hash 7082666…) is kept in
+`split_frozen.history`. This re-freeze is legitimate only because no
+configuration has run on the test split.
+
+Tests: `tests/test_c38_1.py` (9); `tests/test_questions.py` counts updated.
+Mutation checks:
+- counting a manifest as a run fails 1;
+- dropping the has-run refusal fails 1;
+- dropping the duplicate refusal fails 1;
+- dropping the batch-in-calibration check fails 1;
+- seeding batch questions into the draw fails 2.
+
+**Test-run plan (registered).** Run agent and B0 live on the test split.
+Derive B2, B3 and AV from the agent records; live B2 runs only for
+questions the agent stopped by hard rule. Then score, then the human
+spot-check. B1 and the ablations A1–A5 run later, under their own
+registration, before any of their results are read.

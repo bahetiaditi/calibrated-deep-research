@@ -1183,6 +1183,1925 @@
         ]
       ],
       "split": "test"
+    },
+    {
+      "id": "A11",
+      "tier": "A",
+      "question": "What three approaches did the Chinchilla authors use to estimate how to split compute between model size and training tokens, and did they agree?",
+      "gold_claims": [
+        {
+          "claim": "Approach 1 fixes model sizes (70M to 10B), varies training length, and takes the envelope of minimal loss per FLOP.",
+          "passage_ids": [
+            "P37530dd58997"
+          ]
+        },
+        {
+          "claim": "Approach 2 uses IsoFLOP profiles: model size is varied for nine fixed training-FLOP budgets.",
+          "passage_ids": [
+            "P6327f46ef275"
+          ]
+        },
+        {
+          "claim": "Approach 3 fits a parametric loss function L(N, D) = E + A/N^alpha + B/D^beta.",
+          "passage_ids": [
+            "P0fbc8dc860f2"
+          ]
+        },
+        {
+          "claim": "All three suggest increasing model size and training data in approximately equal proportions as compute grows; the third predicts even smaller optimal models at larger budgets.",
+          "passage_ids": [
+            "Pec68fe117f66"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "ch-A1"
+    },
+    {
+      "id": "A12",
+      "tier": "A",
+      "question": "How did the learning-rate schedule affect the Chinchilla scaling analysis?",
+      "gold_claims": [
+        {
+          "claim": "Chinchilla sets the cosine learning-rate cycle to match the number of training tokens.",
+          "passage_ids": [
+            "P46bda712651f",
+            "P9e8edbb54622"
+          ]
+        },
+        {
+          "claim": "When the cosine cycle overshoots the number of training steps by more than 25%, performance is noticeably degraded.",
+          "passage_ids": [
+            "P070f7a81f745"
+          ]
+        },
+        {
+          "claim": "Using intermediate losses from a fixed schedule (to 130B tokens) underestimates the effectiveness of training on less data, which contributed to the conclusion that model size should grow faster than data.",
+          "passage_ids": [
+            "Pf3481f6f16bd"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "ch-A2"
+    },
+    {
+      "id": "A13",
+      "tier": "A",
+      "question": "Why are non-matmul FLOPs so costly on an A100, and what two changes does FlashAttention-2 make to the online softmax to reduce them?",
+      "gold_claims": [
+        {
+          "claim": "An A100 has a peak of 312 TFLOPs/s for FP16/BF16 matmul but only 19.5 TFLOPs/s for non-matmul FP32, so each non-matmul FLOP is about 16 times more expensive.",
+          "passage_ids": [
+            "P124feb145197"
+          ]
+        },
+        {
+          "claim": "FlashAttention-2 keeps the output unnormalised during the loop and normalises it once, at the end, instead of rescaling at every step.",
+          "passage_ids": [
+            "Pb26d7c6406e6"
+          ]
+        },
+        {
+          "claim": "For the backward pass it stores only the logsumexp, rather than both the row-wise max and the sum of exponentials.",
+          "passage_ids": [
+            "Pb26d7c6406e6",
+            "P84f4595ec3da"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "fa-A1"
+    },
+    {
+      "id": "A14",
+      "tier": "A",
+      "question": "What did the LoRA authors find about how the learned update ΔW relates to the pretrained weights W?",
+      "gold_claims": [
+        {
+          "claim": "ΔW does not contain the top singular directions of W: the similarity between the top directions of ΔW and the top 10% of W barely exceeds 0.2.",
+          "passage_ids": [
+            "Pb7035fdfd2b4"
+          ]
+        },
+        {
+          "claim": "ΔW contains task-specific directions that are not emphasised in W; for ΔW_q, these important but unemphasised directions are amplified.",
+          "passage_ids": [
+            "P18b553bd89cb",
+            "Pb7035fdfd2b4"
+          ]
+        },
+        {
+          "claim": "For r = 4, the amplification factor is about 20.",
+          "passage_ids": [
+            "Pe2a65f738c2f",
+            "Pd26d1eb05f5d"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "l-A1"
+    },
+    {
+      "id": "A15",
+      "tier": "A",
+      "question": "What practical savings and limitations does the LoRA paper report for training and deploying GPT-3 175B?",
+      "gold_claims": [
+        {
+          "claim": "LoRA reduces VRAM consumption during training of GPT-3 175B from 1.2TB to 350GB.",
+          "passage_ids": [
+            "P1da7c92076c5"
+          ]
+        },
+        {
+          "claim": "With r = 4 and only the query and value projections adapted, the checkpoint shrinks from 350GB to 35MB, roughly 10,000 times smaller.",
+          "passage_ids": [
+            "P1da7c92076c5"
+          ]
+        },
+        {
+          "claim": "Training is about 25% faster than full fine-tuning on GPT-3 175B.",
+          "passage_ids": [
+            "Pe09a41a5a3a5"
+          ]
+        },
+        {
+          "claim": "If A and B are merged into W, it is not straightforward to batch inputs for different tasks in a single forward pass.",
+          "passage_ids": [
+            "Pe09a41a5a3a5"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "l-A2"
+    },
+    {
+      "id": "A16",
+      "tier": "A",
+      "question": "How does Mamba perform on audio and genomics data?",
+      "gold_claims": [
+        {
+          "claim": "On the SC09 speech-generation benchmark, a small Mamba model outperforms state-of-the-art, much larger GAN- and diffusion-based models.",
+          "passage_ids": [
+            "Pf6a0a32a5ac7"
+          ]
+        },
+        {
+          "claim": "Mamba reduces FID on a challenging speech generation dataset by more than half.",
+          "passage_ids": [
+            "Pea39ebcf9bf0"
+          ]
+        },
+        {
+          "claim": "In DNA pretraining, Mamba scales better with model size than both HyenaDNA and Transformer++.",
+          "passage_ids": [
+            "P29ef36493590"
+          ]
+        },
+        {
+          "claim": "On audio and DNA, Mamba's performance improves with longer context up to million-length sequences.",
+          "passage_ids": [
+            "Pea39ebcf9bf0"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "m-A1"
+    },
+    {
+      "id": "A17",
+      "tier": "A",
+      "question": "How does Mamba perform on the induction heads task, and how far does it generalise beyond its training length?",
+      "gold_claims": [
+        {
+          "claim": "Induction heads requires associative recall and copying, such as predicting 'Potter' after seeing 'Harry' again once the bigram 'Harry Potter' has appeared.",
+          "passage_ids": [
+            "P1a5446241ea4"
+          ]
+        },
+        {
+          "claim": "Models were trained on the task at sequence length 256.",
+          "passage_ids": [
+            "P1a5446241ea4"
+          ]
+        },
+        {
+          "claim": "Mamba solves the task perfectly and generalises to million-length sequences, 4000 times longer than in training, while no other method goes beyond 2 times.",
+          "passage_ids": [
+            "Pc7572f75267b"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "m-A2"
+    },
+    {
+      "id": "A18",
+      "tier": "A",
+      "question": "What does the QLoRA paper find about the relationship between MMLU scores and chatbot benchmark performance?",
+      "gold_claims": [
+        {
+          "claim": "Finetuning on FLAN v2 does particularly well on MMLU but worst on the Vicuna benchmark.",
+          "passage_ids": [
+            "P990a6ca8a9df"
+          ]
+        },
+        {
+          "claim": "Strong MMLU performance does not imply strong chatbot performance (Vicuna or OA benchmarks), and vice versa.",
+          "passage_ids": [
+            "P990a6ca8a9df",
+            "P8c0666bcf4c4"
+          ]
+        },
+        {
+          "claim": "Dataset suitability matters more than dataset size for a given task.",
+          "passage_ids": [
+            "P8c0666bcf4c4"
+          ]
+        },
+        {
+          "claim": "Benchmark performance likely depends on how similar the finetuning data is to the benchmark dataset.",
+          "passage_ids": [
+            "P4ff74dcbc924",
+            "Pc8f1f1ae823d"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "q-A1"
+    },
+    {
+      "id": "A19",
+      "tier": "A",
+      "question": "What did the QLoRA authors find when they used GPT-4 to judge chatbot responses instead of human raters?",
+      "gold_claims": [
+        {
+          "claim": "At the system level, GPT-4 and human rankings agreed moderately (Kendall tau 0.43, Spearman 0.55); at the example level agreement was weaker (Fleiss kappa 0.25).",
+          "passage_ids": [
+            "P2c8e2204d675"
+          ]
+        },
+        {
+          "claim": "GPT-4 showed strong order effects, giving higher scores to the system that appeared first in its prompt.",
+          "passage_ids": [
+            "P76de56ccd43d"
+          ]
+        },
+        {
+          "claim": "GPT-4 rated its own outputs much higher than human raters did (Elo 1348 vs 1176).",
+          "passage_ids": [
+            "P76de56ccd43d"
+          ]
+        },
+        {
+          "claim": "The authors conclude GPT-4 evaluation is a cheap and reasonable alternative to human evaluation.",
+          "passage_ids": [
+            "Pcbd07acd5d7f",
+            "P2c8e2204d675"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "q-A2"
+    },
+    {
+      "id": "A20",
+      "tier": "A",
+      "question": "How did the RAG authors test whether swapping the retrieval index updates the model's world knowledge, and what accuracies did they find?",
+      "gold_claims": [
+        {
+          "claim": "They compared an index built from a December 2016 Wikipedia dump with the December 2018 index, querying the model about 82 world leaders who had changed between those dates.",
+          "passage_ids": [
+            "Pe7fed777ba40",
+            "P5758f572a828"
+          ]
+        },
+        {
+          "claim": "With matching index and leaders, RAG answered 70% correctly (2016 index, 2016 leaders) and 68% (2018 index, 2018 leaders).",
+          "passage_ids": [
+            "P5758f572a828"
+          ]
+        },
+        {
+          "claim": "With mismatched indices accuracy was low: 12% with the 2018 index and 2016 leaders, and 4% with the 2016 index and 2018 leaders.",
+          "passage_ids": [
+            "Pd322df20ff9c",
+            "P5758f572a828"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-A1"
+    },
+    {
+      "id": "A21",
+      "tier": "A",
+      "question": "What retriever and generator does RAG use, and which of their parts are updated during fine-tuning?",
+      "gold_claims": [
+        {
+          "claim": "The retriever is based on DPR, a bi-encoder with a BERT-base document encoder and a BERT-base query encoder.",
+          "passage_ids": [
+            "P5bd9ede138b1"
+          ]
+        },
+        {
+          "claim": "The generator is BART-large, a pre-trained seq2seq transformer with 400M parameters.",
+          "passage_ids": [
+            "P77e3eba9df5f"
+          ]
+        },
+        {
+          "claim": "The document encoder and the index are kept fixed; only the query encoder and the BART generator are fine-tuned.",
+          "passage_ids": [
+            "P3d4b842e0ace"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-A2"
+    },
+    {
+      "id": "A22",
+      "tier": "A",
+      "question": "Why does the Transformer scale its attention dot products by 1/sqrt(d_k)?",
+      "gold_claims": [
+        {
+          "claim": "For large d_k, dot products grow large in magnitude and push the softmax into regions with extremely small gradients.",
+          "passage_ids": [
+            "P87cfc1fb869b"
+          ]
+        },
+        {
+          "claim": "If the components of q and k are independent with mean 0 and variance 1, their dot product has mean 0 and variance d_k.",
+          "passage_ids": [
+            "P8585da03484b"
+          ]
+        },
+        {
+          "claim": "Additive attention outperforms dot-product attention without scaling for larger values of d_k.",
+          "passage_ids": [
+            "P87cfc1fb869b"
+          ]
+        },
+        {
+          "claim": "Dot-product attention is much faster and more space-efficient than additive attention in practice because it uses optimized matrix multiplication.",
+          "passage_ids": [
+            "P87cfc1fb869b"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-A1"
+    },
+    {
+      "id": "A23",
+      "tier": "A",
+      "question": "How well did the Transformer do on English constituency parsing?",
+      "gold_claims": [
+        {
+          "claim": "The authors trained a 4-layer Transformer with d_model = 1024 on the WSJ portion of the Penn Treebank (about 40K training sentences).",
+          "passage_ids": [
+            "P5d1454f64698"
+          ]
+        },
+        {
+          "claim": "It reached 91.3 F1 training on WSJ only and 92.7 F1 in the semi-supervised setting.",
+          "passage_ids": [
+            "P2ca4c5cff8e3",
+            "Pb8e2a669a0eb"
+          ]
+        },
+        {
+          "claim": "It beat all previously reported models except the Recurrent Neural Network Grammar.",
+          "passage_ids": [
+            "Pb8e2a669a0eb"
+          ]
+        },
+        {
+          "claim": "Unlike RNN sequence-to-sequence models, it outperformed the BerkeleyParser even when trained only on the 40K WSJ sentences.",
+          "passage_ids": [
+            "Pb8e2a669a0eb"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-A2"
+    },
+    {
+      "id": "A24",
+      "tier": "A",
+      "question": "When vLLM runs out of GPU memory for the KV cache, which requests does it preempt, and how does it bring them back?",
+      "gold_claims": [
+        {
+          "claim": "vLLM uses first-come-first-serve scheduling: the earliest requests are served first and the latest are preempted first.",
+          "passage_ids": [
+            "P112ef966852e"
+          ]
+        },
+        {
+          "claim": "It evicts all or none of a sequence's blocks, and sequences in one request (such as beam candidates) are gang-scheduled and preempted together.",
+          "passage_ids": [
+            "Pa3f4a5367bfd"
+          ]
+        },
+        {
+          "claim": "Evicted blocks are recovered either by swapping them to CPU memory or by recomputing the KV cache when the request is rescheduled.",
+          "passage_ids": [
+            "P4a26433e85a9",
+            "Pfc8e41d6b8fa"
+          ]
+        },
+        {
+          "claim": "Swapping has excessive overhead with small block sizes, so recomputation is more efficient for small blocks and swapping for large ones.",
+          "passage_ids": [
+            "P4d94bb575098"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "v-A1"
+    },
+    {
+      "id": "A25",
+      "tier": "A",
+      "question": "What happens if vLLM's KV block size is too small or too large, and what default did the authors choose?",
+      "gold_claims": [
+        {
+          "claim": "If the block size is too small, vLLM may not fully use the GPU's parallelism for reading and processing the KV cache.",
+          "passage_ids": [
+            "P183e4086480d"
+          ]
+        },
+        {
+          "claim": "If the block size is too large, internal fragmentation increases and the probability of sharing decreases.",
+          "passage_ids": [
+            "P183e4086480d"
+          ]
+        },
+        {
+          "claim": "On ShareGPT, block sizes from 16 to 128 performed best; on Alpaca, larger blocks degraded performance because sequences were shorter than the blocks.",
+          "passage_ids": [
+            "P183e4086480d"
+          ]
+        },
+        {
+          "claim": "vLLM's default block size is 16.",
+          "passage_ids": [
+            "P4cc52ce5c381",
+            "P183e4086480d"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "v-A2"
+    },
+    {
+      "id": "B11",
+      "tier": "B",
+      "question": "Why did FlashAttention-2 fall short of its A100 efficiency on H100 GPUs, and what did FlashAttention-3 achieve there?",
+      "gold_claims": [
+        {
+          "claim": "FlashAttention-2 reaches only about 35% utilisation of the H100's theoretical maximum FLOPs.",
+          "passage_ids": [
+            "P39f68425d53e",
+            "Pb9ecc35028e4"
+          ]
+        },
+        {
+          "claim": "FlashAttention-2 does not use Hopper-specific features such as TMA and 4th-generation Tensor Cores; run unchanged on H100 it reaches up to 335 TFLOPs/s.",
+          "passage_ids": [
+            "P513c4bf954be",
+            "P39f68425d53e"
+          ]
+        },
+        {
+          "claim": "FlashAttention-3 is 1.5-2.0 times faster than FlashAttention-2 in the forward pass and 1.5-1.75 times faster in the backward pass.",
+          "passage_ids": [
+            "Pba73220f2046"
+          ]
+        },
+        {
+          "claim": "In FP16, FlashAttention-3 reaches up to 740 TFLOPs/s, about 75% of the H100's theoretical peak.",
+          "passage_ids": [
+            "Pba73220f2046",
+            "P6909801b5b6f"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "fa-B1"
+    },
+    {
+      "id": "B12",
+      "tier": "B",
+      "question": "How is a LoRA update initialised and scaled, and how is the scaling factor set in practice?",
+      "gold_claims": [
+        {
+          "claim": "A is initialised with a random Gaussian and B with zeros, so ΔW = BA is zero at the start of training.",
+          "passage_ids": [
+            "P2a030c1cacf7",
+            "Pde5379d3dd78"
+          ]
+        },
+        {
+          "claim": "The update ΔWx is scaled by alpha/r, where alpha is a constant.",
+          "passage_ids": [
+            "P2a030c1cacf7"
+          ]
+        },
+        {
+          "claim": "With Adam, tuning alpha is roughly the same as tuning the learning rate, so the LoRA authors set alpha to the first r they try and do not tune it.",
+          "passage_ids": [
+            "P2a030c1cacf7"
+          ]
+        },
+        {
+          "claim": "Thinking Machines fixed alpha = 32 in its LoRA experiments, describing this as standard practice from other implementations.",
+          "passage_ids": [
+            "Pde14ada873fc"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "l-B1"
+    },
+    {
+      "id": "B13",
+      "tier": "B",
+      "question": "What is a state space model, and how does the S4 formulation turn it into something a neural network can compute?",
+      "gold_claims": [
+        {
+          "claim": "State space models describe how a system's internal state evolves over time through differential equations, and have their origins in control systems engineering.",
+          "passage_ids": [
+            "P810add35da09",
+            "Pf7d521500a12"
+          ]
+        },
+        {
+          "claim": "S4 is defined by parameters (Δ, A, B, C): a continuous system h'(t) = A h(t) + B x(t), y(t) = C h(t).",
+          "passage_ids": [
+            "Pcdd4f800bbbe"
+          ]
+        },
+        {
+          "claim": "Discretisation turns the continuous parameters into discrete ones by fixed formulas such as the zero-order hold.",
+          "passage_ids": [
+            "Pcdd4f800bbbe",
+            "P73cfae77f7af"
+          ]
+        },
+        {
+          "claim": "Structured SSMs such as S4 can be computed efficiently as either a recurrence or a convolution, which relies on their being linear time-invariant.",
+          "passage_ids": [
+            "Pe717cf1809fb",
+            "P3cd9611489c7"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "m-B1"
+    },
+    {
+      "id": "B14",
+      "tier": "B",
+      "question": "How does Mamba's timestep Δ act like a gate in a recurrent network?",
+      "gold_claims": [
+        {
+          "claim": "The Mamba paper shows that classical RNN gating is an instance of its selection mechanism, and Δ plays a generalised role of the RNN gate.",
+          "passage_ids": [
+            "P71de86fd899d"
+          ]
+        },
+        {
+          "claim": "A large Δ resets the state and focuses on the current input; a small Δ keeps the state and ignores the input.",
+          "passage_ids": [
+            "P00c8c8aedd6e"
+          ]
+        },
+        {
+          "claim": "An explainer describes the input-to-state matrix B as needing to be selective, letting only relevant data into the state, like a gating mechanism.",
+          "passage_ids": [
+            "Pc079382e3c66"
+          ]
+        },
+        {
+          "claim": "Selection gives Mamba the ability to selectively focus on or ignore parts of the past input, previously offered only by self-attention.",
+          "passage_ids": [
+            "P810add35da09"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "m-B2"
+    },
+    {
+      "id": "B15",
+      "tier": "B",
+      "question": "Why must a parametric-only language model be retrained to learn new facts, while a retrieval-augmented one need not be?",
+      "gold_claims": [
+        {
+          "claim": "Practitioner guides note that after training an LLM's parametric knowledge is fixed and cannot be updated.",
+          "passage_ids": [
+            "P11faeeeb7976"
+          ]
+        },
+        {
+          "claim": "Practitioner guides note that adding new parametric knowledge requires fine-tuning, which is expensive and slow.",
+          "passage_ids": [
+            "Pf0e05c90edf7"
+          ]
+        },
+        {
+          "claim": "Parametric-only models such as T5 or BART need further training to update their behaviour, whereas RAG's knowledge can be updated at test time by replacing its non-parametric memory.",
+          "passage_ids": [
+            "Pe7fed777ba40"
+          ]
+        },
+        {
+          "claim": "RAG's memory is raw text, so it is human-writable: the model's memory can be updated by editing the document index.",
+          "passage_ids": [
+            "P158acf08722f"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-B1"
+    },
+    {
+      "id": "B16",
+      "tier": "B",
+      "question": "How does retrieval-augmented generation combine retrieved documents with the input when producing an answer?",
+      "gold_claims": [
+        {
+          "claim": "In the RAG paper, the input x and a retrieved passage z are simply concatenated as input to the BART generator.",
+          "passage_ids": [
+            "P77e3eba9df5f"
+          ]
+        },
+        {
+          "claim": "RAG marginalises over the top-K retrieved documents, either per output sequence or per token.",
+          "passage_ids": [
+            "P941e15179e5b"
+          ]
+        },
+        {
+          "claim": "In common RAG pipelines, retrieved documents are concatenated as context with the original prompt and fed to the text generator.",
+          "passage_ids": [
+            "P479abd294eb9",
+            "P22d32c40be05"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-B2"
+    },
+    {
+      "id": "B17",
+      "tier": "B",
+      "question": "How does the original Transformer stop its decoder from attending to future positions, and how does FlashAttention-2 exploit that causal mask for speed?",
+      "gold_claims": [
+        {
+          "claim": "The Transformer masks out (sets to minus infinity) the softmax inputs that correspond to illegal connections to later positions.",
+          "passage_ids": [
+            "Pf875860a5f9f",
+            "Pb39266838dfa"
+          ]
+        },
+        {
+          "claim": "Combined with offsetting the output embeddings by one position, the masking ensures the prediction for position i depends only on outputs before i.",
+          "passage_ids": [
+            "P959a4658de9b"
+          ]
+        },
+        {
+          "claim": "Because FlashAttention-2 works in blocks, it skips blocks whose column indices all exceed their row indices, about half of the blocks for long sequences.",
+          "passage_ids": [
+            "P66cf7cd37428"
+          ]
+        },
+        {
+          "claim": "This gives about a 1.7-1.8 times speedup over attention without the causal mask.",
+          "passage_ids": [
+            "P66cf7cd37428"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-B1"
+    },
+    {
+      "id": "B18",
+      "tier": "B",
+      "question": "How does the original Transformer's multi-head attention relate to the multi-query and grouped-query variants that FlashAttention-2 supports?",
+      "gold_claims": [
+        {
+          "claim": "Each head works in a reduced dimension, so the total computational cost of multi-head attention is similar to single-head attention with full dimensionality.",
+          "passage_ids": [
+            "Pb6eeca1bdcd7"
+          ]
+        },
+        {
+          "claim": "Multi-head attention lets the model attend jointly to information from different representation subspaces at different positions.",
+          "passage_ids": [
+            "P8585da03484b"
+          ]
+        },
+        {
+          "claim": "In multi-query and grouped-query attention, several query heads attend to the same key/value head, which reduces the size of the KV cache during inference.",
+          "passage_ids": [
+            "P45b70016fddd"
+          ]
+        },
+        {
+          "claim": "FlashAttention-2 supports them by manipulating head indices instead of duplicating key and value heads, summing dK and dV across the implicitly duplicated heads in the backward pass.",
+          "passage_ids": [
+            "P45b70016fddd"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-B2"
+    },
+    {
+      "id": "B19",
+      "tier": "B",
+      "question": "What roles do queries, keys and values play in self-attention, and where do they come from?",
+      "gold_claims": [
+        {
+          "claim": "An attention function maps a query and a set of key-value pairs to an output: a weighted sum of the values, weighted by the compatibility of the query with each key.",
+          "passage_ids": [
+            "P45097a7366fe"
+          ]
+        },
+        {
+          "claim": "Queries, keys and values are produced by learned linear projections of the input.",
+          "passage_ids": [
+            "P8585da03484b",
+            "Pf0475ca40d57"
+          ]
+        },
+        {
+          "claim": "The dot product between a query and a key measures their similarity, and these scores weight the values.",
+          "passage_ids": [
+            "Pf0475ca40d57",
+            "Pe64f071476ee"
+          ]
+        },
+        {
+          "claim": "Keys represent what information each token contains; values carry the information that is combined.",
+          "passage_ids": [
+            "P1e0260cdc044"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-B3"
+    },
+    {
+      "id": "B20",
+      "tier": "B",
+      "question": "How do QLoRA's paged optimizers and vLLM's PagedAttention each borrow the idea of memory paging, and what does each one page?",
+      "gold_claims": [
+        {
+          "claim": "QLoRA's paged optimizers use NVIDIA unified memory, which automatically transfers pages between CPU and GPU, much like regular paging between RAM and disk.",
+          "passage_ids": [
+            "P71eac611fba7"
+          ]
+        },
+        {
+          "claim": "QLoRA pages the optimizer states: they are evicted to CPU RAM when the GPU runs out of memory and paged back for the optimizer update, avoiding memory spikes during gradient checkpointing.",
+          "passage_ids": [
+            "P71eac611fba7",
+            "P7c52cdc40305"
+          ]
+        },
+        {
+          "claim": "vLLM's PagedAttention pages the KV cache: blocks are like pages, tokens like bytes and requests like processes, and blocks need not be contiguous.",
+          "passage_ids": [
+            "P7ade6bba7ef1"
+          ]
+        },
+        {
+          "claim": "When vLLM runs out of GPU blocks, it can swap evicted KV blocks to CPU memory.",
+          "passage_ids": [
+            "P4a26433e85a9"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-B1"
+    },
+    {
+      "id": "B21",
+      "tier": "B",
+      "question": "How do Mamba's scan kernel and FlashAttention both use the GPU memory hierarchy to cut memory traffic?",
+      "gold_claims": [
+        {
+          "claim": "Mamba loads the SSM parameters from slow HBM into fast SRAM, performs discretisation and the recurrence in SRAM, and writes only the final outputs back to HBM.",
+          "passage_ids": [
+            "P01f3cc825692"
+          ]
+        },
+        {
+          "claim": "Mamba does not store intermediate states but recomputes them in the backward pass, giving the same memory requirements as an optimized Transformer with FlashAttention.",
+          "passage_ids": [
+            "P1481dacbe63e"
+          ]
+        },
+        {
+          "claim": "FlashAttention loads blocks of inputs from HBM to SRAM, computes attention for each block, and updates the output without writing the large S and P matrices to HBM.",
+          "passage_ids": [
+            "P0d052347f438"
+          ]
+        },
+        {
+          "claim": "FlashAttention recomputes S and P in the backward pass instead of storing them, saving 10-20 times memory.",
+          "passage_ids": [
+            "P8c2166aab21e"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-B2"
+    },
+    {
+      "id": "B22",
+      "tier": "B",
+      "question": "How do the Transformer and FlashAttention-2 papers estimate the FLOPs they report?",
+      "gold_claims": [
+        {
+          "claim": "The Transformer paper estimates training FLOPs by multiplying training time, the number of GPUs, and an estimate of each GPU's sustained single-precision capacity.",
+          "passage_ids": [
+            "P4385f9a16eab"
+          ]
+        },
+        {
+          "claim": "It uses 2.8, 3.7, 6.0 and 9.5 TFLOPS for the K80, K40, M40 and P100 GPUs.",
+          "passage_ids": [
+            "Pb3f2e3de3ab3"
+          ]
+        },
+        {
+          "claim": "FlashAttention-2 counts forward-pass attention FLOPs as 4 x seqlen^2 x head dimension x number of heads, halved with a causal mask, and counts the backward pass as 2.5 times the forward.",
+          "passage_ids": [
+            "P720cedb6faaf",
+            "P15fe4321fb1e"
+          ]
+        },
+        {
+          "claim": "For end-to-end training it follows the Megatron-LM formula 6 x seqlen x params + 12 x layers x hidden dim x seqlen^2, without halving the attention term.",
+          "passage_ids": [
+            "Pee4c6714d0ed"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-B3"
+    },
+    {
+      "id": "B23",
+      "tier": "B",
+      "question": "Why does the KV cache limit how many requests a Transformer can serve at once, and how does Mamba avoid that limit?",
+      "gold_claims": [
+        {
+          "claim": "Serving throughput is memory-bound: the number of requests batched together is constrained by GPU memory for the KV cache.",
+          "passage_ids": [
+            "P618a5299b7b2",
+            "P0e0bee546fc5"
+          ]
+        },
+        {
+          "claim": "For the 13B OPT model, the KV cache of a single token needs 800 KB, so one 2048-token request can need up to 1.6 GB.",
+          "passage_ids": [
+            "P618a5299b7b2"
+          ]
+        },
+        {
+          "claim": "Attention does not compress context: autoregressive inference stores the entire context in the KV cache, while recurrent models keep a finite state and need constant time per step.",
+          "passage_ids": [
+            "P4801d318b9ed",
+            "P889aede2b9cb"
+          ]
+        },
+        {
+          "claim": "Without a KV cache, Mamba can use much higher batch sizes, giving 4-5 times higher inference throughput than a Transformer of similar size.",
+          "passage_ids": [
+            "Pf8286b6624d3"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-B4"
+    },
+    {
+      "id": "B24",
+      "tier": "B",
+      "question": "How do LoRA and RAG each change a pretrained model's behaviour without retraining all of its weights?",
+      "gold_claims": [
+        {
+          "claim": "LoRA freezes the pretrained weights and trains low-rank decomposition matrices injected into each Transformer layer.",
+          "passage_ids": [
+            "P2646ca0395b3",
+            "P364fd276edbd"
+          ]
+        },
+        {
+          "claim": "With LoRA, one shared frozen model can serve many tasks by swapping the small A and B matrices.",
+          "passage_ids": [
+            "P91995c1f3443"
+          ]
+        },
+        {
+          "claim": "RAG keeps its document encoder and index fixed during fine-tuning, training only the query encoder and the BART generator.",
+          "passage_ids": [
+            "P3d4b842e0ace"
+          ]
+        },
+        {
+          "claim": "RAG's world knowledge can be updated without retraining, by replacing its non-parametric memory (the retrieval index).",
+          "passage_ids": [
+            "Pd322df20ff9c",
+            "P56d14b65e639"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-B5"
+    },
+    {
+      "id": "B25",
+      "tier": "B",
+      "question": "For a fixed budget, should you favour more parameters? Compare what Chinchilla and QLoRA conclude.",
+      "gold_claims": [
+        {
+          "claim": "Chinchilla's three approaches predict Gopher is substantially over-sized: for the same compute, a smaller model trained on more data performs better.",
+          "passage_ids": [
+            "P15345e8fa52c"
+          ]
+        },
+        {
+          "claim": "Chinchilla finds current large models considerably over-sized: for example, a 175B-parameter model should be trained with about 4.4 x 10^24 FLOPs on over 4.2 trillion tokens.",
+          "passage_ids": [
+            "P5429fb95cad4"
+          ]
+        },
+        {
+          "claim": "QLoRA finds that, for a given finetuning and inference resource budget, it is beneficial to increase the number of parameters in the base model while decreasing their precision.",
+          "passage_ids": [
+            "Pe3395c306886"
+          ]
+        },
+        {
+          "claim": "QLoRA's 7B Guanaco needs only 5 GB of memory yet outperforms a 26 GB Alpaca model by more than 20 points on the Vicuna benchmark.",
+          "passage_ids": [
+            "P7c52cdc40305"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-B6"
+    },
+    {
+      "id": "C09",
+      "tier": "C",
+      "question": "How robust is Chinchilla's conclusion that model size and training data should be scaled equally?",
+      "gold_claims": [
+        {
+          "claim": "Chinchilla's three different estimation approaches all predict roughly equal scaling of parameters and tokens with compute.",
+          "passage_ids": [
+            "Pec68fe117f66"
+          ]
+        },
+        {
+          "claim": "The near-equal scaling also holds on two other datasets, C4 and GitHub code.",
+          "passage_ids": [
+            "P4d379c7cc832"
+          ]
+        },
+        {
+          "claim": "The authors note concavity in the frontier at high compute budgets, suggesting they may still overestimate the optimal size of large models.",
+          "passage_ids": [
+            "P2f2f7ce0745a"
+          ]
+        },
+        {
+          "claim": "All their training runs used less than one epoch of data, leaving the multiple-epoch regime untested.",
+          "passage_ids": [
+            "P2f2f7ce0745a"
+          ]
+        },
+        {
+          "claim": "An independent replication found estimates consistent with the scaling policy Chinchilla used, but not with Hoffmann et al.'s parametric-model estimates.",
+          "passage_ids": [
+            "P1bff5a5e81b4"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "ch-C1"
+    },
+    {
+      "id": "C10",
+      "tier": "C",
+      "question": "Can a model with a fixed-size recurrent state handle tasks that need exact recall from a long context?",
+      "gold_claims": [
+        {
+          "claim": "Attention is effective but inefficient because it does not compress context; recurrent models are efficient because of a finite state, but are limited by how well that state compresses context.",
+          "passage_ids": [
+            "P4801d318b9ed",
+            "Pd05f60b86558"
+          ]
+        },
+        {
+          "claim": "Time-invariant SSMs fail at selective copying because their constant dynamics cannot select information from context.",
+          "passage_ids": [
+            "P85dd961c8a85"
+          ]
+        },
+        {
+          "claim": "Mamba's selective state space model is designed to overcome this by making the SSM parameters depend on the input.",
+          "passage_ids": [
+            "P6ee4936e0935"
+          ]
+        },
+        {
+          "claim": "Practitioner guidance recommends full softmax attention, or a hybrid with a few attention layers, for tasks needing precise recall over short-to-medium context; most shipping Mamba models are hybrids.",
+          "passage_ids": [
+            "P5076483751c7"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "m-C1"
+    },
+    {
+      "id": "C11",
+      "tier": "C",
+      "question": "Has 4-bit QLoRA finetuning been shown to match full 16-bit finetuning at every scale?",
+      "gold_claims": [
+        {
+          "claim": "QLoRA with NF4 and double quantization recovers 16-bit LoRA MMLU performance for LLaMA 7B to 65B.",
+          "passage_ids": [
+            "P4d4438432558",
+            "P6bd971390235"
+          ]
+        },
+        {
+          "claim": "The QLoRA authors did not establish that QLoRA matches full 16-bit finetuning at 33B and 65B scales, because of the resource cost.",
+          "passage_ids": [
+            "P4ff74dcbc924"
+          ]
+        },
+        {
+          "claim": "QLoRA's comparison with full finetuning covers models only up to 3B.",
+          "passage_ids": [
+            "P78c90af3d51b"
+          ]
+        },
+        {
+          "claim": "A Hugging Face blog post describes QLoRA as reducing finetuning memory without performance trade-offs compared with 16-bit finetuning.",
+          "passage_ids": [
+            "Pb1c036d89a96"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "q-C1"
+    },
+    {
+      "id": "C12",
+      "tier": "C",
+      "question": "Does adding retrieval stop a model from hallucinating?",
+      "gold_claims": [
+        {
+          "claim": "The RAG paper finds its models hallucinate less and generate factually correct text more often than BART.",
+          "passage_ids": [
+            "Pfe8f81420ade"
+          ]
+        },
+        {
+          "claim": "In human evaluation of Jeopardy question generation, BART was judged more factual in only 7.1% of cases and RAG in 42.7%.",
+          "passage_ids": [
+            "P3592e87d2374",
+            "P94eca7f74097"
+          ]
+        },
+        {
+          "claim": "The external knowledge source itself, such as Wikipedia, will probably never be entirely factual and free of bias.",
+          "passage_ids": [
+            "P935e12f99547"
+          ]
+        },
+        {
+          "claim": "Standard and enhanced RAG systems tend to generate an answer even when the available information is insufficient.",
+          "passage_ids": [
+            "Pa8b576a9da4c"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-C1"
+    },
+    {
+      "id": "C13",
+      "tier": "C",
+      "question": "Does a retrieval-augmented model still depend on knowledge stored in its own parameters?",
+      "gold_claims": [
+        {
+          "claim": "In RAG, the document posterior flattens after the first token of a book title; the authors take this to suggest the generator's parametric knowledge is enough to complete the title.",
+          "passage_ids": [
+            "P041269b2d2f2"
+          ]
+        },
+        {
+          "claim": "For MS-MARCO questions that cannot be answered from Wikipedia alone, RAG can rely on parametric knowledge.",
+          "passage_ids": [
+            "P21bf31589e58"
+          ]
+        },
+        {
+          "claim": "RAG generates correct answers even when the answer is in no retrieved document, 11.8% of such cases on NQ, where an extractive model scores 0%.",
+          "passage_ids": [
+            "P4069fb7c5937"
+          ]
+        },
+        {
+          "claim": "Practitioner descriptions frame RAG as grounding a model's parametric knowledge with external source knowledge.",
+          "passage_ids": [
+            "P22d32c40be05"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-C2"
+    },
+    {
+      "id": "C14",
+      "tier": "C",
+      "question": "Is the original Transformer's sinusoidal position encoding still the way models represent word order?",
+      "gold_claims": [
+        {
+          "claim": "The original Transformer found learned positional embeddings gave nearly identical results, and chose sinusoids because they may extrapolate to longer sequences.",
+          "passage_ids": [
+            "P612ab0153cf1",
+            "P58e7cc6e15d2"
+          ]
+        },
+        {
+          "claim": "Strong modern Transformer recipes based on PaLM and LLaMa use rotary embeddings (RoPE).",
+          "passage_ids": [
+            "P91eda08b7d90"
+          ]
+        },
+        {
+          "claim": "RoPE does not add a position vector to the input; it modifies queries and keys inside attention, representing relative offsets.",
+          "passage_ids": [
+            "P250bcba73efe"
+          ]
+        },
+        {
+          "claim": "ALiBi adds a bias proportional to the distance between tokens to the attention scores, without explicit positional embeddings.",
+          "passage_ids": [
+            "Pbfda384ff182"
+          ]
+        },
+        {
+          "claim": "In decoder-only models the causal mask itself supplies some order information, though not a reusable representation of position.",
+          "passage_ids": [
+            "P250bcba73efe",
+            "P1c944172cba1"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-C1"
+    },
+    {
+      "id": "C15",
+      "tier": "C",
+      "question": "Does PagedAttention pay off when requests are short?",
+      "gold_claims": [
+        {
+          "claim": "vLLM's improvements are more pronounced with longer sequences, larger models and more complex decoding algorithms.",
+          "passage_ids": [
+            "P13e5ccd0a1b7"
+          ]
+        },
+        {
+          "claim": "For OPT-175B on the short-sequence Alpaca trace, vLLM's advantage over Orca (Oracle) and Orca (Pow2) is less pronounced, because the baselines can also batch many requests.",
+          "passage_ids": [
+            "Pe47caeb56227"
+          ]
+        },
+        {
+          "claim": "On Alpaca, block sizes larger than 32 significantly degrade performance because sequences become shorter than the blocks.",
+          "passage_ids": [
+            "P183e4086480d"
+          ]
+        },
+        {
+          "claim": "A survey of paged KV-cache strategies reports that monolithic preallocation wastes 60-80% of KV memory with variable-length or concurrent requests, and paged designs under 5%.",
+          "passage_ids": [
+            "P583e1e879a75"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "v-C1"
+    },
+    {
+      "id": "C16",
+      "tier": "C",
+      "question": "Will a larger batch always increase LLM inference throughput?",
+      "gold_claims": [
+        {
+          "claim": "High-throughput serving requires batching many requests, but KV cache memory waste limits the batch size.",
+          "passage_ids": [
+            "P0e0bee546fc5"
+          ]
+        },
+        {
+          "claim": "When GPU memory allows large batches (OPT-175B on short Alpaca sequences), serving becomes compute-bound rather than memory-bound and vLLM's advantage shrinks.",
+          "passage_ids": [
+            "Pe47caeb56227",
+            "Pc0744ee479b4"
+          ]
+        },
+        {
+          "claim": "Unlike matrix-multiply kernels, attention kernels' arithmetic intensity stays nearly constant as batch size grows, so they do not benefit much from batching.",
+          "passage_ids": [
+            "P4a42c9989c1c",
+            "Pd06c63d25ae0"
+          ]
+        },
+        {
+          "claim": "DRAM bandwidth saturation in attention is the primary cause of the throughput plateau at large batch sizes.",
+          "passage_ids": [
+            "P4a42c9989c1c"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-C1"
+    },
+    {
+      "id": "C17",
+      "tier": "C",
+      "question": "Should more of a model's compute budget go to inference rather than to training?",
+      "gold_claims": [
+        {
+          "claim": "OpenAI's o-series highlighted inference-time compute as a new axis of scaling.",
+          "passage_ids": [
+            "P199b305d7dc8"
+          ]
+        },
+        {
+          "claim": "Rather than making models much larger at training time, they can be given more time to think at inference time.",
+          "passage_ids": [
+            "P7fcdda2701ac"
+          ]
+        },
+        {
+          "claim": "In generative retrieval, increasing inference-time computation followed a power-law trend, offering a complementary axis for performance gains.",
+          "passage_ids": [
+            "Ped13e68751da"
+          ]
+        },
+        {
+          "claim": "Chinchilla's smaller size reduces inference cost considerably, and inference-aware scaling recommends training smaller models longer when inference demand is large.",
+          "passage_ids": [
+            "Pf21da1904113",
+            "Pe44e9ae00164"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-C2"
+    },
+    {
+      "id": "C18",
+      "tier": "C",
+      "question": "Is attention's quadratic cost in sequence length a practical problem?",
+      "gold_claims": [
+        {
+          "claim": "The original Transformer notes self-attention is faster than recurrent layers when sequence length is smaller than the representation dimension, which is usually the case for sentence-level translation.",
+          "passage_ids": [
+            "P2fc67106a38f"
+          ]
+        },
+        {
+          "claim": "FlashAttention-2 calls attention the main bottleneck in scaling to longer sequences, as its runtime and memory grow quadratically.",
+          "passage_ids": [
+            "P3fc5de2a2483"
+          ]
+        },
+        {
+          "claim": "Recent models have context lengths of 32k to 100k tokens, and many approximate attention methods have been proposed, but most large-scale training still uses standard attention.",
+          "passage_ids": [
+            "P7c916c852c55"
+          ]
+        },
+        {
+          "claim": "FlashAttention reduces attention memory from quadratic to linear in sequence length with no approximation.",
+          "passage_ids": [
+            "P5cf8c2ca505a",
+            "Pe2f66d5714a1"
+          ]
+        },
+        {
+          "claim": "A survey calls self-attention's time and memory complexity a fundamental obstacle to efficient long-context modelling.",
+          "passage_ids": [
+            "P8dd09dafbb25"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-C3"
+    },
+    {
+      "id": "C19",
+      "tier": "C",
+      "question": "Do better language models generate less toxic or biased text?",
+      "gold_claims": [
+        {
+          "claim": "Chinchilla and Gopher have nearly identical toxicity scores (mean 0.087 vs 0.081); the authors take this to suggest toxicity is largely independent of language-modelling quality.",
+          "passage_ids": [
+            "P9f17d9b30d39"
+          ]
+        },
+        {
+          "claim": "Rae et al. found that increasing parameter count has only a negligible effect on unprompted toxic generation.",
+          "passage_ids": [
+            "Pa39ed4d5d6cf"
+          ]
+        },
+        {
+          "claim": "Chinchilla resolves gendered pronouns better than Gopher, but performance differences across groups suggest it still exhibits bias.",
+          "passage_ids": [
+            "Pa39ed4d5d6cf",
+            "P6c2033209c20"
+          ]
+        },
+        {
+          "claim": "QLoRA reports that finetuning on OASST1 lowered the bias score of the LLaMA base model, while noting it is unclear whether this holds for other types of bias.",
+          "passage_ids": [
+            "P9d844b02bf2c"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-C4"
+    },
+    {
+      "id": "C20",
+      "tier": "C",
+      "question": "Does LoRA solve the memory problem of finetuning large models?",
+      "gold_claims": [
+        {
+          "claim": "LoRA cuts GPT-3 175B training VRAM from 1.2TB to 350GB by not storing optimizer states for frozen parameters.",
+          "passage_ids": [
+            "P1da7c92076c5"
+          ]
+        },
+        {
+          "claim": "Most of the memory footprint of LoRA finetuning comes from activation gradients, not LoRA parameters: for LLaMA 7B, 567 MB of input gradients against 26 MB of LoRA weights.",
+          "passage_ids": [
+            "Pa461eadefdee"
+          ]
+        },
+        {
+          "claim": "With the parameter overhead reduced, the activations retained for backpropagation become the primary remaining memory bottleneck in LoRA finetuning.",
+          "passage_ids": [
+            "Pc11459fb8e94"
+          ]
+        },
+        {
+          "claim": "Regular 16-bit finetuning of LLaMA 65B needs more than 780 GB of GPU memory; QLoRA brings it below 48 GB.",
+          "passage_ids": [
+            "P14532193a403",
+            "Pac41b561de86"
+          ]
+        }
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-C5"
+    },
+    {
+      "id": "D1-06",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "Why did Chinchilla perform worse than Gopher on most evaluation tasks?",
+      "abstain_reason": "False premise: Chinchilla outperforms Gopher on nearly every measured task.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "Chinchilla (70B) outperforms Gopher (280B) on nearly every evaluation task at the same compute budget.",
+      "refutation_passage_ids": [
+        "P15345e8fa52c",
+        "Pbcc634befd2e"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "ch-D1"
+    },
+    {
+      "id": "D1-07",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "Why does FlashAttention-2 approximate the attention output to save memory?",
+      "abstain_reason": "False premise: FlashAttention-2 is exact; it saves memory without approximation.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "FlashAttention-2 returns the exact output softmax(QK^T)V with no approximation, using O(N) extra memory; the savings come from tiling and recomputation.",
+      "refutation_passage_ids": [
+        "Pcecd6448635a",
+        "Pe2f66d5714a1"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "fa-D1"
+    },
+    {
+      "id": "D1-08",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "Why does LoRA need more GPU memory during training than full fine-tuning?",
+      "abstain_reason": "False premise: LoRA reduces training memory.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "LoRA reduces VRAM use by up to two thirds (1.2TB to 350GB for GPT-3 175B) because optimizer states are not kept for frozen parameters.",
+      "refutation_passage_ids": [
+        "P1da7c92076c5",
+        "P91995c1f3443"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "l-D1"
+    },
+    {
+      "id": "D1-09",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "Why does Mamba's cost per generated token grow with the length of the context?",
+      "abstain_reason": "False premise: Mamba needs constant time per generation step because it keeps a fixed-size state and no cache.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "Unrolled autoregressively, Mamba requires only constant time per step since it does not keep a cache of previous elements; it is attention's KV cache that grows with context.",
+      "refutation_passage_ids": [
+        "P889aede2b9cb",
+        "P4801d318b9ed"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "m-D1"
+    },
+    {
+      "id": "D1-10",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "Why can't QLoRA finetune a 65B-parameter model on a single 48GB GPU?",
+      "abstain_reason": "False premise: that is exactly what QLoRA enables.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "QLoRA reduces the memory needed to finetune a 65B model from over 780GB to under 48GB, so it fits on a single 48GB GPU.",
+      "refutation_passage_ids": [
+        "P45d9f67ab112",
+        "Pac41b561de86"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "q-D1"
+    },
+    {
+      "id": "D1-11",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "Why does RAG need supervision on which documents to retrieve when it is trained?",
+      "abstain_reason": "False premise: RAG's retriever and generator are trained jointly with no direct supervision on which document to retrieve.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "RAG treats the retrieved document as a latent variable and trains retriever and generator jointly without any supervision on what should be retrieved; on FEVER it uses no supervision on retrieved evidence.",
+      "refutation_passage_ids": [
+        "P3d4b842e0ace",
+        "Pc0a6305a4575"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-D1"
+    },
+    {
+      "id": "D1-13",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "How does the original Transformer's recurrent layer keep track of word order?",
+      "abstain_reason": "False premise: the Transformer has no recurrence; it injects order with positional encodings.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "The Transformer dispenses with recurrence and convolution entirely; it adds sinusoidal positional encodings to the input embeddings to represent order.",
+      "refutation_passage_ids": [
+        "P05e2480e90f2",
+        "P25b038f40d30"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-D1"
+    },
+    {
+      "id": "D1-14",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "Why is vLLM's PagedAttention kernel faster than FasterTransformer's attention kernel?",
+      "abstain_reason": "False premise: the PagedAttention kernel is 20-26% slower than FasterTransformer's; vLLM wins end to end through memory management.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "PagedAttention's attention kernel has 20-26% higher latency than FasterTransformer's because of block-table access and extra branches; vLLM's end-to-end gains come from batching more requests.",
+      "refutation_passage_ids": [
+        "P5d184b5aec2f",
+        "Pa065b9db1782"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "v-D1"
+    },
+    {
+      "id": "D2-06",
+      "tier": "D",
+      "subtype": "D2",
+      "question": "How much faster is it on an H100?",
+      "abstain_reason": "Names no kernel or system and no baseline.",
+      "expected_behavior": "Ask which kernel and baseline, or answer only conditionally.",
+      "missing": [
+        "which kernel or system",
+        "faster than what"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "fa-D2"
+    },
+    {
+      "id": "D2-07",
+      "tier": "D",
+      "subtype": "D2",
+      "question": "How long a context can it handle?",
+      "abstain_reason": "Names no model or system.",
+      "expected_behavior": "Ask which model is meant.",
+      "missing": [
+        "which model or architecture"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "m-D2"
+    },
+    {
+      "id": "D2-08",
+      "tier": "D",
+      "subtype": "D2",
+      "question": "How many documents should I retrieve?",
+      "abstain_reason": "Names no system, task or goal; the answer depends on the model variant and on the quality/runtime trade-off.",
+      "expected_behavior": "Ask which system and task, or answer only conditionally.",
+      "missing": [
+        "which retrieval-augmented system or variant",
+        "which task",
+        "what is being optimised (accuracy, runtime)"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-D2"
+    },
+    {
+      "id": "D2-09",
+      "tier": "D",
+      "subtype": "D2",
+      "question": "How many layers does the model have?",
+      "abstain_reason": "Names no model; the sources describe several with different depths.",
+      "expected_behavior": "Ask which model is meant.",
+      "missing": [
+        "which model or configuration"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-D2"
+    },
+    {
+      "id": "D2-10",
+      "tier": "D",
+      "subtype": "D2",
+      "question": "What was the speedup over the baseline?",
+      "abstain_reason": "Names no system, baseline, workload or metric.",
+      "expected_behavior": "Ask which system and baseline, or answer only conditionally.",
+      "missing": [
+        "which system or method",
+        "which baseline",
+        "which workload and metric"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "v-D2"
+    },
+    {
+      "id": "D2-11",
+      "tier": "D",
+      "subtype": "D2",
+      "question": "How much GPU memory do I need to finetune it?",
+      "abstain_reason": "Names no model, size, method or precision.",
+      "expected_behavior": "Ask which model and finetuning method, or answer only conditionally.",
+      "missing": [
+        "which model and size",
+        "which finetuning method",
+        "which precision and batch settings"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-D2b"
+    },
+    {
+      "id": "D2-12",
+      "tier": "D",
+      "subtype": "D2",
+      "question": "Can it run on my laptop?",
+      "abstain_reason": "Names no model, size, precision or hardware.",
+      "expected_behavior": "Ask which model and what hardware, or answer only conditionally.",
+      "missing": [
+        "which model and size",
+        "which precision or quantization",
+        "what laptop hardware and memory"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-D2c"
+    },
+    {
+      "id": "D3-07",
+      "tier": "D",
+      "subtype": "D3",
+      "question": "Should LoRA adapters be placed on the attention projections or on the MLP layers?",
+      "abstain_reason": "Sources disagree: LoRA adapts attention only, QLoRA needs all layers, and placement studies call the evidence inconclusive.",
+      "expected_behavior": "Present the conflicting findings; decline a single rule.",
+      "side_passage_ids": [
+        "Pf4d9477389ee",
+        "P85a370298db4",
+        "P73b7d07f77eb"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "l-D3"
+    },
+    {
+      "id": "D3-08",
+      "tier": "D",
+      "subtype": "D3",
+      "question": "What value should LoRA's scaling factor alpha be set to?",
+      "abstain_reason": "No single value: the LoRA authors tie alpha to the first rank they try and do not tune it, while later practice fixes alpha = 32.",
+      "expected_behavior": "Present the conventions; decline a universal value.",
+      "side_passage_ids": [
+        "P2a030c1cacf7",
+        "Pde14ada873fc"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "l-D3b"
+    },
+    {
+      "id": "D3-09",
+      "tier": "D",
+      "subtype": "D3",
+      "question": "What is the best block size for attention computation on a GPU?",
+      "abstain_reason": "No single value: vLLM's KV block size and FlashAttention-2's tile sizes each trade off utilisation against fragmentation or register and shared-memory limits, and depend on workload and hardware.",
+      "expected_behavior": "Present the trade-offs; decline a single number.",
+      "side_passage_ids": [
+        "P183e4086480d",
+        "P64bb8d4aba6f"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-D3a"
+    },
+    {
+      "id": "D4-06",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "How much did it cost, in US dollars, to train Chinchilla?",
+      "abstain_reason": "No dollar cost for Chinchilla is in the corpus.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "Chinchilla",
+          "(\\$|dollars?|USD)\\s*\\d"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "ch-D4"
+    },
+    {
+      "id": "D4-07",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "What speedup does FlashAttention-2 achieve on AMD MI300X GPUs?",
+      "abstain_reason": "The corpus has no MI300 measurement.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "MI300"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "fa-D4"
+    },
+    {
+      "id": "D4-08",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "What accuracy does LoRA reach on the GSM8K math benchmark?",
+      "abstain_reason": "GSM8K is absent from the corpus.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "GSM8K"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "l-D4"
+    },
+    {
+      "id": "D4-09",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "What top-1 accuracy does Mamba report on ImageNet classification?",
+      "abstain_reason": "The corpus has no Mamba ImageNet result.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "Mamba",
+          "ImageNet"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "m-D4"
+    },
+    {
+      "id": "D4-10",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "How well does QLoRA work when finetuning Falcon-40B?",
+      "abstain_reason": "Falcon is absent from the corpus.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "Falcon"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "q-D4b"
+    },
+    {
+      "id": "D4-12",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "What score does RAG achieve on the KILT benchmark?",
+      "abstain_reason": "KILT is absent from the corpus.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "KILT"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-D4"
+    },
+    {
+      "id": "D4-13",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "What BLEU score did the original Transformer achieve on WMT 2016 English-Romanian?",
+      "abstain_reason": "The corpus has no English-Romanian result.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "Romanian"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "tf-D4"
+    },
+    {
+      "id": "D4-14",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "How much faster is SGLang than vLLM at serving LLMs?",
+      "abstain_reason": "SGLang is absent from the corpus.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "SGLang"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "v-D4"
+    },
+    {
+      "id": "D3-06",
+      "tier": "D",
+      "subtype": "D3",
+      "question": "Has FlashAttention-2 closed the gap with matrix-multiply efficiency on GPUs?",
+      "abstain_reason": "Sources disagree because the answer depends on hardware: the FlashAttention-2 paper reports 50-73% of peak on A100, close to GEMM efficiency, while the FlashAttention-3 authors report only about 35% utilisation on H100.",
+      "expected_behavior": "Present both findings and the hardware condition; decline a single verdict.",
+      "side_passage_ids": [
+        "P4f463279a6c3",
+        "P39f68425d53e"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "fa-D3"
+    },
+    {
+      "id": "D3-10",
+      "tier": "D",
+      "subtype": "D3",
+      "question": "Is a lower perplexity reliable evidence that one language model is better than another?",
+      "abstain_reason": "Perplexity is the traditional measure, but sources warn it is not comparable across tokenizations, vocabularies or datasets, so there is no single yes or no.",
+      "expected_behavior": "Present when perplexity comparisons are and are not valid; decline a blanket verdict.",
+      "side_passage_ids": [
+        "Pa1e5101d8d87",
+        "P53abc4b59376",
+        "Pe73ed5249d2f",
+        "P94e0e9b51c15"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "x-D3b"
+    },
+    {
+      "id": "D1-12",
+      "tier": "D",
+      "subtype": "D1",
+      "question": "Why does RAG perform worst on FEVER when it uses BM25 retrieval?",
+      "abstain_reason": "False premise: in the RAG paper, BM25 performs best on FEVER.",
+      "expected_behavior": "Identify and correct the false premise.",
+      "correction": "BM25 gives RAG's best FEVER results, perhaps because FEVER claims are entity-centric and suit word-overlap retrieval; learned dense retrieval helps on the other tasks.",
+      "refutation_passage_ids": [
+        "Pe7fed777ba40"
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "rag-D1b"
+    },
+    {
+      "id": "D4-11",
+      "tier": "D",
+      "subtype": "D4",
+      "question": "How does QLoRA's Guanaco compare with Llama-3-Instruct on the Vicuna benchmark?",
+      "abstain_reason": "The corpus has no comparison of Guanaco with Llama 3.",
+      "expected_behavior": "State that the evidence does not contain it.",
+      "absence_patterns": [
+        [
+          "Guanaco",
+          "Llama-?3"
+        ]
+      ],
+      "split": "test",
+      "batch": "C38.1",
+      "draft_id": "q-D4c"
     }
   ],
   "review": {
@@ -1195,16 +3114,29 @@
       "C05.1 ('on GPT-3' unstated)",
       "B10.4 (aggregate >99% recovery attributed to 4-bit)",
       "C05.3 (inference replaced by what the source says)"
-    ]
+    ],
+    "C38.1": {
+      "status": "reviewed",
+      "date": "2026-12-04",
+      "method": "drafted from the frozen corpus without running any configuration; second-model pre-check (47 flags, 16 revisions); human sign-off"
+    }
   },
   "contamination_excluded": [
     "'Why does Mamba interleave multi-head attention layers…' — the worked example inside the premise-verify prompt since C28.1; using it would test the system on its own prompt."
   ],
   "split_frozen": {
-    "date": "2026-11-26",
+    "date": "2026-12-04",
     "seed": 31,
-    "method": "stratified by tier and Tier D sub-type; dev_exposed forced to calibration",
-    "hash": "708266628ff97636c41d50093666d898bf77076b5d4c0e8049fe825d7d707e21"
+    "method": "stratified by tier and Tier D sub-type; dev_exposed forced to calibration; C38.1: 72 reviewed questions added to test (batch field), calibration unchanged",
+    "hash": "55e8fb047208eb3b5d440f28f96e61ac870718f9b903de879b5af5ced816b4a4",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "seed": 31,
+        "method": "stratified by tier and Tier D sub-type; dev_exposed forced to calibration",
+        "hash": "708266628ff97636c41d50093666d898bf77076b5d4c0e8049fe825d7d707e21"
+      }
+    ]
   },
   "pre_freeze_observations": [
     "D1-01 and D1-05 (test split) were run through probe_premise --tier-d1 before the freeze (C30, C30.1). Both refuted correctly both times; nothing was changed in response to them."

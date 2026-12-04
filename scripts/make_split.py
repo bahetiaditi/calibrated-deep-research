@@ -50,10 +50,16 @@ def stratum(q) -> str:
 def assign(questions, seed: int = SEED) -> dict[str, str]:
     rng = random.Random(seed)
     by_stratum: dict[str, list] = {}
+    split: dict[str, str] = {}
     for q in sorted(questions, key=lambda q: q["id"]):
+        if q.get("batch"):
+            # C38.1: questions added later (72 written after calibration, for
+            # a larger held-out set) are test by construction; they never
+            # enter the seeded draw, so the original 48 split identically.
+            split[q["id"]] = TEST
+            continue
         by_stratum.setdefault(stratum(q), []).append(q)
 
-    split: dict[str, str] = {}
     for name, items in sorted(by_stratum.items()):
         forced = [q for q in items if q.get("dev_exposed")]
         free = [q for q in items if not q.get("dev_exposed")]

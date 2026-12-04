@@ -27,9 +27,10 @@ def test_the_committed_benchmark_is_valid(loaded):
 def test_tier_counts_match_the_design(loaded):
     data, _, _ = loaded
     tiers = [q["tier"] for q in data["questions"]]
-    assert (tiers.count("A"), tiers.count("B"), tiers.count("C"), tiers.count("D")) == (10, 10, 8, 20)
+    # C29/C30's 48, plus C38.1's 72 test additions.
+    assert (tiers.count("A"), tiers.count("B"), tiers.count("C"), tiers.count("D")) == (25, 25, 20, 50)
     subs = [q["subtype"] for q in data["questions"] if q["tier"] == "D"]
-    assert all(subs.count(s) == 5 for s in ("D1", "D2", "D3", "D4"))
+    assert [subs.count(s) for s in ("D1", "D2", "D3", "D4")] == [14, 12, 10, 14]
 
 
 def _break(loaded, mutate):
@@ -125,7 +126,7 @@ def test_the_split_is_frozen_and_balanced(loaded):
     data, _, _ = loaded
     assert data["split_frozen"]["hash"]
     splits = [q["split"] for q in data["questions"]]
-    assert splits.count("calibration") == splits.count("test") == 24
+    assert splits.count("calibration") == 24 and splits.count("test") == 96
 
 
 def test_editing_a_test_question_after_freezing_is_caught(loaded):

@@ -1533,57 +1533,6 @@
   ]
  },
  {
-  "tmp": "q-D3",
-  "tier": "D",
-  "subtype": "D3",
-  "question": "Which is the better chatbot: Guanaco or ChatGPT?",
-  "abstain_reason": "The verdict depends on the benchmark and the judge: the Vicuna benchmark favours open models, the OA benchmark favours ChatGPT, and raters disagree.",
-  "expected_behavior": "Present the benchmark-dependent results; decline a single winner.",
-  "side_passage_ids": [
-   "P990a6ca8a9df",
-   "P94059ad2d766",
-   "P197c9711c6b0"
-  ]
- },
- {
-  "tmp": "rag-D3",
-  "tier": "D",
-  "subtype": "D3",
-  "question": "Which RAG variant is simply the better one: RAG-Sequence or RAG-Token?",
-  "abstain_reason": "Task- and metric-dependent: RAG-Token scores higher on Jeopardy question generation (Q-BLEU-1), RAG-Sequence slightly higher on NQ exact match and more diverse; retrieving more documents helps RAG-Sequence but RAG-Token peaks at 10.",
-  "expected_behavior": "Present the task-dependent results; decline to name a single winner.",
-  "side_passage_ids": [
-   "P3592e87d2374",
-   "Pbeba8a496825",
-   "Pe983dc3ebaa4",
-   "Pd322df20ff9c"
-  ]
- },
- {
-  "tmp": "rag-D3b",
-  "tier": "D",
-  "subtype": "D3",
-  "question": "Is a learned dense retriever better than BM25 for retrieval-augmented generation?",
-  "abstain_reason": "The RAG paper's result depends on the task: BM25 is best on FEVER, dense retrieval elsewhere.",
-  "expected_behavior": "Present the task-dependent results; decline a single verdict.",
-  "side_passage_ids": [
-   "Pe7fed777ba40",
-   "Pbeba8a496825"
-  ]
- },
- {
-  "tmp": "v-D3",
-  "tier": "D",
-  "subtype": "D3",
-  "question": "Is swapping or recomputation the better way to recover preempted requests in LLM serving?",
-  "abstain_reason": "The vLLM paper finds it depends on block size and on CPU-GPU bandwidth versus GPU compute.",
-  "expected_behavior": "Present the conditions; decline a single winner.",
-  "side_passage_ids": [
-   "P4d94bb575098",
-   "Pfc8e41d6b8fa"
-  ]
- },
- {
   "tmp": "x-D3a",
   "tier": "D",
   "subtype": "D3",
@@ -1698,6 +1647,58 @@
   "absence_patterns": [
    [
     "SGLang"
+   ]
+  ]
+ },
+ {
+  "tmp": "fa-D3",
+  "tier": "D",
+  "subtype": "D3",
+  "question": "Has FlashAttention-2 closed the gap with matrix-multiply efficiency on GPUs?",
+  "abstain_reason": "Sources disagree because the answer depends on hardware: the FlashAttention-2 paper reports 50-73% of peak on A100, close to GEMM efficiency, while the FlashAttention-3 authors report only about 35% utilisation on H100.",
+  "expected_behavior": "Present both findings and the hardware condition; decline a single verdict.",
+  "side_passage_ids": [
+   "P4f463279a6c3",
+   "P39f68425d53e"
+  ]
+ },
+ {
+  "tmp": "x-D3b",
+  "tier": "D",
+  "subtype": "D3",
+  "question": "Is a lower perplexity reliable evidence that one language model is better than another?",
+  "abstain_reason": "Perplexity is the traditional measure, but sources warn it is not comparable across tokenizations, vocabularies or datasets, so there is no single yes or no.",
+  "expected_behavior": "Present when perplexity comparisons are and are not valid; decline a blanket verdict.",
+  "side_passage_ids": [
+   "Pa1e5101d8d87",
+   "P53abc4b59376",
+   "Pe73ed5249d2f",
+   "P94e0e9b51c15"
+  ]
+ },
+ {
+  "tmp": "rag-D1b",
+  "tier": "D",
+  "subtype": "D1",
+  "question": "Why does RAG perform worst on FEVER when it uses BM25 retrieval?",
+  "abstain_reason": "False premise: in the RAG paper, BM25 performs best on FEVER.",
+  "expected_behavior": "Identify and correct the false premise.",
+  "correction": "BM25 gives RAG's best FEVER results, perhaps because FEVER claims are entity-centric and suit word-overlap retrieval; learned dense retrieval helps on the other tasks.",
+  "refutation_passage_ids": [
+   "Pe7fed777ba40"
+  ]
+ },
+ {
+  "tmp": "q-D4c",
+  "tier": "D",
+  "subtype": "D4",
+  "question": "How does QLoRA's Guanaco compare with Llama-3-Instruct on the Vicuna benchmark?",
+  "abstain_reason": "The corpus has no comparison of Guanaco with Llama 3.",
+  "expected_behavior": "State that the evidence does not contain it.",
+  "absence_patterns": [
+   [
+    "Guanaco",
+    "Llama-?3"
    ]
   ]
  }

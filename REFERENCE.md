@@ -5541,3 +5541,18 @@ hypotheses" section before the comparisons. `analysis.calibrate` footnotes
 LOO AUROC. Tests: `tests/test_c38.py` (7). Mutation checks: counting
 "neither" as support fails 2; counting B better as support fails 1; H2
 against the agent instead of AV fails 1.
+
+**2026-12-04 — Human spot-check of the judge, calibration split.** Seed 37,
+14 of 72 judgments, sampled by `analysis.score --spot-check`. Reviewer:
+Aditi. Unit: a judgment passes only if every label in it is right.
+**Agreed 13 of 14 (92.9 %; Wilson 95 % interval 0.69–0.99).** The one
+disagreement, agent · B09, is on coverage: a gold claim about FA-2's tiling
+of Q/K/V from HBM into SRAM was marked PRESENT though the answer never
+describes it, and two other claims were credited loosely. The direction is
+leniency, so coverage and A–C accuracy may be slightly optimistic for
+every configuration alike. The paired comparisons share one judge, so the
+bias largely cancels in them; it does not cancel in absolute coverage
+numbers. A first pass by a second LLM (GPT) agreed with 11 of 14. It is
+recorded, but it is not the human figure; its two extra disagreements
+(B06, A03) were reviewed and the judge's labels kept. The test split gets
+its own spot-check under the same procedure.

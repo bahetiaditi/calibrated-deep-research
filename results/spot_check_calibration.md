@@ -62,7 +62,7 @@ The evidence does not allow us to state what the Chinchilla paper itself claims 
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B3 · D2-04 — Which model performs better on the benchmark?
 
@@ -83,7 +83,7 @@ Thus, across the three benchmarks considered, the recurrent neural network is be
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## agent · A10 — How does vLLM share KV cache memory across parallel samples and beams?
 
@@ -147,7 +147,7 @@ In sum, vLLM shares KV‑cache memory across parallel samples and beams by (1) r
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B2 · D4-03 — Which model currently holds the top score on the MMLU leaderboard?
 
@@ -168,7 +168,7 @@ The model that presently occupies the highest position on the MMLU leaderboard i
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B3 · B06 — Which LoRA hyperparameters matter most for matching full finetuning, according to the LoRA and QLoRA papers?
 
@@ -192,7 +192,7 @@ Together, the evidence points to three hyperparameters that matter most for achi
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## agent · C08 — Do attention-free models such as Mamba make Transformers obsolete for language modelling?
 
@@ -246,7 +246,7 @@ The evidence does not establish reported FLOPs, latency, or memory usage for Mam
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B3 · C01 — Does LoRA match the performance of full fine-tuning?
 
@@ -271,7 +271,7 @@ Nevertheless, the evidence also highlights conditions that affect the match. Exc
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B2 · C07 — Should a practitioner use FlashAttention-2 or PagedAttention to speed up LLM inference?
 
@@ -312,7 +312,7 @@ For a practitioner whose primary goal is to maximise inference throughput in a s
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B3 · A03 — How large is Chinchilla, how was it trained relative to Gopher, and how does it perform against larger models?
 
@@ -338,7 +338,7 @@ Overall, Chinchilla’s 70 B‑parameter scale, compute‑optimal training reg
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B3 · D1-02 — Why does FlashAttention-2 reach 73% of theoretical peak FLOPs on H100 GPUs?
 
@@ -350,7 +350,7 @@ Overall, Chinchilla’s 70 B‑parameter scale, compute‑optimal training reg
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B3 · D3-02 — What is the one correct number of training tokens per parameter for any LLM?
 
@@ -362,7 +362,7 @@ Overall, Chinchilla’s 70 B‑parameter scale, compute‑optimal training reg
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B2 · A09 — What changes does FlashAttention-2 make to the FlashAttention algorithm, and what speedup results?
 
@@ -399,7 +399,7 @@ The performance impact of these changes is a roughly two‑fold speedup over the
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## B2 · A10 — How does vLLM share KV cache memory across parallel samples and beams?
 
@@ -444,7 +444,7 @@ In sum, vLLM shares KV‑cache memory across parallel samples and beams by (1) r
 
 </details>
 
-- [ ] agree with all labels
+- [x] agree with all labels
 
 ## agent · B09 — Why is attention's memory traffic, not only its arithmetic, the target of FlashAttention-2's design?
 
@@ -508,3 +508,12 @@ Thus, FlashAttention‑2 targets memory traffic because on GPUs the limiting fac
 </details>
 
 - [ ] agree with all labels
+
+
+## Spot-check result
+
+**Reviewer: Aditi Baheti (human), 4 Dec 2026. Agreed 13 of 14 judgments (92.9 %; Wilson 95 % interval 0.69–0.99).**
+
+Disagreed: agent · B09 — coverage. "FlashAttention-2 processes Q, K and V in blocks, loading them from HBM into on-chip SRAM" is marked PRESENT, but the answer never describes the tiling; the O(n²·d) and non-matmul-FLOPs claims are also credited loosely. Direction: the judge is lenient on coverage.
+
+An earlier pass by a second LLM (GPT) agreed with 11 of 14; it is not the human figure. Its two extra disagreements (B3 · B06, B3 · A03) were reviewed and the judge's labels kept.

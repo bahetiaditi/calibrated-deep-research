@@ -1,0 +1,274 @@
+{
+  "id": "A08",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567724,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 3 of 3 core sub-question(s) resolved).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "According to the original Retrieval‑Augmented Generation (RAG) paper, which specific document corpus (e.g., the English Wikipedia dump) is used as the external knowledge source for retrieval?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.081246852874756,
+          "f2_mean_top3": 1.6067372957865398,
+          "f3_score_gap": 2.4517188370227814,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 3 supported, entailment 1.00, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq2",
+        "text": "How does the RAG-Sequence variant generate its output using the retrieved documents?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.984468936920166,
+          "f2_mean_top3": 4.470114787419637,
+          "f3_score_gap": 3.181267261505127,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How does the RAG-Token variant generate its output using the retrieved documents?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.017720699310303,
+          "f2_mean_top3": 3.337850014368693,
+          "f3_score_gap": 1.549614429473877,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What knowledge source does RAG retrieve from, and how do RAG-Sequence and RAG-Token behave differently?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nRAG augments a parametric seq‑to‑seq generator with a non‑parametric memory that is built from a dense vector index of Wikipedia articles; the index is created by encoding each 100‑word chunk of a December‑2018 Wikipedia dump and storing the embeddings for fast maximum‑inner‑product search [1][2][3]. This external corpus supplies the factual content that the generator can attend to during generation, allowing the system to retrieve up‑to‑date knowledge without retraining the language model itself. *[unverified]*\n\nThe two RAG formulations differ in how they condition the generator on the retrieved passages. *[unverified]* In RAG‑Sequence the same retrieved document (or set of top‑K documents) is used as context for every token of the output sequence, effectively treating the passage as a single latent variable that generates the whole answer [4][5]. By contrast, RAG‑Token marginalizes over documents at each generation step, permitting each target token to be conditioned on a different retrieved passage; the generator therefore selects the most relevant document for each token independently [4][6][5]. This per‑token flexibility enables RAG‑Token to combine information from multiple sources within a single answer, whereas RAG‑Sequence relies on a single source throughout the generation process. *[unverified]*\n\n## Verification\n\n3 of 6 claims are supported by the passages they cite.\n3 marked *unverified*.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Experiments — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Method — 2020-05-22\n[5] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[6] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "RAG augments a parametric seq‑to‑seq generator with a non‑parametric memory that is built from a dense vector index of Wikipedia articles; the index is created by encoding each 100‑word chunk of a December‑2018 Wikipedia dump and storing the embeddings for fast maximum‑inner‑product search [P0422bbcac7bb][P5bd9ede138b1][P179f4a6db00a]. This external corpus supplies the factual content that the generator can attend to during generation, allowing the system to retrieve up‑to‑date knowledge without retraining the language model itself.\n\nThe two RAG formulations differ in how they condition the generator on the retrieved passages. In RAG‑Sequence the same retrieved document (or set of top‑K documents) is used as context for every token of the output sequence, effectively treating the passage as a single latent variable that generates the whole answer [P46c165b10982][P941e15179e5b]. By contrast, RAG‑Token marginalizes over documents at each generation step, permitting each target token to be conditioned on a different retrieved passage; the generator therefore selects the most relevant document for each token independently [P46c165b10982][Pb0ae17ff75fc][P941e15179e5b]. This per‑token flexibility enables RAG‑Token to combine information from multiple sources within a single answer, whereas RAG‑Sequence relies on a single source throughout the generation process.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "RAG augments a parametric seq‑to‑seq generator with a non‑parametric memory that is built from a dense vector index of Wikipedia articles; the index is created by encoding each 100‑word chunk of a December‑2018 Wikipedia dump and storing the embeddings for fast maximum‑inner‑product search [P0422bbcac7bb][P5bd9ede138b1][P179f4a6db00a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0422bbcac7bb",
+        "P5bd9ede138b1",
+        "P179f4a6db00a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "All three cited passages describe the dense vector index built from 100‑word chunks of the Dec‑2018 Wikipedia dump and fast MIPS search.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This external corpus supplies the factual content that the generator can attend to during generation, allowing the system to retrieve up‑to‑date knowledge without retraining the language model itself.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Likely supported by the original RAG paper but no citation was found yet)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The two RAG formulations differ in how they condition the generator on the retrieved passages.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim describes a known distinction that should be verifiable in the literature)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In RAG‑Sequence the same retrieved document (or set of top‑K documents) is used as context for every token of the output sequence, effectively treating the passage as a single latent variable that generates the whole answer [P46c165b10982][P941e15179e5b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P46c165b10982",
+        "P941e15179e5b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages explicitly state that RAG‑Sequence uses the same retrieved document for every token of the output.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "By contrast, RAG‑Token marginalizes over documents at each generation step, permitting each target token to be conditioned on a different retrieved passage; the generator therefore selects the most relevant document for each token independently [P46c165b10982][Pb0ae17ff75fc][P941e15179e5b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P46c165b10982",
+        "Pb0ae17ff75fc",
+        "P941e15179e5b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passages describe RAG‑Token marginalizing over documents per generation step and allowing each token to be conditioned on a different passage.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This per‑token flexibility enables RAG‑Token to combine information from multiple sources within a single answer, whereas RAG‑Sequence relies on a single source throughout the generation process.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (This per-token flexibility is a documented feature that can be retrieved from the RAG paper)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "RAG retrieves information from a knowledge source",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that RAG retrieves relevant documents from a source such as Wikipedia, confirming it retrieves information from a knowledge source.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P479abd294eb9"
+        ]
+      },
+      {
+        "text": "RAG-Sequence and RAG-Token are distinct variants of RAG",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 and P06 describe RAG-Sequence and RAG-Token as two separate models within the RAG framework.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3b76f3ee9a96",
+          "P46c165b10982"
+        ]
+      },
+      {
+        "text": "RAG-Sequence and RAG-Token behave differently",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 and P07 explain that RAG-Sequence uses the same retrieved document for all tokens while RAG-Token can use different documents per token, showing they behave differently.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3b76f3ee9a96",
+          "Pa03947d27af3"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 16,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 164.367
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A08-a0-1796383059.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T11:20:23+00:00"
+}

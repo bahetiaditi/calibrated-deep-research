@@ -1,0 +1,338 @@
+{
+  "id": "B08",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B08:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.601202,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored). Not established: What inference latency (or FLOPs overhead) does LoRA introduce compared to the original mo; What inference latency (or FLOPs overhead) do adapter layers introduce compared to the ori.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What inference latency (or FLOPs overhead) do adapter layers introduce compared to the original model, as reported in the original adapter paper?",
+      "could not establish: How do batch size, sequence length, and hardware (e.g., A100 GPU) affect the relative inference cost of LoRA versus adapter layers?",
+      "could not establish: What inference latency (or FLOPs overhead) does LoRA introduce compared to the original model, as reported in the LoRA paper?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What inference latency (or FLOPs overhead) does LoRA introduce compared to the original model, as reported in the LoRA paper?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.9019042253494263,
+          "f2_mean_top3": 0.6609379922350248,
+          "f3_score_gap": 2.732792615890503,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What inference latency (or FLOPs overhead) do adapter layers introduce compared to the original model, as reported in the original adapter paper?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.089658260345459,
+          "f2_mean_top3": 2.779207944869995,
+          "f3_score_gap": 1.7724617719650269,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How do batch size, sequence length, and hardware (e.g., A100 GPU) affect the relative inference cost of LoRA versus adapter layers?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.034753680229187,
+          "f2_mean_top3": 0.6810301591952642,
+          "f3_score_gap": 1.548120141029358,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What is the typical number of additional parameters and memory footprint added by LoRA and by adapter layers, and how do these relate to inference cost?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.769193172454834,
+          "f2_mean_top3": 2.166798566778501,
+          "f3_score_gap": 6.243888169527054,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.9,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "LoRA inserts low‑rank matrices into the frozen transformer layers and therefore adds only a tiny fraction of extra parameters to the model. The original LoRA paper notes that the method “greatly reduces the number of trainable parameters” and cuts the GPU memory requirement by a factor of three compared with full fine‑tuning [P84c1e1634e66][P2646ca0395b3]. Because the added matrices are low‑rank, the additional arithmetic at inference time is limited to a small matrix‑multiply per adapted projection. In a systematic latency study of a retrieval‑augmented generation system, the authors measured inference latency and memory for dozens of LoRA configurations on Llama‑3 models and reported that the LoRA adapters “acting only on the q and v attention projections consistently dominate the front” of the latency‑memory trade‑off curve [P9ab76ff0f5f3]. Although the study does not give absolute latency numbers, the fact that LoRA‑only configurations are evaluated alongside the base model implies that the extra cost is modest enough to be considered in a Pareto analysis.\n\nThe term “adapter layers” is often used to refer to any parameter‑efficient fine‑tuning module, including the low‑rank adapters that LoRA implements [Pd2c651aad52d]. However, the evidence set does not contain any measurement of inference cost for alternative adapter designs (e.g., bottleneck adapters, prefix‑tuning, or other PEFT modules). The only quantitative memory discussion for LoRA during training is that the LoRA weights occupy only a few megabytes (≈26 MB) while activation gradients dominate the memory budget [Pa461eadefdee]; this highlights that the static storage cost of the adapters is negligible, but it does not translate directly into inference‑time overhead.\n\nConsequently, the available evidence supports the view that LoRA’s low‑rank adapters impose a very small inference‑time burden relative to the frozen base model, as reflected by modest latency increases in empirical evaluations [P9ab76ff0f5f3]. In contrast, there is no reported data on the inference cost of other adapter layer families, so a direct comparison cannot be drawn from the current literature. The missing measurements of latency, FLOPs, or memory for non‑LoRA adapters constitute a gap that would need to be filled to answer the question more comprehensively.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How do LoRA and adapter layers compare in inference cost?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What inference latency (or FLOPs overhead) do adapter layers introduce compared to the original model, as reported in the original adapter paper?\n- How do batch size, sequence length, and hardware (e.g., A100 GPU) affect the relative inference cost of LoRA versus adapter layers?\n- What inference latency (or FLOPs overhead) does LoRA introduce compared to the original model, as reported in the LoRA paper?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "LoRA inserts low‑rank matrices into the frozen transformer layers and therefore adds only a tiny fraction of extra parameters to the model.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No sub-question or prior retrieval attempts exist to locate supporting evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The original LoRA paper notes that the method “greatly reduces the number of trainable parameters” and cuts the GPU memory requirement by a factor of three compared with full fine‑tuning [P84c1e1634e66][P2646ca0395b3].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstracts state LoRA greatly reduces trainable parameters and cuts GPU memory by 3×",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the added matrices are low‑rank, the additional arithmetic at inference time is limited to a small matrix‑multiply per adapted projection.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No sub-question or prior retrieval attempts exist to locate supporting evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In a systematic latency study of a retrieval‑augmented generation system, the authors measured inference latency and memory for dozens of LoRA configurations on Llama‑3 models and reported that the LoRA adapters “acting only on the q and v attention projections consistently dominate the front” of the latency‑memory trade‑off curve [P9ab76ff0f5f3].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P9ab76ff0f5f3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract reports LoRA adapters on q and v dominate the front of the latency‑memory trade‑off curve",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Although the study does not give absolute latency numbers, the fact that LoRA‑only configurations are evaluated alongside the base model implies that the extra cost is modest enough to be considered in a Pareto analysis.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No sub-question or prior retrieval attempts exist to locate supporting evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The term “adapter layers” is often used to refer to any parameter‑efficient fine‑tuning module, including the low‑rank adapters that LoRA implements [Pd2c651aad52d].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pd2c651aad52d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage describes “adapters” as term for low‑rank LoRA modules",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The only quantitative memory discussion for LoRA during training is that the LoRA weights occupy only a few megabytes (≈26 MB) while activation gradients dominate the memory budget [Pa461eadefdee]; this highlights that the static storage cost of the adapters is negligible, but it does not translate directly into inference‑time overhead.",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pa461eadefdee"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage gives LoRA weight size (~26 MB) and notes gradients dominate memory",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, the available evidence supports the view that LoRA’s low‑rank adapters impose a very small inference‑time burden relative to the frozen base model, as reflected by modest latency increases in empirical evaluations [P9ab76ff0f5f3].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P9ab76ff0f5f3"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage shows favorable latency but does not explicitly claim a very small inference‑time burden | Evidence shows modest latency increase but does not substantiate the stronger claim of a very small inference‑time burden.",
+      "action_taken": "HEDGE"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA is a parameter-efficient fine-tuning method used in neural networks.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly describes LoRA as an efficient adaptation strategy, i.e., a parameter‑efficient fine‑tuning method.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P12b2e107c0cc"
+        ]
+      },
+      {
+        "text": "Adapter layers are a parameter-efficient fine-tuning method used in neural networks.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 notes that many works have proposed inserting adapter layers as a parameter‑efficient adaptation technique.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pfe8be205663e"
+        ]
+      },
+      {
+        "text": "LoRA has an inference cost that can be measured.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P11 states that LoRA introduces no inference latency, implying its inference cost is defined (zero) and thus measurable.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P91995c1f3443"
+        ]
+      },
+      {
+        "text": "Adapter layers have an inference cost that can be measured.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P12 provides measured inference latency values for adapter layers, showing that their inference cost can be quantified.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P44e748cd17e5"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 17,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 15,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 356.475
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B08-a0-1796384367.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T11:45:23+00:00"
+}

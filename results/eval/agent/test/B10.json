@@ -1,0 +1,293 @@
+{
+  "id": "B10",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B10:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.601202,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 2 of 2 core sub-question(s) resolved, 1 background not scored).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What accuracy retention (e.g., percentage of original performance) does the QLoRA paper report for 4-bit quantized language models on standard benchmarks such as MMLU or WikiText?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.245323657989502,
+          "f2_mean_top3": 2.475550651550293,
+          "f3_score_gap": 3.4784300327301025,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.14285714285714285,
+          "f6_entailment_strength": 0.6666666666666666,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "Which later benchmark reports evaluate 4-bit quantized language models and what accuracy retention percentages do they report for those models on benchmarks like MMLU or WikiText?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.845180988311768,
+          "f2_mean_top3": 3.8630271752675376,
+          "f3_score_gap": 4.4096492528915405,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.14285714285714285,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What is 4-bit quantization in the context of large language models, and how is it typically applied?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.839932918548584,
+          "f2_mean_top3": 3.6912800470987954,
+          "f3_score_gap": 3.9748497009277344,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How much accuracy is retained when models are quantized to 4 bits, according to QLoRA and to later benchmark reports?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nQLoRA demonstrates that 4‑bit quantization can preserve essentially the same task performance as full 16‑bit finetuning. *[unverified]* Using the NormalFloat 4 (NF4) data type with double quantization, the authors report mean 5‑shot MMLU accuracies that are indistinguishable from bfloat16 across LLaMA models from 7 B to 65 B parameters, with differences of at most one percentage point and often a slight gain (e.g., 39.0 % vs 38.4 % for 7 B, 50.7 % vs 50.6 % for 65 B)[1]. The paper explicitly states that NF4 “fully recovers the 16‑bit LoRA MMLU performance” and that the only noticeable drop occurs with the less‑effective FP4 format, which lags by roughly one point[2]. Across a broader set of instruction‑following benchmarks, QLoRA’s NF4 results “match 16‑bit full finetuning and 16‑bit LoRA finetuning performance on academic benchmarks with well‑established evaluation setups”[3], reinforcing the claim that 4‑bit quantization incurs negligible accuracy loss. *[unverified]*\n\nSubsequent benchmark reports corroborate this high fidelity. *[unverified]* A public benchmark of OpenLLM models notes “over 99 % accuracy recovery on OpenLLM v1 and nearly 99 % on v2” for 4‑bit models on academic tasks[4]. The same source observes “minimal performance loss” in real‑world coding evaluations, with 8‑bit models retaining 99.9 % and 4‑bit models 98.9 % of the original accuracy[4]. Independent commentary on 4‑bit quantization across domains describes the typical degradation as “<1–2 %” while delivering 8× compression and up to 3.7× compute speed‑ups[5].\n\nTaken together, the evidence indicates that 4‑bit quantization via QLoRA’s NF4 scheme retains essentially the full accuracy of 16‑bit baselines—within one percentage point on standard language‑understanding benchmarks—and that later independent benchmarks observe >99 % of the original performance on both academic and coding tasks, confirming that the accuracy loss is generally well below 2 %. *[unverified]*\n\n## Verification\n\n5 of 9 claims are supported by the passages they cite.\n4 marked *unverified*.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[4] 🤔How much performance is lost with LLM quantization? Reportedly, very little in most cases. Quantization reduces model weights and activations to lower-bit formats (e.g., 8-bit or 4-bit), cutting… | Aishwarya Naresh Reganti — https://www.linkedin.com/posts/areganti_how-much-performance-is-lost-with-llm-quantization-activity-7257738146296025089-ze68\n[5] 4-Bit Model Quantization — https://www.emergentmind.com/topics/4-bit-model-quantization\n",
+  "draft": "QLoRA demonstrates that 4‑bit quantization can preserve essentially the same task performance as full 16‑bit finetuning. Using the NormalFloat 4 (NF4) data type with double quantization, the authors report mean 5‑shot MMLU accuracies that are indistinguishable from bfloat16 across LLaMA models from 7 B to 65 B parameters, with differences of at most one percentage point and often a slight gain (e.g., 39.0 % vs 38.4 % for 7 B, 50.7 % vs 50.6 % for 65 B)[P6bd971390235]. The paper explicitly states that NF4 “fully recovers the 16‑bit LoRA MMLU performance” and that the only noticeable drop occurs with the less‑effective FP4 format, which lags by roughly one point[P4d4438432558]. Across a broader set of instruction‑following benchmarks, QLoRA’s NF4 results “match 16‑bit full finetuning and 16‑bit LoRA finetuning performance on academic benchmarks with well‑established evaluation setups”[P6bd00d9ba477], reinforcing the claim that 4‑bit quantization incurs negligible accuracy loss.\n\nSubsequent benchmark reports corroborate this high fidelity. A public benchmark of OpenLLM models notes “over 99 % accuracy recovery on OpenLLM v1 and nearly 99 % on v2” for 4‑bit models on academic tasks[P5d7a9bf2b58f]. The same source observes “minimal performance loss” in real‑world coding evaluations, with 8‑bit models retaining 99.9 % and 4‑bit models 98.9 % of the original accuracy[P5d7a9bf2b58f]. Independent commentary on 4‑bit quantization across domains describes the typical degradation as “<1–2 %” while delivering 8× compression and up to 3.7× compute speed‑ups[Pa15a4bc88726].\n\nTaken together, the evidence indicates that 4‑bit quantization via QLoRA’s NF4 scheme retains essentially the full accuracy of 16‑bit baselines—within one percentage point on standard language‑understanding benchmarks—and that later independent benchmarks observe >99 % of the original performance on both academic and coding tasks, confirming that the accuracy loss is generally well below 2 %.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "QLoRA demonstrates that 4‑bit quantization can preserve essentially the same task performance as full 16‑bit finetuning.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no citation provided, need a source that verifies the claim)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Using the NormalFloat 4 (NF4) data type with double quantization, the authors report mean 5‑shot MMLU accuracies that are indistinguishable from bfloat16 across LLaMA models from 7 B to 65 B parameters, with differences of at most one percentage point and often a slight gain (e.g., 39.0 % vs 38.4 % for 7 B, 50.7 % vs 50.6 % for 65 B)[P6bd971390235].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P6bd971390235"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P6bd971390235 shows NF4 with double quantization matches bfloat16 with differences ≤1 point and gives example numbers",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The paper explicitly states that NF4 “fully recovers the 16‑bit LoRA MMLU performance” and that the only noticeable drop occurs with the less‑effective FP4 format, which lags by roughly one point[P4d4438432558].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4d4438432558"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P4d4438432558 explicitly states NF4 fully recovers 16‑bit LoRA MMLU performance and FP4 lags by about one point",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Across a broader set of instruction‑following benchmarks, QLoRA’s NF4 results “match 16‑bit full finetuning and 16‑bit LoRA finetuning performance on academic benchmarks with well‑established evaluation setups”[P6bd00d9ba477], reinforcing the claim that 4‑bit quantization incurs negligible accuracy loss.",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P6bd00d9ba477"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "P6bd00d9ba477 describes methods but does not contain the quoted performance claim across broader benchmarks | multiple retrieval attempts failed and the cited source does not contain the quoted performance claim",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Subsequent benchmark reports corroborate this high fidelity.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (claim lacks citation; need later benchmark evidence)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "A public benchmark of OpenLLM models notes “over 99 % accuracy recovery on OpenLLM v1 and nearly 99 % on v2” for 4‑bit models on academic tasks[P5d7a9bf2b58f].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P5d7a9bf2b58f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P5d7a9bf2b58f reports over 99% accuracy recovery on OpenLLM v1 and nearly 99% on v2 for 4‑bit models",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The same source observes “minimal performance loss” in real‑world coding evaluations, with 8‑bit models retaining 99.9 % and 4‑bit models 98.9 % of the original accuracy[P5d7a9bf2b58f].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P5d7a9bf2b58f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the same source P5d7a9bf2b58f notes 8‑bit models retain 99.9% and 4‑bit models 98.9% accuracy on coding tasks",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Independent commentary on 4‑bit quantization across domains describes the typical degradation as “<1–2 %” while delivering 8× compression and up to 3.7× compute speed‑ups[Pa15a4bc88726].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pa15a4bc88726"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Pa15a4bc88726 states typical degradation is <1–2% while achieving 8× compression and up to 3.7× speed‑ups",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Taken together, the evidence indicates that 4‑bit quantization via QLoRA’s NF4 scheme retains essentially the full accuracy of 16‑bit baselines—within one percentage point on standard language‑understanding benchmarks—and that later independent benchmarks observe >99 % of the original performance on both academic and coding tasks, confirming that the accuracy loss is generally well below 2 %.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no citation; retrieve supporting performance evidence)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "QLoRA quantizes models to 4 bits and reports the amount of accuracy retained",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P03 show that QLoRA quantizes all model weights to 4‑bit and claims to preserve full 16‑bit finetuning performance, thus reporting accuracy retained.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P8969d7090758",
+          "P4c3d3fc58568"
+        ]
+      },
+      {
+        "text": "Later benchmark reports evaluate the accuracy retained for models quantized to 4 bits",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 provides benchmark results for 4‑bit models, reporting over 99% accuracy recovery, indicating later evaluations of accuracy retained.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5d7a9bf2b58f"
+        ]
+      },
+      {
+        "text": "Models can be quantized to 4 bits",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages (e.g., P01, P08) state that models can be quantized to 4‑bit precision.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P8969d7090758",
+          "Pa15a4bc88726"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 8,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 8,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 259.125
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B10-a0-1796384723.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T11:49:42+00:00"
+}

@@ -48,6 +48,7 @@ Run 2 complete 24/24, all judged. C33.6: results/archive/ now tracked. Next: cal
 **4 Dec:** human spot-check 13/14 (judge lenient on coverage, B09). Next: C38.1 test questions.
 C38.1 draft written (72 questions, benchmark/c38/); awaiting review. Then: merge + refreeze (new tooling), freeze tag, test runs.
 **4 Dec, evening:** C38.1 merged (test = 96), re-frozen, tag test-freeze-c38. Next: agent + B0 on test (--held-out), derive, score, spot-check; then README/writeup.
+**4 Dec, night:** first test run hit C38.2 (scorer rounding crash on one-sub-question plans; 6 failures, run stopped). Fixed; decisions unchanged wherever the old code decided; re-run continues.
 Written to start a new chat with full context. Read this first, then
 `REFERENCE.md` sections 1–13 (the design) and its dated build log (every
 commit's reasoning and live findings). REFERENCE.md is the source of truth;

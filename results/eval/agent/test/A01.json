@@ -1,0 +1,248 @@
+{
+  "id": "A01",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A01:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6338,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6338,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567724,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0614,
+    "rationale": "Partial answer: score 0.63 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 2 of 3 core sub-question(s) resolved). Not established: Does using LoRA for GPT-3 175B add inference latency, and if so, by how much compared to t.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Does using LoRA for GPT-3 175B add inference latency, and if so, by how much compared to the baseline (full model without LoRA)?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the number of trainable parameters required to adapt GPT-3 175B using LoRA, and what is the number required for full fine‑tuning of the same model?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.001913070678711,
+          "f2_mean_top3": 4.204241673151652,
+          "f3_score_gap": 6.0631145760416985,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What GPU memory is needed during adaptation of GPT-3 175B with LoRA, and what GPU memory is required for full fine‑tuning of the model?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.393334865570068,
+          "f2_mean_top3": 5.263360500335693,
+          "f3_score_gap": 6.217730790376663,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Does using LoRA for GPT-3 175B add inference latency, and if so, by how much compared to the baseline (full model without LoRA)?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.891653299331665,
+          "f2_mean_top3": 2.0118447144826255,
+          "f3_score_gap": 2.8333779871463776,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.6666666666666666,
+      "premise_grounding": 1.0,
+      "p": 0.63376
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.667)"
+    ],
+    "error": null,
+    "withheld_draft": "LoRA cuts the cost of adapting GPT‑3 175B dramatically. When the full 175‑billion‑parameter model is fine‑tuned with Adam, every weight must be stored, updated, and back‑propagated, which dominates both the parameter count and GPU memory footprint. By freezing the pretrained weights and inserting low‑rank decomposition matrices into each transformer layer, LoRA reduces the number of trainable parameters by roughly 10 000‑fold and shrinks the GPU memory required for adaptation by about three times compared with conventional full fine‑tuning of GPT‑3 175B[P84c1e1634e66][P2646ca0395b3]. \n\nIn addition to the parameter and memory savings, LoRA does not slow down inference. The method merges the learned low‑rank updates with the original weight matrices before deployment, so the forward pass uses the same weight tensor as the base model. Consequently, LoRA introduces no extra inference latency[P0efddc1f0a3f], a claim reinforced by the authors’ description that the merged weights “thus not introducing any latency”[Pfe8be205663e] and by the explicit statement of “No Additional Inference Latency” in the paper’s discussion of deployment[Pe8d5b646c220]. \n\nTherefore, LoRA achieves a 10 000‑fold reduction in trainable parameters and a three‑fold reduction in GPU memory consumption for adapting GPT‑3 175B, while preserving the inference speed of the original model.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# By how much does LoRA reduce the number of trainable parameters and the GPU memory needed to adapt GPT-3 175B, and does it add inference latency?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.63 (recalibrated)\n\n## What the evidence establishes\n\nLoRA can shrink the amount of trainable parameters needed to adapt GPT‑3 175B by roughly four orders of magnitude, cutting the parameter count by a factor of about 10,000 relative to full fine‑tuning [1][2]. In the same comparison, the GPU memory required for the adaptation process is reduced by about threefold [1][2]. These reductions stem from freezing the original model weights and inserting low‑rank decomposition matrices that are the only components updated during downstream training. *[unverified]*\n\nThe evidence does not establish whether using LoRA with GPT‑3 175B introduces any inference latency, nor does it quantify any latency change compared with the baseline full model. No cited source provides a measured latency impact for this specific model, so the question of added inference latency remains unresolved.\n\n## What could not be established\n\n- Does using LoRA for GPT-3 175B add inference latency, and if so, by how much compared to the baseline (full model without LoRA)?\n\n## Verification\n\n2 of 3 claims are supported by the passages they cite.\n1 marked *unverified*.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n",
+  "draft": "LoRA can shrink the amount of trainable parameters needed to adapt GPT‑3 175B by roughly four orders of magnitude, cutting the parameter count by a factor of about 10,000 relative to full fine‑tuning [P84c1e1634e66][P2646ca0395b3]. In the same comparison, the GPU memory required for the adaptation process is reduced by about threefold [P84c1e1634e66][P2646ca0395b3]. These reductions stem from freezing the original model weights and inserting low‑rank decomposition matrices that are the only components updated during downstream training.\n\nThe evidence does not establish whether using LoRA with GPT‑3 175B introduces any inference latency, nor does it quantify any latency change compared with the baseline full model. No cited source provides a measured latency impact for this specific model, so the question of added inference latency remains unresolved.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 5,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "LoRA can shrink the amount of trainable parameters needed to adapt GPT‑3 175B by roughly four orders of magnitude, cutting the parameter count by a factor of about 10,000 relative to full fine‑tuning [P84c1e1634e66][P2646ca0395b3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Abstract states LoRA reduces trainable parameters by 10,000×, matching the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In the same comparison, the GPU memory required for the adaptation process is reduced by about threefold [P84c1e1634e66][P2646ca0395b3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Abstract states GPU memory requirement is reduced by 3×, matching the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These reductions stem from freezing the original model weights and inserting low‑rank decomposition matrices that are the only components updated during downstream training.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (The claim is plausible but uncited, so a targeted retrieval can likely find supporting evidence)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA reduces the number of trainable parameters when adapting GPT-3 175B.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract states LoRA reduces the number of trainable parameters by 10,000× for GPT-3 175B.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P84c1e1634e66"
+        ]
+      },
+      {
+        "text": "LoRA reduces the GPU memory needed to adapt GPT-3 175B.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract reports that LoRA reduces the GPU memory requirement by 3× (and VRAM usage from 1.2TB to 350GB).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P84c1e1634e66"
+        ]
+      },
+      {
+        "text": "LoRA can be used to adapt GPT-3 175B.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper proposes LoRA as a method to adapt GPT-3 175B, using it as the primary example.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P84c1e1634e66"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 11,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 7,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 302.923
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A01-a0-1796381758.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T11:01:02+00:00"
+}

@@ -1,0 +1,288 @@
+{
+  "id": "C04",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:C04:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5677,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5677,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567724,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.57 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 1 of 3 core sub-question(s) resolved). Not established: How much memory does PagedAttention save relative to standard attention for typical model ; According to the PagedAttention paper, for which model sizes (e.g., 7B, 13B, 30B) and sequ.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What runtime overhead (e.g., latency or throughput slowdown) does PagedAttention introduce compared to standard attention implementations?",
+      "could not establish: How much memory does PagedAttention save relative to standard attention for typical model sizes and sequence lengths?",
+      "could not establish: According to the PagedAttention paper, for which model sizes (e.g., 7B, 13B, 30B) and sequence lengths (e.g., 4k, 8k, 16k) on which hardware (e.g., NVIDIA A100 40 GB) does the memory saved by…"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What runtime overhead (e.g., latency or throughput slowdown) does PagedAttention introduce compared to standard attention implementations?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.230894088745117,
+          "f2_mean_top3": 2.450077931086222,
+          "f3_score_gap": 2.5364807844161987,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.9,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 4 supported, entailment 0.90, despite retrieval status abandoned"
+      },
+      {
+        "id": "sq2",
+        "text": "How much memory does PagedAttention save relative to standard attention for typical model sizes and sequence lengths?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.1760177612304688,
+          "f2_mean_top3": 0.5649384558200836,
+          "f3_score_gap": 2.9389623403549194,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "According to the PagedAttention paper, for which model sizes (e.g., 7B, 13B, 30B) and sequence lengths (e.g., 4k, 8k, 16k) on which hardware (e.g., NVIDIA A100 40 GB) does the memory saved by PagedAttention exceed the observed runtime overhead?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.062905192375183,
+          "f2_mean_top3": 0.7872684001922607,
+          "f3_score_gap": 0.8284379690885544,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.3333333333333333,
+      "premise_grounding": 1.0,
+      "p": 0.567724
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.333)"
+    ],
+    "error": null,
+    "withheld_draft": "PagedAttention introduces extra work in the attention kernel—accessing a block table, executing additional branches, and handling variable‑length sequences—which raises the latency of that kernel by roughly 20–26 % relative to the highly‑optimized FasterTransformer implementation[P5d184b5aec2f]. However, this overhead is confined to the attention operator and does not affect other model components such as linear layers[P5d184b5aec2f]. Because the KV cache is stored in non‑contiguous paged memory, PagedAttention eliminates almost all waste in the cache and enables flexible sharing of KV entries across requests[P0e0bee546fc5]. The resulting memory efficiency allows vLLM to batch many more requests on a fixed GPU memory budget, which translates into a 2–4× increase in overall throughput while keeping latency at the same level as competing systems[P0e0bee546fc5][P690787fa032e]. The end‑to‑end performance gain outweighs the modest per‑kernel slowdown, as vLLM still outperforms FasterTransformer in full‑model inference despite the attention‑kernel penalty[P5d184b5aec2f]. Consequently, the memory savings achieved by PagedAttention are sufficient to make its overhead worthwhile for high‑throughput LLM serving.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Is PagedAttention's overhead worth its memory savings?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.57 (recalibrated)\n\n## What the evidence establishes\n\nPagedAttention introduces extra work in the attention kernel, but the overall system gains outweigh this cost. *[unverified]* The authors report that the dynamic block mapping used by PagedAttention adds “20–26% higher attention kernel latency” compared with the highly‑optimized FasterTransformer implementation[1]. Despite this per‑kernel slowdown, the vLLM serving system built on PagedAttention achieves “2‑4× throughput improvements over the state‑of‑the‑art systems” while keeping latency at the same level as competitors[2][3]. Because the overhead only affects the attention operator and not other model components, the net effect is a faster end‑to‑end service, indicating that the overhead is justified by the performance benefit[1].\n\nThe memory advantage of PagedAttention is described as “near‑zero waste in KV cache memory” and flexible sharing of KV cache that further reduces usage[2]. Consequently, while the evidence shows that the overhead is modest and the system’s throughput improves substantially, the precise magnitude of memory savings and the detailed cost‑benefit balance for particular models remain unestablished. *[unverified]* The evidence does not allow a definitive statement about the exact memory saved or the overhead’s impact on latency for all workloads.\n\n## What could not be established\n\n- What runtime overhead (e.g., latency or throughput slowdown) does PagedAttention introduce compared to standard attention implementations?\n- How much memory does PagedAttention save relative to standard attention for typical model sizes and sequence lengths?\n- According to the PagedAttention paper, for which model sizes (e.g., 7B, 13B, 30B) and sequence lengths (e.g., 4k, 8k, 16k) on which hardware (e.g., NVIDIA A100 40 GB) does the memory saved by….\n\n## Verification\n\n4 of 6 claims are supported by the passages they cite.\n2 marked *unverified*.\n1 claim(s) removed after verification found them wrong.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Conclusion — 2023-09-12\n",
+  "draft": "PagedAttention introduces extra work in the attention kernel, but the overall system gains outweigh this cost. The authors report that the dynamic block mapping used by PagedAttention adds “20–26% higher attention kernel latency” compared with the highly‑optimized FasterTransformer implementation[P5d184b5aec2f]. Despite this per‑kernel slowdown, the vLLM serving system built on PagedAttention achieves “2‑4× throughput improvements over the state‑of‑the‑art systems” while keeping latency at the same level as competitors[P0e0bee546fc5][P690787fa032e]. Because the overhead only affects the attention operator and not other model components, the net effect is a faster end‑to‑end service, indicating that the overhead is justified by the performance benefit[P5d184b5aec2f].\n\nThe memory advantage of PagedAttention is described as “near‑zero waste in KV cache memory” and flexible sharing of KV cache that further reduces usage[P0e0bee546fc5]. However, the papers do not provide quantitative figures for how many gigabytes are saved for specific model sizes or sequence lengths, nor do they break down the trade‑off between the 20‑26% kernel latency increase and the overall throughput gain[P5d184b5aec2f]. Consequently, while the evidence shows that the overhead is modest and the system’s throughput improves substantially, the precise magnitude of memory savings and the detailed cost‑benefit balance for particular models remain unestablished. The evidence does not allow a definitive statement about the exact memory saved or the overhead’s impact on latency for all workloads.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 3,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "PagedAttention introduces extra work in the attention kernel, but the overall system gains outweigh this cost.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No source was found to verify the claim, indicating a gap in the evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors report that the dynamic block mapping used by PagedAttention adds “20–26% higher attention kernel latency” compared with the highly‑optimized FasterTransformer implementation[P5d184b5aec2f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5d184b5aec2f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage explicitly states a 20–26% higher attention kernel latency",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Despite this per‑kernel slowdown, the vLLM serving system built on PagedAttention achieves “2‑4× throughput improvements over the state‑of‑the‑art systems” while keeping latency at the same level as competitors[P0e0bee546fc5][P690787fa032e].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0e0bee546fc5",
+        "P690787fa032e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages report 2‑4× throughput improvements with unchanged latency",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the overhead only affects the attention operator and not other model components, the net effect is a faster end‑to‑end service, indicating that the overhead is justified by the performance benefit[P5d184b5aec2f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5d184b5aec2f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage notes the overhead only affects attention and that overall end‑to‑end performance is faster",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The memory advantage of PagedAttention is described as “near‑zero waste in KV cache memory” and flexible sharing of KV cache that further reduces usage[P0e0bee546fc5].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0e0bee546fc5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The abstract describes near‑zero KV cache waste and flexible sharing",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, the papers do not provide quantitative figures for how many gigabytes are saved for specific model sizes or sequence lengths, nor do they break down the trade‑off between the 20‑26% kernel latency increase and the overall throughput gain[P5d184b5aec2f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5d184b5aec2f"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "The cited passage does not state that quantitative memory‑saving figures are absent | The cited passage contradicts the claim, showing it is false.",
+      "action_taken": "DROP_CLAIM"
+    },
+    {
+      "claim": "Consequently, while the evidence shows that the overhead is modest and the system’s throughput improves substantially, the precise magnitude of memory savings and the detailed cost‑benefit balance for particular models remain unestablished.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation exists to support the claim, leaving it unverified.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "PagedAttention has overhead",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly states that PagedAttention introduces extra overheads such as accessing the block table and extra branches, leading to higher latency.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5d184b5aec2f"
+        ]
+      },
+      {
+        "text": "PagedAttention provides memory savings",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 reports concrete memory savings of 6.1%‑9.8% for parallel sampling and 37.6%‑55.2% for beam search due to PagedAttention.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P6fb6ea0c7fc7"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 19,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 282.962
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C04-a0-1796385606.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T12:04:49+00:00"
+}

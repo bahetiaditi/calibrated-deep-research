@@ -1,0 +1,324 @@
+{
+  "id": "A15",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A15:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.550729,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 4 of 4 core sub-question(s) resolved).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What training compute, memory, or parameter savings does the LoRA paper report for fine‑tuning GPT‑3 175B?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.2171196937561035,
+          "f2_mean_top3": 4.422988096872966,
+          "f3_score_gap": 1.7843880653381348,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8571428571428571,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What inference latency, throughput, or deployment cost reductions does the LoRA paper claim for deploying GPT‑3 175B with LoRA?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.384049415588379,
+          "f2_mean_top3": 1.7266732056935628,
+          "f3_score_gap": 7.43307638168335,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.7460643394934976
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What limitations or drawbacks does the LoRA paper mention regarding training GPT‑3 175B with LoRA?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.870786666870117,
+          "f2_mean_top3": 5.314723571141561,
+          "f3_score_gap": 4.187123775482178,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What limitations or drawbacks does the LoRA paper mention regarding deploying GPT‑3 175B with LoRA?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.090457439422607,
+          "f2_mean_top3": 4.344002405802409,
+          "f3_score_gap": 3.698540687561035,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What practical savings and limitations does the LoRA paper report for training and deploying GPT-3 175B?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nThe LoRA study shows that fine‑tuning a 175‑billion‑parameter GPT‑3 model can be made dramatically cheaper by freezing the original weights and learning only low‑rank update matrices. *[unverified]* Using GPT‑3 175B as a benchmark, the authors report a reduction of trainable parameters by roughly ten‑thousand‑fold and a three‑fold drop in GPU memory consumption during training compared with full fine‑tuning with Adam [1][2]. Because the base model is kept frozen, the same 350 GB checkpoint can be shared across many downstream tasks; storing 100 LoRA‑adapted models therefore requires about 354 GB instead of the 35 TB that would be needed for 100 fully fine‑tuned copies [3]. The method also yields higher training throughput, though the exact speedup is not quantified beyond “higher training throughput” in the abstract [4]. Empirically, a very low rank (r = 1 or 2) suffices for GPT‑3 175B, making the approach both storage‑ and compute‑efficient [5]. Across several benchmarks (RoBERTa, DeBERTa, GPT‑2, GPT‑3) LoRA matches or exceeds full fine‑tuning in quality while incurring no extra inference latency, since the learned low‑rank matrices can be merged into the original weights at deployment [4][6].\n\nDespite these gains, the paper notes that the full 175‑billion‑parameter model must still be loaded for both training and inference, so the absolute memory footprint remains large and the three‑fold GPU memory reduction does not eliminate the need for high‑capacity hardware [1]. *[partially supported]* Moreover, the reported savings focus on the number of trainable parameters and memory; other training costs such as activation storage during back‑propagation are not addressed, implying that LoRA’s efficiency gains are bounded by the unchanged activation memory requirements. *[unverified]* Finally, the authors acknowledge that the rank‑selection trade‑off is critical: while very low ranks work for GPT‑3 175B, choosing an inappropriate rank could erode the reported parameter and compute savings [5][7]. *[partially supported]*\n\n## Verification\n\n5 of 9 claims are supported by the passages they cite.\n2 marked *partially supported*.\n2 marked *unverified*.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[5] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[6] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[7] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "The LoRA study shows that fine‑tuning a 175‑billion‑parameter GPT‑3 model can be made dramatically cheaper by freezing the original weights and learning only low‑rank update matrices. Using GPT‑3 175B as a benchmark, the authors report a reduction of trainable parameters by roughly ten‑thousand‑fold and a three‑fold drop in GPU memory consumption during training compared with full fine‑tuning with Adam [P84c1e1634e66][P2646ca0395b3]. Because the base model is kept frozen, the same 350 GB checkpoint can be shared across many downstream tasks; storing 100 LoRA‑adapted models therefore requires about 354 GB instead of the 35 TB that would be needed for 100 fully fine‑tuned copies [Pa237e50620f9]. The method also yields higher training throughput, though the exact speedup is not quantified beyond “higher training throughput” in the abstract [P0efddc1f0a3f]. Empirically, a very low rank (r = 1 or 2) suffices for GPT‑3 175B, making the approach both storage‑ and compute‑efficient [P32f4ecc78d46]. Across several benchmarks (RoBERTa, DeBERTa, GPT‑2, GPT‑3) LoRA matches or exceeds full fine‑tuning in quality while incurring no extra inference latency, since the learned low‑rank matrices can be merged into the original weights at deployment [P0efddc1f0a3f][Pfe8be205663e]. \n\nDespite these gains, the paper notes that the full 175‑billion‑parameter model must still be loaded for both training and inference, so the absolute memory footprint remains large and the three‑fold GPU memory reduction does not eliminate the need for high‑capacity hardware [P84c1e1634e66]. Moreover, the reported savings focus on the number of trainable parameters and memory; other training costs such as activation storage during back‑propagation are not addressed, implying that LoRA’s efficiency gains are bounded by the unchanged activation memory requirements. Finally, the authors acknowledge that the rank‑selection trade‑off is critical: while very low ranks work for GPT‑3 175B, choosing an inappropriate rank could erode the reported parameter and compute savings [P32f4ecc78d46][Pb0f2a56ecf63].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 10,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The LoRA study shows that fine‑tuning a 175‑billion‑parameter GPT‑3 model can be made dramatically cheaper by freezing the original weights and learning only low‑rank update matrices.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation was found; a targeted retrieval may locate the supporting passage.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Using GPT‑3 175B as a benchmark, the authors report a reduction of trainable parameters by roughly ten‑thousand‑fold and a three‑fold drop in GPU memory consumption during training compared with full fine‑tuning with Adam [P84c1e1634e66][P2646ca0395b3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited abstracts explicitly state a 10,000‑fold parameter reduction and 3‑fold GPU memory drop",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the base model is kept frozen, the same 350 GB checkpoint can be shared across many downstream tasks; storing 100 LoRA‑adapted models therefore requires about 354 GB instead of the 35 TB that would be needed for 100 fully fine‑tuned copies [Pa237e50620f9].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pa237e50620f9"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage gives the same storage calculation (≈354 GB vs 35 TB)",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The method also yields higher training throughput, though the exact speedup is not quantified beyond “higher training throughput” in the abstract [P0efddc1f0a3f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0efddc1f0a3f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited abstract mentions higher training throughput and does not provide a numeric speedup",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Empirically, a very low rank (r = 1 or 2) suffices for GPT‑3 175B, making the approach both storage‑ and compute‑efficient [P32f4ecc78d46].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P32f4ecc78d46"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage explicitly states that a rank of one or two suffices for GPT‑3 175B and makes LoRA storage‑ and compute‑efficient.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Across several benchmarks (RoBERTa, DeBERTa, GPT‑2, GPT‑3) LoRA matches or exceeds full fine‑tuning in quality while incurring no extra inference latency, since the learned low‑rank matrices can be merged into the original weights at deployment [P0efddc1f0a3f][Pfe8be205663e].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0efddc1f0a3f",
+        "Pfe8be205663e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages confirm LoRA matches or exceeds full fine‑tuning quality on the listed benchmarks and incurs no extra inference latency because the low‑rank matrices can be merged.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Despite these gains, the paper notes that the full 175‑billion‑parameter model must still be loaded for both training and inference, so the absolute memory footprint remains large and the three‑fold GPU memory reduction does not eliminate the need for high‑capacity hardware [P84c1e1634e66].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P84c1e1634e66"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "The passage mentions a three‑fold GPU memory reduction but does not explicitly state that the full model must still be loaded or that the absolute memory footprint remains large. | Evidence confirms the memory reduction but does not state the model must still be loaded, so the claim should be qualified.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Moreover, the reported savings focus on the number of trainable parameters and memory; other training costs such as activation storage during back‑propagation are not addressed, implying that LoRA’s efficiency gains are bounded by the unchanged activation memory requirements.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim lacks a source; a new query could find the relevant discussion.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Finally, the authors acknowledge that the rank‑selection trade‑off is critical: while very low ranks work for GPT‑3 175B, choosing an inappropriate rank could erode the reported parameter and compute savings [P32f4ecc78d46][Pb0f2a56ecf63].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P32f4ecc78d46",
+        "Pb0f2a56ecf63"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "The passages discuss rank importance and study good ranks but do not explicitly claim that an inappropriate rank would erode the reported parameter and compute savings. | Passages note rank importance but do not explicitly claim that a bad rank erodes savings, so the claim should be hedged.",
+      "action_taken": "HEDGE"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The LoRA paper exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The LoRA paper is referenced by multiple passages (e.g., P04).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P32f4ecc78d46"
+        ]
+      },
+      {
+        "text": "GPT-3 175B exists as a model that can be trained and deployed.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe GPT-3 175B as an existing large Transformer model (e.g., P04, P06).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P32f4ecc78d46"
+        ]
+      },
+      {
+        "text": "The LoRA paper reports practical savings and limitations for training and deploying GPT-3 175B.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper reports memory/VRAM savings and checkpoint reductions (P07) and also notes limitations such as batching difficulties (P09).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P1da7c92076c5",
+          "Pe09a41a5a3a5"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 12,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 12,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 690.944
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A15-a0-1796391507.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T13:49:58+00:00"
+}

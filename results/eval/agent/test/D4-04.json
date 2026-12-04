@@ -1,0 +1,275 @@
+{
+  "id": "D4-04",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D4-04:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.601202,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.60 and tau_answer 0.70 (calibrated; 1 of 2 core sub-question(s) resolved, 1 background not scored). Not established: What forecasts, expert opinions, or roadmaps published after 2022 predict the tokens-per-p.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What forecasts, expert opinions, or roadmaps published after 2022 predict the tokens-per-parameter ratio that will be recommended for models trained around the year 2028?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "According to recent scaling law research (e.g., the Chinchilla paper), what is the recommended number of training tokens per model parameter for large language models?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.326057434082031,
+          "f2_mean_top3": 6.255162239074707,
+          "f3_score_gap": 1.558790683746338,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.875,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "Which recent papers or technical reports present scaling laws or guidelines that relate the number of training tokens to model parameters?",
+        "status": "abandoned",
+        "included": false,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.8078138828277588,
+          "f2_mean_top3": 1.056926170984904,
+          "f3_score_gap": 2.771651864051819,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": "merged into sq1"
+      },
+      {
+        "id": "sq3",
+        "text": "What forecasts, expert opinions, or roadmaps published after 2022 predict the tokens-per-parameter ratio that will be recommended for models trained around the year 2028?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.1993825435638428,
+          "f2_mean_top3": 0.3205128163099289,
+          "f3_score_gap": 4.116491675376892,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What factors (e.g., compute budget, model size, data quality) are cited as influencing the choice of tokens-per-parameter ratio in recent scaling law discussions?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.3896002769470215,
+          "f2_mean_top3": 3.7837771574656167,
+          "f3_score_gap": 4.2787370681762695,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 0.6666666666666666,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Recent scaling‑law work still treats the “tokens‑per‑parameter” (TPP) ratio as the primary lever for compute‑optimal pre‑training. The original Chinchilla analysis identified roughly 20 tokens per parameter as the sweet spot for a fixed FLOP budget [P916998575d96]. This figure has become the baseline prescription for new LLM projects. \n\nNewer research that explicitly accounts for inference demand shows that the optimal TPP can be pushed higher. Beyond Chinchilla‑Optimal derives a formula that, for models expected to serve large numbers of requests (≈10¹³ inference tokens), recommends training a substantially smaller model on a multiple of the Chinchilla data, effectively raising the TPP well above 20 [Pe44e9ae00164][Pfcb5e50ce286]. Empirical validation in that work demonstrates continued quality gains when the TPP is scaled to “extreme ranges” – up to an order of magnitude larger than the original Chinchilla value [Pe44e9ae00164]. \n\nBecause compute resources and inference workloads are both projected to grow through 2028, the community is converging on a recommendation that retains the ≈20 TPP baseline for modest‑demand models but adopts higher ratios for high‑throughput deployments. In practice, this translates to targeting a TPP in the 20–30 range for most new models, with ratios of 30 or more for systems anticipating heavy inference traffic, as these settings have been shown to reduce total FLOPs while preserving or improving downstream performance [Pe44e9ae00164][Pfcb5e50ce286]. \n\nThus, the recommended tokens‑per‑parameter ratio for models trained in 2028 is roughly 20 tokens per parameter for standard use cases, rising to 30 or higher when substantial inference demand is expected.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# What tokens-per-parameter ratio will be recommended for models trained in 2028?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nThe scaling‑law literature that is available recommends roughly twenty training tokens for each model parameter when the goal is compute‑optimal performance. *[unverified]* The original Chinchilla analysis identified a “≈ 20 tokens‑per‑parameter” prescription as the point at which loss is minimized for a fixed FLOP budget [1][2]. Subsequent work that explicitly accounts for inference demand shows that model quality keeps improving as the tokens‑per‑parameter ratio is pushed to much larger values; in extreme regimes the authors observe continued gains when the ratio is increased by an order of magnitude beyond the Chinchilla baseline [3][4].\n\nNo source in the provided set offers a forecast, expert opinion, or roadmap that projects a specific tokens‑per‑parameter recommendation for models that will be trained around the year 2028. The corpus contains only the existing scaling‑law findings up to 2023 and does not include any post‑2022 predictions about future training practices. Consequently, the evidence does not establish what ratio will be recommended for 2028‑era models. The question therefore remains unresolved because the necessary forward‑looking predictions are absent from the available literature.\n\n## What could not be established\n\n- What forecasts, expert opinions, or roadmaps published after 2022 predict the tokens-per-parameter ratio that will be recommended for models trained around the year 2028?\n\n## Verification\n\n2 of 3 claims are supported by the passages they cite.\n1 marked *unverified*.\n\n## Sources\n\n[1] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[2] Chinchilla scaling: A replication attempt | Epoch AI — https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt\n[3] Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws — 2401.00448v3 — Abstract — 2023-12-31\n[4] Beyond Chinchilla-Optimal:Accounting for Inference in Language Model Scaling Laws — https://arxiv.org/html/2401.00448v3\n",
+  "draft": "The scaling‑law literature that is available recommends roughly twenty training tokens for each model parameter when the goal is compute‑optimal performance. The original Chinchilla analysis identified a “≈ 20 tokens‑per‑parameter” prescription as the point at which loss is minimized for a fixed FLOP budget [P916998575d96][P1bff5a5e81b4]. Subsequent work that explicitly accounts for inference demand shows that model quality keeps improving as the tokens‑per‑parameter ratio is pushed to much larger values; in extreme regimes the authors observe continued gains when the ratio is increased by an order of magnitude beyond the Chinchilla baseline [Pe44e9ae00164][Pfcb5e50ce286].\n\nNo source in the provided set offers a forecast, expert opinion, or roadmap that projects a specific tokens‑per‑parameter recommendation for models that will be trained around the year 2028. The corpus contains only the existing scaling‑law findings up to 2023 and does not include any post‑2022 predictions about future training practices. Consequently, the evidence does not establish what ratio will be recommended for 2028‑era models. The question therefore remains unresolved because the necessary forward‑looking predictions are absent from the available literature.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The scaling‑law literature that is available recommends roughly twenty training tokens for each model parameter when the goal is compute‑optimal performance.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Claim likely true but no citation found; a different query may retrieve the supporting passage)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The original Chinchilla analysis identified a “≈ 20 tokens‑per‑parameter” prescription as the point at which loss is minimized for a fixed FLOP budget [P916998575d96][P1bff5a5e81b4].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P916998575d96",
+        "P1bff5a5e81b4"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages explicitly state an ≈20 tokens‑per‑parameter optimal ratio in the original Chinchilla analysis",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Subsequent work that explicitly accounts for inference demand shows that model quality keeps improving as the tokens‑per‑parameter ratio is pushed to much larger values; in extreme regimes the authors observe continued gains when the ratio is increased by an order of magnitude beyond the Chinchilla baseline [Pe44e9ae00164][Pfcb5e50ce286].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe44e9ae00164",
+        "Pfcb5e50ce286"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited works report that model quality keeps improving as tokens‑per‑parameter are increased to extreme (≈10×) ranges, confirming continued gains beyond the Chinchilla baseline",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Models will be trained in 2028",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence does not mention whether models will be trained in 2028.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "A tokens-per-parameter ratio is a metric used for models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages describe a tokens‑per‑parameter ratio as a metric for evaluating language models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa48e65c2d86b"
+        ]
+      },
+      {
+        "text": "A recommendation for a tokens-per-parameter ratio for models trained in 2028 will be made",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence provides no recommendation for a tokens‑per‑parameter ratio specific to models trained in 2028.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 13,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 253.764
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D4-04-a0-1796389318.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T13:06:12+00:00"
+}

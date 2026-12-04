@@ -1,0 +1,324 @@
+{
+  "id": "B07",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B07:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6338,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6338,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567724,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0614,
+    "rationale": "Partial answer: score 0.63 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 2 of 3 core sub-question(s) resolved). Not established: Which operating‑system concepts (such as virtual memory, page tables, or demand paging) do.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Which operating‑system concepts (such as virtual memory, page tables, or demand paging) does PagedAttention borrow, and how are those concepts applied to KV‑cache management in LLM inference?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What memory issue does the PagedAttention paper identify regarding the transformer key‑value cache size when serving large language models with long context lengths?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.7420639991760254,
+          "f2_mean_top3": 2.437126318613688,
+          "f3_score_gap": 1.4998396635055542,
+          "f4_independent_sources": 16.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.9166666666666666,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 4.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 5 supported, entailment 0.92, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq2",
+        "text": "How does PagedAttention implement a paging mechanism for the transformer KV cache (e.g., swapping cache blocks between GPU and CPU memory) to mitigate the identified memory limitation?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.1167168617248535,
+          "f2_mean_top3": 5.0185956954956055,
+          "f3_score_gap": 2.505284309387207,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Which operating‑system concepts (such as virtual memory, page tables, or demand paging) does PagedAttention borrow, and how are those concepts applied to KV‑cache management in LLM inference?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.8517026901245117,
+          "f2_mean_top3": 3.6496500174204507,
+          "f3_score_gap": 1.2031140327453613,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.6666666666666666,
+      "premise_grounding": 1.0,
+      "p": 0.63376
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.667)"
+    ],
+    "error": null,
+    "withheld_draft": "PagedAttention was created to eliminate the severe memory waste that arises from the way large‑language‑model (LLM) serving systems manage the key‑value (KV) cache. In existing engines each request reserves a single, contiguous block of GPU memory for the KV cache, even though the length of the prompt and the generated output are unknown until runtime. This leads to large portions of the allocated cache remaining unused, with fragmentation and redundant duplication limiting the number of requests that can be batched together and capping throughput [P0e0bee546fc5][Pf6ec79eabadd][Pe76117d2bc58]. The problem is amplified by the dynamic growth of the cache as tokens are generated, which can exhaust GPU memory for new or ongoing requests [P603944dbe8e7].\n\nPagedAttention solves this by treating the KV cache as a virtual memory space that is divided into fixed‑size pages (or blocks) and mapped from logical to physical locations on demand. A request’s cache is represented as a sequence of logical KV blocks that are filled left‑to‑right as tokens are produced, while the physical blocks can reside anywhere in GPU memory and need not be contiguous [Pea957c1851ef][P1bf94a39c0a1]. The attention kernel fetches each KV block separately, allowing the system to allocate only the pages actually needed and to reclaim or evict pages when they become free [P1bf94a39c0a1][P12912f462c4d]. This design mirrors operating‑system paging: memory is partitioned into pages, logical pages are mapped to physical pages, and the OS‑style copy‑on‑write mechanism is employed to share and update cache contents without full duplication [P690787fa032e][Pea957c1851ef].\n\nBy borrowing these OS concepts—virtual memory abstraction, page‑level allocation, non‑contiguous physical layout, and dynamic page management—PagedAttention reduces KV‑cache waste to near zero, enabling far larger batch sizes and delivering 2–4× higher throughput at comparable latency [P0e0bee546fc5][Pe76117d2bc58][P690787fa032e]. The approach therefore directly addresses the fragmentation and over‑reservation issues that have long limited efficient LLM serving.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# What memory problem in LLM serving does PagedAttention solve, and how does it borrow from operating systems?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.63 (recalibrated)\n\n## What the evidence establishes\n\nPagedAttention addresses the severe memory waste that arises when serving large language models (LLMs). *[unverified]* Existing serving systems allocate a single contiguous key‑value (KV) cache for each request, which must be sized for the maximum possible generated sequence. *[unverified]* This leads to fragmentation, over‑reservation, and “redundant duplication” of KV memory, limiting how many requests can be batched together[1]. By partitioning the KV cache into fixed‑size blocks and allowing those blocks to reside in non‑contiguous physical memory, PagedAttention eliminates the need to reserve the full cache up front and reduces wasted space to near zero[2][3][4][5]. The resulting memory layout enables flexible sharing of KV blocks across requests and improves throughput by 2–4× without increasing latency[1][6].\n\nThe algorithm borrows the general idea of virtual memory from operating systems. *[unverified]* It treats KV blocks as “pages”, maps logical KV blocks to physical blocks, and uses copy‑on‑write‑style sharing, mirroring how OSes map user‑level pages to physical memory and allocate pages on demand[3][6]. This virtual‑memory analogy lets the system allocate only the pages actually needed as tokens are generated, avoiding the contiguous‑memory assumption of traditional attention implementations[2][7].\n\nWhat the evidence does not establish is which specific operating‑system mechanisms—such as page tables, demand‑paging policies, or other OS‑level structures—are directly adopted by PagedAttention, nor how those mechanisms are concretely applied to KV‑cache management in LLM inference. The papers describe the high‑level virtual‑memory concept and copy‑on‑write, but they provide no detailed mapping of OS concepts like page tables or demand paging to the KV‑cache layer【Unresolved】.\n\n## What could not be established\n\n- Which operating‑system concepts (such as virtual memory, page tables, or demand paging) does PagedAttention borrow, and how are those concepts applied to KV‑cache management in LLM inference?\n\n## Verification\n\n5 of 8 claims are supported by the passages they cite.\n3 marked *unverified*.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[5] Paged Attention in LLMs — https://www.dailydoseofds.com/p/paged-attention-in-llms\n[6] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Conclusion — 2023-09-12\n[7] Paged Attention: Turning the Page on Transformer Memory — https://pub.towardsai.net/paged-attention-turning-the-page-on-transformer-memory-f394ca74e230\n",
+  "draft": "PagedAttention addresses the severe memory waste that arises when serving large language models (LLMs). Existing serving systems allocate a single contiguous key‑value (KV) cache for each request, which must be sized for the maximum possible generated sequence. This leads to fragmentation, over‑reservation, and “redundant duplication” of KV memory, limiting how many requests can be batched together[P0e0bee546fc5]. By partitioning the KV cache into fixed‑size blocks and allowing those blocks to reside in non‑contiguous physical memory, PagedAttention eliminates the need to reserve the full cache up front and reduces wasted space to near zero[P18e45dfa4291][Pea957c1851ef][P1bf94a39c0a1][Pe76117d2bc58]. The resulting memory layout enables flexible sharing of KV blocks across requests and improves throughput by 2–4× without increasing latency[P0e0bee546fc5][P690787fa032e].\n\nThe algorithm borrows the general idea of virtual memory from operating systems. It treats KV blocks as “pages”, maps logical KV blocks to physical blocks, and uses copy‑on‑write‑style sharing, mirroring how OSes map user‑level pages to physical memory and allocate pages on demand[Pea957c1851ef][P690787fa032e]. This virtual‑memory analogy lets the system allocate only the pages actually needed as tokens are generated, avoiding the contiguous‑memory assumption of traditional attention implementations[P18e45dfa4291][P12912f462c4d].\n\nWhat the evidence does not establish is which specific operating‑system mechanisms—such as page tables, demand‑paging policies, or other OS‑level structures—are directly adopted by PagedAttention, nor how those mechanisms are concretely applied to KV‑cache management in LLM inference. The papers describe the high‑level virtual‑memory concept and copy‑on‑write, but they provide no detailed mapping of OS concepts like page tables or demand paging to the KV‑cache layer【Unresolved】.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 7,
+      "normalised_citations": 11,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "PagedAttention addresses the severe memory waste that arises when serving large language models (LLMs).",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No evidence could be found and the corpus likely lacks support for the claim",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Existing serving systems allocate a single contiguous key‑value (KV) cache for each request, which must be sized for the maximum possible generated sequence.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting citation was located, indicating a gap in the source material",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "This leads to fragmentation, over‑reservation, and “redundant duplication” of KV memory, limiting how many requests can be batched together[P0e0bee546fc5].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0e0bee546fc5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P0e0bee546fc5 explicitly mentions fragmentation, redundant duplication and limited batch size",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "By partitioning the KV cache into fixed‑size blocks and allowing those blocks to reside in non‑contiguous physical memory, PagedAttention eliminates the need to reserve the full cache up front and reduces wasted space to near zero[P18e45dfa4291][Pea957c1851ef][P1bf94a39c0a1][Pe76117d2bc58].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P18e45dfa4291",
+        "Pea957c1851ef",
+        "P1bf94a39c0a1",
+        "Pe76117d2bc58"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passages together describe block partitioning, non‑contiguous storage, no full reservation, and near‑zero waste",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The resulting memory layout enables flexible sharing of KV blocks across requests and improves throughput by 2–4× without increasing latency[P0e0bee546fc5][P690787fa032e].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0e0bee546fc5",
+        "P690787fa032e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both P0e0bee546fc5 and P690787fa032e state flexible sharing and 2–4× throughput gain without latency increase",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The algorithm borrows the general idea of virtual memory from operating systems.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim cannot be verified as the necessary evidence is absent",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "It treats KV blocks as “pages”, maps logical KV blocks to physical blocks, and uses copy‑on‑write‑style sharing, mirroring how OSes map user‑level pages to physical memory and allocate pages on demand[Pea957c1851ef][P690787fa032e].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pea957c1851ef",
+        "P690787fa032e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Pea957c1851ef and P690787fa032e describe KV blocks as pages, logical‑to‑physical mapping, and copy‑on‑write style sharing",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This virtual‑memory analogy lets the system allocate only the pages actually needed as tokens are generated, avoiding the contiguous‑memory assumption of traditional attention implementations[P18e45dfa4291][P12912f462c4d].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P18e45dfa4291",
+        "P12912f462c4d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P18e45dfa4291 and P12912f462c4d explain on‑demand allocation and avoidance of contiguous‑memory assumption",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "There is a memory problem in large language model serving.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract states that existing LLM serving systems face memory waste due to fragmentation and duplication in the KV cache.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0e0bee546fc5"
+        ]
+      },
+      {
+        "text": "PagedAttention solves a memory problem in large language model serving.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper proposes PagedAttention to address the KV cache memory waste problem in LLM serving.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0e0bee546fc5"
+        ]
+      },
+      {
+        "text": "PagedAttention borrows concepts from operating systems.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "PagedAttention is described as an attention algorithm inspired by virtual memory and paging techniques from operating systems.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0e0bee546fc5",
+          "P8c27e92af85b"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 20,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 17,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 349.701
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B07-a0-1796384017.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T11:39:27+00:00"
+}

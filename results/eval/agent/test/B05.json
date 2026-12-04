@@ -1,0 +1,290 @@
+{
+  "id": "B05",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B05:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.601202,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.60 and tau_answer 0.70 (calibrated; 1 of 2 core sub-question(s) resolved, 1 background not scored). Not established: According to the Mamba paper, why do the authors make the state‑space parameters depend on.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: According to the Mamba paper, why do the authors make the state‑space parameters depend on the input?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "According to the Mamba paper, why do the authors make the state‑space parameters depend on the input?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.9074015617370605,
+          "f2_mean_top3": 1.7796454429626465,
+          "f3_score_gap": 3.1109050512313843,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In the Mamba model, what mechanism is used to make the state‑space parameters depend on the input (e.g., a hypernetwork or linear projection)?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.421864032745361,
+          "f2_mean_top3": 5.034276167551677,
+          "f3_score_gap": 2.8840839862823486,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What are state space parameters in the context of the Mamba model and how do they normally function when not input-dependent?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.078569173812866,
+          "f2_mean_top3": 1.4253273407618205,
+          "f3_score_gap": 1.4991484880447388,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Mamba’s designers observed that existing structured state‑space models (SSMs) struggled with discrete, information‑dense data such as text because they could not perform content‑based reasoning; the models treated every token uniformly and could not decide which parts of the sequence to retain or discard [P812492db5982]. To overcome this, they introduced a selection mechanism that makes the SSM parameters functions of the current input token. By conditioning the parameters on the input, the model can selectively propagate or forget information, filter out irrelevant tokens, and remember salient items indefinitely, thereby enabling context‑dependent reasoning that prior SSMs lacked [P6ee4936e0935][P812492db5982].\n\nMaking the parameters input‑dependent, however, broke the assumption of time‑invariant convolutions that underlie the fast linear‑time implementations of earlier SSMs. Convolution‑based kernels could no longer be pre‑computed, so the authors had to replace them with a new computation strategy. They devised a hardware‑aware parallel algorithm that runs the selective SSMs in recurrent mode, preserving linear‑time scaling while accommodating the dynamic, token‑specific parameters [P37c05e216866]. This algorithm was specifically engineered to exploit modern hardware parallelism despite the loss of convolutional efficiency [P37c05e216866][P6ee4936e0935].",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Why did Mamba make its state space parameters depend on the input, and what did that require?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nMamba makes the parameters of its structured state‑space model (SSM) functions of the input in order to overcome a key weakness of prior SSM‑based sequence models: their inability to perform content‑based reasoning, especially on discrete, information‑dense data such as text. *[unverified]* By letting the SSM parameters vary with each token, the model can selectively propagate or forget information along the sequence dimension, effectively focusing on relevant inputs and ignoring irrelevant ones [1][2]. This input‑dependent “selection mechanism” enables the network to filter out noise and retain important context indefinitely, addressing the limitation of earlier models that could not efficiently select data in an input‑dependent manner [2].\n\nImplementing this selection mechanism required abandoning the efficient convolutional computation that standard SSMs rely on. *[unverified]* Because the parameters now change at every time step, the usual convolution‑based fast implementation is no longer applicable. *[unverified]* To retain linear‑time performance, the authors introduced a hardware‑aware parallel algorithm that operates in recurrent mode, allowing the model to compute the selective SSM updates efficiently on modern hardware [3][2]. Thus, the dependence on the input both solves the content‑based reasoning problem and necessitates a new algorithmic approach to preserve speed. *[unverified]*\n\nThe evidence does not address any additional motivations beyond those stated above, nor does it detail the exact hardware‑specific optimizations beyond the mention of a “hardware‑aware parallel algorithm.” No further unresolved aspects remain for the question posed. *[unverified]*\n\n## What could not be established\n\n- According to the Mamba paper, why do the authors make the state‑space parameters depend on the input?\n\n## Verification\n\n3 of 8 claims are supported by the passages they cite.\n5 marked *unverified*.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Abstract — 2023-12-01\n[2] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Abstract — 2023-12-01\n",
+  "draft": "Mamba makes the parameters of its structured state‑space model (SSM) functions of the input in order to overcome a key weakness of prior SSM‑based sequence models: their inability to perform content‑based reasoning, especially on discrete, information‑dense data such as text. By letting the SSM parameters vary with each token, the model can selectively propagate or forget information along the sequence dimension, effectively focusing on relevant inputs and ignoring irrelevant ones [P812492db5982][P6ee4936e0935]. This input‑dependent “selection mechanism” enables the network to filter out noise and retain important context indefinitely, addressing the limitation of earlier models that could not efficiently select data in an input‑dependent manner [P6ee4936e0935].\n\nImplementing this selection mechanism required abandoning the efficient convolutional computation that standard SSMs rely on. Because the parameters now change at every time step, the usual convolution‑based fast implementation is no longer applicable. To retain linear‑time performance, the authors introduced a hardware‑aware parallel algorithm that operates in recurrent mode, allowing the model to compute the selective SSM updates efficiently on modern hardware [P37c05e216866][P6ee4936e0935]. Thus, the dependence on the input both solves the content‑based reasoning problem and necessitates a new algorithmic approach to preserve speed. \n\nThe evidence does not address any additional motivations beyond those stated above, nor does it detail the exact hardware‑specific optimizations beyond the mention of a “hardware‑aware parallel algorithm.” No further unresolved aspects remain for the question posed.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Mamba makes the parameters of its structured state‑space model (SSM) functions of the input in order to overcome a key weakness of prior SSM‑based sequence models: their inability to perform content‑based reasoning, especially on discrete, information‑dense data such as text.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No source material was found to verify the claim, and no further retrieval attempts are feasible.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "By letting the SSM parameters vary with each token, the model can selectively propagate or forget information along the sequence dimension, effectively focusing on relevant inputs and ignoring irrelevant ones [P812492db5982][P6ee4936e0935].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P812492db5982",
+        "P6ee4936e0935"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages state that input‑dependent SSM parameters enable selective propagation/forgetting and focus on relevant inputs",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This input‑dependent “selection mechanism” enables the network to filter out noise and retain important context indefinitely, addressing the limitation of earlier models that could not efficiently select data in an input‑dependent manner [P6ee4936e0935].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P6ee4936e0935"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Citation P6ee4936e0935 explicitly says the selection mechanism filters irrelevant information and retains relevant context indefinitely",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Implementing this selection mechanism required abandoning the efficient convolutional computation that standard SSMs rely on.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim lacks any supporting citation and cannot be substantiated with the available corpus.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Because the parameters now change at every time step, the usual convolution‑based fast implementation is no longer applicable.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | There is no evidence to confirm or refute the statement, leaving it an unresolved gap.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "To retain linear‑time performance, the authors introduced a hardware‑aware parallel algorithm that operates in recurrent mode, allowing the model to compute the selective SSM updates efficiently on modern hardware [P37c05e216866][P6ee4936e0935].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P37c05e216866",
+        "P6ee4936e0935"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passages P37c05e216866 and P6ee4936e0935 describe a hardware‑aware parallel algorithm in recurrent mode for efficient updates",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, the dependence on the input both solves the content‑based reasoning problem and necessitates a new algorithmic approach to preserve speed.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Without any verifiable source, the claim remains unsupported and cannot be resolved.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The evidence does not address any additional motivations beyond those stated above, nor does it detail the exact hardware‑specific optimizations beyond the mention of a “hardware‑aware parallel algorithm.” No further unresolved aspects remain for the question posed.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim cannot be verified due to the absence of any citation or relevant evidence.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba makes its state space parameters depend on the input",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages state that Mamba's SSM matrices (A, B, C, D) are functions of the input, making the parameters input‑dependent.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb98c0a0cf346"
+        ]
+      },
+      {
+        "text": "Making the state space parameters depend on the input required a modification to the model architecture or computation",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The papers note that parameterizing SSM parameters based on the input introduces a technical challenge and requires a modification to the computation/architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P6ee4936e0935"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 18,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 299.279
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B05-a0-1796383718.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T11:33:37+00:00"
+}

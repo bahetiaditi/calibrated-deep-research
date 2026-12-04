@@ -1,0 +1,332 @@
+{
+  "id": "C05",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:C05:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.550729,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0505,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.55 and tau_answer 0.70 (calibrated; 2 of 4 core sub-question(s) resolved, 1 background not scored). Not established: What trends do later studies report when varying the LoRA rank on similar downstream tasks; Do empirical evaluations report diminishing returns or performance degradation when the Lo.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What trends do later studies report when varying the LoRA rank on similar downstream tasks?",
+      "could not establish: Do empirical evaluations report diminishing returns or performance degradation when the LoRA rank is increased beyond a certain value?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1.1",
+        "text": "According to the original LoRA paper, how does increasing the LoRA rank from 1 to 8 affect downstream task performance on the GLUE benchmark?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.5753118991851807,
+          "f2_mean_top3": 0.9927562475204468,
+          "f3_score_gap": 3.2147974967956543,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.08333333333333333,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 2 supported, entailment 1.00, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq1.2",
+        "text": "What trends do later studies report when varying the LoRA rank on similar downstream tasks?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.7530462741851807,
+          "f2_mean_top3": 2.255034406979879,
+          "f3_score_gap": 2.08365797996521,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.75,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How does the number of trainable parameters and memory usage scale with the LoRA rank when applying low‑rank adaptation to large language models?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.753347873687744,
+          "f2_mean_top3": 5.133776982625325,
+          "f3_score_gap": 4.827609062194824,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.7460643394934976
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Do empirical evaluations report diminishing returns or performance degradation when the LoRA rank is increased beyond a certain value?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.4332743883132935,
+          "f2_mean_top3": -1.594591458638509,
+          "f3_score_gap": 0.9363530874252319,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What theoretical arguments or analyses describe how LoRA rank affects the expressiveness of the low‑rank adaptation matrix?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.014581680297852,
+          "f2_mean_top3": 1.6871774395306904,
+          "f3_score_gap": 5.652130961418152,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Empirical work shows that increasing the LoRA rank does not guarantee better downstream performance. In a systematic sweep over ranks from 1 to 1024 on GPT‑2 Medium, validation loss continued to improve only up to r = 16, while task‑specific metrics such as BLEU peaked at r = 4 and then remained flat or slightly declined for larger ranks[P6b382eed0138]. This pattern indicates that a modest rank can already capture the useful adaptation subspace, and that adding more parameters yields diminishing returns or even harms quality. \n\nTheoretical analysis of LoRA’s formulation suggests that as the rank approaches the full rank of the pretrained weight matrix the method should converge to full‑parameter fine‑tuning, implying that higher rank increases expressiveness[Pe8d5b646c220]. However, this convergence argument does not assert a monotonic improvement in empirical performance; it merely states that the capacity to represent any full‑rank update is available when the rank is large enough. The same line of work explicitly asks whether the “optimal” adaptation matrix is truly rank‑deficient and what rank is practical, acknowledging that the best rank may be far below the full rank of the model[Pb0f2a56ecf63]. \n\nOther studies highlight that the choice of rank interacts with hyper‑parameters such as the scaling factor α, which is set proportional to the rank to avoid retuning learning rates[P2a030c1cacf7]. This scaling mitigates the need for extensive hyper‑parameter search but does not eliminate the fact that performance can plateau once a sufficient rank is reached. \n\nTaken together, the evidence indicates that a higher LoRA rank is not universally better. There exists an optimal rank that balances parameter efficiency and task performance, and this optimum varies with model size, dataset, and evaluation metric. Beyond that point, increasing rank offers little benefit and may even degrade results, while very low ranks can under‑fit the adaptation task. Consequently, practitioners should treat rank as a tunable hyper‑parameter rather than assume that larger values will always improve outcomes.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Is a higher LoRA rank always better?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nThe original LoRA paper introduced low‑rank adapters for large language models but did not assert that increasing the rank always improves performance [1][2]. *[partially supported]* Empirical data from a study on GPT‑2 Medium shows that validation loss is lowest at rank 16 and BLEU peaks at rank 4, while larger ranks up to 1024 yield no further gains and sometimes slight declines, indicating that performance does not monotonically increase with rank [3]. The authors explicitly note that, unlike GPT‑3 where rank 1 often suffices, GPT‑2 Medium has an intrinsic optimal rank, suggesting that the rank‑performance relationship is model‑dependent [3]. A theoretical discussion observes that as rank grows, LoRA adapters approach the expressiveness of full fine‑tuning, but this convergence does not guarantee better results; it merely means very high ranks can recover full‑model capacity [4]. *[partially supported]* Another analysis points out that scaling the α factor with rank reduces the need to retune hyperparameters, yet provides no evidence that larger ranks yield higher accuracy [5]. Taken together, the available evidence contradicts the claim that a higher LoRA rank is always better; performance can peak at intermediate ranks and may plateau or decline for larger values [3][4][5].\n\nThe corpus does not contain later studies reporting systematic trends when varying LoRA rank on similar downstream tasks, so such trends could not be established. Likewise, the evidence does not establish whether empirical evaluations observe diminishing returns or performance degradation beyond a certain rank.\n\n## What could not be established\n\n- What trends do later studies report when varying the LoRA rank on similar downstream tasks?\n- Do empirical evaluations report diminishing returns or performance degradation when the LoRA rank is increased beyond a certain value?\n\n## Verification\n\n4 of 6 claims are supported by the passages they cite.\n2 marked *partially supported*.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[5] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "The original LoRA paper introduced low‑rank adapters for large language models but did not assert that increasing the rank always improves performance [P2646ca0395b3][P84c1e1634e66]. Empirical data from a study on GPT‑2 Medium shows that validation loss is lowest at rank 16 and BLEU peaks at rank 4, while larger ranks up to 1024 yield no further gains and sometimes slight declines, indicating that performance does not monotonically increase with rank [P6b382eed0138]. The authors explicitly note that, unlike GPT‑3 where rank 1 often suffices, GPT‑2 Medium has an intrinsic optimal rank, suggesting that the rank‑performance relationship is model‑dependent [P6b382eed0138]. A theoretical discussion observes that as rank grows, LoRA adapters approach the expressiveness of full fine‑tuning, but this convergence does not guarantee better results; it merely means very high ranks can recover full‑model capacity [Pe8d5b646c220]. Another analysis points out that scaling the α factor with rank reduces the need to retune hyperparameters, yet provides no evidence that larger ranks yield higher accuracy [P2a030c1cacf7]. Taken together, the available evidence contradicts the claim that a higher LoRA rank is always better; performance can peak at intermediate ranks and may plateau or decline for larger values [P6b382eed0138][Pe8d5b646c220][P2a030c1cacf7].\n\nThe corpus does not contain later studies reporting systematic trends when varying LoRA rank on similar downstream tasks, so such trends could not be established. Likewise, the evidence does not establish whether empirical evaluations observe diminishing returns or performance degradation beyond a certain rank.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 4,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 8,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The original LoRA paper introduced low‑rank adapters for large language models but did not assert that increasing the rank always improves performance [P2646ca0395b3][P84c1e1634e66].",
+      "sub_question_id": "sq1.1",
+      "cited_passage_ids": [
+        "P2646ca0395b3",
+        "P84c1e1634e66"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "abstract confirms introduction of adapters but does not address claim about not asserting rank monotonicity | RE_RETRIEVE unavailable (Better query may retrieve the specific performance table needed to assess rank monotonicity)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Empirical data from a study on GPT‑2 Medium shows that validation loss is lowest at rank 16 and BLEU peaks at rank 4, while larger ranks up to 1024 yield no further gains and sometimes slight declines, indicating that performance does not monotonically increase with rank [P6b382eed0138].",
+      "sub_question_id": "sq1.1",
+      "cited_passage_ids": [
+        "P6b382eed0138"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "table and text show loss lowest at rank 16, BLEU peak at rank 4, and no gains beyond",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The authors explicitly note that, unlike GPT‑3 where rank 1 often suffices, GPT‑2 Medium has an intrinsic optimal rank, suggesting that the rank‑performance relationship is model‑dependent [P6b382eed0138].",
+      "sub_question_id": "sq1.1",
+      "cited_passage_ids": [
+        "P6b382eed0138"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage notes GPT‑3 works with r=1 while GPT‑2 Medium peaks at higher r, implying model‑dependent relationship",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "A theoretical discussion observes that as rank grows, LoRA adapters approach the expressiveness of full fine‑tuning, but this convergence does not guarantee better results; it merely means very high ranks can recover full‑model capacity [Pe8d5b646c220].",
+      "sub_question_id": "sq1.2",
+      "cited_passage_ids": [
+        "Pe8d5b646c220"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage states higher rank approaches full‑model capacity but does not mention that this does not guarantee better results | RE_RETRIEVE unavailable (A more targeted query could find sources discussing whether higher rank guarantees better results)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Another analysis points out that scaling the α factor with rank reduces the need to retune hyperparameters, yet provides no evidence that larger ranks yield higher accuracy [P2a030c1cacf7].",
+      "sub_question_id": "sq1.1",
+      "cited_passage_ids": [
+        "P2a030c1cacf7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage describes α scaling reducing hyperparameter retuning and gives no accuracy evidence for larger ranks",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Taken together, the available evidence contradicts the claim that a higher LoRA rank is always better; performance can peak at intermediate ranks and may plateau or decline for larger values [P6b382eed0138][Pe8d5b646c220][P2a030c1cacf7].",
+      "sub_question_id": "sq1.1",
+      "cited_passage_ids": [
+        "P6b382eed0138",
+        "Pe8d5b646c220",
+        "P2a030c1cacf7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "combined citations show performance peaks then plateaus/declines, contradicting always‑better claim",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA has a rank parameter",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly defines a rank parameter r for LoRA.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pde14ada873fc"
+        ]
+      },
+      {
+        "text": "LoRA rank can be increased to a higher value",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 describes varying LoRA rank over a range, showing it can be increased.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pde14ada873fc"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 19,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 17,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 416.462
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C05-a0-1796385889.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T12:11:45+00:00"
+}

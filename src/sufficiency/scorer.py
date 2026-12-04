@@ -375,9 +375,17 @@ class RecalibratedScorer:
                 run_features=base.run_features, notes=["no sub-question to score"])
         p = self.recal.predict(x)
         partial = min(self.recal.predict(1.0 / n_core), self.tau_answer) if n_core else self.tau_answer
+        # C38.2: score and thresholds are compared unrounded. tau_answer is
+        # p at the registered x threshold, computed by this same predict(),
+        # so a run AT the threshold has p == tau exactly. Rounding them to 6
+        # places separately broke that: with one core sub-question, p(1/1)
+        # rounded up past tau and Thresholds refused partial > answer (six
+        # test-split runs crashed on 4 Dec); rounded down, a run at the
+        # threshold would have been refused an ANSWER. Rounding is display
+        # only (run_features, notes).
         return RunScore(
-            value=round(p, 6),
-            thresholds=Thresholds(answer=self.tau_answer, partial=round(partial, 6),
+            value=p,
+            thresholds=Thresholds(answer=self.tau_answer, partial=partial,
                                   source=self.source),
             kind=self.kind, calibrated=True, sub_questions=base.sub_questions,
             run_features={**(base.run_features or {}), "p": round(p, 6)},

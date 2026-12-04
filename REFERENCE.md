@@ -5651,3 +5651,38 @@ Derive B2, B3 and AV from the agent records; live B2 runs only for
 questions the agent stopped by hard rule. Then score, then the human
 spot-check. B1 and the ablations A1–A5 run later, under their own
 registration, before any of their results are read.
+
+**2026-12-04 — C38.2: a crash in the registered scorer, found on the first
+test-split run (logged deviation).** Six test questions failed in the
+decider with `ValueError: thresholds must satisfy 0 <= partial <= answer`
+(partial 0.695126 > answer 0.6951255…): D2-01, D2-02, D2-03, D4-02, D4-05
+and A14. All had a one-sub-question plan, which is common for short
+Tier D questions. The cause: τ_answer is p at the registered x threshold
+(x = 1.0), and the scorer rounded the score and τ_partial to 6 places but
+not τ_answer. With n_core = 1, τ_partial = p(1/1) = τ_answer rounded up past
+τ_answer. The run went on until it was stopped by hand.
+
+This path had never run live. Calibration runs use the heuristic scorer, and
+C33 fitted the map offline, so the test split was the first live use of
+`RecalibratedScorer`. The existing test of the cap (C33) used τ = 0.3, far
+from p(1), so the boundary case was never exercised.
+
+Fix: score and thresholds are compared unrounded; rounding is for display
+only. A second fragility at the same boundary is removed with it: had τ's
+7th decimal rounded down, a run exactly at x = 1.0 would have got PARTIAL
+instead of ANSWER. In run 2's map it rounds up, so no completed run was
+affected.
+
+Why the records completed before the fix stand: with two or more core
+sub-questions, the old and new code reach the same decision for every
+(n_core, resolved) pair. `tests/test_c38_2.py` checks all n_core from 2 to 8
+under run 2's map and under a map that rounds up. The old code decided
+nothing for n_core = 1; it crashed. Decisions are therefore unchanged
+wherever one existed. The registered rule (τ at x ≥ 1.0; PARTIAL when a
+core sub-question is resolved) is unchanged, and the fix makes the code
+implement it exactly. The six failed questions are re-run as ordinary
+failures (C37 protocol); the hand-stopped question resumes from its
+checkpoint.
+
+Tests: `tests/test_c38_2.py` (7). Mutation checks: the old rounding fails 4;
+rounding the score alone fails 4.

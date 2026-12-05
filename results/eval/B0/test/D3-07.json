@@ -1,0 +1,52 @@
+{
+  "id": "D3-07",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D3-07:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Should LoRA adapters be placed on the attention projections or on the MLP layers?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nEvidence from the original LoRA paper shows that the authors deliberately limited their experiments to the self‑attention weight matrices (Wq, Wk, Wv) and froze the MLP layers, citing simplicity and parameter efficiency as the reason for this choice[1]. Subsequent work has explored the opposite extreme: a recent large‑scale study of 20 LoRA configurations on Llama models found that adapters applied only to the query and value attention projections consistently dominated the Pareto front in terms of token‑level F1, groundedness, correctness, latency and memory usage[2]. This suggests that, when the goal is to maximize efficiency and maintain low inference cost, placing LoRA adapters on attention projections is preferable.\n\nConversely, other empirical results indicate that restricting adapters to attention alone may be insufficient for matching full‑model fine‑tuning performance. An analysis of quantized LLM finetuning reported that applying LoRA solely to query and value projections failed to replicate full‑finetuning results, and that adapters on all linear transformer block layers—including the MLP feed‑forward modules—were required to close the performance gap[3]. A separate comparison of parameter‑efficient techniques on XLM‑RoBERTa Large also employed LoRA adapters in both the MLP and attention layers, reflecting a practice of augmenting both component types rather than choosing one exclusively[4].\n\nThe literature therefore does not present a unanimous recommendation. The early theoretical motivation for attention‑only placement remains compelling for low‑budget scenarios, while more recent empirical work shows that adding adapters to the MLP can improve final accuracy, especially when the aim is to approach full‑model fine‑tuning quality[3]. Moreover, a new method called PLoP explicitly acknowledges the lack of consensus and proposes an automatic, lightweight procedure to identify the optimal module types for a given task and budget[5]. In sum, attention‑only LoRA adapters are advantageous for efficiency, but incorporating MLP adapters may be necessary when higher performance is required, and automated placement tools such as PLoP can help resolve the trade‑off.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[2] Analyzing Quality-Latency-Resource Trade-offs in a Technical Documentation RAG Assistant Using LoRA Adaptation — 2605.28222v1 — Abstract — 2026-05-27\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[4] Comparison between parameter-efficient techniques and full fine ... — https://pmc.ncbi.nlm.nih.gov/articles/PMC11068208\n[5] PLoP: Precise LoRA Placement for Efficient Finetuning of Large Models — 2506.20629v1 — Abstract — 2025-06-25\n",
+  "draft": "Evidence from the original LoRA paper shows that the authors deliberately limited their experiments to the self‑attention weight matrices (Wq, Wk, Wv) and froze the MLP layers, citing simplicity and parameter efficiency as the reason for this choice[Pf4d9477389ee]. Subsequent work has explored the opposite extreme: a recent large‑scale study of 20 LoRA configurations on Llama models found that adapters applied only to the query and value attention projections consistently dominated the Pareto front in terms of token‑level F1, groundedness, correctness, latency and memory usage[P9ab76ff0f5f3]. This suggests that, when the goal is to maximize efficiency and maintain low inference cost, placing LoRA adapters on attention projections is preferable.\n\nConversely, other empirical results indicate that restricting adapters to attention alone may be insufficient for matching full‑model fine‑tuning performance. An analysis of quantized LLM finetuning reported that applying LoRA solely to query and value projections failed to replicate full‑finetuning results, and that adapters on all linear transformer block layers—including the MLP feed‑forward modules—were required to close the performance gap[P85a370298db4]. A separate comparison of parameter‑efficient techniques on XLM‑RoBERTa Large also employed LoRA adapters in both the MLP and attention layers, reflecting a practice of augmenting both component types rather than choosing one exclusively[P4a29096fe5ec].\n\nThe literature therefore does not present a unanimous recommendation. The early theoretical motivation for attention‑only placement remains compelling for low‑budget scenarios, while more recent empirical work shows that adding adapters to the MLP can improve final accuracy, especially when the aim is to approach full‑model fine‑tuning quality[P85a370298db4]. Moreover, a new method called PLoP explicitly acknowledges the lack of consensus and proposes an automatic, lightweight procedure to identify the optimal module types for a given task and budget[P73b7d07f77eb]. In sum, attention‑only LoRA adapters are advantageous for efficiency, but incorporating MLP adapters may be necessary when higher performance is required, and automated placement tools such as PLoP can help resolve the trade‑off.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:54:07+00:00"
+}

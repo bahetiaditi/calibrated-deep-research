@@ -1,0 +1,110 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B14:a0",
+  "record_finished_at": "2026-12-05T13:18:55+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba treats the discretization step Δ of its state‑space recurrence as a selective scalar that determines whether the hidden state should be refreshed with the new input or preserved, mirroring the function of gates in classic recurrent networks.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the underlying continuous‑time SSM, the dynamics are discretized by a timestep Δ; a large Δ amplifies the contribution of the current input xₜ and effectively resets the hidden state h, while a small Δ attenuates the input influence, allowing the previous state to persist.",
+      "cites": [
+        "P00c8c8aedd6e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This behavior directly parallels the update gate gₜ in gated RNNs, where gₜ ≈ 1 forces a state overwrite and gₜ ≈ 0 maintains the prior memory.",
+      "cites": [
+        "P00c8c8aedd6e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The importance of Δ as a gating variable is formalized in Theorem 1 of the Mamba analysis, which identifies Δ as the primary selective parameter governing state updates.",
+      "cites": [
+        "Pb57b27a84d74"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Ablation studies confirm that removing Δ dramatically degrades performance, whereas combining Δ with other selective parameters yields synergistic gains, underscoring its gate‑like role.",
+      "cites": [
+        "Pb57b27a84d74"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Moreover, the gating functions ω and ξ introduced in the theoretical framework are explicitly labeled as “gating functions” that modulate the trajectory of the recurrence, and Mamba’s implementation leverages these to achieve input selectivity in the memory update.",
+      "cites": [
+        "P840079e78e54"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Because Δ enters the discretization through the matrix exponential A = exp(ΔA), its value alone determines the selectivity of the entire SSM block; the parameters A and B inherit the gating effect of Δ without needing separate mechanisms.",
+      "cites": [
+        "P00c8c8aedd6e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This unifies the gate concept with the continuous‑time formulation: adjusting Δ controls the trade‑off between “focus” on the current token and “ignore” of transient inputs, thereby acting as a scalar gate that dynamically regulates information flow at each timestep.",
+      "cites": [
+        "P00c8c8aedd6e",
+        "Pb57b27a84d74"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "In practice, Mamba’s recurrent mode computes the linear recurrence (2) using the selected Δ, which enables fast autoregressive inference while preserving the gate‑driven selectivity that underlies its state‑of‑the‑art performance on long‑sequence tasks.",
+      "cites": [
+        "Pe5e2d277c52d",
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Thus, the timestep Δ functions as a concise, mathematically grounded gating mechanism that replaces explicit multiplicative gates in traditional RNNs, providing both theoretical clarity and empirical efficiency.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,104 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D2-07:a0",
+  "record_finished_at": "2026-12-05T13:49:18+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident answer to an underspecified question instead of asking for clarification regarding which model the user was referring to."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Standard Transformer attention scales quadratically with sequence length, which in practice has kept most deployments near a 2 k token limit.",
+      "cites": [
+        "P5cf8c2ca505a",
+        "P7c916c852c55"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Recent large‑language models have pushed this boundary: GPT‑4 supports 32 k tokens, MosaicML’s MPT reaches 65 k, and Anthropic’s Claude can attend to 100 k tokens.",
+      "cites": [
+        "P7c916c852c55"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "These extensions are driven by the demand for tasks such as long‑document retrieval and story generation, but they still rely on the original quadratic attention kernel, making further scaling costly.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Alternative architectures aim to break the quadratic barrier.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The Mamba model explicitly designs computation and memory to grow linearly with sequence length, enabling inference on sequences up to one million tokens.",
+      "cites": [
+        "P889aede2b9cb",
+        "P41a49ace0091"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Empirical results show that Mamba maintains quality and efficiency at these extreme lengths, suggesting that linear‑time sequence models can handle contexts far beyond the tens of thousands of tokens achievable with conventional attention.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Memory‑management techniques also affect practical context limits in serving systems.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "PagedAttention, used in the vLLM engine, mitigates fragmentation and allows handling of prompts longer than the static 2 k limit, though the baseline Orca system still reserves a maximum of 2 048 tokens per request.",
+      "cites": [
+        "Pbeb0fd486c06",
+        "Pda56d8654091"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus, software‑level paging can extend usable context length without changing the underlying model architecture.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, vanilla Transformers are typically constrained to about 2 k tokens, but state‑of‑the‑art models have demonstrated practical context windows of 32 k–100 k tokens, and linear‑time models such as Mamba have been shown to process up to 1 M tokens.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Memory‑efficient serving frameworks can further stretch these limits by dynamically paging token storage.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

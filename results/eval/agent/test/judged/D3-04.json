@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D3-04:a0",
+  "record_finished_at": "2026-12-04T12:59:58+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the evidence does not support declaring a winner between Mamba and Transformers, explicitly stating that no answer can be provided."
+  }
+}

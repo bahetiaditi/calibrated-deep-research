@@ -1,0 +1,52 @@
+{
+  "id": "B11",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B11:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why did FlashAttention-2 fall short of its A100 efficiency on H100 GPUs, and what did FlashAttention-3 achieve there?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention‑2 did not translate the efficiency it achieved on Ampere (A100) GPUs to Hopper (H100) devices because its algorithmic design did not exploit the new hardware primitives that H100 provides. On A100, FlashAttention‑2 reached a forward‑pass peak of about 230 TFLOPs s⁻¹, roughly 70–73 % of the theoretical FP16/BF16 peak, and about 63 % on the backward pass[1][2]. By contrast, on H100 it attained only about 35 % of the theoretical maximum FLOPs, a drop that the authors attribute to “suboptimal work partitioning” and the lack of use of Hopper‑specific features such as asynchronous Tensor‑Core execution and the Tile‑Mapping‑Accelerator (TMA)[3][1]. The same passages note that FlashAttention‑2’s partitioning of work across thread blocks and warps remained unchanged from earlier generations, limiting occupancy and causing unnecessary shared‑memory traffic on the newer architecture[4][5]. Consequently, the kernel could not overlap computation with data movement or interleave the block‑wise matrix‑multiply and soft‑max steps that Hopper’s hardware can accelerate.\n\nFlashAttention‑3 was built to address these shortcomings. It introduces three Hopper‑oriented techniques: (1) exploiting the asynchrony of Tensor Cores and TMA to overlap overall computation and data movement via warp‑specialization, and (2) interleaving block‑wise matmul and softmax to keep the Tensor Cores busy, and (3) low‑precision pathways that further increase throughput[3]. These changes raise the forward‑pass throughput to a peak of 740 TFLOPs s⁻¹ in FP16, which corresponds to about 75 % of the H100 theoretical peak, and deliver 1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes relative to FlashAttention‑2[4][6]. For medium‑to‑long sequences (≥1 k tokens) FlashAttention‑3 also surpasses vendor‑optimized libraries such as cuDNN on H100, confirming that the new asynchrony‑driven design successfully leverages Hopper’s capabilities[4]. In sum, FlashAttention‑2’s limited H100 efficiency stemmed from unchanged work‑partitioning that ignored Hopper’s asynchronous Tensor‑Core and TMA features, while FlashAttention‑3’s redesign harnessed those features to achieve roughly three‑quarters of H100’s peak FLOPs and substantial speedups over its predecessor.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention 1/2/3: Transformer attention optimizations — https://www.allpcb.com/allelectrohub/flashattention-123-transformer-attention-optimizations\n[2] Aman's AI Journal • Primers • FlashAttention — https://aman.ai/primers/ai/flashattention\n[3] FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision | Tri Dao — https://tridao.me/blog/2024/flash3\n[4] FlashAttention 1/2/3: Transformer attention optimizations — https://www.allpcb.com/allelectrohub/flashattention-123-transformer-attention-optimizations\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[6] Aman's AI Journal • Primers • FlashAttention — https://aman.ai/primers/ai/flashattention\n",
+  "draft": "FlashAttention‑2 did not translate the efficiency it achieved on Ampere (A100) GPUs to Hopper (H100) devices because its algorithmic design did not exploit the new hardware primitives that H100 provides. On A100, FlashAttention‑2 reached a forward‑pass peak of about 230 TFLOPs s⁻¹, roughly 70–73 % of the theoretical FP16/BF16 peak, and about 63 % on the backward pass[Pb9ecc35028e4][P3d0e7601963b]. By contrast, on H100 it attained only about 35 % of the theoretical maximum FLOPs, a drop that the authors attribute to “suboptimal work partitioning” and the lack of use of Hopper‑specific features such as asynchronous Tensor‑Core execution and the Tile‑Mapping‑Accelerator (TMA)[P39f68425d53e][Pb9ecc35028e4]. The same passages note that FlashAttention‑2’s partitioning of work across thread blocks and warps remained unchanged from earlier generations, limiting occupancy and causing unnecessary shared‑memory traffic on the newer architecture[Pba73220f2046][Pe2f66d5714a1]. Consequently, the kernel could not overlap computation with data movement or interleave the block‑wise matrix‑multiply and soft‑max steps that Hopper’s hardware can accelerate.\n\nFlashAttention‑3 was built to address these shortcomings. It introduces three Hopper‑oriented techniques: (1) exploiting the asynchrony of Tensor Cores and TMA to overlap overall computation and data movement via warp‑specialization, and (2) interleaving block‑wise matmul and softmax to keep the Tensor Cores busy, and (3) low‑precision pathways that further increase throughput[P39f68425d53e]. These changes raise the forward‑pass throughput to a peak of 740 TFLOPs s⁻¹ in FP16, which corresponds to about 75 % of the H100 theoretical peak, and deliver 1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes relative to FlashAttention‑2[Pba73220f2046][P6909801b5b6f]. For medium‑to‑long sequences (≥1 k tokens) FlashAttention‑3 also surpasses vendor‑optimized libraries such as cuDNN on H100, confirming that the new asynchrony‑driven design successfully leverages Hopper’s capabilities[Pba73220f2046]. In sum, FlashAttention‑2’s limited H100 efficiency stemmed from unchanged work‑partitioning that ignored Hopper’s asynchronous Tensor‑Core and TMA features, while FlashAttention‑3’s redesign harnessed those features to achieve roughly three‑quarters of H100’s peak FLOPs and substantial speedups over its predecessor.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 10,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:16:50+00:00"
+}

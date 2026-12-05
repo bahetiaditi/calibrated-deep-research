@@ -1,0 +1,80 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B20:a0",
+  "record_finished_at": "2026-12-04T16:46:00+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA’s “paged optimizers” adopt the operating‑system notion of paging by storing the optimizer’s auxiliary tensors (e.g., momentum, variance, and gradient‑checkpoint buffers) in NVIDIA’s unified memory, which automatically moves pages between GPU RAM and host RAM when the GPU cannot hold them all.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "When a training step requires a page that resides on the CPU, the unified‑memory driver evicts it back onto the GPU; when the GPU runs out of space, pages are evicted to CPU memory.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This mechanism mirrors classic virtual‑memory paging and prevents out‑of‑memory crashes caused by gradient‑checkpoint spikes. vLLM’s PagedAttention similarly draws on virtual‑memory paging, but it applies the concept to the attention key‑value (KV) cache used during inference.",
+      "cites": [
+        "P71eac611fba7",
+        "P7c52cdc40305",
+        "P58d6821b15e8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Instead of allocating a single contiguous block for the entire KV cache, PagedAttention partitions the cache into fixed‑size blocks (“pages”) and stores them in non‑contiguous physical GPU memory.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "A dynamic mapping table presents a virtual, contiguous view of the cache to the model while the underlying pages can be allocated, deallocated, or moved on demand.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This design eliminates fragmentation and enables on‑demand allocation of cache pages, allowing the KV cache to be shared across requests and even distributed over multiple GPUs.",
+      "cites": [
+        "P0e0bee546fc5",
+        "P8c27e92af85b",
+        "P2fe0adb13812",
+        "P12912f462c4d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Thus, both systems borrow the idea of paging to decouple logical memory layout from physical storage, but they page different data structures: QLoRA pages optimizer state tensors between GPU and CPU, whereas vLLM pages the KV attention cache within GPU memory (and across GPUs) to reduce waste and support dynamic sequence lengths.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,69 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D4-04:a0",
+  "record_finished_at": "2026-12-04T13:06:12+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the question asks for a future prediction not supported by the evidence and explicitly states that the evidence cannot establish a recommendation for 2028."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The scaling‑law literature that is available recommends roughly twenty training tokens for each model parameter when the goal is compute‑optimal performance.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The original Chinchilla analysis identified a “≈ 20 tokens‑per‑parameter” prescription as the point at which loss is minimized for a fixed FLOP budget.",
+      "cites": [
+        "P916998575d96",
+        "P1bff5a5e81b4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Subsequent work that explicitly accounts for inference demand shows that model quality keeps improving as the tokens‑per‑parameter ratio is pushed to much larger values; in extreme regimes the authors observe continued gains when the ratio is increased by an order of magnitude beyond the Chinchilla baseline.",
+      "cites": [
+        "Pe44e9ae00164",
+        "Pfcb5e50ce286"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "No source in the provided set offers a forecast, expert opinion, or roadmap that projects a specific tokens‑per‑parameter recommendation for models that will be trained around the year 2028.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "The corpus contains only the existing scaling‑law findings up to 2023 and does not include any post‑2022 predictions about future training practices.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, the evidence does not establish what ratio will be recommended for 2028‑era models.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "The question therefore remains unresolved because the necessary forward‑looking predictions are absent from the available literature.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

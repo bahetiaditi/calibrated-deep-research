@@ -1,0 +1,52 @@
+{
+  "id": "B23",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B23:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why does the KV cache limit how many requests a Transformer can serve at once, and how does Mamba avoid that limit?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe key‑value (KV) cache is the dominant memory consumer when a Transformer serves many generation requests. For each generated token the model must store a key and a value vector for every layer, so the cache grows linearly with sequence length. In a 13 B‑parameter OPT model a single token requires roughly 800 KB, and a full 2048‑token request can occupy up to 1.6 GB of GPU memory[1]. Because the cache for each request must reside in the limited GPU memory, the total number of concurrent requests is bounded by the amount of space available for KV storage[2][1].\n\nThe problem is amplified by how existing serving systems allocate the cache. They pre‑allocate a contiguous block sized for the maximum possible length of each request, which leads to three forms of waste: reserved but unused memory, internal fragmentation (unused slots within a block), and external fragmentation (inability to reuse space across requests)[3][4][5]. Duplicate copies of identical prompts further exacerbate the issue, with up to 80 % of GPU memory wasted in practice[6]. Large‑scale models exacerbate the limit: a 128 k‑token request can require hundreds of gigabytes of high‑bandwidth memory, dramatically reducing the number of users a single server can support[7].\n\nRecent work such as PagedAttention mitigates these constraints by breaking the KV cache into small fixed‑size blocks that can be placed anywhere in GPU memory, dynamically assigning physical blocks as tokens are generated, and freeing them when a request finishes. This block‑level allocation eliminates most internal and external fragmentation, allowing many more requests to fit into the same memory budget and boosting throughput by 2–4×[8][9].\n\nThe supplied evidence does not discuss the Mamba architecture, so its specific mechanism for avoiding the KV‑cache limitation cannot be described from the available sources.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[6] LLM Optimization: Paged Attention Reduces GPU Memory Waste — https://www.linkedin.com/posts/amit-shekhar-iitbhu_kv-cache-key-value-cache-is-an-optimization-activity-7441373162686246912-7M_c\n[7] SnapStream: Efficient Long Sequence Decoding on Dataflow Accelerators | alphaXiv — https://www.alphaxiv.org/abs/2511.03092v5\n[8] Paged Attention in LLMs — https://www.dailydoseofds.com/p/paged-attention-in-llms\n[9] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "The key‑value (KV) cache is the dominant memory consumer when a Transformer serves many generation requests. For each generated token the model must store a key and a value vector for every layer, so the cache grows linearly with sequence length. In a 13 B‑parameter OPT model a single token requires roughly 800 KB, and a full 2048‑token request can occupy up to 1.6 GB of GPU memory[P618a5299b7b2]. Because the cache for each request must reside in the limited GPU memory, the total number of concurrent requests is bounded by the amount of space available for KV storage[P0e0bee546fc5][P618a5299b7b2]. \n\nThe problem is amplified by how existing serving systems allocate the cache. They pre‑allocate a contiguous block sized for the maximum possible length of each request, which leads to three forms of waste: reserved but unused memory, internal fragmentation (unused slots within a block), and external fragmentation (inability to reuse space across requests)[Pd0f37970fd88][P26b16a4964cc][P113763b009d4]. Duplicate copies of identical prompts further exacerbate the issue, with up to 80 % of GPU memory wasted in practice[P2fdaa16609d0]. Large‑scale models exacerbate the limit: a 128 k‑token request can require hundreds of gigabytes of high‑bandwidth memory, dramatically reducing the number of users a single server can support[Pb8a764635390]. \n\nRecent work such as PagedAttention mitigates these constraints by breaking the KV cache into small fixed‑size blocks that can be placed anywhere in GPU memory, dynamically assigning physical blocks as tokens are generated, and freeing them when a request finishes. This block‑level allocation eliminates most internal and external fragmentation, allowing many more requests to fit into the same memory budget and boosting throughput by 2–4×[Pe76117d2bc58][P38b11c80476e]. \n\nThe supplied evidence does not discuss the Mamba architecture, so its specific mechanism for avoiding the KV‑cache limitation cannot be described from the available sources.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 9,
+      "normalised_citations": 10,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:25:49+00:00"
+}

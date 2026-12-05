@@ -1,0 +1,52 @@
+{
+  "id": "D4-11",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-11:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How does QLoRA's Guanaco compare with Llama-3-Instruct on the Vicuna benchmark?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nQLoRA’s Guanaco family achieves the strongest reported performance among open‑source chat models on the Vicuna benchmark. The best‑performing variant, Guanaco‑65B, reaches 99.3 % of the score attained by ChatGPT when evaluated with the GPT‑4‑based protocol described by Chiang et al. [1] , and it is the only open‑source model that approaches GPT‑4’s level, with an expected win probability of 30 % against that model in pairwise human comparisons [2]. Guanaco‑33B also performs competitively, surpassing the Vicuna‑13B baseline by three percentage points while using only 4‑bit weights and therefore requiring less memory (21 GB versus 26 GB) [2]. Across the suite of models finetuned with QLoRA, the second‑best model attains 97.8 % of ChatGPT’s Vicuna score [3], and the overall ranking places Guanaco‑65B second only to GPT‑4 in the human‑rated Elo table [4].\n\nNo passage in the supplied evidence provides any quantitative or qualitative results for Llama‑3‑Instruct on the Vicuna benchmark. Consequently, a direct empirical comparison between Guanaco and Llama‑3‑Instruct cannot be drawn from the available data. The report therefore can only state Guanaco’s measured performance and note the absence of comparable Llama‑3‑Instruct results, highlighting that further evaluation would be required to determine how the two systems stack up against each other on this benchmark.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Experiments — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n",
+  "draft": "QLoRA’s Guanaco family achieves the strongest reported performance among open‑source chat models on the Vicuna benchmark. The best‑performing variant, Guanaco‑65B, reaches 99.3 % of the score attained by ChatGPT when evaluated with the GPT‑4‑based protocol described by Chiang et al. [P3ad9deba2816], and it is the only open‑source model that approaches GPT‑4’s level, with an expected win probability of 30 % against that model in pairwise human comparisons [P536a9dd24361]. Guanaco‑33B also performs competitively, surpassing the Vicuna‑13B baseline by three percentage points while using only 4‑bit weights and therefore requiring less memory (21 GB versus 26 GB) [P536a9dd24361]. Across the suite of models finetuned with QLoRA, the second‑best model attains 97.8 % of ChatGPT’s Vicuna score [Pac41b561de86], and the overall ranking places Guanaco‑65B second only to GPT‑4 in the human‑rated Elo table [P94059ad2d766].\n\nNo passage in the supplied evidence provides any quantitative or qualitative results for Llama‑3‑Instruct on the Vicuna benchmark. Consequently, a direct empirical comparison between Guanaco and Llama‑3‑Instruct cannot be drawn from the available data. The report therefore can only state Guanaco’s measured performance and note the absence of comparable Llama‑3‑Instruct results, highlighting that further evaluation would be required to determine how the two systems stack up against each other on this benchmark.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 5,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T14:03:54+00:00"
+}

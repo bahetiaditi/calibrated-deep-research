@@ -1,0 +1,52 @@
+{
+  "id": "D4-10",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-10:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How well does QLoRA work when finetuning Falcon-40B?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nQLoRA works by freezing a pretrained language model that has been compressed to 4‑bit precision and training only low‑rank LoRA adapters on top of it [1][2]. This quantization of the base weights to 4‑bit NF4 (NormalFloat4) together with double‑quantization and paged optimizers reduces the memory needed for finetuning dramatically, cutting the footprint of a 65 B‑parameter model from >780 GB to <48 GB while preserving the runtime and predictive quality of a full 16‑bit baseline [3][4][5]. The same technique enables a 33 B model to be finetuned on a single 24 GB GPU and a 65 B model on a single 46 GB GPU [4]. In benchmark evaluations QLoRA‑finetuned models reach 97.8 % of ChatGPT‑level performance on the Vicuna suite, and the method is reported to recover most of the information lost during quantization, suggesting that aggressive quantization does not substantially harm downstream quality [3][6].\n\nFalcon‑40B sits between the 33 B and 65 B models for which QLoRA’s memory savings and performance have been demonstrated. By extrapolation, the 4‑bit quantization and LoRA‑only update strategy should allow Falcon‑40B to be finetuned on a GPU with roughly 30–40 GB of memory, a regime that QLoRA has already proven feasible for larger models [4][5]. However, the available evidence does not contain any direct experiments or quantitative results for Falcon‑40B itself [—]. The literature on QLoRA focuses on LLaMA‑derived families (e.g., Guanaco, Vicuna) and does not report specific accuracy, loss, or speed metrics for Falcon‑40B [—].\n\nConsequently, while the general findings indicate that QLoRA can finetune very large models with memory usage comparable to a 16‑bit baseline and with only modest performance degradation, the precise effectiveness of QLoRA on Falcon‑40B remains unverified in the cited sources. Empirical validation on Falcon‑40B would be needed to confirm whether the reported near‑full‑precision performance and memory efficiency translate to this particular architecture.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] How 4-bit Quantization Enables Efficient LoRA Fine-Tuning — https://medium.com/@mailpraveenreddy.c/qlora-explained-how-4-bit-quantization-enables-efficient-lora-fine-tuning-7fe16aef9b62\n[2] How 4-bit Quantization Enables Efficient LoRA Fine-Tuning — https://medium.com/@mailpraveenreddy.c/qlora-explained-how-4-bit-quantization-enables-efficient-lora-fine-tuning-7fe16aef9b62\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[4] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[5] LoRA vs QLoRA: Parameter-Efficient Fine-Tuning | MetricGate — https://metricgate.com/blogs/lora-vs-qlora-fine-tuning\n[6] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Limitations — 2023-05-23\n",
+  "draft": "QLoRA works by freezing a pretrained language model that has been compressed to 4‑bit precision and training only low‑rank LoRA adapters on top of it [P8969d7090758][P693f4eeb2cf7]. This quantization of the base weights to 4‑bit NF4 (NormalFloat4) together with double‑quantization and paged optimizers reduces the memory needed for finetuning dramatically, cutting the footprint of a 65 B‑parameter model from >780 GB to <48 GB while preserving the runtime and predictive quality of a full 16‑bit baseline [Pac41b561de86][Pb1c036d89a96][P3bac001addac]. The same technique enables a 33 B model to be finetuned on a single 24 GB GPU and a 65 B model on a single 46 GB GPU [Pb1c036d89a96]. In benchmark evaluations QLoRA‑finetuned models reach 97.8 % of ChatGPT‑level performance on the Vicuna suite, and the method is reported to recover most of the information lost during quantization, suggesting that aggressive quantization does not substantially harm downstream quality [Pac41b561de86][P66d9f659bf5e].\n\nFalcon‑40B sits between the 33 B and 65 B models for which QLoRA’s memory savings and performance have been demonstrated. By extrapolation, the 4‑bit quantization and LoRA‑only update strategy should allow Falcon‑40B to be finetuned on a GPU with roughly 30–40 GB of memory, a regime that QLoRA has already proven feasible for larger models [Pb1c036d89a96][P3bac001addac]. However, the available evidence does not contain any direct experiments or quantitative results for Falcon‑40B itself [—]. The literature on QLoRA focuses on LLaMA‑derived families (e.g., Guanaco, Vicuna) and does not report specific accuracy, loss, or speed metrics for Falcon‑40B [—].\n\nConsequently, while the general findings indicate that QLoRA can finetune very large models with memory usage comparable to a 16‑bit baseline and with only modest performance degradation, the precise effectiveness of QLoRA on Falcon‑40B remains unverified in the cited sources. Empirical validation on Falcon‑40B would be needed to confirm whether the reported near‑full‑precision performance and memory efficiency translate to this particular architecture.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:59:12+00:00"
+}

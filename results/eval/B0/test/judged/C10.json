@@ -1,0 +1,120 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C10:a0",
+  "record_finished_at": "2026-12-05T13:28:53+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Models that keep a single, fixed‑size recurrent hidden state must compress the entire preceding sequence into that state.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "This compression gives them constant‑time inference and linear‑time training, but it also limits how faithfully they can retain distant information.",
+      "cites": [
+        "P4801d318b9ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Classic recurrent architectures therefore excel when the needed context can be summarized, yet they become unreliable for exact token‑level recall after many steps.",
+      "cites": [
+        "Pc327e8df828b"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Linear‑time‑invariant recurrences can solve the basic copying task, where inputs and outputs are evenly spaced, because the required pattern is static and can be encoded in the state.",
+      "cites": [
+        "P530a2c17df69"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "When the spacing becomes irregular or the model must decide which items to remember, a time‑varying mechanism is needed; simple linear recurrences then fail to perform selective copying.",
+      "cites": [
+        "P530a2c17df69"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The induction‑heads benchmark explicitly tests associative recall: after seeing a bigram such as “Harry Potter”, the model must predict “Potter” when “Harry” reappears later.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "A 2‑layer model trained on this task at length 256 generalizes to sequence lengths up to one million, showing that a state‑space architecture can handle long‑range associative recall.",
+      "cites": [
+        "P1a5446241ea4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Mamba, a selective state‑space model, augments the recurrent state with a learned selection mechanism that allows context‑dependent reasoning while still scaling linearly with length.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Empirically it matches or exceeds strong Transformers on diverse domains that demand long context, suggesting that the added selectivity mitigates the compression bottleneck of pure recurrence.",
+      "cites": [
+        "Pc82a1cede949"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Nevertheless, practitioners observe a trade‑off: when a task leans on precise recall over a short‑to‑medium window, full softmax attention (or a hybrid that retains some attention layers) still yields higher quality, because attention does not compress the context at all.",
+      "cites": [
+        "P5076483751c7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Thus, a model with a fixed‑size recurrent state alone cannot reliably perform exact recall from a very long context; its effectiveness is bounded by how well the state compresses information.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Augmentations such as selective mechanisms in state‑space models can extend the range of recall, but for tasks that demand precise, token‑level retrieval across long distances, attention‑based or hybrid architectures remain the more dependable choice.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,74 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B21:a0",
+  "record_finished_at": "2026-12-05T13:24:07+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention cuts memory traffic by exploiting the asymmetric GPU memory hierarchy through a til‑based algorithm that moves data from high‑bandwidth memory (HBM) into on‑chip SRAM (shared memory) in blocks, computes attention on those blocks, and writes only the final output back to HBM, never materialising the large intermediate matrices S and P in global memory.",
+      "cites": [
+        "P0d052347f438"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "This tiling strategy reduces the number of global reads and writes dramatically, turning the quadratic memory footprint of naïve attention into a linear one.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The kernel further lowers traffic by performing an online softmax that rescales partial results without additional global memory accesses.",
+      "cites": [
+        "P0d052347f438"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because the computation stays largely within the fast SRAM, the amount of data moved across the memory hierarchy is minimized, yielding 2–4× wall‑clock speedups over baseline implementations.",
+      "cites": [
+        "P0d052347f438",
+        "Pe2f66d5714a1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The evidence set does not contain any description of Mamba’s scan kernel or how it leverages the GPU memory hierarchy.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, a direct comparison of Mamba’s techniques with those of FlashAttention cannot be made from the provided passages. [No supporting passage]",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

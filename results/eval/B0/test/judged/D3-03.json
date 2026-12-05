@@ -1,0 +1,91 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D3-03:a0",
+  "record_finished_at": "2026-12-05T13:03:06+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that there is no universal winner, explains the conditional factors influencing the choice between LoRA and full fine-tuning, and explicitly declines to name one as superior."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA is not universally superior to full fine‑tuning, nor is full fine‑tuning a guaranteed winner; the relative advantage depends on the nature of the task, the size of the data, and the available compute resources.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "When the required weight changes can be expressed as low‑rank updates, LoRA can match the quality of full fine‑tuning and often does so with far fewer trainable parameters and lower memory consumption.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The original LoRA paper reports a reduction of trainable parameters by 10 000 × and GPU memory by threefold while achieving on‑par or better model quality on RoBERTa tasks.",
+      "cites": [
+        "P84c1e1634e66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Guild.ai notes that LoRA “dramatically reduces compute requirements while preserving model quality” but also warns that freezing the base model limits its ability to correct deep architectural flaws, a flexibility that full fine‑tuning retains.",
+      "cites": [
+        "Pedef7f25bea1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Empirical comparisons on XLM‑RoBERTa show that the methods can perform similarly overall, yet for longer texts full fine‑tuning and adapter‑based methods outperform LoRA on certain sub‑tasks, while LoRA excels on a different sub‑task.",
+      "cites": [
+        "Pc250ff2653c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "In the MNLI benchmark, LoRA even surpasses full fine‑tuning on the smallest data splits (MNLI‑100) and matches it on larger splits, suggesting a particular strength in low‑data regimes.",
+      "cites": [
+        "P563dea55fc9a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Conversely, the analysis in the “LoRA vs full fine‑tuning” FAQ emphasizes that full fine‑tuning offers more freedom because every weight can change independently, which can be crucial for large domain shifts, extensive continued training, or tasks where LoRA reaches a performance ceiling.",
+      "cites": [
+        "Paaefce55d766",
+        "P7446398620d1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Taken together, the evidence points to a pragmatic decision process: start with LoRA when GPU memory is limited, when many task‑specific variants are needed, or when rapid experimentation is desired; if LoRA’s performance plateaus and resources permit, move to full fine‑tuning to exploit its greater expressive capacity.",
+      "cites": [
+        "P7446398620d1",
+        "Paaefce55d766"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus, neither method is categorically better overall; the optimal choice is context‑dependent, balancing parameter efficiency against the need for full model adaptability.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

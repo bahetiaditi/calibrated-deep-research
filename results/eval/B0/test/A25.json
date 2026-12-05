@@ -1,0 +1,52 @@
+{
+  "id": "A25",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A25:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What happens if vLLM's KV block size is too small or too large, and what default did the authors choose?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nIf the KV block size is set too small, vLLM cannot fully exploit the GPU’s parallelism when reading and processing the KV cache, which reduces hardware utilization and raises latency [1][2]. Small blocks also cause many tiny data transfers between CPU and GPU during swapping, limiting PCIe bandwidth and making swapping considerably slower than recomputation [3]. Consequently, performance degrades because the system spends more time moving fragmented data rather than computing.\n\nConversely, an excessively large block size introduces internal fragmentation and lowers the chance that different requests can share the same physical blocks [1][2]. When blocks are larger than the typical sequence length, as observed on the Alpaca trace, performance drops sharply because the sequences become shorter than the block size, preventing effective sharing and increasing wasted memory [1]. Larger blocks also reduce the efficiency of swapping overhead, but the memory waste outweighs any gains in swap speed [3].\n\nEmpirical evaluation across two workloads (ShareGPT and Alpaca) shows that block sizes between 16 and 128 tokens generally yield the best performance, with 16 tokens striking a balance: it is sufficient to harness GPU parallelism while keeping internal fragmentation minimal for most workloads [1]. Based on these observations, the authors set the default KV block size to 16 [4]. This default is intended to be large enough to utilize the GPU efficiently and small enough to avoid significant fragmentation and sharing loss in typical serving scenarios.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "If the KV block size is set too small, vLLM cannot fully exploit the GPU’s parallelism when reading and processing the KV cache, which reduces hardware utilization and raises latency [P183e4086480d][Pc5791d347a07]. Small blocks also cause many tiny data transfers between CPU and GPU during swapping, limiting PCIe bandwidth and making swapping considerably slower than recomputation [P4d94bb575098]. Consequently, performance degrades because the system spends more time moving fragmented data rather than computing.\n\nConversely, an excessively large block size introduces internal fragmentation and lowers the chance that different requests can share the same physical blocks [P183e4086480d][Pc5791d347a07]. When blocks are larger than the typical sequence length, as observed on the Alpaca trace, performance drops sharply because the sequences become shorter than the block size, preventing effective sharing and increasing wasted memory [P183e4086480d]. Larger blocks also reduce the efficiency of swapping overhead, but the memory waste outweighs any gains in swap speed [P4d94bb575098].\n\nEmpirical evaluation across two workloads (ShareGPT and Alpaca) shows that block sizes between 16 and 128 tokens generally yield the best performance, with 16 tokens striking a balance: it is sufficient to harness GPU parallelism while keeping internal fragmentation minimal for most workloads [P183e4086480d]. Based on these observations, the authors set the default KV block size to 16 [P4cc52ce5c381]. This default is intended to be large enough to utilize the GPU efficiently and small enough to avoid significant fragmentation and sharing loss in typical serving scenarios.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:15:51+00:00"
+}

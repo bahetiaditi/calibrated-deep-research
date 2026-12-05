@@ -1,0 +1,77 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A17:a0",
+  "record_finished_at": "2026-12-04T14:31:49+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba solves the induction‑heads synthetic benchmark with perfect accuracy.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the experiments the selective state‑space layer of Mamba is reported to “solve the task perfectly because of its ability to selectively remember the relevant token while ignoring everything else in between”.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The same paper notes that Mamba “not only solves them easily but can extrapolate solutions indefinitely” for the induction‑heads task, confirming that the model’s solution is not limited to the training context.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Generalisation was evaluated by training a 2‑layer model on sequences of length 256 and testing on a wide span of lengths from 64 up to 1 048 576 tokens (≈1 M).",
+      "cites": [
+        "P1a5446241ea4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Across this range Mamba “generalizes perfectly to million‑length sequences, or 4000× longer than it saw during training”, indicating that its performance does not degrade even when the test sequence is orders of magnitude longer than the training sequence.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Thus, the evidence establishes that Mamba attains flawless performance on the induction‑heads task at its training length and maintains that performance for sequences up to one million tokens, a factor of four thousand beyond the length seen during training.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "No data are provided about how performance behaves for lengths exceeding one million tokens, so any claim about further extrapolation would be unsupported.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

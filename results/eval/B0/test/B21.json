@@ -1,0 +1,52 @@
+{
+  "id": "B21",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B21:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How do Mamba's scan kernel and FlashAttention both use the GPU memory hierarchy to cut memory traffic?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention cuts memory traffic by exploiting the asymmetric GPU memory hierarchy through a til‑based algorithm that moves data from high‑bandwidth memory (HBM) into on‑chip SRAM (shared memory) in blocks, computes attention on those blocks, and writes only the final output back to HBM, never materialising the large intermediate matrices S and P in global memory [1]. This tiling strategy reduces the number of global reads and writes dramatically, turning the quadratic memory footprint of naïve attention into a linear one [2][3]. The kernel further lowers traffic by performing an online softmax that rescales partial results without additional global memory accesses [1]. Because the computation stays largely within the fast SRAM, the amount of data moved across the memory hierarchy is minimized, yielding 2–4× wall‑clock speedups over baseline implementations [1][2].\n\nThe evidence set does not contain any description of Mamba’s scan kernel or how it leverages the GPU memory hierarchy. Consequently, a direct comparison of Mamba’s techniques with those of FlashAttention cannot be made from the provided passages.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n",
+  "draft": "FlashAttention cuts memory traffic by exploiting the asymmetric GPU memory hierarchy through a til‑based algorithm that moves data from high‑bandwidth memory (HBM) into on‑chip SRAM (shared memory) in blocks, computes attention on those blocks, and writes only the final output back to HBM, never materialising the large intermediate matrices S and P in global memory [P0d052347f438]. This tiling strategy reduces the number of global reads and writes dramatically, turning the quadratic memory footprint of naïve attention into a linear one [Pe2f66d5714a1][P3fc5de2a2483]. The kernel further lowers traffic by performing an online softmax that rescales partial results without additional global memory accesses [P0d052347f438]. Because the computation stays largely within the fast SRAM, the amount of data moved across the memory hierarchy is minimized, yielding 2–4× wall‑clock speedups over baseline implementations [P0d052347f438][Pe2f66d5714a1].\n\nThe evidence set does not contain any description of Mamba’s scan kernel or how it leverages the GPU memory hierarchy. Consequently, a direct comparison of Mamba’s techniques with those of FlashAttention cannot be made from the provided passages. [No supporting passage]",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:24:07+00:00"
+}

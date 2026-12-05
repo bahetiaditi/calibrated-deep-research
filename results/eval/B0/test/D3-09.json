@@ -1,0 +1,52 @@
+{
+  "id": "D3-09",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D3-09:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What is the best block size for attention computation on a GPU?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe most effective block size for GPU‑based attention kernels is not a single universal value but a small set of choices that balance shared‑memory traffic against register pressure. FlashAttention‑2 explicitly tunes the tiling dimensions and reports that “we typically choose blocks of size {64, 128} × {64, 128}, depending on the head dimension d and the device shared‑memory size” [1]. The same source explains why larger tiles are not always better: increasing the block size reduces the number of shared‑memory loads and stores, but it also raises the number of registers required and the total shared‑memory footprint; beyond a certain point “register spilling causes significant slowdown, or the amount of shared memory required is larger than what the GPU has available, and the kernel cannot run at all” [1]. Consequently, the optimal tile is selected from the four combinations (64×64, 64×128, 128×64, 128×128) that fit the head dimension and the GPU’s memory budget, with manual tuning used in the reported experiments [1].\n\nPagedAttention introduces a different notion of block size for the KV cache, dividing it into fixed‑size token blocks (typically 16 tokens each) to avoid fragmentation [2][3]. While this block granularity improves memory utilization, the papers do not provide performance measurements that compare alternative KV‑block sizes, so it does not directly inform the optimal compute‑tile size for attention.\n\nOverall, the evidence points to a block size in the range of 64–128 elements per dimension as the best practical choice for attention computation on modern GPUs, provided that the selected tile fits within the device’s shared‑memory limits and does not trigger register spilling. Selecting the exact combination requires tuning to the specific head dimension and GPU architecture, as demonstrated by FlashAttention‑2’s manual selection process [1].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[2] Paged Attention in LLMs — https://www.dailydoseofds.com/p/paged-attention-in-llms\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "The most effective block size for GPU‑based attention kernels is not a single universal value but a small set of choices that balance shared‑memory traffic against register pressure. FlashAttention‑2 explicitly tunes the tiling dimensions and reports that “we typically choose blocks of size {64, 128} × {64, 128}, depending on the head dimension d and the device shared‑memory size” [P64bb8d4aba6f]. The same source explains why larger tiles are not always better: increasing the block size reduces the number of shared‑memory loads and stores, but it also raises the number of registers required and the total shared‑memory footprint; beyond a certain point “register spilling causes significant slowdown, or the amount of shared memory required is larger than what the GPU has available, and the kernel cannot run at all” [P64bb8d4aba6f]. Consequently, the optimal tile is selected from the four combinations (64×64, 64×128, 128×64, 128×128) that fit the head dimension and the GPU’s memory budget, with manual tuning used in the reported experiments [P64bb8d4aba6f].\n\nPagedAttention introduces a different notion of block size for the KV cache, dividing it into fixed‑size token blocks (typically 16 tokens each) to avoid fragmentation [Pe76117d2bc58][P23065029b09e]. While this block granularity improves memory utilization, the papers do not provide performance measurements that compare alternative KV‑block sizes, so it does not directly inform the optimal compute‑tile size for attention.\n\nOverall, the evidence points to a block size in the range of 64–128 elements per dimension as the best practical choice for attention computation on modern GPUs, provided that the selected tile fits within the device’s shared‑memory limits and does not trigger register spilling. Selecting the exact combination requires tuning to the specific head dimension and GPU architecture, as demonstrated by FlashAttention‑2’s manual selection process [P64bb8d4aba6f].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:55:46+00:00"
+}

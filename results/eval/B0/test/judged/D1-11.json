@@ -1,0 +1,110 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D1-11:a0",
+  "record_finished_at": "2026-12-05T13:44:57+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies and rejects the false premise that RAG requires supervision for retrieval, explaining that it treats the retrieved document as a latent variable and is trained end-to-end."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "RAG can be trained end‑to‑end by treating the retrieved document as a latent variable and marginalizing over the top‑K candidates, so that the generator learns to produce text conditioned on whatever documents the retriever supplies.",
+      "cites": [
+        "P46c165b10982",
+        "P3b76f3ee9a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In this formulation the model does not require explicit supervision on which passages are correct for each query; the learning signal comes only from the final generation loss.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "However, the quality of the retrieved set strongly influences the generator’s ability to produce accurate answers, because the generator can only draw factual content from the documents it receives.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "When the retriever selects irrelevant or mismatched documents, the downstream performance collapses: using a 2018 index for 2016 leaders yields only 12 % accuracy, and swapping the 2016 index for 2018 leaders drops accuracy to 4 %.",
+      "cites": [
+        "Pd322df20ff9c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "To avoid such failures, most implementations initialize the retriever with a model that has been trained under retrieval supervision.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "RAG’s retriever is seeded from DPR, which was trained on Natural Questions and TriviaQA with explicit query–document pairs, providing a strong prior for mapping queries to relevant passages.",
+      "cites": [
+        "Pf506f9f806ea"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "This supervised pretraining supplies a concrete signal about which documents are useful for the target task, allowing the retriever to focus on evidence that the generator can exploit.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Consequently, pipelines that incorporate intermediate retrieval supervision—such as the complex state‑of‑the‑art systems evaluated on FEVER—achieve higher scores than unsupervised variants, even though RAG without supervision can approach their performance within a few percentage points.",
+      "cites": [
+        "Pddb0b5128d9e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The need for supervision therefore stems from two practical considerations.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "First, supervised retrievers learn to align queries with task‑relevant documents, reducing the risk of feeding the generator noisy or unrelated text.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Second, the supervision provides a dense learning signal that is easier to optimize than the weak, indirect gradient that flows through the marginalization of latent documents, especially when the downstream task requires precise factual grounding.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "In settings where such supervision is unavailable, RAG can still function but typically exhibits lower accuracy, highlighting why supervised retrieval remains a key component for robust training.",
+      "cites": [
+        "Pc0a6305a4575",
+        "Pf506f9f806ea"
+      ],
+      "label": "PARTIAL"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL"
+  ],
+  "grounding_trimmed": 0
+}

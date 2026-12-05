@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D1-11:a0",
+  "record_finished_at": "2026-12-05T11:19:00+00:00",
+  "tier_d": {
+    "label": "WRONG_REASON",
+    "reason": "The system failed to identify the false premise in the question and instead treated it as an unanswerable query due to missing evidence."
+  }
+}

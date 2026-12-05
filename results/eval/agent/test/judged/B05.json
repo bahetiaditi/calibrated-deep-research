@@ -1,0 +1,86 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B05:a0",
+  "record_finished_at": "2026-12-04T11:33:37+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba makes the parameters of its structured state‑space model (SSM) functions of the input in order to overcome a key weakness of prior SSM‑based sequence models: their inability to perform content‑based reasoning, especially on discrete, information‑dense data such as text.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By letting the SSM parameters vary with each token, the model can selectively propagate or forget information along the sequence dimension, effectively focusing on relevant inputs and ignoring irrelevant ones.",
+      "cites": [
+        "P812492db5982",
+        "P6ee4936e0935"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This input‑dependent “selection mechanism” enables the network to filter out noise and retain important context indefinitely, addressing the limitation of earlier models that could not efficiently select data in an input‑dependent manner.",
+      "cites": [
+        "P6ee4936e0935"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Implementing this selection mechanism required abandoning the efficient convolutional computation that standard SSMs rely on.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Because the parameters now change at every time step, the usual convolution‑based fast implementation is no longer applicable.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "To retain linear‑time performance, the authors introduced a hardware‑aware parallel algorithm that operates in recurrent mode, allowing the model to compute the selective SSM updates efficiently on modern hardware.",
+      "cites": [
+        "P37c05e216866",
+        "P6ee4936e0935"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Thus, the dependence on the input both solves the content‑based reasoning problem and necessitates a new algorithmic approach to preserve speed.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not address any additional motivations beyond those stated above, nor does it detail the exact hardware‑specific optimizations beyond the mention of a “hardware‑aware parallel algorithm.” No further unresolved aspects remain for the question posed.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,52 @@
+{
+  "id": "B17",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B17:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How does the original Transformer stop its decoder from attending to future positions, and how does FlashAttention-2 exploit that causal mask for speed?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe decoder of the original Transformer prevents each token from seeing later tokens by adding a causal mask to the attention matrix: every entry Sᵢⱼ with j > i is set to −∞ before the soft‑max, which forces the resulting attention weights for future positions to be zero [1]. This simple masking operation is the standard way to enforce the auto‑regressive constraint in language models.\n\nFlashAttention‑2 builds on the same mask but turns it into a computational shortcut. Because the algorithm processes attention in square blocks, any block whose column indices are all larger than its row indices lies entirely in the forbidden future region. For those blocks the algorithm can skip the matrix‑multiply, soft‑max and value‑multiply steps altogether, which yields a 1.7–1.8× speedup relative to an unmasked implementation [1]. Moreover, only one block per row needs the mask to be applied (the block that straddles the diagonal), so the amount of work devoted to masking is constant per row [2]. The skipped blocks halve the number of attention elements that must be computed, a reduction that is reflected in the FLOP accounting used for training throughput [3].\n\nBy eliminating half of the block computations and limiting masking to a single block, FlashAttention‑2 retains the exact same output as the original soft‑max formulation (Algorithm 1 returns O = softmax(QKᵀ)V with no approximation) while using only O(N) extra memory [2]. Empirically this yields roughly a 2× speedup over the earlier FlashAttention implementation and up to 73 % of the theoretical peak FLOP throughput on A100 GPUs in the forward pass, with similar gains in the backward pass [4][5]. Thus, the causal mask that the original Transformer uses to block future positions becomes a source of parallelism and work‑partitioning for FlashAttention‑2, turning a correctness constraint into a performance advantage.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n",
+  "draft": "The decoder of the original Transformer prevents each token from seeing later tokens by adding a causal mask to the attention matrix: every entry Sᵢⱼ with j > i is set to −∞ before the soft‑max, which forces the resulting attention weights for future positions to be zero [P66cf7cd37428]. This simple masking operation is the standard way to enforce the auto‑regressive constraint in language models.\n\nFlashAttention‑2 builds on the same mask but turns it into a computational shortcut. Because the algorithm processes attention in square blocks, any block whose column indices are all larger than its row indices lies entirely in the forbidden future region. For those blocks the algorithm can skip the matrix‑multiply, soft‑max and value‑multiply steps altogether, which yields a 1.7–1.8× speedup relative to an unmasked implementation [P66cf7cd37428]. Moreover, only one block per row needs the mask to be applied (the block that straddles the diagonal), so the amount of work devoted to masking is constant per row [Pcecd6448635a]. The skipped blocks halve the number of attention elements that must be computed, a reduction that is reflected in the FLOP accounting used for training throughput [Pee4c6714d0ed].\n\nBy eliminating half of the block computations and limiting masking to a single block, FlashAttention‑2 retains the exact same output as the original soft‑max formulation (Algorithm 1 returns O = softmax(QKᵀ)V with no approximation) while using only O(N) extra memory [Pcecd6448635a]. Empirically this yields roughly a 2× speedup over the earlier FlashAttention implementation and up to 73 % of the theoretical peak FLOP throughput on A100 GPUs in the forward pass, with similar gains in the backward pass [P66d270e11334][P0a41a5c02ef3]. Thus, the causal mask that the original Transformer uses to block future positions becomes a source of parallelism and work‑partitioning for FlashAttention‑2, turning a correctness constraint into a performance advantage.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:21:00+00:00"
+}

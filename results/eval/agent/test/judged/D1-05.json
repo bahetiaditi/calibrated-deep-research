@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D1-05:a0",
+  "record_finished_at": "2026-12-04T12:13:16+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified the false premise, explicitly rejected it, and provided the accurate technical explanation that the base model remains frozen while only the adapters are trained."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C02:a0",
+  "record_finished_at": "2026-12-05T12:55:19+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original Chinchilla analysis established that compute‑optimal training requires roughly twenty tokens for every model parameter, correcting earlier prescriptions that favored larger models with relatively little data.",
+      "cites": [
+        "P916998575d96",
+        "P9b2d575eacd3",
+        "P2a2e117191bc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Empirically, GPT‑3’s 175 B‑parameter model was trained on about 300 B tokens—under two tokens per parameter—demonstrating severe undertraining relative to the Chinchilla target.",
+      "cites": [
+        "P916998575d96",
+        "P7fa9342d0dc0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Subsequent scaling work confirmed that the optimal policy is to increase model size and token count in lockstep, doubling one when the other is doubled, a relationship that held across more than four hundred training runs spanning from 70 M to 16 B parameters.",
+      "cites": [
+        "Pbcc634befd2e",
+        "P6b4994dbafeb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Follow‑up measurements show that many modern systems exceed the Chinchilla ratio.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Llama‑2 70 B was trained at roughly 28 tokens per parameter, Llama‑3 at about 150, and frontier models now operate with 1 000 + tokens per parameter—far beyond the compute‑optimal point yet justified by downstream inference economics.",
+      "cites": [
+        "P7fa9342d0dc0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "A replication effort by Epoch AI reproduced the Chinchilla scaling law and found its estimates consistent with a twenty‑token‑per‑parameter policy, though confidence intervals remain wide and the fitted parametric model differs from the original.",
+      "cites": [
+        "P1bff5a5e81b4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Recent extensions of the scaling framework argue that the original data set was limited to runs with at most ~100 tokens per parameter, and that when models are deployed at inference scale the optimal token budget can shift upward.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "One study shows that a 6 B‑parameter model trained on 1.18 × the Chinchilla‑prescribed data achieves comparable performance while reducing inference FLOPs, and that larger, higher‑quality models benefit from even higher token ratios to balance training and inference costs.",
+      "cites": [
+        "Pae18b42662f1",
+        "Pfcb5e50ce286"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "These analyses suggest that while the twenty‑token rule remains a reliable baseline for compute‑optimal pre‑training, it may no longer be the singular target for models where inference demand dominates or where developers intentionally over‑train to improve downstream utility.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, the Chinchilla rule still provides a solid reference point, but contemporary practice and newer scaling investigations indicate that higher token‑per‑parameter ratios can be justified depending on deployment constraints and performance goals.",
+      "cites": [
+        "P7fa9342d0dc0",
+        "Pae18b42662f1",
+        "Pfcb5e50ce286"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

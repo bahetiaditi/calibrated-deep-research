@@ -1,0 +1,79 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A13:a0",
+  "record_finished_at": "2026-12-05T13:07:56+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Non‑matmul floating‑point operations are disproportionately expensive on the Nvidia A100 because the GPU’s Tensor Cores are engineered for dense matrix multiplication, delivering a theoretical FP16/BF16 matmul throughput of 312 TFLOPs/s, whereas the same device can only sustain about 19.5 TFLOPs/s for generic (non‑matmul) FP32 work; in other words each non‑matmul FLOP costs roughly sixteen times more than a matmul FLOP.",
+      "cites": [
+        "P124feb145197",
+        "Pe9cfc6c56161"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Consequently, even though non‑matmul FLOPs represent a modest share of the total arithmetic in attention, they become a bottleneck that limits overall throughput, making it essential to shift as much computation as possible onto the high‑throughput matmul paths.",
+      "cites": [
+        "P124feb145197",
+        "Pe9cfc6c56161"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "FlashAttention‑2 reduces the number of such costly non‑matmul FLOPs by tweaking the online softmax algorithm in two ways.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "First, it avoids repeatedly rescaling the intermediate output after each block; instead it keeps an “un‑scaled” accumulator ˜O(j) that incorporates the new block’s contribution without applying the diagonal scaling diag(ℓ(j))⁻¹ at every step, and only performs a single scaling by diag(ℓ(last))⁻¹ when the loop finishes.",
+      "cites": [
+        "Pb26d7c6406e6"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "This eliminates a per‑block scaling operation that would otherwise consume non‑matmul FLOPs.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Second, it simplifies the data retained for the backward pass: rather than storing both the block maximum m(j) and the sum of exponentials ℓ(j), it records only the log‑sum‑exp value L(j)=m(j)+log ℓ(j), which is sufficient to reconstruct the needed quantities during back‑propagation.",
+      "cites": [
+        "Pb26d7c6406e6"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "By cutting both the per‑block rescaling and the redundant storage of statistics, FlashAttention‑2 lowers the count of non‑matmul FLOPs, allowing the A100 to spend a larger fraction of its cycles on the far faster matmul operations and thereby approach a higher proportion of its theoretical FLOPs/s ceiling.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,51 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D4-14:a0",
+  "record_finished_at": "2026-12-05T12:23:22+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the evidence does not contain information about SGLang and explicitly states that it cannot answer the question based on the provided corpus."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The only quantitative serving data in the supplied sources concern vLLM, which is reported to increase the throughput of popular large language models by roughly two‑ to four‑fold compared with earlier state‑of‑the‑art systems while keeping latency comparable.",
+      "cites": [
+        "P0e0bee546fc5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "No passage in the evidence set mentions SGLang, its latency or throughput measurements, or any direct comparison between SGLang and vLLM.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, the corpus does not provide any numeric estimate of how much faster SGLang is than vLLM, nor does it contain an explicit speedup factor (e.g., “X % faster” or “Y× speedup”) for SGLang relative to vLLM.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 3,
+      "sentence": "The evidence therefore does not establish any answer to the question of SGLang’s relative speed.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "The gaps are precisely those listed as unresolved: the lack of SGLang latency/throughput numbers and the absence of a stated speedup over vLLM.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

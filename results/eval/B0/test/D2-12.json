@@ -1,0 +1,52 @@
+{
+  "id": "D2-12",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D2-12:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Can it run on my laptop?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLarge‑language‑model (LLM) serving is generally built for data‑center‑scale hardware rather than a typical laptop. The introduction of the PagedAttention work notes that “running these applications is very expensive, requiring a large number of hardware accelerators such as GPUs” and that processing an LLM request can be an order of magnitude costlier than a traditional query [1]. Detailed GPU specifications reinforce this mismatch: a flagship A100 accelerator carries 40–80 GB of high‑bandwidth memory (HBM) and 192 KB of on‑chip SRAM per streaming multiprocessor, resources that far exceed the memory available on most consumer laptops [2]. Moreover, a recent analysis of LLM serving finds that, despite memory‑intensive components, the overall pipeline is compute‑bound and is typically deployed on tens of thousands of GPUs to meet throughput demands [3].\n\nParameter‑efficient fine‑tuning techniques, however, are explicitly positioned for constrained hardware. LoRA is recommended “when GPU memory is limited” and when one wishes to maintain multiple task‑specific variants, offering a lighter‑weight alternative to full fine‑tuning [4]. The PEFT motivation article similarly advises using parameter‑efficient methods when “GPU memory is constrained (consumer hardware)” [5]. QLoRA extends this idea by enabling 33 B/65 B model tuning on a single 24–48 GB GPU, though it still relies on a relatively large discrete GPU and does not provide measurements for smaller devices [6].\n\nTaken together, the evidence suggests that full‑scale LLM serving as described in the cited works cannot run on a typical laptop, which lacks the multi‑GPU, high‑memory, and high‑throughput capabilities required. Only reduced‑size models or parameter‑efficient adaptations (e.g., LoRA, QLoRA) might be feasible on a laptop equipped with a high‑end discrete GPU of at least 24 GB, but even this exceeds the specifications of most consumer laptops. Consequently, without such specialized hardware, the described LLM serving system will not run on a standard laptop.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[3] NanoFlow: Towards Optimal Large Language Model Serving Throughput — 2408.12757v2 — Abstract — 2024-08-22\n[4] What is LoRA, and when is parameter-efficient finetuning ... — https://sebastianraschka.com/faq/docs/lora-vs-full-finetuning.html\n[5] PEFT Motivation: Why Parameter-Efficient Fine-Tuning Matters - Interactive | Michael Brenndoerfer — https://mbrenndoerfer.com/writing/peft-motivation-parameter-efficient-fine-tuning-llms\n[6] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n",
+  "draft": "Large‑language‑model (LLM) serving is generally built for data‑center‑scale hardware rather than a typical laptop. The introduction of the PagedAttention work notes that “running these applications is very expensive, requiring a large number of hardware accelerators such as GPUs” and that processing an LLM request can be an order of magnitude costlier than a traditional query [P4239c5352c7c]. Detailed GPU specifications reinforce this mismatch: a flagship A100 accelerator carries 40–80 GB of high‑bandwidth memory (HBM) and 192 KB of on‑chip SRAM per streaming multiprocessor, resources that far exceed the memory available on most consumer laptops [P795e20101baf]. Moreover, a recent analysis of LLM serving finds that, despite memory‑intensive components, the overall pipeline is compute‑bound and is typically deployed on tens of thousands of GPUs to meet throughput demands [P745bcbd70d11].\n\nParameter‑efficient fine‑tuning techniques, however, are explicitly positioned for constrained hardware. LoRA is recommended “when GPU memory is limited” and when one wishes to maintain multiple task‑specific variants, offering a lighter‑weight alternative to full fine‑tuning [P7446398620d1]. The PEFT motivation article similarly advises using parameter‑efficient methods when “GPU memory is constrained (consumer hardware)” [P033711ce63c8]. QLoRA extends this idea by enabling 33 B/65 B model tuning on a single 24–48 GB GPU, though it still relies on a relatively large discrete GPU and does not provide measurements for smaller devices [P35c76980fc42].\n\nTaken together, the evidence suggests that full‑scale LLM serving as described in the cited works cannot run on a typical laptop, which lacks the multi‑GPU, high‑memory, and high‑throughput capabilities required. Only reduced‑size models or parameter‑efficient adaptations (e.g., LoRA, QLoRA) might be feasible on a laptop equipped with a high‑end discrete GPU of at least 24 GB, but even this exceeds the specifications of most consumer laptops. Consequently, without such specialized hardware, the described LLM serving system will not run on a standard laptop.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:53:13+00:00"
+}

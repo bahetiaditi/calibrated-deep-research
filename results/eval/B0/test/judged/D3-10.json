@@ -1,0 +1,101 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D3-10:a0",
+  "record_finished_at": "2026-12-05T14:02:36+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that perplexity is not a universal metric for model superiority, explains the conditions under which comparisons are valid, and avoids providing a blanket yes or no answer."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Lower perplexity quantifies a model’s uncertainty about the next token: a model with entropy of three bits predicts among \\(2^3=8\\) options and thus has perplexity 8, meaning it is less uncertain than a model with higher perplexity.",
+      "cites": [
+        "Pa1e5101d8d87"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Because of this relationship, perplexity has long been a standard intrinsic metric for language‑model performance, alongside cross‑entropy and bits‑per‑character.",
+      "cites": [
+        "Pa1e5101d8d87"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Intrinsic measures such as perplexity are distinguished from extrinsic, task‑specific evaluations, and a model that scores well on perplexity is often described as “a good language model, almost by definition”.",
+      "cites": [
+        "P79814a57b23d",
+        "P83d1039acc31"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Nevertheless, perplexity alone does not guarantee overall superiority.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The score is highly sensitive to model‑specific factors: tokenization method, preprocessing steps, vocabulary size, and context length all shape the computed value, making direct comparisons across models with different setups problematic.",
+      "cites": [
+        "P53abc4b59376"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Test‑set contamination further undermines reliability: a model may achieve low perplexity on a benchmark simply by memorizing test documents rather than learning general language patterns.",
+      "cites": [
+        "P090ebf1a77aa",
+        "Pd8dd3c007df0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Moreover, granularity matters: a character‑level model can attain lower perplexity than a word‑level model without being better for most applications, because the two operate on different token spaces.",
+      "cites": [
+        "Pe73ed5249d2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Evaluations that matter for downstream use—reading‑comprehension, MMLU, BIG‑bench, fact‑checking, and bias assessments—are routinely reported alongside perplexity, and improvements in these extrinsic tasks do not always track perplexity reductions.",
+      "cites": [
+        "P45a460191248",
+        "Pa1e5101d8d87"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 8,
+      "sentence": "Consequently, a lower perplexity score is reliable evidence of better next‑token prediction only when the compared models share identical tokenization, dataset, and are free from test‑set leakage; under those controlled conditions it signals reduced uncertainty.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In broader contexts, however, perplexity must be complemented by extrinsic benchmarks to substantiate claims of overall model superiority.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,76 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D4-10:a0",
+  "record_finished_at": "2026-12-05T12:16:19+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified that the provided evidence does not contain information about Falcon-40B and explicitly stated that the question cannot be answered from the available sources."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA is a parameter‑efficient finetuning method that back‑propagates through a frozen 4‑bit quantized language model into low‑rank adapters, allowing very large models to be finetuned on a single GPU without degrading performance relative to full 16‑bit finetuning.",
+      "cites": [
+        "P45d9f67ab112",
+        "P58d6821b15e8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The technique introduces 4‑bit NormalFloat (NF4), double quantization of quantization constants, and paged optimizers to keep memory use low while preserving accuracy.",
+      "cites": [
+        "Pe3395c306886"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Using QLoRA, the authors were able to finetune a 65‑billion‑parameter model on a professional GPU with less than 48 GB of memory and reported that predictive performance matched a 16‑bit fully finetuned baseline.",
+      "cites": [
+        "Pac41b561de86",
+        "Pe45d2650924b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Their experiments on instruction‑following and chatbot tasks showed that QLoRA‑finetuned models (the Guanaco family) achieved state‑of‑the‑art results on the Vicuna benchmark, reaching 99.3 % of ChatGPT’s performance while requiring only 24 hours of training on a single GPU.",
+      "cites": [
+        "P45d9f67ab112",
+        "Pcbd07acd5d7f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Additional analyses confirmed that QLoRA’s memory savings enable training of over 1,000 models across scales from 80 M to 65 B parameters, and that data quality matters more than dataset size for instruction finetuning.",
+      "cites": [
+        "P89440251205a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The evidence provided does not contain any description of the Falcon‑40B model’s architecture, parameter count, or training data, nor does it include any published study or benchmark evaluating QLoRA finetuning on Falcon‑40B, nor any performance metrics for such an experiment.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "Consequently, the question of how well QLoRA works when finetuning Falcon‑40B cannot be answered from the available sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

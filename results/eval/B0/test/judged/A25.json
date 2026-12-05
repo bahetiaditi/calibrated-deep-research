@@ -1,0 +1,101 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A25:a0",
+  "record_finished_at": "2026-12-05T13:15:51+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "If the KV block size is set too small, vLLM cannot fully exploit the GPU’s parallelism when reading and processing the KV cache, which reduces hardware utilization and raises latency.",
+      "cites": [
+        "P183e4086480d",
+        "Pc5791d347a07"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Small blocks also cause many tiny data transfers between CPU and GPU during swapping, limiting PCIe bandwidth and making swapping considerably slower than recomputation.",
+      "cites": [
+        "P4d94bb575098"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, performance degrades because the system spends more time moving fragmented data rather than computing.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Conversely, an excessively large block size introduces internal fragmentation and lowers the chance that different requests can share the same physical blocks.",
+      "cites": [
+        "P183e4086480d",
+        "Pc5791d347a07"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "When blocks are larger than the typical sequence length, as observed on the Alpaca trace, performance drops sharply because the sequences become shorter than the block size, preventing effective sharing and increasing wasted memory.",
+      "cites": [
+        "P183e4086480d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Larger blocks also reduce the efficiency of swapping overhead, but the memory waste outweighs any gains in swap speed.",
+      "cites": [
+        "P4d94bb575098"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Empirical evaluation across two workloads (ShareGPT and Alpaca) shows that block sizes between 16 and 128 tokens generally yield the best performance, with 16 tokens striking a balance: it is sufficient to harness GPU parallelism while keeping internal fragmentation minimal for most workloads.",
+      "cites": [
+        "P183e4086480d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Based on these observations, the authors set the default KV block size to 16.",
+      "cites": [
+        "P4cc52ce5c381"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "This default is intended to be large enough to utilize the GPU efficiently and small enough to avoid significant fragmentation and sharing loss in typical serving scenarios.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

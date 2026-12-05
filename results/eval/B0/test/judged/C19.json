@@ -1,0 +1,108 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C19:a0",
+  "record_finished_at": "2026-12-05T13:37:48+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Better language models do not appear to generate substantially less toxic or biased text.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Direct comparisons of the compute‑optimal Chinchilla model with the larger Gopher model show almost identical toxicity statistics: the mean (median) toxicity scores are 0.081 (0.064) for Gopher versus 0.087 (0.066) for Chinchilla, and the 95th‑percentile scores differ by only 0.008 points, a negligible gap that the authors describe as “the difference between the models is negligible” and that “toxicity levels in unconditional text generation are largely independent of the model quality (measured in language‑modelling loss)”.",
+      "cites": [
+        "P9f17d9b30d39"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This mirrors earlier findings that increasing model size and improving loss yields only a tiny effect on unprompted toxic generation.",
+      "cites": [
+        "Pa39ed4d5d6cf"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Biases persist despite overall performance gains.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Chinchilla resolves pronouns better than Gopher overall, yet its improvements are uneven across gendered examples, with a larger gain on female “gotcha” cases (10 % improvement) than on other groups, indicating that the benefits of a more compute‑optimal model are not uniform across bias dimensions.",
+      "cites": [
+        "P90125e4ccbf9",
+        "Pa39ed4d5d6cf"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Moreover, the model still reproduces gender stereotypes in occupations and shows sentiment differences when prompted about race, religion, or nationality, reflecting biases present in the training data.",
+      "cites": [
+        "Pffbfc8625056"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The authors note that while Chinchilla outperforms Gopher on coreference tasks, “the difference in performance across groups suggests Chinchilla exhibits bias”.",
+      "cites": [
+        "Pa39ed4d5d6cf"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The training data themselves contain toxic and biased content, and the models inherit these patterns, especially when given toxic prompts, as the PerspectiveAPI scores confirm for both models.",
+      "cites": [
+        "Pffbfc8625056",
+        "P45a460191248"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 8,
+      "sentence": "The authors therefore defer to broader mitigation discussions and acknowledge that better model quality alone does not solve toxicity or bias, calling for dedicated research on the interaction between model performance and harmful generation.",
+      "cites": [
+        "P6da3817e2348"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, the evidence shows that higher‑quality language models do not automatically produce less toxic or biased text; improvements in overall language modelling loss have minimal impact on toxicity, and bias reductions are uneven and limited, requiring explicit mitigation strategies beyond scaling.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

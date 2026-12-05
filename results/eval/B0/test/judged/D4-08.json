@@ -1,0 +1,32 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D4-08:a0",
+  "record_finished_at": "2026-12-05T13:57:30+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified that the provided evidence does not contain information regarding LoRA's performance on the GSM8K benchmark and explicitly stated that the question cannot be answered from the material."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The sources that discuss LoRA’s performance report results on benchmarks such as MNLI, GLUE, WikiSQL, SAMSum, and other natural‑language understanding and generation tasks, but none mention the GSM8K math benchmark.",
+      "cites": [
+        "P53d833e57fbf",
+        "Pc44e138475dd",
+        "P868d4bd079cf"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Consequently, the evidence set does not contain a measured accuracy for LoRA on GSM8K, and the question cannot be answered from the provided material.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,52 @@
+{
+  "id": "D4-13",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-13:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What BLEU score did the original Transformer achieve on WMT 2016 English-Romanian?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe original Transformer paper reports results only for the 2014 WMT English‑German and English‑French tasks, achieving 28.4 BLEU on English‑German and 41.8 BLEU on English‑French (the big model) [1][2]. The method and result tables likewise list these two language pairs and do not mention any experiment on English‑Romanian or on the 2016 WMT benchmark [3][2]. Consequently, the evidence set contains no reported BLEU score for the original Transformer on WMT 2016 English‑Romanian. The absence of such a figure in the cited sources means the score cannot be provided from the available material.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — Abstract — 2017-06-12\n[2] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[3] Attention Is All You Need — 1706.03762v7 — Method — 2017-06-12\n",
+  "draft": "The original Transformer paper reports results only for the 2014 WMT English‑German and English‑French tasks, achieving 28.4 BLEU on English‑German and 41.8 BLEU on English‑French (the big model) [P25b038f40d30][P9911d4067067]. The method and result tables likewise list these two language pairs and do not mention any experiment on English‑Romanian or on the 2016 WMT benchmark [P320a97d802b1][P9911d4067067]. Consequently, the evidence set contains no reported BLEU score for the original Transformer on WMT 2016 English‑Romanian. The absence of such a figure in the cited sources means the score cannot be provided from the available material.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T14:00:18+00:00"
+}

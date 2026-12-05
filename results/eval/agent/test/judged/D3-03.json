@@ -1,0 +1,101 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D3-03:a0",
+  "record_finished_at": "2026-12-04T12:53:03+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that neither method is universally better, explains the trade-offs based on specific conditions, and explicitly declines to name a single winner."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA dramatically cuts the number of trainable parameters—by about 10 000 × for a GPT‑3‑175B model—and reduces GPU memory consumption threefold while keeping model quality on par with or better than full fine‑tuning.",
+      "cites": [
+        "P2646ca0395b3",
+        "P84c1e1634e66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Empirical work on XLM‑RoBERTa Large shows that LoRA matches or exceeds full fine‑tuning across a suite of classification tasks, confirming that the low‑rank updates can capture the needed adaptations.",
+      "cites": [
+        "P4a29096fe5ec"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "A broader survey of tasks reported that LoRA can match full fine‑tuning while training less than 0.5 % of parameters, and that the method has become the dominant paradigm for adapting large models in both research and industry.",
+      "cites": [
+        "Pda2399ed5b69"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In the original LoRA paper, performance on MNLI‑100 and MNLI‑Full was actually higher than full fine‑tuning, and comparable on larger data regimes, indicating that low‑rank updates are sufficient for many benchmark settings.",
+      "cites": [
+        "P563dea55fc9a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "However, the frozen base in LoRA limits its ability to correct deep model flaws or large architectural biases, so when the required weight changes are not well represented by low‑rank updates, full fine‑tuning retains an advantage.",
+      "cites": [
+        "Pedef7f25bea1",
+        "Paaefce55d766"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Full fine‑tuning also offers unrestricted parameter changes, which can be beneficial for tasks involving a substantial domain shift, extensive continued training, or when maximal performance is critical.",
+      "cites": [
+        "Paaefce55d766",
+        "P033711ce63c8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The cost of full fine‑tuning remains high: a 175B model still needs the full model in GPU memory (≈140 GB in fp16) and incurs much larger training throughput and storage demands.",
+      "cites": [
+        "Pa237e50620f9",
+        "P2646ca0395b3"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "Practical guidance therefore treats LoRA as the default when GPU memory is limited, multiple task‑specific variants are needed, or rapid experimentation is desired, while reserving full fine‑tuning for scenarios with abundant compute, very large datasets, or tasks that exhibit a clear performance ceiling for LoRA.",
+      "cites": [
+        "P7446398620d1",
+        "P033711ce63c8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Because neither method universally dominates across all settings, the overall “better” approach depends on the trade‑off between resource constraints and the extent of required model adaptation.",
+      "cites": [
+        "P7446398620d1",
+        "Paaefce55d766"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

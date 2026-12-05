@@ -1,0 +1,104 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C15:a0",
+  "record_finished_at": "2026-12-05T13:33:05+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "PagedAttention’s primary advantage is its ability to allocate KV‑cache memory in small, fixed‑size blocks rather than a single large contiguous region, which eliminates both internal and external fragmentation and reduces overall memory waste to near zero.",
+      "cites": [
+        "Pe76117d2bc58",
+        "P0e0bee546fc5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By freeing memory that would otherwise be reserved but unused, the system can pack more requests into a batch and achieve 2–4× higher throughput at comparable latency.",
+      "cites": [
+        "Pe76117d2bc58",
+        "P0e0bee546fc5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This benefit is most pronounced when requests have long contexts, because the KV cache for each request then occupies a substantial fraction of GPU memory and fragmentation becomes a serious bottleneck.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "When requests are short, the KV cache per request is already small, so the absolute amount of memory saved by block‑level allocation is modest.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Nonetheless, short requests suffer from a different inefficiency: batching typically pads inputs and outputs to the length of the longest request, inflating compute and memory use for the shorter ones.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The fine‑grained batching mechanisms described alongside PagedAttention remove the need for such padding by allowing completed requests to leave the batch after a single iteration and new ones to enter immediately.",
+      "cites": [
+        "P2236534c6846"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "This reduces queueing delay and the padding overhead that disproportionately harms short requests, thereby contributing to the reported 2–4× throughput gains.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Despite these logical arguments, the available evidence does not contain a direct measurement of PagedAttention’s impact on workloads dominated by short requests.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "The cited evaluations focus on overall throughput improvements and on memory‑efficiency gains for large contexts, without isolating the short‑request regime.",
+      "cites": [
+        "Pe76117d2bc58",
+        "P0e0bee546fc5",
+        "P2236534c6846"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Consequently, while the design’s reduction of padding and its flexible memory sharing suggest that PagedAttention can still provide performance benefits for short requests, the empirical payoff for such scenarios remains unverified in the presented literature.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

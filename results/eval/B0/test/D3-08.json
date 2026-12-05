@@ -1,0 +1,52 @@
+{
+  "id": "D3-08",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D3-08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What value should LoRA's scaling factor alpha be set to?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nImplementations of LoRA most often fix the scaling factor at a modest constant rather than tune it for each run. The Thinking Machines Lab experiments, which swept rank and learning‑rate across a wide range, used α = 32 and explicitly note that this follows “standard practice from other implementations” [1]. The original LoRA paper, however, reported using α = 16 in its own experiments [2]. Both values are therefore common defaults in the literature.\n\nA different line of reasoning treats α as a simple function of the chosen rank. The LoRA authors observed that scaling ΔW by α / r makes the effect of the low‑rank update roughly independent of rank, and consequently they “simply set α to the first r we try and do not tune it” [3]. In the same discussion, they describe the scaling as “roughly the same as tuning the learning rate if we scale the initialization appropriately,” reinforcing the idea that α need not be a separate hyperparameter. A rule‑of‑thumb that appears in a popular tutorial recommends choosing α ≈ 2 × rank for LLM fine‑tuning, noting that the original paper used α = 16 [2]. This heuristic aligns with the observation that the division by r keeps the update magnitude consistent across ranks [4].\n\nTaken together, the evidence suggests three practical settings: (1) adopt the widely used constant α = 32; (2) follow the original paper’s α = 16 when a smaller scaling is preferred; or (3) set α proportionally to the rank, either equal to the rank itself [3] or twice the rank as a rule‑of‑thumb [2]. No study in the cited material systematically compares these choices across tasks, so the optimal value remains task‑dependent and should be selected based on the chosen rank and computational budget.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA Without Regret - Thinking Machines Lab — https://thinkingmachines.ai/blog/lora\n[2] Medium — https://medium.com/@tayyibgondal2003/loralow-rank-adaptation-of-large-language-models-33f9d9d48984\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[4] Primers • Parameter Efficient Fine-Tuning — https://aman.ai/primers/ai/parameter-efficient-fine-tuning\n",
+  "draft": "Implementations of LoRA most often fix the scaling factor at a modest constant rather than tune it for each run. The Thinking Machines Lab experiments, which swept rank and learning‑rate across a wide range, used α = 32 and explicitly note that this follows “standard practice from other implementations” [Pde14ada873fc]. The original LoRA paper, however, reported using α = 16 in its own experiments [Pac8bf56e6177]. Both values are therefore common defaults in the literature. \n\nA different line of reasoning treats α as a simple function of the chosen rank. The LoRA authors observed that scaling ΔW by α / r makes the effect of the low‑rank update roughly independent of rank, and consequently they “simply set α to the first r we try and do not tune it” [P2a030c1cacf7]. In the same discussion, they describe the scaling as “roughly the same as tuning the learning rate if we scale the initialization appropriately,” reinforcing the idea that α need not be a separate hyperparameter. A rule‑of‑thumb that appears in a popular tutorial recommends choosing α ≈ 2 × rank for LLM fine‑tuning, noting that the original paper used α = 16 [Pac8bf56e6177]. This heuristic aligns with the observation that the division by r keeps the update magnitude consistent across ranks [P6671a9a2353b]. \n\nTaken together, the evidence suggests three practical settings: (1) adopt the widely used constant α = 32; (2) follow the original paper’s α = 16 when a smaller scaling is preferred; or (3) set α proportionally to the rank, either equal to the rank itself [P2a030c1cacf7] or twice the rank as a rule‑of‑thumb [Pac8bf56e6177]. No study in the cited material systematically compares these choices across tasks, so the optimal value remains task‑dependent and should be selected based on the chosen rank and computational budget.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:55:03+00:00"
+}

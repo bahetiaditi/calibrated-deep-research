@@ -1,0 +1,129 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B08:a0",
+  "record_finished_at": "2026-12-05T12:52:59+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA adds far less inference overhead than conventional adapter layers.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In a direct latency benchmark on GPT‑2 medium (single RTX 8000), a forward pass with LoRA required 338 ms for batch 32 and 19.8 ms for batch 1, whereas the two adapter variants (AdapterL and AdapterH) took 354.8 ms (+5 %) and 366.3 ms (+8 %) for batch 32, and 23.9 ms (+21 %) and 25.8 ms (+30 %) for batch 1 respectively.",
+      "cites": [
+        "P44e748cd17e5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The same study matched batch size and sequence length across methods to ensure a fair comparison.",
+      "cites": [
+        "P856c83899f65"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The higher latency of adapters stems from their architectural design.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Adapter layers are inserted as separate modules that must be processed sequentially after each Transformer block, breaking the parallelism that large models rely on and adding extra FLOPs even though they contain few parameters.",
+      "cites": [
+        "Pa0df99fcfdbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This sequential processing is especially costly in online settings where batch size is one, a situation highlighted by the authors as “noticeable” latency when running inference on a single GPU.",
+      "cites": [
+        "Pa0df99fcfdbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "By contrast, LoRA injects low‑rank matrices in parallel with the existing weight matrices, so the extra compute is negligible and does not disrupt the model’s pipeline.",
+      "cites": [
+        "P2646ca0395b3"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "Parameter counts illustrate the efficiency gap.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "LoRA’s trainable parameters total only 0.5 M, while the adapter baselines use about 11 M trainable weights.",
+      "cites": [
+        "P44e748cd17e5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Fewer trainable parameters translate to a smaller memory footprint during fine‑tuning (LoRA reduces GPU memory by roughly three‑fold relative to full fine‑tuning) and also lower cache pressure at inference time.",
+      "cites": [
+        "P2646ca0395b3"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 10,
+      "sentence": "Although both methods keep the frozen base model weights unchanged, the larger adapter state adds overhead that manifests as the latency differences observed.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "In sum, empirical measurements show that LoRA incurs 5–30 % less inference latency than adapter layers across batch sizes, and its low‑rank design avoids the sequential compute bottleneck that adapters introduce.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "Consequently, LoRA is the more cost‑effective choice for latency‑sensitive deployment scenarios.",
+      "cites": [
+        "P44e748cd17e5",
+        "Pa0df99fcfdbd",
+        "Pfb26fdb67b6b"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

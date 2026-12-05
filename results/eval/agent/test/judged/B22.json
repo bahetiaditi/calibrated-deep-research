@@ -1,0 +1,89 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B22:a0",
+  "record_finished_at": "2026-12-04T16:56:05+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 estimates FLOPs with an explicit arithmetic formula taken from the Megatron‑LM literature.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors state that they compute FLOPs as “6·seqlen·number of params + 12·number of layers·hidden dim·seqlen²” — the first term counting weight‑input multiplications and the second term counting attention operations.",
+      "cites": [
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Although a causal mask would halve the attention term, the paper deliberately retains the full expression for consistency with prior work.",
+      "cites": [
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "For the forward pass they note that the attention kernel requires O(N² d) FLOPs, where N is the sequence length and d the head dimension.",
+      "cites": [
+        "Pcecd6448635a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The backward pass FLOPs are obtained by multiplying the forward‑pass count by 2.5, reflecting the extra matrix multiplications needed for gradient computation.",
+      "cites": [
+        "P15fe4321fb1e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "These FLOP counts are then used to report training throughput (e.g., up to 225 TFLOPs/s per A100 GPU) and model‑FLOP utilization percentages.",
+      "cites": [
+        "P4f463279a6c3",
+        "P2f2c3398a8a8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In contrast, the original Transformer paper (Vaswani et al., 2017) does not provide a documented method or formula for estimating FLOPs, and the available evidence contains no such description.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "Consequently, the evidence does not establish how the Transformer paper estimated FLOPs [UNRESOLVED].",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

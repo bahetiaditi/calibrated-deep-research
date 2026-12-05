@@ -1,0 +1,52 @@
+{
+  "id": "C16",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C16:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Will a larger batch always increase LLM inference throughput?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLarger batches can raise LLM inference throughput because the same model weights are reused across many requests, allowing the weight‑loading cost to be amortized and the compute pipeline to stay busy [1]. When many requests are processed together, the per‑token arithmetic dominates the overhead, so a sufficiently large batch often yields higher FLOP utilization [1]. However, naïve batching also forces all inputs and outputs to be padded to the longest sequence, which wastes GPU cycles and memory and can offset the gains from compute sharing [1]. Fine‑grained batching techniques such as cellular batching and iteration‑level scheduling avoid this padding and reduce queueing delays, thereby delivering a net throughput increase [2].\n\nThe size of the KV cache is a decisive constraint on how large a batch can be formed. Each request’s KV cache grows dynamically as tokens are generated, and if the cache is stored in contiguous memory the available GPU memory is quickly exhausted, capping the batch size and throttling throughput [3]. Systems that page the KV cache (PagedAttention) or share cache blocks across requests (vLLM) achieve near‑zero waste and can run more requests in parallel, reporting 2–4× higher throughput at unchanged latency [4][5]. Nonetheless, even with efficient memory use, many serving workloads are compute‑bound rather than memory‑bound; once the GPU’s compute units are saturated, adding more requests does not further increase throughput and may even introduce scheduling overhead [6].\n\nQuantization strategies illustrate another limit. INT4 weight quantization can accelerate low‑batch, edge inference, but in large‑batch cloud settings the overhead of dequantizing weights or partial sums can consume 20–90 % of runtime, erasing any batch‑size advantage [7]. Consequently, the relationship between batch size and throughput is not monotonic: throughput rises with batch size up to the point where memory fragmentation, padding waste, cache saturation, or dequantization overhead dominate [1][3][6][7].\n\nIn sum, a larger batch improves LLM inference throughput only while the system remains compute‑limited and memory management stays efficient; beyond that regime the gains diminish or reverse. Empirical scaling curves that map batch size to throughput for diverse model sizes, hardware configurations, and quantization levels are needed to pinpoint the exact saturation points — evidence that is currently missing from the cited literature.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[6] NanoFlow: Towards Optimal Large Language Model Serving Throughput — 2408.12757v2 — Abstract — 2024-08-22\n[7] QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving — 2405.04532v3 — Abstract — 2024-05-07\n",
+  "draft": "Larger batches can raise LLM inference throughput because the same model weights are reused across many requests, allowing the weight‑loading cost to be amortized and the compute pipeline to stay busy [Pb835d2fe17a5]. When many requests are processed together, the per‑token arithmetic dominates the overhead, so a sufficiently large batch often yields higher FLOP utilization [Pb835d2fe17a5]. However, naïve batching also forces all inputs and outputs to be padded to the longest sequence, which wastes GPU cycles and memory and can offset the gains from compute sharing [Pb835d2fe17a5]. Fine‑grained batching techniques such as cellular batching and iteration‑level scheduling avoid this padding and reduce queueing delays, thereby delivering a net throughput increase [P2236534c6846].\n\nThe size of the KV cache is a decisive constraint on how large a batch can be formed. Each request’s KV cache grows dynamically as tokens are generated, and if the cache is stored in contiguous memory the available GPU memory is quickly exhausted, capping the batch size and throttling throughput [Pd0f37970fd88]. Systems that page the KV cache (PagedAttention) or share cache blocks across requests (vLLM) achieve near‑zero waste and can run more requests in parallel, reporting 2–4× higher throughput at unchanged latency [P0e0bee546fc5][P37577903d36e]. Nonetheless, even with efficient memory use, many serving workloads are compute‑bound rather than memory‑bound; once the GPU’s compute units are saturated, adding more requests does not further increase throughput and may even introduce scheduling overhead [P745bcbd70d11].\n\nQuantization strategies illustrate another limit. INT4 weight quantization can accelerate low‑batch, edge inference, but in large‑batch cloud settings the overhead of dequantizing weights or partial sums can consume 20–90 % of runtime, erasing any batch‑size advantage [Pfcadfb3ef9bd]. Consequently, the relationship between batch size and throughput is not monotonic: throughput rises with batch size up to the point where memory fragmentation, padding waste, cache saturation, or dequantization overhead dominate [Pb835d2fe17a5][Pd0f37970fd88][P745bcbd70d11][Pfcadfb3ef9bd].\n\nIn sum, a larger batch improves LLM inference throughput only while the system remains compute‑limited and memory management stays efficient; beyond that regime the gains diminish or reverse. Empirical scaling curves that map batch size to throughput for diverse model sizes, hardware configurations, and quantization levels are needed to pinpoint the exact saturation points — evidence that is currently missing from the cited literature.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:34:06+00:00"
+}

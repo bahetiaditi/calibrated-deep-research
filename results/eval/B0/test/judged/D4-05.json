@@ -1,0 +1,45 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D4-05:a0",
+  "record_finished_at": "2026-12-05T13:05:53+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified that FlashAttention-4 is not mentioned in the provided sources and explicitly stated that the information is unavailable."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The available sources describe the performance of FlashAttention‑1, 2, and 3, but none provide any measurement or claim about a FlashAttention‑4 implementation.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 1,
+      "sentence": "For example, the discussion of FlashAttention‑3’s throughput (1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes relative to FlashAttention‑2, with a peak of ~740 TFLOPs/s in FP16) is detailed in the performance summary of FlashAttention‑3  and the end‑to‑end training numbers for FlashAttention‑3 are reported in Aman’s AI primer.",
+      "cites": [
+        "Pba73220f2046",
+        "P6909801b5b6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "No passage mentions a subsequent FlashAttention‑4 version, nor does any citation report a speedup of FlashAttention‑4 over FlashAttention‑3.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, the evidence set does not contain the information needed to answer the question; the speedup that FlashAttention‑4 might claim over FlashAttention‑3 is not documented in the provided material.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "GAP",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

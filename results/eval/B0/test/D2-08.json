@@ -1,0 +1,52 @@
+{
+  "id": "D2-08",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D2-08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How many documents should I retrieve?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nRetrieval‑augmented generation systems typically retrieve only a handful of passages per query. In the original RAG experiments the retriever was asked to return either five or ten documents during training, and the same top‑k value was later chosen for test based on development‑set tuning [1]. Training with five versus ten documents did not produce a measurable gap in overall accuracy, indicating that either setting is sufficient for learning [2].\n\nAt inference time the number of retrieved documents can be varied without retraining, and this choice influences both performance and latency. For the RAG‑Sequence variant, increasing k beyond ten continues to raise open‑domain question‑answering scores in a monotonic fashion, so larger k values can be beneficial if computational cost is acceptable [2]. In contrast, the RAG‑Token model, which can draw a different document for each generated token, reaches its peak performance at ten retrieved documents; adding more does not improve results and may even hurt efficiency [2].\n\nThus, a practical recommendation is to retrieve ten documents per query as a default. This number balances the marginal gains observed for token‑wise marginalization with the modest runtime overhead, and it matches the setting that yielded the best reported results across tasks. If the downstream task is strictly sequence‑level (RAG‑Sequence) and computational resources permit, one may experiment with larger k values, but the evidence suggests diminishing returns after ten for most configurations.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Experiments — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "Retrieval‑augmented generation systems typically retrieve only a handful of passages per query. In the original RAG experiments the retriever was asked to return either five or ten documents during training, and the same top‑k value was later chosen for test based on development‑set tuning [P0422bbcac7bb]. Training with five versus ten documents did not produce a measurable gap in overall accuracy, indicating that either setting is sufficient for learning [Pd322df20ff9c]. \n\nAt inference time the number of retrieved documents can be varied without retraining, and this choice influences both performance and latency. For the RAG‑Sequence variant, increasing k beyond ten continues to raise open‑domain question‑answering scores in a monotonic fashion, so larger k values can be beneficial if computational cost is acceptable [Pd322df20ff9c]. In contrast, the RAG‑Token model, which can draw a different document for each generated token, reaches its peak performance at ten retrieved documents; adding more does not improve results and may even hurt efficiency [Pd322df20ff9c]. \n\nThus, a practical recommendation is to retrieve ten documents per query as a default. This number balances the marginal gains observed for token‑wise marginalization with the modest runtime overhead, and it matches the setting that yielded the best reported results across tasks. If the downstream task is strictly sequence‑level (RAG‑Sequence) and computational resources permit, one may experiment with larger k values, but the evidence suggests diminishing returns after ten for most configurations.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:50:00+00:00"
+}

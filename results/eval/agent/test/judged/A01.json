@@ -1,0 +1,61 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A01:a0",
+  "record_finished_at": "2026-12-04T11:01:02+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA can shrink the amount of trainable parameters needed to adapt GPT‑3 175B by roughly four orders of magnitude, cutting the parameter count by a factor of about 10,000 relative to full fine‑tuning.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the same comparison, the GPU memory required for the adaptation process is reduced by about threefold.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "These reductions stem from freezing the original model weights and inserting low‑rank decomposition matrices that are the only components updated during downstream training.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The evidence does not establish whether using LoRA with GPT‑3 175B introduces any inference latency, nor does it quantify any latency change compared with the baseline full model.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "No cited source provides a measured latency impact for this specific model, so the question of added inference latency remains unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

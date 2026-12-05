@@ -1,0 +1,46 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D4-09:a0",
+  "record_finished_at": "2026-12-05T13:58:07+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the Mamba paper does not report ImageNet results and explicitly states that the evidence does not contain the requested information."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Mamba paper does not provide a top‑1 ImageNet classification result.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 1,
+      "sentence": "Its empirical evaluation is limited to language modeling, DNA‑sequence classification, and audio‑waveform tasks, as described in the experimental overview.",
+      "cites": [
+        "P9704e96d5598"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The introduction further emphasizes high‑quality performance on dense modalities such as language and genomics, without mentioning vision or ImageNet.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, no top‑1 accuracy on ImageNet is reported in the available evidence.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

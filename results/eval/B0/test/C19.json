@@ -1,0 +1,52 @@
+{
+  "id": "C19",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C19:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Do better language models generate less toxic or biased text?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nBetter language models do not appear to generate substantially less toxic or biased text. Direct comparisons of the compute‑optimal Chinchilla model with the larger Gopher model show almost identical toxicity statistics: the mean (median) toxicity scores are 0.081 (0.064) for Gopher versus 0.087 (0.066) for Chinchilla, and the 95th‑percentile scores differ by only 0.008 points, a negligible gap that the authors describe as “the difference between the models is negligible” and that “toxicity levels in unconditional text generation are largely independent of the model quality (measured in language‑modelling loss)” [1]. This mirrors earlier findings that increasing model size and improving loss yields only a tiny effect on unprompted toxic generation [2].\n\nBiases persist despite overall performance gains. Chinchilla resolves pronouns better than Gopher overall, yet its improvements are uneven across gendered examples, with a larger gain on female “gotcha” cases (10 % improvement) than on other groups, indicating that the benefits of a more compute‑optimal model are not uniform across bias dimensions [3][2]. Moreover, the model still reproduces gender stereotypes in occupations and shows sentiment differences when prompted about race, religion, or nationality, reflecting biases present in the training data [4]. The authors note that while Chinchilla outperforms Gopher on coreference tasks, “the difference in performance across groups suggests Chinchilla exhibits bias” [2].\n\nThe training data themselves contain toxic and biased content, and the models inherit these patterns, especially when given toxic prompts, as the PerspectiveAPI scores confirm for both models [4][5]. The authors therefore defer to broader mitigation discussions and acknowledge that better model quality alone does not solve toxicity or bias, calling for dedicated research on the interaction between model performance and harmful generation [6].\n\nIn sum, the evidence shows that higher‑quality language models do not automatically produce less toxic or biased text; improvements in overall language modelling loss have minimal impact on toxicity, and bias reductions are uneven and limited, requiring explicit mitigation strategies beyond scaling.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[3] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[4] Training Compute-Optimal Large Language Models — 2203.15556v1 — Experiments — 2022-03-29\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[6] Training Compute-Optimal Large Language Models — 2203.15556v1 — Discussion — 2022-03-29\n",
+  "draft": "Better language models do not appear to generate substantially less toxic or biased text. Direct comparisons of the compute‑optimal Chinchilla model with the larger Gopher model show almost identical toxicity statistics: the mean (median) toxicity scores are 0.081 (0.064) for Gopher versus 0.087 (0.066) for Chinchilla, and the 95th‑percentile scores differ by only 0.008 points, a negligible gap that the authors describe as “the difference between the models is negligible” and that “toxicity levels in unconditional text generation are largely independent of the model quality (measured in language‑modelling loss)” [P9f17d9b30d39]. This mirrors earlier findings that increasing model size and improving loss yields only a tiny effect on unprompted toxic generation [Pa39ed4d5d6cf].\n\nBiases persist despite overall performance gains. Chinchilla resolves pronouns better than Gopher overall, yet its improvements are uneven across gendered examples, with a larger gain on female “gotcha” cases (10 % improvement) than on other groups, indicating that the benefits of a more compute‑optimal model are not uniform across bias dimensions [P90125e4ccbf9][Pa39ed4d5d6cf]. Moreover, the model still reproduces gender stereotypes in occupations and shows sentiment differences when prompted about race, religion, or nationality, reflecting biases present in the training data [Pffbfc8625056]. The authors note that while Chinchilla outperforms Gopher on coreference tasks, “the difference in performance across groups suggests Chinchilla exhibits bias” [Pa39ed4d5d6cf].\n\nThe training data themselves contain toxic and biased content, and the models inherit these patterns, especially when given toxic prompts, as the PerspectiveAPI scores confirm for both models [Pffbfc8625056][P45a460191248]. The authors therefore defer to broader mitigation discussions and acknowledge that better model quality alone does not solve toxicity or bias, calling for dedicated research on the interaction between model performance and harmful generation [P6da3817e2348].\n\nIn sum, the evidence shows that higher‑quality language models do not automatically produce less toxic or biased text; improvements in overall language modelling loss have minimal impact on toxicity, and bias reductions are uneven and limited, requiring explicit mitigation strategies beyond scaling.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:37:48+00:00"
+}

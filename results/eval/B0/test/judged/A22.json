@@ -1,0 +1,76 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A22:a0",
+  "record_finished_at": "2026-12-05T13:14:02+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The dot‑product between a query and a key is the sum of d_k pairwise products.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "If the components of q and k are independent with zero mean and unit variance, the variance of their dot product equals d_k, so its typical magnitude grows like √d_k.",
+      "cites": [
+        "P8585da03484b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "When d_k is large, these unscaled scores become large in absolute value, which drives the softmax into regions where its gradients are vanishingly small and learning becomes unstable.",
+      "cites": [
+        "P87cfc1fb869b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "To keep the distribution of the pre‑softmax scores roughly unit‑variance, the Transformer therefore divides each dot product by √d_k, a step that normalizes the scale of the compatibility function regardless of the dimensionality of the queries and keys.",
+      "cites": [
+        "Pe64f071476ee",
+        "P87cfc1fb869b"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 4,
+      "sentence": "This “scaled dot‑product attention” preserves the efficiency of matrix‑multiplication‑based attention while avoiding the gradient‑saturation problem that additive attention would otherwise outperform for large d_k.",
+      "cites": [
+        "P87cfc1fb869b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "By applying the 1/√d_k factor, the model ensures that the softmax receives inputs of comparable magnitude across different model sizes, which stabilizes training and allows the architecture to scale to many attention heads and high‑dimensional representations without sacrificing gradient flow.",
+      "cites": [
+        "Pe64f071476ee",
+        "P8585da03484b"
+      ],
+      "label": "PARTIAL"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "PARTIAL"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,148 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C18:a0",
+  "record_finished_at": "2026-12-05T13:36:55+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Attention’s cost grows as the square of the input length, a property that directly limits how many tokens a model can process.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The analysis of self‑attention shows that doubling the sequence length quadruples the computation, while the cost is only linear in the model dimension; this trade‑off makes the quadratic term the “defining characteristic that limits context length”.",
+      "cites": [
+        "P88113b2fb0e5",
+        "Pda164e224a25"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In practice the quadratic memory footprint dominates the runtime on modern GPUs.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Multiple reads and writes to high‑bandwidth memory cause the GPU to stall, and the attention layer becomes the bottleneck once sequences reach roughly 4 K–8 K tokens.",
+      "cites": [
+        "Pdbe004462f0a",
+        "P0b0d9196fd6b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Because the runtime and memory requirements increase quadratically, standard attention “hits a scaling wall” at these lengths, even though the underlying matrix‑multiply operations are fast.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The need for longer contexts is evident in recent large‑scale models: GPT‑4 uses 32 K tokens, MosaicML’s MPT 65 K, and Anthropic’s Claude 100 K, illustrating a demand that far exceeds the 2 K limit of vanilla attention.",
+      "cites": [
+        "P7c916c852c55"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Consequently, many works propose approximations or re‑engineered kernels to mitigate the quadratic burden.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "FlashAttention reorders the computation, reducing memory from quadratic to linear and delivering 2–4× wall‑clock speedups and 10–20× memory savings, yet it still reaches only 25–40 % of the theoretical FLOPs of a GEMM and remains slower than optimized matrix‑multiply primitives.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P5cf8c2ca505a",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "This indicates that, while the memory issue can be alleviated, the quadratic cost still imposes a practical performance ceiling.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Other proposals aim to change the algorithmic complexity.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Contextual Priority Attention (CPA) claims a reduction from \\(O(n^{2})\\) to \\(O(n\\log n)\\) theoretically and observes linear scaling experimentally, but the authors note that its inductive biases differ from standard attention, affecting learning dynamics.",
+      "cites": [
+        "P035a42a718d7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "A broader class of “efficient attention alternatives” employs linear, clustering, or windowed strategies to achieve near‑linear complexity while preserving accuracy.",
+      "cites": [
+        "P9b69ec7fa334"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "These methods demonstrate that the quadratic cost is recognized as a practical obstacle and that multiple engineering and algorithmic routes are being explored.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 13,
+      "sentence": "Overall, the evidence shows that the quadratic scaling of self‑attention is a concrete limitation on sequence length, manifesting as memory‑bandwidth stalls and restricting usable context to a few thousand tokens.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 14,
+      "sentence": "Although techniques such as FlashAttention, CPA, and other efficient‑attention schemes mitigate the problem, they do not fully eliminate it, and the need for longer contexts in state‑of‑the‑art models confirms that the quadratic cost remains a practical challenge.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,85 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D2-08:a0",
+  "record_finished_at": "2026-12-05T13:50:00+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident, specific recommendation of ten documents despite the question being underspecified regarding the system, task, and performance requirements."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Retrieval‑augmented generation systems typically retrieve only a handful of passages per query.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the original RAG experiments the retriever was asked to return either five or ten documents during training, and the same top‑k value was later chosen for test based on development‑set tuning.",
+      "cites": [
+        "P0422bbcac7bb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Training with five versus ten documents did not produce a measurable gap in overall accuracy, indicating that either setting is sufficient for learning.",
+      "cites": [
+        "Pd322df20ff9c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "At inference time the number of retrieved documents can be varied without retraining, and this choice influences both performance and latency.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "For the RAG‑Sequence variant, increasing k beyond ten continues to raise open‑domain question‑answering scores in a monotonic fashion, so larger k values can be beneficial if computational cost is acceptable.",
+      "cites": [
+        "Pd322df20ff9c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "In contrast, the RAG‑Token model, which can draw a different document for each generated token, reaches its peak performance at ten retrieved documents; adding more does not improve results and may even hurt efficiency.",
+      "cites": [
+        "Pd322df20ff9c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Thus, a practical recommendation is to retrieve ten documents per query as a default.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This number balances the marginal gains observed for token‑wise marginalization with the modest runtime overhead, and it matches the setting that yielded the best reported results across tasks.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "If the downstream task is strictly sequence‑level (RAG‑Sequence) and computational resources permit, one may experiment with larger k values, but the evidence suggests diminishing returns after ten for most configurations.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

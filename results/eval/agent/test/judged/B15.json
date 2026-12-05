@@ -1,0 +1,11 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B15:a0",
+  "record_finished_at": "2026-12-04T16:18:29+00:00",
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ]
+}

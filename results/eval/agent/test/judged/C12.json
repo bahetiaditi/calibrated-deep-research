@@ -1,0 +1,89 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:C12:a0",
+  "record_finished_at": "2026-12-04T17:43:45+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Evidence shows that adding retrieval does not eliminate hallucination.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "PassiveQA’s analysis of standard and enhanced retrieval‑augmented generation (RAG) systems finds they “do not reliably exhibit… epistemic awareness, defaulting to answer generation even when information is insufficient,” which directly leads to overconfident or hallucinated responses.",
+      "cites": [
+        "Pa8b576a9da4c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The broader RAG literature also notes that while retrieval‑augmented models combine parametric and non‑parametric memory, “their ability to access and precisely manipulate knowledge is still limited” and “providing provenance… remain open research problems”.",
+      "cites": [
+        "P8c34ece2e39c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Neither source reports that retrieval guarantees factual grounding; instead they highlight persistent gaps in knowledge access and provenance that can produce incorrect output.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "No cited work demonstrates that retrieval alone stops hallucination, nor does any passage provide systematic evidence that RAG consistently reduces hallucination rates across tasks.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "The available studies focus on other aspects—such as query resolution strategies, metadata‑aware retrieval, or toolkits for hallucination detection—but do not present empirical results showing retrieval eliminates hallucination.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "The question of what specific limitations or failure cases have been reported for retrieval‑augmented models in preventing hallucination could not be established from the provided evidence.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The corpus contains no detailed analysis of such failure modes, leaving that aspect unresolved.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "Consequently, the current evidence does not support the claim that adding retrieval stops a model from hallucinating, and the literature does not yet clarify the precise boundaries of retrieval‑augmented hallucination mitigation.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

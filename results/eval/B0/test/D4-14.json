@@ -1,0 +1,52 @@
+{
+  "id": "D4-14",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-14:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How much faster is SGLang than vLLM at serving LLMs?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe only quantitative performance data in the supplied material concern vLLM itself. Across several experiments vLLM is reported to increase LLM‑serving throughput by roughly two‑ to four‑fold relative to earlier state‑of‑the‑art systems such as Orca and FasterTransformer [1][2][3]. No passage in the evidence set mentions SGLang, nor provides any benchmark that directly compares SGLang with vLLM. Consequently, the available sources do not allow an estimate of how much faster SGLang is than vLLM; the relative speedup remains unspecified in the provided literature.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Conclusion — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n",
+  "draft": "The only quantitative performance data in the supplied material concern vLLM itself. Across several experiments vLLM is reported to increase LLM‑serving throughput by roughly two‑ to four‑fold relative to earlier state‑of‑the‑art systems such as Orca and FasterTransformer [P0e0bee546fc5][P690787fa032e][P13e5ccd0a1b7]. No passage in the evidence set mentions SGLang, nor provides any benchmark that directly compares SGLang with vLLM. Consequently, the available sources do not allow an estimate of how much faster SGLang is than vLLM; the relative speedup remains unspecified in the provided literature.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T14:00:47+00:00"
+}

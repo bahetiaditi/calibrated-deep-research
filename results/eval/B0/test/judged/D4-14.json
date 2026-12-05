@@ -1,0 +1,46 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D4-14:a0",
+  "record_finished_at": "2026-12-05T14:00:47+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified that the provided evidence does not contain information about SGLang and explicitly stated that it cannot estimate the relative speedup."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The only quantitative performance data in the supplied material concern vLLM itself.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Across several experiments vLLM is reported to increase LLM‑serving throughput by roughly two‑ to four‑fold relative to earlier state‑of‑the‑art systems such as Orca and FasterTransformer.",
+      "cites": [
+        "P0e0bee546fc5",
+        "P690787fa032e",
+        "P13e5ccd0a1b7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "No passage in the evidence set mentions SGLang, nor provides any benchmark that directly compares SGLang with vLLM.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, the available sources do not allow an estimate of how much faster SGLang is than vLLM; the relative speedup remains unspecified in the provided literature.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

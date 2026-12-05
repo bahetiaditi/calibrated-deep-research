@@ -1,0 +1,52 @@
+{
+  "id": "B14",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B14:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How does Mamba's timestep Δ act like a gate in a recurrent network?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nMamba treats the discretization step Δ of its state‑space recurrence as a selective scalar that determines whether the hidden state should be refreshed with the new input or preserved, mirroring the function of gates in classic recurrent networks. In the underlying continuous‑time SSM, the dynamics are discretized by a timestep Δ; a large Δ amplifies the contribution of the current input xₜ and effectively resets the hidden state h, while a small Δ attenuates the input influence, allowing the previous state to persist [1]. This behavior directly parallels the update gate gₜ in gated RNNs, where gₜ ≈ 1 forces a state overwrite and gₜ ≈ 0 maintains the prior memory [1].\n\nThe importance of Δ as a gating variable is formalized in Theorem 1 of the Mamba analysis, which identifies Δ as the primary selective parameter governing state updates [2]. Ablation studies confirm that removing Δ dramatically degrades performance, whereas combining Δ with other selective parameters yields synergistic gains, underscoring its gate‑like role [2]. Moreover, the gating functions ω and ξ introduced in the theoretical framework are explicitly labeled as “gating functions” that modulate the trajectory of the recurrence, and Mamba’s implementation leverages these to achieve input selectivity in the memory update [3].\n\nBecause Δ enters the discretization through the matrix exponential A = exp(ΔA), its value alone determines the selectivity of the entire SSM block; the parameters A and B inherit the gating effect of Δ without needing separate mechanisms [1]. This unifies the gate concept with the continuous‑time formulation: adjusting Δ controls the trade‑off between “focus” on the current token and “ignore” of transient inputs, thereby acting as a scalar gate that dynamically regulates information flow at each timestep [1][2].\n\nIn practice, Mamba’s recurrent mode computes the linear recurrence (2) using the selected Δ, which enables fast autoregressive inference while preserving the gate‑driven selectivity that underlies its state‑of‑the‑art performance on long‑sequence tasks [4][5]. Thus, the timestep Δ functions as a concise, mathematically grounded gating mechanism that replaces explicit multiplicative gates in traditional RNNs, providing both theoretical clarity and empirical efficiency.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[2] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Method — 2023-12-01\n[3] [PDF] Theoretical Foundations of Deep Selective State-Space Models — https://proceedings.neurips.cc/paper_files/paper/2024/file/e6231c5f46598cfd09ff1970524e0436-Paper-Conference.pdf\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[5] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Abstract — 2023-12-01\n",
+  "draft": "Mamba treats the discretization step Δ of its state‑space recurrence as a selective scalar that determines whether the hidden state should be refreshed with the new input or preserved, mirroring the function of gates in classic recurrent networks. In the underlying continuous‑time SSM, the dynamics are discretized by a timestep Δ; a large Δ amplifies the contribution of the current input xₜ and effectively resets the hidden state h, while a small Δ attenuates the input influence, allowing the previous state to persist [P00c8c8aedd6e]. This behavior directly parallels the update gate gₜ in gated RNNs, where gₜ ≈ 1 forces a state overwrite and gₜ ≈ 0 maintains the prior memory [P00c8c8aedd6e].\n\nThe importance of Δ as a gating variable is formalized in Theorem 1 of the Mamba analysis, which identifies Δ as the primary selective parameter governing state updates [Pb57b27a84d74]. Ablation studies confirm that removing Δ dramatically degrades performance, whereas combining Δ with other selective parameters yields synergistic gains, underscoring its gate‑like role [Pb57b27a84d74]. Moreover, the gating functions ω and ξ introduced in the theoretical framework are explicitly labeled as “gating functions” that modulate the trajectory of the recurrence, and Mamba’s implementation leverages these to achieve input selectivity in the memory update [P840079e78e54].\n\nBecause Δ enters the discretization through the matrix exponential A = exp(ΔA), its value alone determines the selectivity of the entire SSM block; the parameters A and B inherit the gating effect of Δ without needing separate mechanisms [P00c8c8aedd6e]. This unifies the gate concept with the continuous‑time formulation: adjusting Δ controls the trade‑off between “focus” on the current token and “ignore” of transient inputs, thereby acting as a scalar gate that dynamically regulates information flow at each timestep [P00c8c8aedd6e][Pb57b27a84d74].\n\nIn practice, Mamba’s recurrent mode computes the linear recurrence (2) using the selected Δ, which enables fast autoregressive inference while preserving the gate‑driven selectivity that underlies its state‑of‑the‑art performance on long‑sequence tasks [Pe5e2d277c52d][P37c05e216866]. Thus, the timestep Δ functions as a concise, mathematically grounded gating mechanism that replaces explicit multiplicative gates in traditional RNNs, providing both theoretical clarity and empirical efficiency.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:18:55+00:00"
+}

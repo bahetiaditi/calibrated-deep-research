@@ -1,0 +1,52 @@
+{
+  "id": "C02",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C02:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Is the Chinchilla rule of about 20 training tokens per parameter still the right target?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe original Chinchilla analysis established that compute‑optimal training requires roughly twenty tokens for every model parameter, correcting earlier prescriptions that favored larger models with relatively little data [1][2][3]. Empirically, GPT‑3’s 175 B‑parameter model was trained on about 300 B tokens—under two tokens per parameter—demonstrating severe undertraining relative to the Chinchilla target [1][4]. Subsequent scaling work confirmed that the optimal policy is to increase model size and token count in lockstep, doubling one when the other is doubled, a relationship that held across more than four hundred training runs spanning from 70 M to 16 B parameters [5][6].\n\nFollow‑up measurements show that many modern systems exceed the Chinchilla ratio. Llama‑2 70 B was trained at roughly 28 tokens per parameter, Llama‑3 at about 150, and frontier models now operate with 1 000 + tokens per parameter—far beyond the compute‑optimal point yet justified by downstream inference economics [4]. A replication effort by Epoch AI reproduced the Chinchilla scaling law and found its estimates consistent with a twenty‑token‑per‑parameter policy, though confidence intervals remain wide and the fitted parametric model differs from the original [7].\n\nRecent extensions of the scaling framework argue that the original data set was limited to runs with at most ~100 tokens per parameter, and that when models are deployed at inference scale the optimal token budget can shift upward. One study shows that a 6 B‑parameter model trained on 1.18 × the Chinchilla‑prescribed data achieves comparable performance while reducing inference FLOPs, and that larger, higher‑quality models benefit from even higher token ratios to balance training and inference costs [8][9]. These analyses suggest that while the twenty‑token rule remains a reliable baseline for compute‑optimal pre‑training, it may no longer be the singular target for models where inference demand dominates or where developers intentionally over‑train to improve downstream utility. In sum, the Chinchilla rule still provides a solid reference point, but contemporary practice and newer scaling investigations indicate that higher token‑per‑parameter ratios can be justified depending on deployment constraints and performance goals [4][8][9].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[2] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[3] Chinchilla Scaling Laws: Compute-Optimal LLM Training - Interactive — https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training\n[4] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n[6] Training Compute-Optimal Large Language Models — 2203.15556v1 — Introduction — 2022-03-29\n[7] Chinchilla scaling: A replication attempt | Epoch AI — https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt\n[8] Beyond Chinchilla-Optimal:Accounting for Inference in Language Model Scaling Laws — https://arxiv.org/html/2401.00448v3\n[9] Beyond Chinchilla-Optimal:Accounting for Inference in Language Model Scaling Laws — https://arxiv.org/html/2401.00448v3\n",
+  "draft": "The original Chinchilla analysis established that compute‑optimal training requires roughly twenty tokens for every model parameter, correcting earlier prescriptions that favored larger models with relatively little data [P916998575d96][P9b2d575eacd3][P2a2e117191bc]. Empirically, GPT‑3’s 175 B‑parameter model was trained on about 300 B tokens—under two tokens per parameter—demonstrating severe undertraining relative to the Chinchilla target [P916998575d96][P7fa9342d0dc0]. Subsequent scaling work confirmed that the optimal policy is to increase model size and token count in lockstep, doubling one when the other is doubled, a relationship that held across more than four hundred training runs spanning from 70 M to 16 B parameters [Pbcc634befd2e][P6b4994dbafeb].\n\nFollow‑up measurements show that many modern systems exceed the Chinchilla ratio. Llama‑2 70 B was trained at roughly 28 tokens per parameter, Llama‑3 at about 150, and frontier models now operate with 1 000 + tokens per parameter—far beyond the compute‑optimal point yet justified by downstream inference economics [P7fa9342d0dc0]. A replication effort by Epoch AI reproduced the Chinchilla scaling law and found its estimates consistent with a twenty‑token‑per‑parameter policy, though confidence intervals remain wide and the fitted parametric model differs from the original [P1bff5a5e81b4].\n\nRecent extensions of the scaling framework argue that the original data set was limited to runs with at most ~100 tokens per parameter, and that when models are deployed at inference scale the optimal token budget can shift upward. One study shows that a 6 B‑parameter model trained on 1.18 × the Chinchilla‑prescribed data achieves comparable performance while reducing inference FLOPs, and that larger, higher‑quality models benefit from even higher token ratios to balance training and inference costs [Pae18b42662f1][Pfcb5e50ce286]. These analyses suggest that while the twenty‑token rule remains a reliable baseline for compute‑optimal pre‑training, it may no longer be the singular target for models where inference demand dominates or where developers intentionally over‑train to improve downstream utility. In sum, the Chinchilla rule still provides a solid reference point, but contemporary practice and newer scaling investigations indicate that higher token‑per‑parameter ratios can be justified depending on deployment constraints and performance goals [P7fa9342d0dc0][Pae18b42662f1][Pfcb5e50ce286].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 9,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:55:19+00:00"
+}

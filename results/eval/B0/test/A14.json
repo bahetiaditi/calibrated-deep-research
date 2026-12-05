@@ -1,0 +1,52 @@
+{
+  "id": "A14",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A14:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What did the LoRA authors find about how the learned update ΔW relates to the pretrained weights W?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe LoRA authors discovered that the weight update learned during downstream adaptation can be expressed as a low‑rank matrix product ΔW = B A, where B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r ≪ min(d,k) [1][2]. By initializing A with a random Gaussian and B to zero, the update starts at zero and grows only in the low‑rank subspace defined by B and A [3]. Empirically they showed that even extremely low ranks—sometimes as small as r = 1 or 2—are sufficient to achieve reasonable performance on inference tasks, indicating that the learned ΔW does not need to span the full rank of the pretrained matrix W [4].\n\nBecause both the frozen pretrained matrix W₀ and the low‑rank update ΔW are multiplied by the same input and summed coordinate‑wise, the authors argued that this formulation makes it easier to interpret how the update relates to the original weights [3]. Their study was motivated by the hypothesis that updates to pretrained weights have a low “intrinsic rank,” mirroring observations that pretrained language models themselves possess a low intrinsic dimensionality [2]. This hypothesis led them to ask whether ΔW is highly correlated with W and how its magnitude compares to W, questions they framed explicitly in the paper [5]. However, the excerpts do not provide quantitative results for these correlation or magnitude analyses, leaving the empirical relationship between ΔW and W under‑reported in the available evidence.\n\nOverall, the authors’ findings emphasize that the adaptation ΔW can be captured by a very compact low‑rank factorization, that such a factorization is sufficient for strong downstream performance, and that this structure suggests a close, interpretable relationship between the learned update and the original pretrained weights, even though the precise degree of correlation remains unspecified in the cited passages.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[4] LoRA— Low-Rank Adaptation Intuitively explained — https://pub.towardsai.net/lora-its-newer-variants-explained-like-never-before-e2f450efaeb1\n[5] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "The LoRA authors discovered that the weight update learned during downstream adaptation can be expressed as a low‑rank matrix product ΔW = B A, where B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r ≪ min(d,k) [P4bea7a6d24b0][P364fd276edbd]. By initializing A with a random Gaussian and B to zero, the update starts at zero and grows only in the low‑rank subspace defined by B and A [P2a030c1cacf7]. Empirically they showed that even extremely low ranks—sometimes as small as r = 1 or 2—are sufficient to achieve reasonable performance on inference tasks, indicating that the learned ΔW does not need to span the full rank of the pretrained matrix W [P42f346ef39bc]. \n\nBecause both the frozen pretrained matrix W₀ and the low‑rank update ΔW are multiplied by the same input and summed coordinate‑wise, the authors argued that this formulation makes it easier to interpret how the update relates to the original weights [P2a030c1cacf7]. Their study was motivated by the hypothesis that updates to pretrained weights have a low “intrinsic rank,” mirroring observations that pretrained language models themselves possess a low intrinsic dimensionality [P364fd276edbd]. This hypothesis led them to ask whether ΔW is highly correlated with W and how its magnitude compares to W, questions they framed explicitly in the paper [P45dc0d52f805]. However, the excerpts do not provide quantitative results for these correlation or magnitude analyses, leaving the empirical relationship between ΔW and W under‑reported in the available evidence. \n\nOverall, the authors’ findings emphasize that the adaptation ΔW can be captured by a very compact low‑rank factorization, that such a factorization is sufficient for strong downstream performance, and that this structure suggests a close, interpretable relationship between the learned update and the original pretrained weights, even though the precise degree of correlation remains unspecified in the cited passages.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:08:50+00:00"
+}

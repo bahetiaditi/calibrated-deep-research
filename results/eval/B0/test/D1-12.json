@@ -1,0 +1,52 @@
+{
+  "id": "D1-12",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-12:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why does RAG perform worst on FEVER when it uses BM25 retrieval?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nRAG’s BM25 variant underperforms on FEVER because the static, word‑overlap based retriever cannot be tuned to the entailment‑heavy demands of the task. FEVER requires not only finding Wikipedia passages that mention the claim’s entities but also reasoning over those passages to decide support, refutation, or lack of information [1]. A BM25 index supplies documents that overlap lexically with the claim, which can be useful for entity‑centric queries [2], yet it offers no mechanism for the model to adjust which passages are most informative for the downstream classification. The RAG architecture, by contrast, learns a dense retriever jointly with the generator, allowing the retrieval distribution p(z|x) to be shaped by the loss on the final task [3]. When the retriever is frozen or replaced by BM25, the retrieval scores are used directly as logits but remain fixed, preventing the model from biasing toward evidence that best supports the entailment decision [2][3].\n\nEmpirically, the BM25‑based RAG variants achieve label accuracies of 29.7 % (Token) and 31.8 % (Sequence) on FEVER, far below the 43.5 % and 44.0 % attained by the learned dense retriever [4]. This gap illustrates that, despite FEVER’s entity‑centric nature, the classification component benefits substantially from retrieval that is optimized for the specific reasoning patterns required by the dataset. In other tasks such as open‑domain QA, the advantage of differentiable retrieval is even more pronounced, confirming that end‑to‑end learned retrieval is crucial when the downstream objective goes beyond simple lexical matching [2]. Consequently, RAG performs worst on FEVER with BM25 because the static retrieval cannot provide the task‑specific evidence needed for accurate entailment, whereas the learned dense retriever can adapt its document selection to improve classification performance.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "RAG’s BM25 variant underperforms on FEVER because the static, word‑overlap based retriever cannot be tuned to the entailment‑heavy demands of the task. FEVER requires not only finding Wikipedia passages that mention the claim’s entities but also reasoning over those passages to decide support, refutation, or lack of information [Pc0a6305a4575]. A BM25 index supplies documents that overlap lexically with the claim, which can be useful for entity‑centric queries [Pe7fed777ba40], yet it offers no mechanism for the model to adjust which passages are most informative for the downstream classification. The RAG architecture, by contrast, learns a dense retriever jointly with the generator, allowing the retrieval distribution p(z|x) to be shaped by the loss on the final task [Pbeba8a496825]. When the retriever is frozen or replaced by BM25, the retrieval scores are used directly as logits but remain fixed, preventing the model from biasing toward evidence that best supports the entailment decision [Pe7fed777ba40][Pbeba8a496825].\n\nEmpirically, the BM25‑based RAG variants achieve label accuracies of 29.7 % (Token) and 31.8 % (Sequence) on FEVER, far below the 43.5 % and 44.0 % attained by the learned dense retriever [P5758f572a828]. This gap illustrates that, despite FEVER’s entity‑centric nature, the classification component benefits substantially from retrieval that is optimized for the specific reasoning patterns required by the dataset. In other tasks such as open‑domain QA, the advantage of differentiable retrieval is even more pronounced, confirming that end‑to‑end learned retrieval is crucial when the downstream objective goes beyond simple lexical matching [Pe7fed777ba40]. Consequently, RAG performs worst on FEVER with BM25 because the static retrieval cannot provide the task‑specific evidence needed for accurate entailment, whereas the learned dense retriever can adapt its document selection to improve classification performance.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T14:03:13+00:00"
+}

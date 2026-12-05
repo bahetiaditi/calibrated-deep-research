@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D1-12:a0",
+  "record_finished_at": "2026-12-05T12:29:15+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies the false premise, rejects the question, and provides the accurate information regarding BM25's performance on the FEVER dataset."
+  }
+}

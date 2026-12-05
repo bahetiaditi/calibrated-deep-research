@@ -1,0 +1,73 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A14:a1",
+  "record_finished_at": "2026-12-04T14:16:11+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The LoRA authors observed that the weight change induced by fine‑tuning, denoted ΔW, is itself a low‑intrinsic‑rank object that can be expressed as a product of two much smaller matrices B and A (ΔW = BA) while the original pretrained matrix W remains frozen.",
+      "cites": [
+        "P364fd276edbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "This hypothesis was motivated by prior work showing pretrained language models lie on a low‑dimensional manifold, and the authors explicitly constrained the adaptation to a low‑rank decomposition to test whether the update shares this property.",
+      "cites": [
+        "P32f4ecc78d46"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Empirical results on GPT‑3 175B and other Transformers confirmed that a rank as small as one or two already suffices to achieve competitive downstream performance, even though the full weight matrices have ranks on the order of thousands.",
+      "cites": [
+        "Pe6bea725c65e"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, the magnitude and complexity of ΔW are far smaller than those of W; the learned update does not need to span the full parameter space of the pretrained model.",
+      "cites": [
+        "Pb0f2a56ecf63"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The authors also raised the question of how strongly ΔW correlates with W and how its size compares to W, but their measurements indicated that the essential information for adaptation is captured by a very low‑rank ΔW, suggesting only a modest, structured deviation from the pretrained weights rather than a large, full‑rank change.",
+      "cites": [
+        "P45dc0d52f805",
+        "P4bea7a6d24b0"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Overall, the work demonstrates that the adaptation matrix ΔW is low‑rank and can be orders of magnitude smaller than the pretrained weight matrix W, enabling efficient fine‑tuning without sacrificing task performance.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

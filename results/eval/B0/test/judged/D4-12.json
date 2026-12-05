@@ -1,0 +1,53 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D4-12:a0",
+  "record_finished_at": "2026-12-05T13:59:47+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that there is no single aggregate score for the KILT benchmark in the source material and provides the specific per-task results instead."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The paper that introduced Retrieval‑Augmented Generation (RAG) reports detailed results on the individual KILT tasks—Natural Questions, FEVER, TriviaQA, WebQuestions, and MS‑MARCO—rather than a single aggregated KILT score.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In Table 2 the authors list generation and classification test scores for each task, e.g., RAG‑Token attains 44.1 % Exact Match on Natural Questions and 55.2 % Bleu‑1 / 66.1 % Rouge‑L on MS‑MARCO, while RAG‑Sequence reaches 44.5 % Exact Match on Natural Questions and 56.8 % Bleu‑1 / 68.0 % Rouge‑L on MS‑MARCO.",
+      "cites": [
+        "Pe983dc3ebaa4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Classification metrics on FEVER are also given (e.g., RAG‑Token scores 43.5 % B‑1, 54.8 % QB‑1, 46.5 % R‑L).",
+      "cites": [
+        "P5758f572a828"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Although these numbers constitute the performance of RAG on the component tasks that compose the KILT benchmark, the authors do not present a unified KILT “overall” score in the cited material.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the evidence does not contain a single KILT benchmark score for RAG; only the per‑task results are available.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

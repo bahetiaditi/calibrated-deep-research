@@ -1,0 +1,52 @@
+{
+  "id": "B25",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B25:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# For a fixed budget, should you favour more parameters? Compare what Chinchilla and QLoRA conclude.\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nChinchilla’s scaling study shows that, for a fixed compute budget, simply adding parameters is not the most efficient way to improve performance. By training over 400 models from 70 M to 16 B parameters on 5–500 B tokens, the authors found that model size and token count must be scaled together: each doubling of parameters should be matched by a doubling of training tokens [1]. The resulting compute‑optimal model, Chinchilla, uses 70 B parameters but consumes four times more data than Gopher, and it uniformly outperforms larger predecessors (Gopher 280 B, GPT‑3 175 B, Jurassic‑1 178 B, MT‑NLG 530 B) on a wide range of downstream tasks [2][3]. Because the extra data reduces the per‑parameter under‑training, Chinchilla also requires less compute for fine‑tuning and inference, making downstream usage cheaper [1]. Thus, under a fixed compute budget, the evidence favours a model that is not maximally large but is trained on proportionally more tokens.\n\nQLoRA addresses a different constraint: the memory budget of fine‑tuning. By quantizing the frozen base model to 4‑bit NF4 and adding only low‑rank adapters, QLoRA slashes VRAM requirements while preserving task performance within about 1 % of full‑precision LoRA [4]. This reduction enables fine‑tuning of a 70 B model on a single 24 GB GPU and a 65 B model on a 46 GB GPU, which would otherwise need 80 GB or more [5][6]. The method back‑propagates through the quantized base but updates only the adapter parameters, so the large model’s expressive capacity remains available at a fraction of the memory cost [5][7][8]. Consequently, for a fixed memory budget, QLoRA recommends keeping as many parameters as possible and compensating for the budget limit with quantization.\n\nIn sum, Chinchilla argues that compute‑optimal performance comes from balancing model size with training data, favouring smaller‑than‑largest models when compute is fixed, whereas QLoRA shows that, when memory is the limiting factor, one can retain very large parameter counts by quantizing the base model and training only lightweight adapters. The two conclusions apply to different resource constraints and should be weighed accordingly.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[3] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[4] LoRA vs QLoRA: Parameter-Efficient Fine-Tuning | MetricGate — https://metricgate.com/blogs/lora-vs-qlora-fine-tuning\n[5] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[6] LoRA vs QLoRA: Parameter-Efficient Fine-Tuning | MetricGate — https://metricgate.com/blogs/lora-vs-qlora-fine-tuning\n[7] What is Quantization - Lightning AI — https://lightning.ai/pages/community/article/what-is-quantization\n[8] Quantization and its effect on Fine-Tuning (QLoRA) — https://apxml.com/courses/introduction-to-llm-fine-tuning/chapter-4-parameter-efficient-fine-tuning-peft/quantization-and-qlora\n",
+  "draft": "Chinchilla’s scaling study shows that, for a fixed compute budget, simply adding parameters is not the most efficient way to improve performance. By training over 400 models from 70 M to 16 B parameters on 5–500 B tokens, the authors found that model size and token count must be scaled together: each doubling of parameters should be matched by a doubling of training tokens [Pbcc634befd2e]. The resulting compute‑optimal model, Chinchilla, uses 70 B parameters but consumes four times more data than Gopher, and it uniformly outperforms larger predecessors (Gopher 280 B, GPT‑3 175 B, Jurassic‑1 178 B, MT‑NLG 530 B) on a wide range of downstream tasks [P6aa0d67434c9][Peb857801db79]. Because the extra data reduces the per‑parameter under‑training, Chinchilla also requires less compute for fine‑tuning and inference, making downstream usage cheaper [Pbcc634befd2e]. Thus, under a fixed compute budget, the evidence favours a model that is not maximally large but is trained on proportionally more tokens.\n\nQLoRA addresses a different constraint: the memory budget of fine‑tuning. By quantizing the frozen base model to 4‑bit NF4 and adding only low‑rank adapters, QLoRA slashes VRAM requirements while preserving task performance within about 1 % of full‑precision LoRA [Pa65b4ee08ffd]. This reduction enables fine‑tuning of a 70 B model on a single 24 GB GPU and a 65 B model on a 46 GB GPU, which would otherwise need 80 GB or more [Pb1c036d89a96][P3bac001addac]. The method back‑propagates through the quantized base but updates only the adapter parameters, so the large model’s expressive capacity remains available at a fraction of the memory cost [Pb1c036d89a96][P4c3d3fc58568][Pae444c59921b]. Consequently, for a fixed memory budget, QLoRA recommends keeping as many parameters as possible and compensating for the budget limit with quantization.\n\nIn sum, Chinchilla argues that compute‑optimal performance comes from balancing model size with training data, favouring smaller‑than‑largest models when compute is fixed, whereas QLoRA shows that, when memory is the limiting factor, one can retain very large parameter counts by quantizing the base model and training only lightweight adapters. The two conclusions apply to different resource constraints and should be weighed accordingly.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:27:26+00:00"
+}

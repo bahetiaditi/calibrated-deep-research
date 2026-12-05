@@ -1,0 +1,88 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A02:a0",
+  "record_finished_at": "2026-12-04T11:08:04+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA reduces the memory required for finetuning large language models by introducing three complementary techniques.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "First, it quantizes the frozen pretrained model to a 4‑bit NormalFloat (NF4) data type, which is designed to be information‑theoretically optimal for normally distributed weights and therefore yields a compact representation without sacrificing downstream performance.",
+      "cites": [
+        "P45d9f67ab112",
+        "P6bd00d9ba477"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Second, it applies a “double quantization” step that further compresses the model by quantizing the quantization constants themselves, saving roughly 0.37 bits per parameter and cutting several gigabytes of memory for a 65 B‑parameter model.",
+      "cites": [
+        "P45d9f67ab112",
+        "P7c52cdc40305",
+        "P71eac611fba7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Third, QLoRA employs “paged optimizers,” which use NVIDIA’s unified‑memory paging to store optimizer states in CPU RAM when the GPU runs out of memory and automatically bring them back for updates, preventing memory spikes during gradient checkpointing.",
+      "cites": [
+        "P45d9f67ab112",
+        "P71eac611fba7",
+        "P7c52cdc40305"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "These three innovations together enable QLoRA to finetune a 65 B‑parameter model on a single 48 GB GPU while preserving the quality of full 16‑bit finetuning.",
+      "cites": [
+        "P45d9f67ab112",
+        "P7c52cdc40305"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The evidence does not establish the precise double‑quantization algorithm used to compress the quantization constants, nor does it detail any specific optimizer‑state compression beyond the general paging mechanism described above.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "Consequently, the exact methods for double‑quantization and any additional optimizer‑state compression remain unresolved.",
+      "cites": [
+        "P45d9f67ab112",
+        "P71eac611fba7"
+      ],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

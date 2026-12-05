@@ -1,0 +1,30 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D4-02:a0",
+  "record_finished_at": "2026-12-05T13:04:40+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified that the information is not in the evidence and noted that the star count is dynamic, despite being forced to provide an answer by its internal configuration."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The available sources mention the vLLM code repository only by providing its URL (https://github.com/vllm‑project/vllm) and describing its design, but none of them report a current GitHub star count for that repository.",
+      "cites": [
+        "P0d14e8dae4be"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Consequently, the evidence does not contain the information needed to state how many stars vLLM has today.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

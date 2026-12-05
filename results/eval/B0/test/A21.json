@@ -1,0 +1,52 @@
+{
+  "id": "A21",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A21:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What retriever and generator does RAG use, and which of their parts are updated during fine-tuning?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nRAG couples a dense‑vector neural retriever with a pre‑trained sequence‑to‑sequence generator and fine‑tunes both components jointly. The retriever is built from a query encoder and a document index; it is initialized from the DPR (Dense Passage Retrieval) model that was trained on Natural Questions and TriviaQA [1]. The generator is a pre‑trained seq2seq transformer such as BART or T5, which provides the parametric memory for language generation [2][3].\n\nDuring end‑to‑end training the system treats the retrieved passages as latent variables and marginalizes over them when computing the likelihood of the target output [3][4]. This process updates the neural weights of the query encoder (the parametric part of the retriever) and the parameters of the seq2seq generator [3]. The document index itself remains a non‑parametric memory; it can be swapped at test time without further training, allowing knowledge to be refreshed without altering model weights [5]. Consequently, fine‑tuning does not modify the stored vectors in the index, but it does adjust how the query encoder scores and selects those vectors, and it refines the generator’s decoding behavior based on the retrieved context [1][4].\n\nThus, RAG’s architecture comprises a DPR‑derived dense retriever (query encoder + static index) and a pre‑trained seq2seq generator, and fine‑tuning updates the query encoder and the generator while leaving the external index unchanged, enabling rapid knowledge updates through index replacement rather than full model retraining [5][6][7].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[5] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[6] Retrieval Augmented Generation (RAG) for LLMs — https://www.promptingguide.ai/research/rag\n[7] Making Retrieval Augmented Generation Fast | Pinecone — https://www.pinecone.io/learn/fast-retrieval-augmented-generation\n",
+  "draft": "RAG couples a dense‑vector neural retriever with a pre‑trained sequence‑to‑sequence generator and fine‑tunes both components jointly. The retriever is built from a query encoder and a document index; it is initialized from the DPR (Dense Passage Retrieval) model that was trained on Natural Questions and TriviaQA [Pf506f9f806ea]. The generator is a pre‑trained seq2seq transformer such as BART or T5, which provides the parametric memory for language generation [P179f4a6db00a][P376cfa74986a]. \n\nDuring end‑to‑end training the system treats the retrieved passages as latent variables and marginalizes over them when computing the likelihood of the target output [P376cfa74986a][P3b76f3ee9a96]. This process updates the neural weights of the query encoder (the parametric part of the retriever) and the parameters of the seq2seq generator [P376cfa74986a]. The document index itself remains a non‑parametric memory; it can be swapped at test time without further training, allowing knowledge to be refreshed without altering model weights [Pe7fed777ba40]. Consequently, fine‑tuning does not modify the stored vectors in the index, but it does adjust how the query encoder scores and selects those vectors, and it refines the generator’s decoding behavior based on the retrieved context [Pf506f9f806ea][P3b76f3ee9a96]. \n\nThus, RAG’s architecture comprises a DPR‑derived dense retriever (query encoder + static index) and a pre‑trained seq2seq generator, and fine‑tuning updates the query encoder and the generator while leaving the external index unchanged, enabling rapid knowledge updates through index replacement rather than full model retraining [Pe7fed777ba40][P479abd294eb9][Pf0e05c90edf7].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:13:32+00:00"
+}

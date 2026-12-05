@@ -1,0 +1,103 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A04:a0",
+  "record_finished_at": "2026-12-05T12:47:27+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba’s authors claim that the model delivers a dramatic speed advantage at inference time while preserving, and in some cases surpassing, the quality of conventional Transformers.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Across several sections of the paper the authors report that a recurrent‑mode Mamba can run at roughly five times the generation throughput of a Transformer of comparable size.",
+      "cites": [
+        "Pe5e2d277c52d",
+        "P37c05e216866",
+        "P702fb650b24e",
+        "Pf8286b6624d3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The gain stems from the fact that Mamba does not maintain a key‑value cache and therefore can process larger batches; the end‑to‑end benchmark in Figure 8 shows a 4–5× higher throughput for a Mamba‑6.9B model compared with a Transformer that is five times smaller (1.3 B parameters).",
+      "cites": [
+        "Pf8286b6624d3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Moreover, the selective‑scan operation that underlies Mamba’s recurrence is reported to be 20–40× faster than a standard PyTorch scan and to outpace the best known attention implementation (FlashAttention‑2) beyond sequence lengths of 2 K.",
+      "cites": [
+        "Pf8286b6624d3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In terms of predictive quality, the authors state that a Mamba‑3B model not only outperforms a same‑size Transformer but also matches the performance of a Transformer twice its size.",
+      "cites": [
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The introduction further quantifies this claim: Mamba‑3B attains roughly four points higher average accuracy on common‑sense reasoning benchmarks than the Pythia‑3B Transformer and even exceeds the larger Pythia‑7B model.",
+      "cites": [
+        "P702fb650b24e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Across modalities, Mamba is described as achieving “state‑of‑the‑art performance” on language, audio, and genomics tasks, with language‑modeling perplexity and downstream evaluations that are on par with, or better than, strong modern Transformer recipes such as LLaMA.",
+      "cites": [
+        "Pea39ebcf9bf0",
+        "Pdf96c23bfe03"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The paper’s high‑quality narrative emphasizes that the selectivity mechanism yields “Transformer‑like performance” while retaining sub‑quadratic computational complexity.",
+      "cites": [
+        "Pe3b3f39fba3e",
+        "Pd22ca6e1ba7c",
+        "P840079e78e54"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Taken together, the evidence suggests that Mamba reports an inference throughput advantage of roughly fivefold over similarly sized Transformers, and a quality profile that matches or surpasses Transformers that are up to twice as large, delivering state‑of‑the‑art results on a range of sequence‑modeling benchmarks.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

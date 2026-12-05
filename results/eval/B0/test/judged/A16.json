@@ -1,0 +1,106 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A16:a0",
+  "record_finished_at": "2026-12-05T13:10:18+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba’s selective state‑space design translates into markedly strong results on both audio waveforms and genomic sequences.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the audio domain, the authors report that Mamba surpasses the previous state‑of‑the‑art autoregressive model SaShiMi (also known as Sashimi) on standard pre‑training benchmarks, delivering higher predictive quality while retaining linear‑time computation.",
+      "cites": [
+        "Pc18e5336cc67",
+        "Pea39ebcf9bf0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Downstream, this improvement is reflected in a more than 50 % reduction of the Fréchet Inception Distance on a challenging speech‑generation task, indicating that the model’s generated audio is perceptually closer to real recordings.",
+      "cites": [
+        "Pea39ebcf9bf0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The same paper’s abstract and conclusion claim that Mamba attains state‑of‑the‑art performance across several modalities, explicitly naming audio as one of the domains where it matches or exceeds the best existing systems.",
+      "cites": [
+        "P37c05e216866",
+        "Pc82a1cede949"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Genomic data exhibit a similar pattern.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The introduction highlights that the selectivity mechanism yields “strong performance on dense modalities such as … genomics,” and that the model’s quality and efficiency together improve results on real data up to one‑million‑length sequences.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Empirical results further show that Mamba outperforms prior leading approaches—including SaShiMi, Hyena, and conventional Transformers—on DNA‑sequence modeling tasks, both in pre‑training loss and downstream metrics.",
+      "cites": [
+        "Pea39ebcf9bf0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The conclusion reiterates that Mamba achieves state‑of‑the‑art results on diverse domains, specifically calling out genomics as an emerging modality that benefits from its long‑context capability.",
+      "cites": [
+        "Pc82a1cede949"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Overall, the evidence indicates that Mamba delivers superior accuracy and efficiency on audio and genomics tasks, consistently beating earlier SSM‑based models and Transformers while scaling linearly with sequence length.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Quantitative details beyond the reported FID reduction for audio and generic “out‑performs” statements for genomics are not provided in the cited passages, leaving the exact magnitude of improvement on DNA‑sequence benchmarks unspecified.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,52 @@
+{
+  "id": "A24",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A24:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# When vLLM runs out of GPU memory for the KV cache, which requests does it preempt, and how does it bring them back?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nvLLM treats the KV cache as a set of fixed‑size blocks that are allocated on the GPU as tokens are generated. When the pool of free physical blocks is exhausted, the system must free space for new tokens. It does so by evicting whole request sequences rather than individual blocks, and the choice of which sequences to evict follows a first‑come‑first‑serve (FCFS) policy: the earliest‑arriving requests are protected, while the most recently arrived ones are the first to be preempted [1].\n\nThe eviction process copies the selected sequences’ KV blocks from GPU memory to a CPU‑side block allocator, which manages the swapped‑out blocks in RAM [2]. After a sequence is preempted, vLLM temporarily halts acceptance of new requests until all preempted sequences have been completed [2]. When a preempted request finishes its generation, the GPU blocks that were freed become available for other work, and the previously evicted KV blocks are transferred back from CPU RAM to the GPU so that the request can resume processing [2].\n\nIn addition to swapping, vLLM can recover a preempted sequence by recomputing its KV cache rather than moving the blocks back. Recomputation concatenates the tokens generated during decoding with the original prompt and rebuilds the KV cache in a single prompt phase, which can be faster than swapping when CPU‑GPU bandwidth is limited [3]. The system therefore offers two recovery paths—direct block swap‑in or recomputation—chosen based on the relative costs of data movement and computation [3].\n\nOverall, when GPU memory for the KV cache runs out, vLLM preempts the newest requests under an FCFS scheme, moves their KV blocks to CPU memory, pauses new arrivals, and later restores the blocks (or recomputes them) once the preempted sequences are ready to continue [1][2][3].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "vLLM treats the KV cache as a set of fixed‑size blocks that are allocated on the GPU as tokens are generated. When the pool of free physical blocks is exhausted, the system must free space for new tokens. It does so by evicting whole request sequences rather than individual blocks, and the choice of which sequences to evict follows a first‑come‑first‑serve (FCFS) policy: the earliest‑arriving requests are protected, while the most recently arrived ones are the first to be preempted [P112ef966852e]. \n\nThe eviction process copies the selected sequences’ KV blocks from GPU memory to a CPU‑side block allocator, which manages the swapped‑out blocks in RAM [P4a26433e85a9]. After a sequence is preempted, vLLM temporarily halts acceptance of new requests until all preempted sequences have been completed [P4a26433e85a9]. When a preempted request finishes its generation, the GPU blocks that were freed become available for other work, and the previously evicted KV blocks are transferred back from CPU RAM to the GPU so that the request can resume processing [P4a26433e85a9]. \n\nIn addition to swapping, vLLM can recover a preempted sequence by recomputing its KV cache rather than moving the blocks back. Recomputation concatenates the tokens generated during decoding with the original prompt and rebuilds the KV cache in a single prompt phase, which can be faster than swapping when CPU‑GPU bandwidth is limited [Pfc8e41d6b8fa]. The system therefore offers two recovery paths—direct block swap‑in or recomputation—chosen based on the relative costs of data movement and computation [Pfc8e41d6b8fa]. \n\nOverall, when GPU memory for the KV cache runs out, vLLM preempts the newest requests under an FCFS scheme, moves their KV blocks to CPU memory, pauses new arrivals, and later restores the blocks (or recomputes them) once the preempted sequences are ready to continue [P112ef966852e][P4a26433e85a9][Pfc8e41d6b8fa].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:15:15+00:00"
+}

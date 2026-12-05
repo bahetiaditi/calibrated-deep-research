@@ -1,0 +1,104 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B22:a0",
+  "record_finished_at": "2026-12-05T13:24:57+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 estimates the FLOPs of a Transformer model by applying a concrete arithmetic formula that has become standard in large‑scale language‑model benchmarking.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors explicitly state that they “calculate the FLOPs by the formula, following Megatron‑LM …: 6·seqlen·number of params + 12·number of layers·hidden dim·seqlen²”.",
+      "cites": [
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The first term counts the matrix‑multiply operations that arise from each weight‑input multiplication (three multiply‑adds per element, hence the factor 6), while the second term counts the attention work (two matrix multiplies QKᵀ and QV, each with three multiply‑adds, giving the factor 12).",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "They deliberately do not halve the attention term even for causal masking, to stay consistent with prior literature.",
+      "cites": [
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In addition, the paper notes that the attention kernel itself requires O(N² d) FLOPs, where N is the sequence length and d the hidden dimension.",
+      "cites": [
+        "Pcecd6448635a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This theoretical count underlies the formula and is used to translate measured runtime into “TFLOPs/s” figures such as 225 TFLOPs/s (≈72 % model FLOPs utilization) reported for A100 GPUs.",
+      "cites": [
+        "P2f2c3398a8a8",
+        "P4f463279a6c3",
+        "Pa9b3aa9edf32"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The original Transformer paper (Vaswani et al.) does not provide a detailed FLOPs‑counting recipe; instead it describes the computational complexity of each component.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "It states that the self‑attention operation scales quadratically with sequence length, requiring O(N² d) operations, and that the feed‑forward layers scale linearly with N and quadratically with the hidden size d (essentially O(N d²)).",
+      "cites": [
+        "Pcecd6448635a"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 8,
+      "sentence": "No explicit scalar formula (e.g., the 6·seqlen·params + 12·layers·hidden·seqlen² used by FlashAttention‑2) is given, so the reported FLOPs in that work are derived from these asymptotic counts rather than a concrete arithmetic expression.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 9,
+      "sentence": "Thus, FlashAttention‑2 grounds its FLOPs estimates in a concrete, literature‑adopted formula that separates weight‑input and attention costs, while the Transformer paper relies on big‑O complexity statements (O(N² d) for attention) without a detailed counting scheme.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "PARTIAL",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

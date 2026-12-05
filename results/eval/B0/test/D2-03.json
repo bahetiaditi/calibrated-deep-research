@@ -1,0 +1,52 @@
+{
+  "id": "D2-03",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D2-03:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How much memory does it save?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention‑2 eliminates the quadratic memory growth of standard attention and can shrink the memory footprint by roughly an order of magnitude, reporting up to a ten‑ to twenty‑fold reduction (≈90‑95 % saving) compared with baseline implementations[1]. In the KV‑cache domain, PagedAttention replaces large contiguous allocations with block‑level paging, which the authors describe as achieving “near‑zero memory waste” because memory is allocated only for tokens that are actually used[2]. Empirically, the same work shows that sharing KV blocks yields modest savings of 6–10 % for parallel sampling workloads and larger gains of 38–55 % for beam‑search configurations, as illustrated in Figure 15[3]. The authors also note that existing serving systems only make effective use of 20–38 % of the KV‑cache they reserve, implying that up to 62–80 % of that memory is wasted and can be reclaimed by PagedAttention’s approach[2].\n\nA related eviction strategy, R‑KV, claims a 90 % memory‑saving figure, but this measurement was performed on pre‑allocated contiguous tensors and has not yet been validated in a full paged‑attention system[4]. Quantization techniques provide additional avenues for memory reduction. An 8‑bit quantization scheme halves model size, while 4‑bit quantization cuts memory to one‑quarter of the original, i.e., a 75 % reduction[5]. QLoRA’s double‑quantization further saves about 0.37 bits per parameter, translating to roughly 3 GB saved for a 65 B‑parameter model[6]. Low‑rank adaptation (LoRA) reduces VRAM consumption during training by up to two‑thirds, shrinking a 1.2 TB requirement for GPT‑3 175 B to 350 GB[7].\n\nTaken together, these results indicate that memory savings can range from modest (≈6 % for certain KV‑cache sharing scenarios) to dramatic (≈90 % or a ten‑fold reduction) depending on the technique and workload. The most aggressive reductions are achieved by algorithmic redesigns such as FlashAttention‑2 and extreme quantization (4‑bit), while paging and KV‑cache management provide substantial, though more variable, improvements in serving contexts.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[2] Paged Attention in LLMs — https://www.dailydoseofds.com/p/paged-attention-in-llms\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] KV Cache Compression and Its Infra Problems | Efficient AI — https://research.nvidia.com/labs/eai/blogs/kv-cache-compression-and-its-infra-problems\n[5] We tested quantized LLMs: Cost and performance results - Latitude.so — https://latitude.so/blog/quantized-llms-cost-performance-results\n[6] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[7] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "FlashAttention‑2 eliminates the quadratic memory growth of standard attention and can shrink the memory footprint by roughly an order of magnitude, reporting up to a ten‑ to twenty‑fold reduction (≈90‑95 % saving) compared with baseline implementations[P5cf8c2ca505a]. In the KV‑cache domain, PagedAttention replaces large contiguous allocations with block‑level paging, which the authors describe as achieving “near‑zero memory waste” because memory is allocated only for tokens that are actually used[Pe76117d2bc58]. Empirically, the same work shows that sharing KV blocks yields modest savings of 6–10 % for parallel sampling workloads and larger gains of 38–55 % for beam‑search configurations, as illustrated in Figure 15[Pc0744ee479b4]. The authors also note that existing serving systems only make effective use of 20–38 % of the KV‑cache they reserve, implying that up to 62–80 % of that memory is wasted and can be reclaimed by PagedAttention’s approach[Pe76117d2bc58].\n\nA related eviction strategy, R‑KV, claims a 90 % memory‑saving figure, but this measurement was performed on pre‑allocated contiguous tensors and has not yet been validated in a full paged‑attention system[P7b94aa70bd39]. Quantization techniques provide additional avenues for memory reduction. An 8‑bit quantization scheme halves model size, while 4‑bit quantization cuts memory to one‑quarter of the original, i.e., a 75 % reduction[P5d180b716aff]. QLoRA’s double‑quantization further saves about 0.37 bits per parameter, translating to roughly 3 GB saved for a 65 B‑parameter model[P7c52cdc40305]. Low‑rank adaptation (LoRA) reduces VRAM consumption during training by up to two‑thirds, shrinking a 1.2 TB requirement for GPT‑3 175 B to 350 GB[P1da7c92076c5].\n\nTaken together, these results indicate that memory savings can range from modest (≈6 % for certain KV‑cache sharing scenarios) to dramatic (≈90 % or a ten‑fold reduction) depending on the technique and workload. The most aggressive reductions are achieved by algorithmic redesigns such as FlashAttention‑2 and extreme quantization (4‑bit), while paging and KV‑cache management provide substantial, though more variable, improvements in serving contexts.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:02:22+00:00"
+}

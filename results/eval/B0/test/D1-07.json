@@ -1,0 +1,52 @@
+{
+  "id": "D1-07",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-07:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why does FlashAttention-2 approximate the attention output to save memory?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention‑2 does not rely on an approximation of the attention output to achieve its memory savings; instead it preserves the exact soft‑max result while restructuring the computation so that only a linear amount of auxiliary storage is required. The original FlashAttention algorithm already eliminated the need to materialise the full \\(N\\times N\\) attention matrix by tiling the input tensors, loading blocks from high‑bandwidth memory (HBM) into on‑chip SRAM, computing partial results, and updating the output without ever writing the large intermediate matrices \\(S\\) and \\(P\\) back to HBM [1][2]. This tiling and online‑softmax technique splits the softmax across blocks and rescales each block’s contribution, guaranteeing the same final result as the naïve quadratic algorithm with no loss of precision [2][3].\n\nFlashAttention‑2 inherits this exact‑output property. The authors explicitly state that the algorithm “returns the correct output \\(O = \\text{softmax}(QK^\\top)V\\) (with no approximation)” and that its memory footprint grows only linearly with sequence length because it stores only a log‑sum‑exp vector in addition to the inputs and outputs [3]. The memory reduction—10–20× depending on sequence length—is therefore a consequence of recomputing the attention matrices on‑the‑fly within each tile rather than persisting them, not of discarding information [1][4].\n\nThe motivation for these design choices is the quadratic scaling of both runtime and memory in the standard attention formulation, which becomes a bottleneck for long sequences. By reordering the computation, applying classical tiling, and leveraging the asymmetric GPU memory hierarchy, FlashAttention‑2 achieves linear memory usage while maintaining exact attention values [1][5][6]. Consequently, the claim that FlashAttention‑2 approximates the attention output to save memory is unsupported; the memory efficiency stems from algorithmic restructuring and recomputation, not from any approximation of the soft‑max result.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[6] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n",
+  "draft": "FlashAttention‑2 does not rely on an approximation of the attention output to achieve its memory savings; instead it preserves the exact soft‑max result while restructuring the computation so that only a linear amount of auxiliary storage is required. The original FlashAttention algorithm already eliminated the need to materialise the full \\(N\\times N\\) attention matrix by tiling the input tensors, loading blocks from high‑bandwidth memory (HBM) into on‑chip SRAM, computing partial results, and updating the output without ever writing the large intermediate matrices \\(S\\) and \\(P\\) back to HBM [P5cf8c2ca505a][P0d052347f438]. This tiling and online‑softmax technique splits the softmax across blocks and rescales each block’s contribution, guaranteeing the same final result as the naïve quadratic algorithm with no loss of precision [P0d052347f438][Pcecd6448635a].\n\nFlashAttention‑2 inherits this exact‑output property. The authors explicitly state that the algorithm “returns the correct output \\(O = \\text{softmax}(QK^\\top)V\\) (with no approximation)” and that its memory footprint grows only linearly with sequence length because it stores only a log‑sum‑exp vector in addition to the inputs and outputs [Pcecd6448635a]. The memory reduction—10–20× depending on sequence length—is therefore a consequence of recomputing the attention matrices on‑the‑fly within each tile rather than persisting them, not of discarding information [P5cf8c2ca505a][P8c2166aab21e].\n\nThe motivation for these design choices is the quadratic scaling of both runtime and memory in the standard attention formulation, which becomes a bottleneck for long sequences. By reordering the computation, applying classical tiling, and leveraging the asymmetric GPU memory hierarchy, FlashAttention‑2 achieves linear memory usage while maintaining exact attention values [P5cf8c2ca505a][Pe2f66d5714a1][Pa8e00b9c0057]. Consequently, the claim that FlashAttention‑2 approximates the attention output to save memory is unsupported; the memory efficiency stems from algorithmic restructuring and recomputation, not from any approximation of the soft‑max result.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:40:47+00:00"
+}

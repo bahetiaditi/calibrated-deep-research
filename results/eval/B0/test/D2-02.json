@@ -1,0 +1,52 @@
+{
+  "id": "D2-02",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D2-02:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What rank should I use?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nChoosing a LoRA rank depends on the task’s difficulty, the model size, and the resources you can allocate. For most fine‑tuning scenarios a modest rank between 4 and 8 already yields a good balance between performance and efficiency, and the original LoRA paper reported r = 8 as a “sweet spot” that works well across many problems[1]. When the downstream task is relatively simple or the data are similar to what the pretrained model has already seen, even lower values (e.g., r = 4) are sufficient, and experiments show that raising the rank in such cases brings little or no gain[1]. Conversely, more demanding tasks—such as adapting to historical language, highly specialized domains, or datasets that diverge strongly from the pretraining distribution—benefit from larger ranks. The primer on parameter‑efficient fine‑tuning recommends typical values of 2–16, with higher choices like 32, 64, or 128 for complex scenarios[2]. A higher rank expands the adapter’s degrees of freedom, allowing it to capture richer changes, but the improvement is not proportional to the rank increase; doubling the rank does not double model quality and can increase memory, checkpoint size, and the risk of over‑fitting on small data[3].\n\nWhen scaling the rank, it is advisable to keep the scaling factor α proportional to r (e.g., α = 2 r) so that the effective magnitude of the update remains comparable across different ranks[4]. This convention preserves the “scale” while letting the parameter count grow, which is useful for clean comparisons. Empirical work on very large models (e.g., GPT‑3 175B) shows that an extremely low rank of 1 or 2 can already suffice, indicating that the intrinsic dimensionality of weight changes can be tiny, but such ultra‑low ranks may be fragile for most downstream tasks[5].\n\nIn practice, start with r ≈ 8 (or r = 4 for very simple tasks) and monitor validation performance and memory usage. If the model underfits or the task is notably complex, increase the rank to 16 or 32 while adjusting α accordingly; if memory constraints dominate, stay at the lower end and consider quantization techniques (e.g., QLoRA) that amplify the impact of a small rank[6]. This stepwise approach lets you match rank to task difficulty without incurring unnecessary computational cost.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Medium — https://medium.com/@tayyibgondal2003/loralow-rank-adaptation-of-large-language-models-33f9d9d48984\n[2] Primers • Parameter Efficient Fine-Tuning — https://aman.ai/primers/ai/parameter-efficient-fine-tuning\n[3] How do rank and alpha affect LoRA behavior in practice? — https://sebastianraschka.com/faq/docs/lora-rank-alpha.html\n[4] How do rank and alpha affect LoRA behavior in practice? — https://sebastianraschka.com/faq/docs/lora-rank-alpha.html\n[5] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[6] LoRA vs QLoRA: Parameter-Efficient Fine-Tuning | MetricGate — https://metricgate.com/blogs/lora-vs-qlora-fine-tuning\n",
+  "draft": "Choosing a LoRA rank depends on the task’s difficulty, the model size, and the resources you can allocate. For most fine‑tuning scenarios a modest rank between 4 and 8 already yields a good balance between performance and efficiency, and the original LoRA paper reported r = 8 as a “sweet spot” that works well across many problems[Pac8bf56e6177]. When the downstream task is relatively simple or the data are similar to what the pretrained model has already seen, even lower values (e.g., r = 4) are sufficient, and experiments show that raising the rank in such cases brings little or no gain[Pac8bf56e6177]. Conversely, more demanding tasks—such as adapting to historical language, highly specialized domains, or datasets that diverge strongly from the pretraining distribution—benefit from larger ranks. The primer on parameter‑efficient fine‑tuning recommends typical values of 2–16, with higher choices like 32, 64, or 128 for complex scenarios[Pbc40081009ff]. A higher rank expands the adapter’s degrees of freedom, allowing it to capture richer changes, but the improvement is not proportional to the rank increase; doubling the rank does not double model quality and can increase memory, checkpoint size, and the risk of over‑fitting on small data[Pc857087997bf]. \n\nWhen scaling the rank, it is advisable to keep the scaling factor α proportional to r (e.g., α = 2 r) so that the effective magnitude of the update remains comparable across different ranks[Padd83fb0e9ee]. This convention preserves the “scale” while letting the parameter count grow, which is useful for clean comparisons. Empirical work on very large models (e.g., GPT‑3 175B) shows that an extremely low rank of 1 or 2 can already suffice, indicating that the intrinsic dimensionality of weight changes can be tiny, but such ultra‑low ranks may be fragile for most downstream tasks[P32f4ecc78d46]. \n\nIn practice, start with r ≈ 8 (or r = 4 for very simple tasks) and monitor validation performance and memory usage. If the model underfits or the task is notably complex, increase the rank to 16 or 32 while adjusting α accordingly; if memory constraints dominate, stay at the lower end and consider quantization techniques (e.g., QLoRA) that amplify the impact of a small rank[Pa65b4ee08ffd]. This stepwise approach lets you match rank to task difficulty without incurring unnecessary computational cost.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 7,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:01:22+00:00"
+}

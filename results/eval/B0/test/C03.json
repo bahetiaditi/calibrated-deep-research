@@ -1,0 +1,52 @@
+{
+  "id": "C03",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C03:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What are the trade-offs of Mamba's selection mechanism?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nMamba replaces the static matrices of traditional structured state‑space models (SSMs) with functions of the current token, so that the forgetting matrix A, the input‑to‑state matrix B, and the output matrix C become context‑dependent rather than fixed parameters [1][2]. This “selection mechanism” lets each token be transformed into the state in a way that matches its own needs, effectively providing a form of data‑dependent gating that resembles fast‑weight or hypernetwork ideas [3].\n\nThe primary advantage is that the model can perform context‑dependent reasoning while still scaling linearly in sequence length. When incorporated into an attention‑free architecture, Mamba attains state‑of‑the‑art results on a wide range of domains and often matches or exceeds strong Transformer baselines [3][4]. Because the selection mechanism enables selective compression of past inputs, performance improves as context length grows, unlike many baselines whose quality degrades with longer sequences [5]. Moreover, the selective scan implementation is reported to be roughly 40 × faster than a standard SSM scan and to deliver up to five times the throughput of a Transformer, while inference requires only constant time per step and no cache of previous elements [6][4].\n\nInterpretability also benefits: the dynamic state representation makes it easier to understand which parts of the history are being emphasized or ignored [1]. The mechanism is flexible enough to be applied to other architectures such as RNNs or CNNs, suggesting broad applicability beyond the original SSM design [7].\n\nThese gains come with trade‑offs. Making A, B, C functions of the input introduces additional gating and hypernetwork components, increasing architectural complexity and the number of learnable parameters needed to realize the benefits [3]. Empirically, larger models (from ≈200 K to ≈40 M parameters) show better scaling, implying that the selection mechanism may demand more capacity to outperform baselines [5]. The authors also note that the data‑dependent selection incurs a cost, though the precise overhead is not quantified in the available evidence [6]. Finally, the choice of state size remains a balance: a smaller state is more efficient, while a larger state can capture richer information, and the selection mechanism must compress data appropriately to navigate this efficiency‑effectiveness trade‑off [1].\n\nIn sum, Mamba’s selection mechanism trades added gating complexity and parameter growth for markedly improved performance on long contexts, linear‑time computation, higher throughput, and better interpretability, while the exact computational cost of the added selectivity remains an open empirical question.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Mamba Explained — https://thegradient.pub/mamba-explained\n[2] Mamba Explained — https://thegradient.pub/mamba-explained\n[3] [PDF] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — https://arxiv.org/pdf/2312.00752\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[5] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[6] Here Comes Mamba: The Selective State Space Model | Towards Data Science — https://towardsdatascience.com/here-comes-mamba-the-selective-state-space-model-435e5d17a451\n[7] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n",
+  "draft": "Mamba replaces the static matrices of traditional structured state‑space models (SSMs) with functions of the current token, so that the forgetting matrix A, the input‑to‑state matrix B, and the output matrix C become context‑dependent rather than fixed parameters [P268d0e13492e][Pb98c0a0cf346]. This “selection mechanism” lets each token be transformed into the state in a way that matches its own needs, effectively providing a form of data‑dependent gating that resembles fast‑weight or hypernetwork ideas [P8d8ea25ec594].\n\nThe primary advantage is that the model can perform context‑dependent reasoning while still scaling linearly in sequence length. When incorporated into an attention‑free architecture, Mamba attains state‑of‑the‑art results on a wide range of domains and often matches or exceeds strong Transformer baselines [P8d8ea25ec594][P889aede2b9cb]. Because the selection mechanism enables selective compression of past inputs, performance improves as context length grows, unlike many baselines whose quality degrades with longer sequences [Pdac40b76b815]. Moreover, the selective scan implementation is reported to be roughly 40 × faster than a standard SSM scan and to deliver up to five times the throughput of a Transformer, while inference requires only constant time per step and no cache of previous elements [Pe3b3f39fba3e][P889aede2b9cb].\n\nInterpretability also benefits: the dynamic state representation makes it easier to understand which parts of the history are being emphasized or ignored [P268d0e13492e]. The mechanism is flexible enough to be applied to other architectures such as RNNs or CNNs, suggesting broad applicability beyond the original SSM design [Pa523752c0771].\n\nThese gains come with trade‑offs. Making A, B, C functions of the input introduces additional gating and hypernetwork components, increasing architectural complexity and the number of learnable parameters needed to realize the benefits [P8d8ea25ec594]. Empirically, larger models (from ≈200 K to ≈40 M parameters) show better scaling, implying that the selection mechanism may demand more capacity to outperform baselines [Pdac40b76b815]. The authors also note that the data‑dependent selection incurs a cost, though the precise overhead is not quantified in the available evidence [Pe3b3f39fba3e]. Finally, the choice of state size remains a balance: a smaller state is more efficient, while a larger state can capture richer information, and the selection mechanism must compress data appropriately to navigate this efficiency‑effectiveness trade‑off [P268d0e13492e].\n\nIn sum, Mamba’s selection mechanism trades added gating complexity and parameter growth for markedly improved performance on long contexts, linear‑time computation, higher throughput, and better interpretability, while the exact computational cost of the added selectivity remains an open empirical question.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:56:10+00:00"
+}

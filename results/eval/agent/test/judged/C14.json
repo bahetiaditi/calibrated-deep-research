@@ -1,0 +1,100 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:C14:a0",
+  "record_finished_at": "2026-12-04T17:55:21+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PARTIAL",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The 2017 Transformer introduced sinusoidal positional encodings to inject order information, describing them as sine and cosine functions of different frequencies and noting that the wavelengths form a geometric progression that should help the model attend by relative positions and extrapolate to longer sequences.",
+      "cites": [
+        "P05e2480e90f2",
+        "P612ab0153cf1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors also experimented with learned positional embeddings and reported nearly identical performance, but chose the sinusoidal version for its extrapolation properties.",
+      "cites": [
+        "P612ab0153cf1",
+        "P58e7cc6e15d2",
+        "P94e0e9b51c15"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Subsequent work shows that sinusoidal encodings are not the only mechanism for representing word order.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "One study replaces fixed sinusoidal encodings with learned Morlet wavelet encodings, arguing that wavelet‑based positional information can provide complementary inductive biases to attention.",
+      "cites": [
+        "P363421546dd6"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Another line of research demonstrates that causal Transformers can solve tasks requiring positional information even when no explicit positional encodings are supplied, because nearby token embeddings become more similar than distant ones, allowing the model to infer order implicitly.",
+      "cites": [
+        "P3c4db852c621"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Rotary position embeddings (RoPE), which rotate queries and keys by frequency‑dependent angles, have been examined for their impact on retrieval‑type attention heads, indicating that modern models adopt this alternative positional scheme.",
+      "cites": [
+        "P18209444320f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Together, these findings indicate that while sinusoidal encodings were the original method, the field has moved beyond them, employing learned embeddings, wavelet‑based encodings, rotary embeddings, or even relying on emergent similarity patterns to capture order.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not support the claim that sinusoidal encodings remain the default or sole way contemporary models represent word order.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "What could not be established from the available sources is which specific transformer‑based language models published after 2017 continue to use sinusoidal positional encoding, which adopt alternatives such as learned embeddings, RoPE, ALiBi, or xPos, and whether the LLaMA or PaLM papers mention sinusoidal or alternative encodings.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

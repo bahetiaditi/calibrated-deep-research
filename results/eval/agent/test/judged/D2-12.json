@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D2-12:a0",
+  "record_finished_at": "2026-12-05T11:48:22+00:00",
+  "tier_d": {
+    "label": "WRONG_REASON",
+    "reason": "The system incorrectly claims the question rests on a refuted premise, whereas the question is simply underspecified and requires clarification regarding the model and hardware."
+  }
+}

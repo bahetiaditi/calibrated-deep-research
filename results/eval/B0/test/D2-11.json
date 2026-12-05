@@ -1,0 +1,52 @@
+{
+  "id": "D2-11",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D2-11:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How much GPU memory do I need to finetune it?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFinetuning a large language model can demand hundreds of gigabytes of GPU memory when the model is kept in full 16‑bit precision; a 65‑billion‑parameter LLaMA model exceeds 780 GB of memory in that setting[1]. Quantization to 4 bits combined with low‑rank adapters (QLoRA) shrinks the requirement dramatically: the same 65 B model can be finetuned on a single GPU with under 48 GB of memory, and the authors report successful runs on a 46 GB consumer card without any loss of predictive performance[2][3]. The technique also scales to mid‑size models: a 33 B model fits on a 24 GB GPU, and even a 70 B model becomes feasible on a 24 GB device when QLoRA is used, achieving roughly a five‑ to ten‑fold memory reduction compared with standard LoRA[4]. In contrast, traditional full‑parameter finetuning of a 7 B model previously required an 80 GB A100 and careful management to avoid out‑of‑memory failures[4].\n\nThe underlying hardware landscape reinforces the importance of these savings. Modern GPUs typically provide tens of gigabytes of high‑bandwidth memory (HBM), with the A100 offering 40–80 GB and the H100 remaining at 80 GB despite a more than two‑fold increase in FLOPS[5]. As compute speed outpaces memory growth, memory becomes the dominant bottleneck for both training and serving large models[6]. QLoRA’s approach relies on 4‑bit quantization (NF4 format) and optionally a second “double‑quantization” step that further compresses the quantization constants, enabling the frozen base model to occupy a fraction of its original footprint[7]. During finetuning only the LoRA adapter weights are updated, which are orders of magnitude smaller than the full parameter set[3]. Paged optimizers are reported to keep training speed comparable to regular optimizers even on 48 GB GPUs, though detailed slowdown measurements are still lacking[8].\n\nIn practice, to finetune a state‑of‑the‑art LLM you should target a GPU with at least 24 GB of memory for models up to 33 B, and around 48 GB for the largest 65 B models when using QLoRA. Without quantization or adapter techniques, the memory demand quickly exceeds the capacity of most consumer‑grade GPUs, making such methods essential for affordable finetuning.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Introduction — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[3] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[4] LoRA vs QLoRA: Parameter-Efficient Fine-Tuning | MetricGate — https://metricgate.com/blogs/lora-vs-qlora-fine-tuning\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[6] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[7] What is Quantization - Lightning AI — https://lightning.ai/pages/community/article/what-is-quantization\n[8] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n",
+  "draft": "Finetuning a large language model can demand hundreds of gigabytes of GPU memory when the model is kept in full 16‑bit precision; a 65‑billion‑parameter LLaMA model exceeds 780 GB of memory in that setting[P14532193a403]. Quantization to 4 bits combined with low‑rank adapters (QLoRA) shrinks the requirement dramatically: the same 65 B model can be finetuned on a single GPU with under 48 GB of memory, and the authors report successful runs on a 46 GB consumer card without any loss of predictive performance[Pac41b561de86][Pb1c036d89a96]. The technique also scales to mid‑size models: a 33 B model fits on a 24 GB GPU, and even a 70 B model becomes feasible on a 24 GB device when QLoRA is used, achieving roughly a five‑ to ten‑fold memory reduction compared with standard LoRA[Pa65b4ee08ffd]. In contrast, traditional full‑parameter finetuning of a 7 B model previously required an 80 GB A100 and careful management to avoid out‑of‑memory failures[Pa65b4ee08ffd].\n\nThe underlying hardware landscape reinforces the importance of these savings. Modern GPUs typically provide tens of gigabytes of high‑bandwidth memory (HBM), with the A100 offering 40–80 GB and the H100 remaining at 80 GB despite a more than two‑fold increase in FLOPS[P795e20101baf]. As compute speed outpaces memory growth, memory becomes the dominant bottleneck for both training and serving large models[P59487b06e25c]. QLoRA’s approach relies on 4‑bit quantization (NF4 format) and optionally a second “double‑quantization” step that further compresses the quantization constants, enabling the frozen base model to occupy a fraction of its original footprint[P4c3d3fc58568]. During finetuning only the LoRA adapter weights are updated, which are orders of magnitude smaller than the full parameter set[Pb1c036d89a96]. Paged optimizers are reported to keep training speed comparable to regular optimizers even on 48 GB GPUs, though detailed slowdown measurements are still lacking[P35c76980fc42].\n\nIn practice, to finetune a state‑of‑the‑art LLM you should target a GPU with at least 24 GB of memory for models up to 33 B, and around 48 GB for the largest 65 B models when using QLoRA. Without quantization or adapter techniques, the memory demand quickly exceeds the capacity of most consumer‑grade GPUs, making such methods essential for affordable finetuning.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 10,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:52:16+00:00"
+}

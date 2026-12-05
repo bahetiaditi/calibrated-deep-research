@@ -1,0 +1,52 @@
+{
+  "id": "D4-08",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What accuracy does LoRA reach on the GSM8K math benchmark?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe sources that discuss LoRA’s performance report results on benchmarks such as MNLI, GLUE, WikiSQL, SAMSum, and other natural‑language understanding and generation tasks, but none mention the GSM8K math benchmark [1][2][3]. Consequently, the evidence set does not contain a measured accuracy for LoRA on GSM8K, and the question cannot be answered from the provided material.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "The sources that discuss LoRA’s performance report results on benchmarks such as MNLI, GLUE, WikiSQL, SAMSum, and other natural‑language understanding and generation tasks, but none mention the GSM8K math benchmark [P53d833e57fbf][Pc44e138475dd][P868d4bd079cf]. Consequently, the evidence set does not contain a measured accuracy for LoRA on GSM8K, and the question cannot be answered from the provided material.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:57:30+00:00"
+}

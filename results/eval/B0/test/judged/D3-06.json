@@ -1,0 +1,106 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D3-06:a0",
+  "record_finished_at": "2026-12-05T14:01:40+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the efficiency gap depends on the hardware generation, presenting the high utilization on A100 alongside the lower utilization on H100 to avoid a single, oversimplified verdict."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑1 achieved only a fraction of the throughput that optimized matrix‑multiply (GEMM) kernels can deliver, reaching roughly 25‑40 % of a GPU’s theoretical FLOPs/s while GEMM can attain 80‑90 % of that ceiling.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483",
+        "P8296920578ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Consequently the original implementation left a substantial efficiency gap relative to GEMM.",
+      "cites": [
+        "P5cf8c2ca505a",
+        "P8296920578ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "FlashAttention‑2 was introduced to address the principal sources of this shortfall—excess non‑matmul FLOPs and poor work‑partitioning across thread blocks and warps.",
+      "cites": [
+        "Pe9cfc6c56161"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "By trimming non‑matmul operations, parallelising the attention computation along the sequence dimension, and improving intra‑block work distribution, the authors report a 2× speedup over FlashAttention‑1 and utilization of 50‑73 % of the theoretical peak FLOPs/s on A100 GPUs.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Independent measurements confirm a forward‑pass peak of about 230 TFLOPs/s, corresponding to roughly 73 % of the A100’s peak, and a backward‑pass utilization near 63 %.",
+      "cites": [
+        "Pb9ecc35028e4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "These figures narrow the gap with GEMM considerably: while GEMM still reaches up to 80‑90 % of peak throughput on the same hardware, FlashAttention‑2’s 70 %‑plus utilization places it “close to the efficiency of GEMM operations”.",
+      "cites": [
+        "P8296920578ee",
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "However, the gap is not fully closed.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "On newer Hopper‑based H100 GPUs FlashAttention‑2 attains only about 35 % of the theoretical FLOPs/s, far below the performance GEMM can achieve on that platform.",
+      "cites": [
+        "P39f68425d53e",
+        "Pb9ecc35028e4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Moreover, the authors acknowledge that the implementation remains less efficient than GEMM for many workloads, especially in the backward pass where utilization lags behind the forward pass.",
+      "cites": [
+        "P8296920578ee",
+        "Pb9ecc35028e4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, FlashAttention‑2 substantially reduces the efficiency disparity with matrix‑multiply on current GPUs, achieving up to three‑quarters of peak FLOPs/s on A100 and approaching GEMM performance, but it has not entirely closed the gap, particularly on newer hardware where utilization remains markedly lower.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

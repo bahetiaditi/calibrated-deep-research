@@ -1,0 +1,52 @@
+{
+  "id": "B08",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How do LoRA and adapter layers compare in inference cost?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLoRA adds far less inference overhead than conventional adapter layers. In a direct latency benchmark on GPT‑2 medium (single RTX 8000), a forward pass with LoRA required 338 ms for batch 32 and 19.8 ms for batch 1, whereas the two adapter variants (AdapterL and AdapterH) took 354.8 ms (+5 %) and 366.3 ms (+8 %) for batch 32, and 23.9 ms (+21 %) and 25.8 ms (+30 %) for batch 1 respectively[1]. The same study matched batch size and sequence length across methods to ensure a fair comparison[2].\n\nThe higher latency of adapters stems from their architectural design. Adapter layers are inserted as separate modules that must be processed sequentially after each Transformer block, breaking the parallelism that large models rely on and adding extra FLOPs even though they contain few parameters[3]. This sequential processing is especially costly in online settings where batch size is one, a situation highlighted by the authors as “noticeable” latency when running inference on a single GPU[3]. By contrast, LoRA injects low‑rank matrices in parallel with the existing weight matrices, so the extra compute is negligible and does not disrupt the model’s pipeline[4].\n\nParameter counts illustrate the efficiency gap. LoRA’s trainable parameters total only 0.5 M, while the adapter baselines use about 11 M trainable weights[1]. Fewer trainable parameters translate to a smaller memory footprint during fine‑tuning (LoRA reduces GPU memory by roughly three‑fold relative to full fine‑tuning[4]) and also lower cache pressure at inference time. Although both methods keep the frozen base model weights unchanged, the larger adapter state adds overhead that manifests as the latency differences observed.\n\nIn sum, empirical measurements show that LoRA incurs 5–30 % less inference latency than adapter layers across batch sizes, and its low‑rank design avoids the sequential compute bottleneck that adapters introduce. Consequently, LoRA is the more cost‑effective choice for latency‑sensitive deployment scenarios.[1][3][5]\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[5] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "LoRA adds far less inference overhead than conventional adapter layers. In a direct latency benchmark on GPT‑2 medium (single RTX 8000), a forward pass with LoRA required 338 ms for batch 32 and 19.8 ms for batch 1, whereas the two adapter variants (AdapterL and AdapterH) took 354.8 ms (+5 %) and 366.3 ms (+8 %) for batch 32, and 23.9 ms (+21 %) and 25.8 ms (+30 %) for batch 1 respectively[P44e748cd17e5]. The same study matched batch size and sequence length across methods to ensure a fair comparison[P856c83899f65].\n\nThe higher latency of adapters stems from their architectural design. Adapter layers are inserted as separate modules that must be processed sequentially after each Transformer block, breaking the parallelism that large models rely on and adding extra FLOPs even though they contain few parameters[Pa0df99fcfdbd]. This sequential processing is especially costly in online settings where batch size is one, a situation highlighted by the authors as “noticeable” latency when running inference on a single GPU[Pa0df99fcfdbd]. By contrast, LoRA injects low‑rank matrices in parallel with the existing weight matrices, so the extra compute is negligible and does not disrupt the model’s pipeline[P2646ca0395b3].\n\nParameter counts illustrate the efficiency gap. LoRA’s trainable parameters total only 0.5 M, while the adapter baselines use about 11 M trainable weights[P44e748cd17e5]. Fewer trainable parameters translate to a smaller memory footprint during fine‑tuning (LoRA reduces GPU memory by roughly three‑fold relative to full fine‑tuning[P2646ca0395b3]) and also lower cache pressure at inference time. Although both methods keep the frozen base model weights unchanged, the larger adapter state adds overhead that manifests as the latency differences observed.\n\nIn sum, empirical measurements show that LoRA incurs 5–30 % less inference latency than adapter layers across batch sizes, and its low‑rank design avoids the sequential compute bottleneck that adapters introduce. Consequently, LoRA is the more cost‑effective choice for latency‑sensitive deployment scenarios.[P44e748cd17e5][Pa0df99fcfdbd][Pfb26fdb67b6b]",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 10,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:52:59+00:00"
+}

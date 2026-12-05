@@ -1,0 +1,136 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C05:a0",
+  "record_finished_at": "2026-12-05T12:57:57+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "A higher LoRA rank can raise performance, but it is not a universal guarantee of improvement.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Empirical work on instruction tuning shows that, when paired with an optimal learning rate, larger ranks or adapter sizes consistently produce better results across the evaluated benchmarks.",
+      "cites": [
+        "P7c4101979161",
+        "Pbc843ac1d4a2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This trend holds for both LoRA and adapter‑based PEFT methods, and the authors note a clear correlation between increased trainable parameters and higher scores.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "However, the benefit of raising the rank is bounded.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The rank determines the number of trainable parameters (approximately r(d_in + d_out)), so doubling the rank doubles the adapter size and memory footprint.",
+      "cites": [
+        "Pc857087997bf"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "A modest rank may already capture the necessary changes for a narrowly scoped task, and further increases yield diminishing returns.",
+      "cites": [
+        "Pc857087997bf",
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In simple adaptation scenarios, experiments report that raising the rank from values such as 4–12 has little to no effect on performance.",
+      "cites": [
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Higher ranks also amplify the risk of overfitting.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Because a larger low‑rank matrix has greater expressive power, it can memorize training noise or spurious correlations, leading to instability and poorer generalisation, especially when the dataset is small.",
+      "cites": [
+        "P6671a9a2353b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The same study observes training instability that correlates with both higher rank and higher learning rates.",
+      "cites": [
+        "Pbc843ac1d4a2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Moreover, selecting an excessively high rank erodes the memory‑saving advantage of LoRA, as the adapters begin to approach the size of the full model.",
+      "cites": [
+        "Pedef7f25bea1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Finally, LoRA does not automatically outperform full fine‑tuning; its success depends on whether the required weight changes are well represented by low‑rank updates.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "When the adaptation demands a large domain shift, a low‑rank approach may hit a performance ceiling, and increasing the rank does not guarantee a win over full fine‑tuning.",
+      "cites": [
+        "Paaefce55d766"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 13,
+      "sentence": "In sum, while larger LoRA ranks often improve performance under favorable conditions, they can introduce instability, overfitting, and diminishing returns, making a higher rank beneficial only when the task complexity and data volume justify the added capacity.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

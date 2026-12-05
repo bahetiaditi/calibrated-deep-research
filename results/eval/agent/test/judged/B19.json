@@ -1,0 +1,74 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B19:a0",
+  "record_finished_at": "2026-12-04T16:42:04+00:00",
+  "coverage_delivered": [
+    "PARTIAL",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Self‑attention works by turning each token into a query vector and a key vector and then measuring similarity between every query and all keys.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The similarity is computed as a scaled dot‑product, producing an attention score that quantifies how much one position should attend to another.",
+      "cites": [
+        "P8511861ae03e",
+        "P45097a7366fe"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "These scores are the basis for the information‑flow in the layer: they decide which positions influence the representation of a given token.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The mechanism also involves value vectors that are paired with the keys, but the available evidence does not clarify the precise functional role of the values beyond their inclusion in the key‑value pairs.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the evidence does not establish what the value vectors actually contribute to the attention output.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "Likewise, the corpus does not provide a clear description of how the query, key, and value vectors are obtained from the original token embeddings or hidden states; no source is cited that explains the transformation process.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "The evidence therefore supports the role of queries and keys in computing attention scores, while leaving the specific role of values and the derivation of all three vectors unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

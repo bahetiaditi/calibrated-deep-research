@@ -1,0 +1,97 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B12:a0",
+  "record_finished_at": "2026-12-05T13:17:31+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA augments a frozen linear projection W₀ with a low‑rank update ΔW = B A, where the two adapter matrices A ∈ ℝ^{r×d} and B ∈ ℝ^{d×r} are introduced at the start of fine‑tuning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The standard implementation initializes one matrix with random Gaussian entries and the other with exact zeros, so that the product B A is zero and the model’s output initially equals the pretrained forward pass W₀x.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In the widely used PEFT library this default is to set B to zero and draw A from a Gaussian distribution, a choice that empirical work shows yields better downstream performance than the opposite ordering.",
+      "cites": [
+        "P22913263a591"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because the product is zero, the LoRA update does not perturb the pretrained weights until training begins.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "During the forward pass the contribution of the adapter is multiplied by a scalar scaling factor α that is divided by the rank r (e.g. α/r) before being added to W₀x.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This scaling makes the magnitude of the low‑rank update comparable to the original weight matrix and reduces the need to retune other hyper‑parameters when the rank changes.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In practice researchers often fix α to a constant that is proportional to the rank; the original LoRA code simply set α to the first rank value tried and left it unchanged, noting that tuning α has a similar effect to tuning the learning rate.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "A common default adopted in later experiments is α = 32, following the practice of other implementations.",
+      "cites": [
+        "Pde14ada873fc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus, the initialization is deterministic (zero B, random A) and the scaling factor is typically chosen as a fixed constant—often 32—or set equal to the rank and left untouched during training.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

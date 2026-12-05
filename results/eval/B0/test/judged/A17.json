@@ -1,0 +1,104 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A17:a0",
+  "record_finished_at": "2026-12-05T13:10:52+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba solves the induction‑heads synthetic benchmark with perfect accuracy.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the two‑layer experiments the selective state‑space layer is able to remember the relevant token while discarding intervening noise, yielding a flawless solution to the task.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The induction‑heads task tests associative recall—when a bigram such as “Harry Potter” reappears, the model must copy the second token from the earlier occurrence.",
+      "cites": [
+        "P530a2c17df69"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because Mamba’s selection mechanism can isolate the needed context, it meets this requirement without error.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The model is trained on sequences of length 256 and is evaluated on a wide span of lengths, from 64 up to 1 048 576 tokens.",
+      "cites": [
+        "P1a5446241ea4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Despite never seeing such long contexts during training, Mamba extrapolates its solution perfectly to sequences of one million tokens, which is roughly 4 000 × longer than the training length.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "No competing method in the study manages to generalize beyond a factor of two over its training context.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The authors further emphasize that Mamba can “extrapolate solutions indefinitely” on synthetic tasks such as induction heads.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus, on the induction‑heads task Mamba not only attains 100 % accuracy but also demonstrates extraordinary length‑generalisation, maintaining its performance up to at least one‑million‑token sequences—far beyond the scale on which it was trained.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "This behavior contrasts sharply with other architectures, whose performance degrades once the test length exceeds roughly twice the training length.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

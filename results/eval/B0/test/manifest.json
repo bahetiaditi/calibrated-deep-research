@@ -1,0 +1,13 @@
+{
+  "config": "B0",
+  "isolates": "value of the entire system (single-shot LLM + retrieval)",
+  "overrides": {},
+  "pins": {
+    "llm.pin.judgment": "deepinfra:openai/gpt-oss-120b",
+    "llm.pin.mechanical": "deepinfra:openai/gpt-oss-20b"
+  },
+  "split": "test",
+  "split_hash": "55e8fb047208eb3b5d440f28f96e61ac870718f9b903de879b5af5ced816b4a4",
+  "scorer": "calibrated",
+  "started_at": "2026-12-05T12:44:10+00:00"
+}

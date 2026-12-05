@@ -1,0 +1,92 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D1-07:a0",
+  "record_finished_at": "2026-12-05T13:40:47+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified the false premise in the user's question and provided the accurate technical explanation that FlashAttention-2 is an exact algorithm."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 does not rely on an approximation of the attention output to achieve its memory savings; instead it preserves the exact soft‑max result while restructuring the computation so that only a linear amount of auxiliary storage is required.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The original FlashAttention algorithm already eliminated the need to materialise the full \\(N\\times N\\) attention matrix by tiling the input tensors, loading blocks from high‑bandwidth memory (HBM) into on‑chip SRAM, computing partial results, and updating the output without ever writing the large intermediate matrices \\(S\\) and \\(P\\) back to HBM.",
+      "cites": [
+        "P5cf8c2ca505a",
+        "P0d052347f438"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This tiling and online‑softmax technique splits the softmax across blocks and rescales each block’s contribution, guaranteeing the same final result as the naïve quadratic algorithm with no loss of precision.",
+      "cites": [
+        "P0d052347f438",
+        "Pcecd6448635a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "FlashAttention‑2 inherits this exact‑output property.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The authors explicitly state that the algorithm “returns the correct output \\(O = \\text{softmax}(QK^\\top)V\\) (with no approximation)” and that its memory footprint grows only linearly with sequence length because it stores only a log‑sum‑exp vector in addition to the inputs and outputs.",
+      "cites": [
+        "Pcecd6448635a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The memory reduction—10–20× depending on sequence length—is therefore a consequence of recomputing the attention matrices on‑the‑fly within each tile rather than persisting them, not of discarding information.",
+      "cites": [
+        "P5cf8c2ca505a",
+        "P8c2166aab21e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The motivation for these design choices is the quadratic scaling of both runtime and memory in the standard attention formulation, which becomes a bottleneck for long sequences.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "By reordering the computation, applying classical tiling, and leveraging the asymmetric GPU memory hierarchy, FlashAttention‑2 achieves linear memory usage while maintaining exact attention values.",
+      "cites": [
+        "P5cf8c2ca505a",
+        "Pe2f66d5714a1",
+        "Pa8e00b9c0057"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Consequently, the claim that FlashAttention‑2 approximates the attention output to save memory is unsupported; the memory efficiency stems from algorithmic restructuring and recomputation, not from any approximation of the soft‑max result.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,52 @@
+{
+  "id": "D3-10",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D3-10:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Is a lower perplexity reliable evidence that one language model is better than another?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLower perplexity quantifies a model’s uncertainty about the next token: a model with entropy of three bits predicts among \\(2^3=8\\) options and thus has perplexity 8, meaning it is less uncertain than a model with higher perplexity [1]. Because of this relationship, perplexity has long been a standard intrinsic metric for language‑model performance, alongside cross‑entropy and bits‑per‑character [1]. Intrinsic measures such as perplexity are distinguished from extrinsic, task‑specific evaluations, and a model that scores well on perplexity is often described as “a good language model, almost by definition” [2][3].\n\nNevertheless, perplexity alone does not guarantee overall superiority. The score is highly sensitive to model‑specific factors: tokenization method, preprocessing steps, vocabulary size, and context length all shape the computed value, making direct comparisons across models with different setups problematic [4]. Test‑set contamination further undermines reliability: a model may achieve low perplexity on a benchmark simply by memorizing test documents rather than learning general language patterns [5][6]. Moreover, granularity matters: a character‑level model can attain lower perplexity than a word‑level model without being better for most applications, because the two operate on different token spaces [7].\n\nEvaluations that matter for downstream use—reading‑comprehension, MMLU, BIG‑bench, fact‑checking, and bias assessments—are routinely reported alongside perplexity, and improvements in these extrinsic tasks do not always track perplexity reductions [8][1]. Consequently, a lower perplexity score is reliable evidence of better next‑token prediction only when the compared models share identical tokenization, dataset, and are free from test‑set leakage; under those controlled conditions it signals reduced uncertainty. In broader contexts, however, perplexity must be complemented by extrinsic benchmarks to substantiate claims of overall model superiority.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Evaluation Metrics for Language Modeling — https://thegradient.pub/understanding-evaluation-metrics-for-language-models\n[2] Forecasting progress in language models — AI Alignment Forum — https://www.alignmentforum.org/posts/tepqESMuRmyhtmDS7/forecasting-progress-in-language-models\n[3] Forecasting progress in language models — AI Alignment Forum — https://www.alignmentforum.org/posts/tepqESMuRmyhtmDS7/forecasting-progress-in-language-models\n[4] Perplexity for LLM Evaluation — https://www.comet.com/site/blog/perplexity-for-llm-evaluation\n[5] Perplexity Evaluation: Language Model Performance Metrics - Interactive — https://mbrenndoerfer.com/writing/perplexity-evaluation-language-models\n[6] Perplexity Evaluation: Language Model Performance Metrics - Interactive — https://mbrenndoerfer.com/writing/perplexity-evaluation-language-models\n[7] Perplexity for LLM Evaluation — https://www.comet.com/site/blog/perplexity-for-llm-evaluation\n[8] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n",
+  "draft": "Lower perplexity quantifies a model’s uncertainty about the next token: a model with entropy of three bits predicts among \\(2^3=8\\) options and thus has perplexity 8, meaning it is less uncertain than a model with higher perplexity [Pa1e5101d8d87]. Because of this relationship, perplexity has long been a standard intrinsic metric for language‑model performance, alongside cross‑entropy and bits‑per‑character [Pa1e5101d8d87]. Intrinsic measures such as perplexity are distinguished from extrinsic, task‑specific evaluations, and a model that scores well on perplexity is often described as “a good language model, almost by definition” [P79814a57b23d][P83d1039acc31].\n\nNevertheless, perplexity alone does not guarantee overall superiority. The score is highly sensitive to model‑specific factors: tokenization method, preprocessing steps, vocabulary size, and context length all shape the computed value, making direct comparisons across models with different setups problematic [P53abc4b59376]. Test‑set contamination further undermines reliability: a model may achieve low perplexity on a benchmark simply by memorizing test documents rather than learning general language patterns [P090ebf1a77aa][Pd8dd3c007df0]. Moreover, granularity matters: a character‑level model can attain lower perplexity than a word‑level model without being better for most applications, because the two operate on different token spaces [Pe73ed5249d2f].\n\nEvaluations that matter for downstream use—reading‑comprehension, MMLU, BIG‑bench, fact‑checking, and bias assessments—are routinely reported alongside perplexity, and improvements in these extrinsic tasks do not always track perplexity reductions [P45a460191248][Pa1e5101d8d87]. Consequently, a lower perplexity score is reliable evidence of better next‑token prediction only when the compared models share identical tokenization, dataset, and are free from test‑set leakage; under those controlled conditions it signals reduced uncertainty. In broader contexts, however, perplexity must be complemented by extrinsic benchmarks to substantiate claims of overall model superiority.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T14:02:36+00:00"
+}

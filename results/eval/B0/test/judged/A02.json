@@ -1,0 +1,109 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A02:a0",
+  "record_finished_at": "2026-12-05T12:46:20+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA cuts the memory needed for large‑language‑model finetuning by combining extreme weight quantisation with parameter‑efficient adapters.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The method first compresses the pretrained model into a 4‑bit representation—specifically the NormalFloat (NF4) format, which is provably optimal for normally distributed weights—and then freezes these quantised parameters while inserting Low‑Rank Adaptation (LoRA) layers that contain only a small set of trainable matrices.",
+      "cites": [
+        "Pb1c036d89a96",
+        "P6bd00d9ba477",
+        "Pdf032bc79599",
+        "P45d9f67ab112"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "During training gradients are back‑propagated through the frozen 4‑bit model into the LoRA adapters, and only the adapter weights are updated, so the bulk of the model never occupies full‑precision memory.",
+      "cites": [
+        "Pb1c036d89a96",
+        "P693f4eeb2cf7",
+        "Pdf032bc79599"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Beyond the NF4 data type, QLoRA adds two further memory‑saving mechanisms.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Double quantisation further shrinks the footprint by quantising the quantisation constants themselves, a technique introduced alongside NF4 in the original paper.",
+      "cites": [
+        "P6bd00d9ba477",
+        "Pdf032bc79599",
+        "P4c3d3fc58568",
+        "P45d9f67ab112"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "To avoid the large, transient memory spikes that arise from gradient checkpointing, QLoRA employs “paged optimizers”, which page optimizer states in and out of GPU memory, preventing out‑of‑memory errors on single‑GPU runs.",
+      "cites": [
+        "P6bd00d9ba477",
+        "Pdf032bc79599",
+        "P45d9f67ab112",
+        "P58d6821b15e8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The combination of a single low‑precision storage type (4‑bit) with a higher‑precision compute type (typically BFloat16) means that each weight tensor is de‑quantised only when used for a matrix multiplication, keeping the active compute memory modest while preserving 16‑bit‑level performance.",
+      "cites": [
+        "P6bd00d9ba477"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Empirically, these innovations shrink the average memory required to finetune a 65‑billion‑parameter model from over 780 GB to under 48 GB, enabling full‑scale finetuning on a single 48 GB GPU without loss of runtime or predictive quality.",
+      "cites": [
+        "Pac41b561de86",
+        "P45d9f67ab112"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus QLoRA’s memory reductions stem from (1) NF4 4‑bit quantisation of the frozen base model, (2) double quantisation of the quantisation constants, (3) paged optimizer state management, and (4) the exclusive training of small LoRA adapters.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

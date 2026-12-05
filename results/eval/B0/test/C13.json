@@ -1,0 +1,52 @@
+{
+  "id": "C13",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C13:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Does a retrieval-augmented model still depend on knowledge stored in its own parameters?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nRetrieval‑augmented generation (RAG) models are built on a large pre‑trained language model that already encodes factual information in its parameters, and they retain that parametric knowledge even after a retrieval component is added. The literature notes that “large pre‑trained language models have been shown to store factual knowledge in their parameters” and that RAG “combine[s] pre‑trained parametric and non‑parametric memory for language generation”[1]. When RAG is compared to “Closed‑Book QA” approaches that rely purely on parametric knowledge, the authors treat the latter as a distinct baseline, implying that the RAG system still uses its internal model for generation while also consulting retrieved documents[2]. Moreover, the introduction of the original RAG paper emphasizes that the setting “explores a setting where both parametric and non‑parametric memory components are pre‑trained and pre‑loaded with extensive knowledge” and that the combination “highlights the benefits of combining parametric and non‑parametric memory with generation”[3].\n\nThe parametric component is not merely a fallback; it provides the generative engine that transforms retrieved text into fluent output. Retrieval‑augmented systems are described as “grounding the parametric knowledge of a generative model with an external source knowledge”[4], and the same paper observes that “the non‑parametric memory can be replaced to update the models’ knowledge as the world changes,” which presumes that the underlying parametric model remains unchanged while the external store is swapped[5]. This suggests that the model’s internal knowledge continues to influence the answer, especially for aspects not covered by the retrieved passages.\n\nHybrid models are motivated by the limits of pure parametric memory—such models “cannot easily expand or revise their memory” and may produce hallucinations[6]. By adding retrieval, they can “directly revise and expand” knowledge, but the parametric backbone still supplies the language‑modeling capacity and contributes factual content when retrieval fails or is incomplete[7]. Consequently, a retrieval‑augmented model does depend on knowledge stored in its own parameters, though the reliance is mitigated by the external, non‑parametric source that can be updated without retraining the parametric component[8]. The overall picture is one of a hybrid system where parametric and non‑parametric memories are both essential, with the former providing the generative core and the latter supplying up‑to‑date factual grounding.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[4] Retrieval Augmented Generation: Refine LLM Responses with RAG | Elasticsearch Labs — https://www.elastic.co/search-labs/blog/retrieval-augmented-generation-rag\n[5] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[6] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[7] Retrieval-augmented generation — https://en.wikipedia.org/wiki/Retrieval-augmented_generation\n[8] Making Retrieval Augmented Generation Fast | Pinecone — https://www.pinecone.io/learn/fast-retrieval-augmented-generation\n",
+  "draft": "Retrieval‑augmented generation (RAG) models are built on a large pre‑trained language model that already encodes factual information in its parameters, and they retain that parametric knowledge even after a retrieval component is added. The literature notes that “large pre‑trained language models have been shown to store factual knowledge in their parameters” and that RAG “combine[s] pre‑trained parametric and non‑parametric memory for language generation”[P8c34ece2e39c]. When RAG is compared to “Closed‑Book QA” approaches that rely purely on parametric knowledge, the authors treat the latter as a distinct baseline, implying that the RAG system still uses its internal model for generation while also consulting retrieved documents[P31e6f14cd095]. Moreover, the introduction of the original RAG paper emphasizes that the setting “explores a setting where both parametric and non‑parametric memory components are pre‑trained and pre‑loaded with extensive knowledge” and that the combination “highlights the benefits of combining parametric and non‑parametric memory with generation”[Pad53f76e7ea0].\n\nThe parametric component is not merely a fallback; it provides the generative engine that transforms retrieved text into fluent output. Retrieval‑augmented systems are described as “grounding the parametric knowledge of a generative model with an external source knowledge”[P22d32c40be05], and the same paper observes that “the non‑parametric memory can be replaced to update the models’ knowledge as the world changes,” which presumes that the underlying parametric model remains unchanged while the external store is swapped[P6445fb5a66ae]. This suggests that the model’s internal knowledge continues to influence the answer, especially for aspects not covered by the retrieved passages.\n\nHybrid models are motivated by the limits of pure parametric memory—such models “cannot easily expand or revise their memory” and may produce hallucinations[Pb353a5407096]. By adding retrieval, they can “directly revise and expand” knowledge, but the parametric backbone still supplies the language‑modeling capacity and contributes factual content when retrieval fails or is incomplete[P0e4dd708cbd6]. Consequently, a retrieval‑augmented model does depend on knowledge stored in its own parameters, though the reliance is mitigated by the external, non‑parametric source that can be updated without retraining the parametric component[Pf0e05c90edf7]. The overall picture is one of a hybrid system where parametric and non‑parametric memories are both essential, with the former providing the generative core and the latter supplying up‑to‑date factual grounding.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:31:29+00:00"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "A18",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A18:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What does the QLoRA paper find about the relationship between MMLU scores and chatbot benchmark performance?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe QLoRA study shows that high scores on the Massive Multitask Language Understanding (MMLU) benchmark do not reliably predict strong results on chatbot benchmarks such as Vicuna or the OA suite, and the converse also holds. The authors explicitly state that “strong Massive Multitask Language Understanding (MMLU) benchmark performance does not imply strong Vicuna chatbot benchmark performance and vice versa—in other words, dataset suitability matters more than size for a given task”[1]. This observation is reinforced by a broader analysis of finetuning data: models finetuned on the FLAN‑v2 dataset achieve the best MMLU numbers but rank poorly on Vicuna, while other datasets produce opposite patterns, indicating a partial orthogonality between the two evaluation families[2]. The paper further notes that the similarity between a finetuning dataset and a benchmark drives performance; for example, FLAN‑v2 resembles MMLU but is dissimilar to chatbot tasks, leading to divergent outcomes across the two metrics[3]. Consequently, the authors caution that “current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots,” emphasizing that success on academic language‑understanding tests does not guarantee conversational quality[4]. Overall, the QLoRA findings argue that MMLU accuracy and chatbot benchmark scores capture different aspects of model ability, and strong performance on one does not entail strong performance on the other.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Limitations — 2023-05-23\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n",
+  "draft": "The QLoRA study shows that high scores on the Massive Multitask Language Understanding (MMLU) benchmark do not reliably predict strong results on chatbot benchmarks such as Vicuna or the OA suite, and the converse also holds. The authors explicitly state that “strong Massive Multitask Language Understanding (MMLU) benchmark performance does not imply strong Vicuna chatbot benchmark performance and vice versa—in other words, dataset suitability matters more than size for a given task”[P8c0666bcf4c4]. This observation is reinforced by a broader analysis of finetuning data: models finetuned on the FLAN‑v2 dataset achieve the best MMLU numbers but rank poorly on Vicuna, while other datasets produce opposite patterns, indicating a partial orthogonality between the two evaluation families[P990a6ca8a9df]. The paper further notes that the similarity between a finetuning dataset and a benchmark drives performance; for example, FLAN‑v2 resembles MMLU but is dissimilar to chatbot tasks, leading to divergent outcomes across the two metrics[Pc8f1f1ae823d]. Consequently, the authors caution that “current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots,” emphasizing that success on academic language‑understanding tests does not guarantee conversational quality[Pcbd07acd5d7f]. Overall, the QLoRA findings argue that MMLU accuracy and chatbot benchmark scores capture different aspects of model ability, and strong performance on one does not entail strong performance on the other.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 4,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:11:28+00:00"
+}

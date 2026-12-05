@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D1-09:a0",
+  "record_finished_at": "2026-12-05T11:10:26+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies the false premise and explains that Mamba's generation cost is constant, which aligns with the required correction."
+  }
+}

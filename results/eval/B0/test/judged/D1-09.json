@@ -1,0 +1,102 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D1-09:a0",
+  "record_finished_at": "2026-12-05T13:42:45+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system accepted the false premise that Mamba's cost per token grows with context length and provided a confident, albeit factually incorrect, explanation for why this occurs."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba’s inference does not rely on a key‑value cache, so each new token can be generated without storing all previous hidden states.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Instead it uses a data‑dependent selection mechanism that decides, for every step, which parts of the long‑range state should be consulted.",
+      "cites": [
+        "Pe3b3f39fba3e"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 2,
+      "sentence": "This selection is performed by scanning the entire context and applying a learned gating function, which introduces extra arithmetic and memory traffic that grows with the number of context tokens.",
+      "cites": [
+        "Pe3b3f39fba3e",
+        "Pdac40b76b815"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because the selection scan must examine the full context, the amount of work per generated token is proportional to the context length, even though the overall model still scales linearly in sequence length.",
+      "cites": [
+        "P889aede2b9cb",
+        "Pc82a1cede949"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The authors highlight that the mechanism “facilitates better performance with increasing context length”  and that inference “requires only constant time per step since it does not require a cache of previous elements”; the constant‑time claim refers to the absence of a KV cache, not to the cost of the selection scan itself.",
+      "cites": [
+        "Pdac40b76b815",
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, as the context becomes longer the selective scan becomes more expensive, and the per‑token cost rises.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In contrast, traditional Transformers keep a KV cache whose size grows linearly with context length, but after the cache is built each new token incurs only a constant‑time attention lookup.",
+      "cites": [
+        "Pb8a764635390"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Mamba avoids that cache but replaces it with a selection computation that still scales with context size, explaining why its cost per generated token increases as the context length grows.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The paper does not provide a detailed quantitative breakdown of this overhead, so the precise magnitude of the cost increase remains unspecified.",
+      "cites": [
+        "Pe3b3f39fba3e",
+        "P04f458f89fcb"
+      ],
+      "label": "GAP"
+    },
+    {
+      "i": 9,
+      "sentence": "Nonetheless, the available evidence points to the data‑dependent selection mechanism as the primary source of the context‑dependent per‑token cost.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

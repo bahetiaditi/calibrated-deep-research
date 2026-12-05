@@ -1,0 +1,52 @@
+{
+  "id": "B16",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B16:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How does retrieval-augmented generation combine retrieved documents with the input when producing an answer?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nRetrieval‑augmented generation (RAG) first uses a dense retriever to select a small set of documents that are most relevant to the user query x, typically by performing Maximum Inner Product Search over a pre‑indexed corpus and returning the top‑K hits [1][2]. These retrieved passages are then combined with the original input in the generation stage. One common implementation concatenates the query and the K documents into a single context window that is fed to a seq2seq generator such as BART or T5, allowing the model to attend to both the prompt and the external text when producing each token [3].\n\nBeyond simple concatenation, the original RAG formulation treats each retrieved document z as a latent variable and computes a separate token‑level distribution pθ(y_i | x, z, y_{1:i‑1}) for every document z ∈ top‑K [4]. The final probability for the next token is obtained by marginalizing over the K documents, i.e. summing the per‑document distributions weighted by the retriever scores pη(z | x) [4][1]. This marginalization can be applied per‑output (assuming a single document governs the whole answer) or per‑token (allowing different documents to influence different parts of the answer) [4][1].\n\nBecause the retriever and generator are fine‑tuned jointly, the system learns to align the retrieved content with the generation objective, effectively conditioning the language model on both its parametric knowledge and the non‑parametric memory [1][2]. The resulting architecture lets large language models bypass retraining when new information becomes available: the external index can be updated and the generator will automatically incorporate the fresh documents during inference [5][6]. In sum, RAG combines retrieved documents with the input either by concatenating them as extended context or by probabilistically mixing per‑document token distributions, with the choice of method governed by the marginalization strategy and the training regime.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[3] Retrieval Augmented Generation (RAG) for LLMs — https://www.promptingguide.ai/research/rag\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[5] Retrieval-augmented generation — https://en.wikipedia.org/wiki/Retrieval-augmented_generation\n[6] Retrieval-augmented generation — https://en.wikipedia.org/wiki/Retrieval-augmented_generation\n",
+  "draft": "Retrieval‑augmented generation (RAG) first uses a dense retriever to select a small set of documents that are most relevant to the user query x, typically by performing Maximum Inner Product Search over a pre‑indexed corpus and returning the top‑K hits [P941e15179e5b][P376cfa74986a]. These retrieved passages are then combined with the original input in the generation stage. One common implementation concatenates the query and the K documents into a single context window that is fed to a seq2seq generator such as BART or T5, allowing the model to attend to both the prompt and the external text when producing each token [P479abd294eb9]. \n\nBeyond simple concatenation, the original RAG formulation treats each retrieved document z as a latent variable and computes a separate token‑level distribution pθ(y_i | x, z, y_{1:i‑1}) for every document z ∈ top‑K [Pb0ae17ff75fc]. The final probability for the next token is obtained by marginalizing over the K documents, i.e. summing the per‑document distributions weighted by the retriever scores pη(z | x) [Pb0ae17ff75fc][P941e15179e5b]. This marginalization can be applied per‑output (assuming a single document governs the whole answer) or per‑token (allowing different documents to influence different parts of the answer) [Pb0ae17ff75fc][P941e15179e5b]. \n\nBecause the retriever and generator are fine‑tuned jointly, the system learns to align the retrieved content with the generation objective, effectively conditioning the language model on both its parametric knowledge and the non‑parametric memory [P941e15179e5b][P376cfa74986a]. The resulting architecture lets large language models bypass retraining when new information becomes available: the external index can be updated and the generator will automatically incorporate the fresh documents during inference [P0e4dd708cbd6][P4c17b0dda383]. In sum, RAG combines retrieved documents with the input either by concatenating them as extended context or by probabilistically mixing per‑document token distributions, with the choice of method governed by the marginalization strategy and the training regime.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:20:10+00:00"
+}

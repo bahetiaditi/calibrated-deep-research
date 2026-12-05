@@ -1,0 +1,52 @@
+{
+  "id": "D1-09",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-09:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why does Mamba's cost per generated token grow with the length of the context?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nMamba’s inference does not rely on a key‑value cache, so each new token can be generated without storing all previous hidden states [1]. Instead it uses a data‑dependent selection mechanism that decides, for every step, which parts of the long‑range state should be consulted [2]. This selection is performed by scanning the entire context and applying a learned gating function, which introduces extra arithmetic and memory traffic that grows with the number of context tokens [2][3].\n\nBecause the selection scan must examine the full context, the amount of work per generated token is proportional to the context length, even though the overall model still scales linearly in sequence length [1][4]. The authors highlight that the mechanism “facilitates better performance with increasing context length” [3] and that inference “requires only constant time per step since it does not require a cache of previous elements” [1]; the constant‑time claim refers to the absence of a KV cache, not to the cost of the selection scan itself. Consequently, as the context becomes longer the selective scan becomes more expensive, and the per‑token cost rises.\n\nIn contrast, traditional Transformers keep a KV cache whose size grows linearly with context length, but after the cache is built each new token incurs only a constant‑time attention lookup [5]. Mamba avoids that cache but replaces it with a selection computation that still scales with context size, explaining why its cost per generated token increases as the context length grows.\n\nThe paper does not provide a detailed quantitative breakdown of this overhead, so the precise magnitude of the cost increase remains unspecified [2][6]. Nonetheless, the available evidence points to the data‑dependent selection mechanism as the primary source of the context‑dependent per‑token cost.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[2] Here Comes Mamba: The Selective State Space Model | Towards Data Science — https://towardsdatascience.com/here-comes-mamba-the-selective-state-space-model-435e5d17a451\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Conclusion — 2023-12-01\n[5] SnapStream: Efficient Long Sequence Decoding on Dataflow Accelerators | alphaXiv — https://www.alphaxiv.org/abs/2511.03092v5\n[6] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n",
+  "draft": "Mamba’s inference does not rely on a key‑value cache, so each new token can be generated without storing all previous hidden states [P889aede2b9cb]. Instead it uses a data‑dependent selection mechanism that decides, for every step, which parts of the long‑range state should be consulted [Pe3b3f39fba3e]. This selection is performed by scanning the entire context and applying a learned gating function, which introduces extra arithmetic and memory traffic that grows with the number of context tokens [Pe3b3f39fba3e][Pdac40b76b815]. \n\nBecause the selection scan must examine the full context, the amount of work per generated token is proportional to the context length, even though the overall model still scales linearly in sequence length [P889aede2b9cb][Pc82a1cede949]. The authors highlight that the mechanism “facilitates better performance with increasing context length” [Pdac40b76b815] and that inference “requires only constant time per step since it does not require a cache of previous elements” [P889aede2b9cb]; the constant‑time claim refers to the absence of a KV cache, not to the cost of the selection scan itself. Consequently, as the context becomes longer the selective scan becomes more expensive, and the per‑token cost rises. \n\nIn contrast, traditional Transformers keep a KV cache whose size grows linearly with context length, but after the cache is built each new token incurs only a constant‑time attention lookup [Pb8a764635390]. Mamba avoids that cache but replaces it with a selection computation that still scales with context size, explaining why its cost per generated token increases as the context length grows. \n\nThe paper does not provide a detailed quantitative breakdown of this overhead, so the precise magnitude of the cost increase remains unspecified [Pe3b3f39fba3e][P04f458f89fcb]. Nonetheless, the available evidence points to the data‑dependent selection mechanism as the primary source of the context‑dependent per‑token cost.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:42:45+00:00"
+}

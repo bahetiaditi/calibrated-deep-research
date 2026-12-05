@@ -1,0 +1,52 @@
+{
+  "id": "D1-05",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-05:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How does QLoRA update the weights of the 4-bit quantized base model during finetuning?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nQLoRA fine‑tunes a large language model by keeping the pretrained parameters frozen in a 4‑bit representation while only training the low‑rank LoRA adapters that sit on top of them. The base model’s weights are first compressed to the NormalFloat‑4 (NF4) 4‑bit format, which is stored on the GPU to save memory [1][2]. During each forward pass the 4‑bit tensors are dequantized on‑the‑fly to BFloat16 (or another 16‑bit compute type) so that matrix multiplications are performed in full‑precision [3][4]. The dequantized values are then combined with the higher‑precision LoRA matrices, and the model’s output is computed as usual [5][6].\n\nBack‑propagation proceeds through the dequantized base weights, but the gradient with respect to the frozen parameters is never used to update them. Instead, only the gradients of the LoRA adapters (the A and B low‑rank matrices) are retained and applied to adjust those adapters [7][5][8]. The QLoRA paper explicitly notes that “the gradient with respect to the error for the adapters weights ∂E/∂L_i is needed, and not for 4‑bit weights ∂E/∂W” [4]. Consequently, the 4‑bit stored weights remain unchanged throughout training; they serve solely as a static substrate that provides the context for the adapter updates.\n\nIn summary, QLoRA’s update rule does not modify the quantized base model at all. The base remains frozen in NF4, is temporarily dequantized for computation, and gradients flow only to the LoRA adapters, which are the sole parameters that are adjusted during fine‑tuning [7][5][8][4]. This design yields the memory savings of 4‑bit quantization while preserving the performance of standard LoRA fine‑tuning.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Quantization and its effect on Fine-Tuning (QLoRA) — https://apxml.com/courses/introduction-to-llm-fine-tuning/chapter-4-parameter-efficient-fine-tuning-peft/quantization-and-qlora\n[2] What is Quantization - Lightning AI — https://lightning.ai/pages/community/article/what-is-quantization\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[5] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[6] Quantization and its effect on Fine-Tuning (QLoRA) — https://apxml.com/courses/introduction-to-llm-fine-tuning/chapter-4-parameter-efficient-fine-tuning-peft/quantization-and-qlora\n[7] How 4-bit Quantization Enables Efficient LoRA Fine-Tuning — https://medium.com/@mailpraveenreddy.c/qlora-explained-how-4-bit-quantization-enables-efficient-lora-fine-tuning-7fe16aef9b62\n[8] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n",
+  "draft": "QLoRA fine‑tunes a large language model by keeping the pretrained parameters frozen in a 4‑bit representation while only training the low‑rank LoRA adapters that sit on top of them. The base model’s weights are first compressed to the NormalFloat‑4 (NF4) 4‑bit format, which is stored on the GPU to save memory [Pae444c59921b][P4c3d3fc58568]. During each forward pass the 4‑bit tensors are dequantized on‑the‑fly to BFloat16 (or another 16‑bit compute type) so that matrix multiplications are performed in full‑precision [P6bd00d9ba477][Pcd0694a65655]. The dequantized values are then combined with the higher‑precision LoRA matrices, and the model’s output is computed as usual [Pb1c036d89a96][P4494c1d15166].\n\nBack‑propagation proceeds through the dequantized base weights, but the gradient with respect to the frozen parameters is never used to update them. Instead, only the gradients of the LoRA adapters (the A and B low‑rank matrices) are retained and applied to adjust those adapters [P693f4eeb2cf7][Pb1c036d89a96][Pdf032bc79599]. The QLoRA paper explicitly notes that “the gradient with respect to the error for the adapters weights ∂E/∂L_i is needed, and not for 4‑bit weights ∂E/∂W” [Pcd0694a65655]. Consequently, the 4‑bit stored weights remain unchanged throughout training; they serve solely as a static substrate that provides the context for the adapter updates.\n\nIn summary, QLoRA’s update rule does not modify the quantized base model at all. The base remains frozen in NF4, is temporarily dequantized for computation, and gradients flow only to the LoRA adapters, which are the sole parameters that are adjusted during fine‑tuning [P693f4eeb2cf7][Pb1c036d89a96][Pdf032bc79599][Pcd0694a65655]. This design yields the memory savings of 4‑bit quantization while preserving the performance of standard LoRA fine‑tuning.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:59:27+00:00"
+}

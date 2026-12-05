@@ -1,0 +1,52 @@
+{
+  "id": "D1-13",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-13:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How does the original Transformer's recurrent layer keep track of word order?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe original Transformer does not contain a recurrent layer at all; instead it injects order information directly into the token representations. Because self‑attention treats all positions symmetrically, a model that receives only token embeddings would regard “The cat sat on the mat” and “Mat the on sat cat the” as identical sequences [1]. To break this permutation invariance the authors add “positional encodings” to the input embeddings at the bottoms of both encoder and decoder stacks [2]. These encodings have the same dimensionality as the word embeddings and are summed with them, allowing each token’s vector to carry a signal of its absolute or relative position. The paper uses fixed sinusoidal functions of varying frequencies—each dimension of the encoding follows a sine or cosine wave whose wavelength forms a geometric progression from \\(2\\pi\\) to \\(10000\\cdot2\\pi\\) [2].\n\nBy design the Transformer eschews recurrence entirely, replacing the sequential hidden‑state updates of RNNs with parallel self‑attention [3][4]. Recurrent models generate a hidden state \\(h_t\\) as a function of the previous state \\(h_{t-1}\\) and the current input, which inherently ties computation to token order but prevents parallelism [5]. In contrast, the Transformer’s attention layers connect all positions with a constant number of operations, while a recurrent layer would require \\(O(n)\\) sequential steps [6]. Thus, the original model keeps track of word order not through a recurrent mechanism but through explicit positional encodings added to the embeddings before the attention computation.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Giving LLMs too much RoPE: A limit on Sutton’s Bitter Lesson — Bradley C. Love — https://bradlove.org/blog/position-embd\n[2] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[3] Attention Is All You Need — 1706.03762v7 — Introduction — 2017-06-12\n[4] Attention Is All You Need — 1706.03762v7 — Conclusion — 2017-06-12\n[5] Attention Is All You Need — 1706.03762v7 — Introduction — 2017-06-12\n[6] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n",
+  "draft": "The original Transformer does not contain a recurrent layer at all; instead it injects order information directly into the token representations. Because self‑attention treats all positions symmetrically, a model that receives only token embeddings would regard “The cat sat on the mat” and “Mat the on sat cat the” as identical sequences [P690b0ae1f6c3]. To break this permutation invariance the authors add “positional encodings” to the input embeddings at the bottoms of both encoder and decoder stacks [P05e2480e90f2]. These encodings have the same dimensionality as the word embeddings and are summed with them, allowing each token’s vector to carry a signal of its absolute or relative position. The paper uses fixed sinusoidal functions of varying frequencies—each dimension of the encoding follows a sine or cosine wave whose wavelength forms a geometric progression from \\(2\\pi\\) to \\(10000\\cdot2\\pi\\) [P05e2480e90f2]. \n\nBy design the Transformer eschews recurrence entirely, replacing the sequential hidden‑state updates of RNNs with parallel self‑attention [P86fabd664e03][Pabcec78c3ca1]. Recurrent models generate a hidden state \\(h_t\\) as a function of the previous state \\(h_{t-1}\\) and the current input, which inherently ties computation to token order but prevents parallelism [Pc327e8df828b]. In contrast, the Transformer’s attention layers connect all positions with a constant number of operations, while a recurrent layer would require \\(O(n)\\) sequential steps [P2fc67106a38f]. Thus, the original model keeps track of word order not through a recurrent mechanism but through explicit positional encodings added to the embeddings before the attention computation.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:45:51+00:00"
+}

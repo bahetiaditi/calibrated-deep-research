@@ -1,0 +1,132 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A15:a0",
+  "record_finished_at": "2026-12-05T13:09:38+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA cuts the training‑time memory footprint of GPT‑3 175B dramatically.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By freezing the 350 GB base model and storing only low‑rank update matrices, the authors reduce VRAM consumption from roughly 1.2 TB to 350 GB, a two‑thirds saving that lets the model be trained on far fewer GPUs and avoids I/O bottlenecks.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The checkpoint size shrinks by about 10 000×, from 350 GB to 35 MB when only the query and value projection matrices are adapted with rank r = 4.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because the number of trainable parameters falls by the same factor, LoRA also lowers the GPU memory requirement by three‑fold relative to full fine‑tuning.",
+      "cites": [
+        "P2646ca0395b3",
+        "P84c1e1634e66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In practice this yields a 25 % speedup in training throughput on GPT‑3 175B, since gradients need not be computed for the vast majority of frozen parameters.",
+      "cites": [
+        "Pe09a41a5a3a5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Deployment benefits follow from the tiny LoRA weight files.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Storing 100 independently adapted models requires only the 350 GB base checkpoint plus 100 × 35 MB of LoRA weights (≈ 354 GB), instead of 100 × 350 GB (≈ 35 TB) for fully fine‑tuned copies.",
+      "cites": [
+        "Pa237e50620f9"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Switching tasks at inference time can be done by swapping the small LoRA modules rather than loading a new full model, enabling many customized instances on machines that keep the frozen weights in VRAM.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The paper also notes concrete limitations.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "LoRA introduces an extra set of low‑rank matrices (A and B) that, if merged into the base weight W to eliminate inference latency, makes it difficult to batch inputs from different tasks in a single forward pass.",
+      "cites": [
+        "Pe09a41a5a3a5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "The authors therefore suggest keeping the LoRA modules separate and dynamically selecting them per sample, which is feasible only when latency is not critical.",
+      "cites": [
+        "Pe09a41a5a3a5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Moreover, the base 350 GB model must still be resident during deployment; LoRA does not reduce this core storage requirement, only the incremental overhead for each task.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "These constraints mean that while LoRA offers substantial memory, storage, and speed gains, practical deployment must accommodate the unchanged size of the frozen backbone and the potential inference‑latency trade‑off when handling multiple tasks.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,52 @@
+{
+  "id": "C04",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C04:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Is PagedAttention's overhead worth its memory savings?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nPagedAttention reduces the KV‑cache waste that plagues conventional LLM serving systems, which typically allocate only 20–38 % of the reserved memory effectively[1]. By partitioning the cache into fixed‑size pages (≈16 tokens) and mapping logical blocks to non‑contiguous physical memory, the approach eliminates the need to pre‑reserve a large contiguous buffer, achieving “near‑zero memory waste”[1][2][3]. In practice this translates into 6.1 %–9.8 % memory savings when KV sharing is exploited during parallel sampling or beam search, and enables support for very long contexts that would otherwise exceed GPU capacity[4].\n\nThe memory‑saving design incurs extra work in the attention kernel. Accessing the block table, handling additional branches, and coping with variable sequence lengths increase attention‑operator latency by 20 %–26 % relative to highly optimized FasterTransformer implementations[5]. However, this overhead is confined to the attention operator; other layers such as linear projections are unaffected[5]. End‑to‑end benchmarks show that despite the per‑kernel slowdown, vLLM with PagedAttention delivers 2 ×–4 × higher throughput than state‑of‑the‑art systems at comparable latency[1][6], and outperforms FasterTransformer in overall performance[5]. The gains are especially pronounced for workloads that can share KV blocks across many sequences, where throughput improvements rise from 1.3 × in basic sampling to 2.3 × in beam search with a width of six[4].\n\nThus the modest increase in attention‑kernel latency is outweighed by the substantial memory savings and the resulting throughput improvements. The ability to allocate only the memory actually needed, avoid fragmentation, and share cache across requests enables larger batch sizes and longer contexts on the same hardware, which are critical for practical LLM serving. Consequently, the overhead introduced by PagedAttention is justified by its memory efficiency and overall performance benefits[1][5][4].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Paged Attention in LLMs — https://www.dailydoseofds.com/p/paged-attention-in-llms\n[2] PagedAttention - MLOps Dictionary — https://www.hopsworks.ai/dictionary/pagedattention\n[3] Techniques for KV Cache Optimization in Large Language Models — https://www.omrimallis.com/posts/techniques-for-kv-cache-optimization\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[6] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Conclusion — 2023-09-12\n",
+  "draft": "PagedAttention reduces the KV‑cache waste that plagues conventional LLM serving systems, which typically allocate only 20–38 % of the reserved memory effectively[Pe76117d2bc58]. By partitioning the cache into fixed‑size pages (≈16 tokens) and mapping logical blocks to non‑contiguous physical memory, the approach eliminates the need to pre‑reserve a large contiguous buffer, achieving “near‑zero memory waste”[Pe76117d2bc58][P547cbbd0fc2a][P2fe0adb13812]. In practice this translates into 6.1 %–9.8 % memory savings when KV sharing is exploited during parallel sampling or beam search, and enables support for very long contexts that would otherwise exceed GPU capacity[P6fb6ea0c7fc7].\n\nThe memory‑saving design incurs extra work in the attention kernel. Accessing the block table, handling additional branches, and coping with variable sequence lengths increase attention‑operator latency by 20 %–26 % relative to highly optimized FasterTransformer implementations[P5d184b5aec2f]. However, this overhead is confined to the attention operator; other layers such as linear projections are unaffected[P5d184b5aec2f]. End‑to‑end benchmarks show that despite the per‑kernel slowdown, vLLM with PagedAttention delivers 2 ×–4 × higher throughput than state‑of‑the‑art systems at comparable latency[Pe76117d2bc58][P690787fa032e], and outperforms FasterTransformer in overall performance[P5d184b5aec2f]. The gains are especially pronounced for workloads that can share KV blocks across many sequences, where throughput improvements rise from 1.3 × in basic sampling to 2.3 × in beam search with a width of six[P6fb6ea0c7fc7].\n\nThus the modest increase in attention‑kernel latency is outweighed by the substantial memory savings and the resulting throughput improvements. The ability to allocate only the memory actually needed, avoid fragmentation, and share cache across requests enables larger batch sizes and longer contexts on the same hardware, which are critical for practical LLM serving. Consequently, the overhead introduced by PagedAttention is justified by its memory efficiency and overall performance benefits[Pe76117d2bc58][P5d184b5aec2f][P6fb6ea0c7fc7].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 14,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:57:06+00:00"
+}

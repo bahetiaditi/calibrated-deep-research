@@ -1,0 +1,52 @@
+{
+  "id": "A15",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A15:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What practical savings and limitations does the LoRA paper report for training and deploying GPT-3 175B?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLoRA cuts the training‑time memory footprint of GPT‑3 175B dramatically. By freezing the 350 GB base model and storing only low‑rank update matrices, the authors reduce VRAM consumption from roughly 1.2 TB to 350 GB, a two‑thirds saving that lets the model be trained on far fewer GPUs and avoids I/O bottlenecks [1]. The checkpoint size shrinks by about 10 000×, from 350 GB to 35 MB when only the query and value projection matrices are adapted with rank r = 4 [1]. Because the number of trainable parameters falls by the same factor, LoRA also lowers the GPU memory requirement by three‑fold relative to full fine‑tuning [2][3]. In practice this yields a 25 % speedup in training throughput on GPT‑3 175B, since gradients need not be computed for the vast majority of frozen parameters [4].\n\nDeployment benefits follow from the tiny LoRA weight files. Storing 100 independently adapted models requires only the 350 GB base checkpoint plus 100 × 35 MB of LoRA weights (≈ 354 GB), instead of 100 × 350 GB (≈ 35 TB) for fully fine‑tuned copies [5]. Switching tasks at inference time can be done by swapping the small LoRA modules rather than loading a new full model, enabling many customized instances on machines that keep the frozen weights in VRAM [1].\n\nThe paper also notes concrete limitations. LoRA introduces an extra set of low‑rank matrices (A and B) that, if merged into the base weight W to eliminate inference latency, makes it difficult to batch inputs from different tasks in a single forward pass [4]. The authors therefore suggest keeping the LoRA modules separate and dynamically selecting them per sample, which is feasible only when latency is not critical [4]. Moreover, the base 350 GB model must still be resident during deployment; LoRA does not reduce this core storage requirement, only the incremental overhead for each task [1]. These constraints mean that while LoRA offers substantial memory, storage, and speed gains, practical deployment must accommodate the unchanged size of the frozen backbone and the potential inference‑latency trade‑off when handling multiple tasks.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[5] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "LoRA cuts the training‑time memory footprint of GPT‑3 175B dramatically. By freezing the 350 GB base model and storing only low‑rank update matrices, the authors reduce VRAM consumption from roughly 1.2 TB to 350 GB, a two‑thirds saving that lets the model be trained on far fewer GPUs and avoids I/O bottlenecks [P1da7c92076c5]. The checkpoint size shrinks by about 10 000×, from 350 GB to 35 MB when only the query and value projection matrices are adapted with rank r = 4 [P1da7c92076c5]. Because the number of trainable parameters falls by the same factor, LoRA also lowers the GPU memory requirement by three‑fold relative to full fine‑tuning [P2646ca0395b3][P84c1e1634e66]. In practice this yields a 25 % speedup in training throughput on GPT‑3 175B, since gradients need not be computed for the vast majority of frozen parameters [Pe09a41a5a3a5]. \n\nDeployment benefits follow from the tiny LoRA weight files. Storing 100 independently adapted models requires only the 350 GB base checkpoint plus 100 × 35 MB of LoRA weights (≈ 354 GB), instead of 100 × 350 GB (≈ 35 TB) for fully fine‑tuned copies [Pa237e50620f9]. Switching tasks at inference time can be done by swapping the small LoRA modules rather than loading a new full model, enabling many customized instances on machines that keep the frozen weights in VRAM [P1da7c92076c5]. \n\nThe paper also notes concrete limitations. LoRA introduces an extra set of low‑rank matrices (A and B) that, if merged into the base weight W to eliminate inference latency, makes it difficult to batch inputs from different tasks in a single forward pass [Pe09a41a5a3a5]. The authors therefore suggest keeping the LoRA modules separate and dynamically selecting them per sample, which is feasible only when latency is not critical [Pe09a41a5a3a5]. Moreover, the base 350 GB model must still be resident during deployment; LoRA does not reduce this core storage requirement, only the incremental overhead for each task [P1da7c92076c5]. These constraints mean that while LoRA offers substantial memory, storage, and speed gains, practical deployment must accommodate the unchanged size of the frozen backbone and the potential inference‑latency trade‑off when handling multiple tasks.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:09:38+00:00"
+}

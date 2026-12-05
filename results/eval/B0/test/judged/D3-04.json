@@ -1,0 +1,103 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D3-04:a0",
+  "record_finished_at": "2026-12-05T13:03:58+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system explicitly names Mamba as the superior architecture for language modeling, failing to present the trade-offs or acknowledge the lack of consensus required for this type of question."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba currently appears to be the more advantageous architecture for language modelling when both predictive quality and computational efficiency are considered.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Transformer decoders have been the foundation of large‑scale autoregressive language models since the original GPT work, and scaling the number of parameters has repeatedly yielded better perplexity and downstream performance, establishing Transformers as the dominant paradigm in NLP research.",
+      "cites": [
+        "Pc6d1f6892214",
+        "Pabcec78c3ca1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Nevertheless, the Transformer’s quadratic attention cost limits throughput as sequence length grows, prompting the search for sub‑quadratic alternatives.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Mamba is a selective state‑space model that replaces attention with a structured recurrent kernel.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Empirical results show that Mamba attains “Transformer‑quality” perplexity while scaling linearly with sequence length, and it surpasses prior state‑of‑the‑art models—including strong Transformer recipes such as LLaMa‑based “Transformer++”—across a range of parameter budgets from 125 M to 1.3 B.",
+      "cites": [
+        "Pea39ebcf9bf0",
+        "P91eda08b7d90"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "In direct language‑modeling experiments, a 3 B‑parameter Mamba matches the quality of Transformers roughly twice its size and exceeds a 7 B Pythia model on common‑sense reasoning benchmarks, while delivering five times higher generation throughput than comparably sized Transformers.",
+      "cites": [
+        "P702fb650b24e",
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The authors also note that Mamba’s performance continues to improve with context lengths up to a million tokens, a regime where attention‑based models become prohibitively expensive.",
+      "cites": [
+        "Pea39ebcf9bf0",
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence therefore supports the claim that Mamba not only rivals Transformers in predictive accuracy but also provides substantial speedups and better scaling with long contexts.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "While Transformers remain the historically dominant and well‑understood architecture, the reported experiments suggest that, for language modelling, Mamba offers a superior trade‑off between quality and efficiency, especially at larger sequence lengths and when inference speed is critical.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Further head‑to‑head evaluations across more diverse tasks would be needed to confirm these findings universally, but the current data favor Mamba over the standard Transformer for language modelling.",
+      "cites": [
+        "Pdf96c23bfe03",
+        "Pd22ca6e1ba7c",
+        "Pea39ebcf9bf0",
+        "P91eda08b7d90",
+        "P702fb650b24e",
+        "P37c05e216866"
+      ],
+      "label": "PARTIAL"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL"
+  ],
+  "grounding_trimmed": 0
+}

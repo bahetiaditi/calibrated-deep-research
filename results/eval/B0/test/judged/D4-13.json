@@ -1,0 +1,48 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D4-13:a0",
+  "record_finished_at": "2026-12-05T14:00:18+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the original Transformer paper does not contain the requested information and explicitly states that the evidence does not support a score for that specific task."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original Transformer paper reports results only for the 2014 WMT English‑German and English‑French tasks, achieving 28.4 BLEU on English‑German and 41.8 BLEU on English‑French (the big model).",
+      "cites": [
+        "P25b038f40d30",
+        "P9911d4067067"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The method and result tables likewise list these two language pairs and do not mention any experiment on English‑Romanian or on the 2016 WMT benchmark.",
+      "cites": [
+        "P320a97d802b1",
+        "P9911d4067067"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, the evidence set contains no reported BLEU score for the original Transformer on WMT 2016 English‑Romanian.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 3,
+      "sentence": "The absence of such a figure in the cited sources means the score cannot be provided from the available material.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

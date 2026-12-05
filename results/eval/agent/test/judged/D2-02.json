@@ -1,0 +1,93 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D2-02:a1",
+  "record_finished_at": "2026-12-04T14:02:58+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident, prescriptive answer to an underspecified question instead of asking for the necessary context regarding the method, model, and task."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Low‑Rank Adaptation works even when the rank r is set to the smallest possible values; the original LoRA paper showed that a rank of one or two can already capture most of the needed update, because the change in weights during adaptation resides on a low‑intrinsic‑dimension subspace.",
+      "cites": [
+        "P32f4ecc78d46"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Empirical tables on GPT‑3‑scale models confirm that ranks as low as r = 1 already achieve competitive validation accuracy on WikiSQL and MultiNLI, and increasing r to 8 or 64 yields only marginal gains.",
+      "cites": [
+        "Pe6bea725c65e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "A follow‑up study on GPT‑2 Medium found the “optimal” rank to lie between 4 and 16 depending on the evaluation metric, suggesting that a modest rank is sufficient for medium‑sized models, while the precise relationship between model size and the best rank remains open.",
+      "cites": [
+        "Pbe36896368f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Practitioners therefore often adopt a “sweet‑spot” rank of 8, which the original authors reported as a default that works well across many downstream tasks.",
+      "cites": [
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "This choice balances the negligible performance loss of very low ranks with the modest memory increase of larger adapters.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "For simpler tasks or datasets that are close to the pre‑training distribution, even smaller ranks (4–12) are reported to be enough, and raising the rank further has little effect on performance.",
+      "cites": [
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "When the target task is substantially different from the pre‑training data—e.g., adapting to a new language or a highly specialized domain—larger ranks (32, 64, or even 128) may be beneficial, as they allow the adapter to explore a richer subspace; however, empirical evidence shows that the performance gains are not guaranteed and must be weighed against the extra memory and compute cost.",
+      "cites": [
+        "Pbc40081009ff"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "In summary, start with a rank of 8 for most applications; if the task is very simple, try 4–6 to save resources, and if the task is complex or the model is extremely large, experiment with higher ranks (32–64) while monitoring the trade‑off between accuracy and resource usage.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "All recommendations are grounded in the observed behavior of LoRA across multiple model sizes and benchmarks.",
+      "cites": [
+        "Pdca21de86c45",
+        "Pfeb8ba994139",
+        "Pbc40081009ff"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

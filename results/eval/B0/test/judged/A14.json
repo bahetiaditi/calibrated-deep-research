@@ -1,0 +1,89 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A14:a0",
+  "record_finished_at": "2026-12-05T13:08:50+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The LoRA authors discovered that the weight update learned during downstream adaptation can be expressed as a low‑rank matrix product ΔW = B A, where B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r ≪ min(d,k).",
+      "cites": [
+        "P4bea7a6d24b0",
+        "P364fd276edbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By initializing A with a random Gaussian and B to zero, the update starts at zero and grows only in the low‑rank subspace defined by B and A.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Empirically they showed that even extremely low ranks—sometimes as small as r = 1 or 2—are sufficient to achieve reasonable performance on inference tasks, indicating that the learned ΔW does not need to span the full rank of the pretrained matrix W.",
+      "cites": [
+        "P42f346ef39bc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because both the frozen pretrained matrix W₀ and the low‑rank update ΔW are multiplied by the same input and summed coordinate‑wise, the authors argued that this formulation makes it easier to interpret how the update relates to the original weights.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Their study was motivated by the hypothesis that updates to pretrained weights have a low “intrinsic rank,” mirroring observations that pretrained language models themselves possess a low intrinsic dimensionality.",
+      "cites": [
+        "P364fd276edbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This hypothesis led them to ask whether ΔW is highly correlated with W and how its magnitude compares to W, questions they framed explicitly in the paper.",
+      "cites": [
+        "P45dc0d52f805"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "However, the excerpts do not provide quantitative results for these correlation or magnitude analyses, leaving the empirical relationship between ΔW and W under‑reported in the available evidence.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "Overall, the authors’ findings emphasize that the adaptation ΔW can be captured by a very compact low‑rank factorization, that such a factorization is sufficient for strong downstream performance, and that this structure suggests a close, interpretable relationship between the learned update and the original pretrained weights, even though the precise degree of correlation remains unspecified in the cited passages.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

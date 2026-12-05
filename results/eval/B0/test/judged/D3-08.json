@@ -1,0 +1,104 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D3-08:a0",
+  "record_finished_at": "2026-12-05T13:55:03+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that there is no single universal value for alpha, presents the various conventions and heuristics used in the literature, and explicitly states that the optimal value is task-dependent."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Implementations of LoRA most often fix the scaling factor at a modest constant rather than tune it for each run.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The Thinking Machines Lab experiments, which swept rank and learning‑rate across a wide range, used α = 32 and explicitly note that this follows “standard practice from other implementations”.",
+      "cites": [
+        "Pde14ada873fc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The original LoRA paper, however, reported using α = 16 in its own experiments.",
+      "cites": [
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Both values are therefore common defaults in the literature.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "A different line of reasoning treats α as a simple function of the chosen rank.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The LoRA authors observed that scaling ΔW by α / r makes the effect of the low‑rank update roughly independent of rank, and consequently they “simply set α to the first r we try and do not tune it”.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In the same discussion, they describe the scaling as “roughly the same as tuning the learning rate if we scale the initialization appropriately,” reinforcing the idea that α need not be a separate hyperparameter.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "A rule‑of‑thumb that appears in a popular tutorial recommends choosing α ≈ 2 × rank for LLM fine‑tuning, noting that the original paper used α = 16.",
+      "cites": [
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "This heuristic aligns with the observation that the division by r keeps the update magnitude consistent across ranks.",
+      "cites": [
+        "P6671a9a2353b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Taken together, the evidence suggests three practical settings: (1) adopt the widely used constant α = 32; (2) follow the original paper’s α = 16 when a smaller scaling is preferred; or (3) set α proportionally to the rank, either equal to the rank itself  or twice the rank as a rule‑of‑thumb.",
+      "cites": [
+        "P2a030c1cacf7",
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "No study in the cited material systematically compares these choices across tasks, so the optimal value remains task‑dependent and should be selected based on the chosen rank and computational budget.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

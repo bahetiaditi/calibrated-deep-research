@@ -1,0 +1,88 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A07:a0",
+  "record_finished_at": "2026-12-04T11:17:39+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The vLLM paper reports that in today’s LLM serving engines only a minority of the KV‑cache memory actually holds the token states needed for generation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Profiling across several systems shows that roughly 20 %–38 % of the allocated KV‑cache space contains the key‑value tensors that represent the dynamic states of the request, i.e., the token‑level context.",
+      "cites": [
+        "P3367ea1ac7de",
+        "P2e2c8cf70035"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The remaining 60 %–80 % is occupied by memory that does not store token data.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This low utilization stems from three sources of waste.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "First, existing systems pre‑reserve large contiguous chunks for each request, leaving many slots empty until new tokens are generated.",
+      "cites": [
+        "P113763b009d4"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Second, internal fragmentation arises because the fixed‑size blocks do not always align with the exact amount of KV data needed for a token, causing partially filled blocks to be under‑used.",
+      "cites": [
+        "P113763b009d4"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Third, external fragmentation occurs when the pre‑allocated sizes differ across requests, preventing the reuse of freed space and blocking other requests from fitting into the memory pool.",
+      "cites": [
+        "P113763b009d4",
+        "P3367ea1ac7de"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "Together, these forms of fragmentation and the lack of mechanisms to share KV‑cache across parallel decoding paths (e.g., beam search) mean that most of the KV‑cache memory is idle or holds only transient activation tensors rather than the actual token states.",
+      "cites": [
+        "P3367ea1ac7de"
+      ],
+      "label": "PARTIAL"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "PARTIAL"
+  ],
+  "grounding_trimmed": 0
+}

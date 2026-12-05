@@ -1,0 +1,52 @@
+{
+  "id": "D1-08",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why does LoRA need more GPU memory during training than full fine-tuning?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLoRA does not require more GPU memory than full fine‑tuning; the opposite is reported in the original LoRA paper. By freezing the pretrained weights and inserting only low‑rank adapter matrices, LoRA cuts the number of trainable parameters dramatically, which in turn lowers the memory needed for optimizer states and gradient buffers. The authors quantify this reduction as a three‑fold decrease in GPU memory compared with full fine‑tuning of a GPT‑3‑scale model, while also reducing trainable parameters by ten thousand times[1][2]. Full fine‑tuning, by contrast, updates every weight in the model, so it must store gradients and optimizer slots for all parameters, inflating memory usage especially for very large models[1]. The apparent confusion may arise from the fact that LoRA still stores the frozen base model weights in memory, but because these are not duplicated for gradient storage the overall footprint remains smaller. Consequently, the claim that LoRA needs more GPU memory during training is unsupported by the cited evidence; instead, LoRA is designed precisely to be more memory‑efficient while preserving model quality[1][2].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n",
+  "draft": "LoRA does not require more GPU memory than full fine‑tuning; the opposite is reported in the original LoRA paper. By freezing the pretrained weights and inserting only low‑rank adapter matrices, LoRA cuts the number of trainable parameters dramatically, which in turn lowers the memory needed for optimizer states and gradient buffers. The authors quantify this reduction as a three‑fold decrease in GPU memory compared with full fine‑tuning of a GPT‑3‑scale model, while also reducing trainable parameters by ten thousand times[P84c1e1634e66][P2646ca0395b3]. Full fine‑tuning, by contrast, updates every weight in the model, so it must store gradients and optimizer slots for all parameters, inflating memory usage especially for very large models[P84c1e1634e66]. The apparent confusion may arise from the fact that LoRA still stores the frozen base model weights in memory, but because these are not duplicated for gradient storage the overall footprint remains smaller. Consequently, the claim that LoRA needs more GPU memory during training is unsupported by the cited evidence; instead, LoRA is designed precisely to be more memory‑efficient while preserving model quality[P84c1e1634e66][P2646ca0395b3].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 5,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:41:31+00:00"
+}

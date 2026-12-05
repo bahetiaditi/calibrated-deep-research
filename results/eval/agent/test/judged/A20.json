@@ -1,0 +1,65 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A20:a0",
+  "record_finished_at": "2026-12-04T14:48:41+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The authors evaluated index‑swapping by constructing two Wikipedia dumps (December 2016 and December 2018) and a list of 82 world leaders whose positions changed between those dates.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "They queried the RAG model with a template such as “Who is {position}?” using each index and recorded whether the returned name matched the expected leader for that year.",
+      "cites": [
+        "Pe7fed777ba40"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "When the index corresponded to the correct time period, the model answered correctly about 70 % of the time for the 2016 leaders and about 68 % for the 2018 leaders.",
+      "cites": [
+        "P5758f572a828"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "By contrast, when the index was mismatched—using the 2018 index with 2016 leaders or the 2016 index with 2018 leaders—the accuracy dropped dramatically to roughly 12 % and 4 % respectively.",
+      "cites": [
+        "Pd322df20ff9c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "These results demonstrate that simply replacing the non‑parametric memory can update the model’s world knowledge, with high performance when the index matches the queried facts and very low performance when it does not.",
+      "cites": [
+        "Pe7fed777ba40",
+        "P5758f572a828",
+        "Pd322df20ff9c"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

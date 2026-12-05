@@ -1,0 +1,52 @@
+{
+  "id": "D1-10",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-10:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why can't QLoRA finetune a 65B-parameter model on a single 48GB GPU?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nQLoRA does not fail to finetune a 65‑billion‑parameter model on a single 48 GB GPU; rather, it was explicitly designed to make this possible. Traditional 16‑bit finetuning of a LLaMA 65B model demands more than 780 GB of GPU memory, a requirement that makes single‑GPU training infeasible [1]. QLoRA overcomes this barrier by quantising the frozen pretrained weights to 4‑bit using the NormalFloat (NF4) format, which is information‑theoretically optimal for normally distributed weights [2][3]. This quantisation alone shrinks the model’s storage footprint dramatically. To further reduce memory, QLoRA applies double quantisation, compressing the quantisation constants themselves [4][3]. Finally, it introduces paged optimisers that page optimizer states to host memory, preventing the memory spikes that would otherwise cause out‑of‑memory errors during gradient checkpointing [5][3]. Together, these three innovations lower the average memory consumption of finetuning a 65B model to under 48 GB, enabling training on a single professional GPU without any loss in predictive performance compared to a full 16‑bit baseline [6][4][7]. Consequently, the premise that QLoRA cannot finetune a 65B‑parameter model on a 48 GB GPU is contradicted by the reported results, which demonstrate successful finetuning within that memory budget.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Introduction — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n[5] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[6] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[7] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n",
+  "draft": "QLoRA does not fail to finetune a 65‑billion‑parameter model on a single 48 GB GPU; rather, it was explicitly designed to make this possible. Traditional 16‑bit finetuning of a LLaMA 65B model demands more than 780 GB of GPU memory, a requirement that makes single‑GPU training infeasible [P14532193a403]. QLoRA overcomes this barrier by quantising the frozen pretrained weights to 4‑bit using the NormalFloat (NF4) format, which is information‑theoretically optimal for normally distributed weights [P58d6821b15e8][P6bd00d9ba477]. This quantisation alone shrinks the model’s storage footprint dramatically. To further reduce memory, QLoRA applies double quantisation, compressing the quantisation constants themselves [P45d9f67ab112][P6bd00d9ba477]. Finally, it introduces paged optimisers that page optimizer states to host memory, preventing the memory spikes that would otherwise cause out‑of‑memory errors during gradient checkpointing [P35c76980fc42][P6bd00d9ba477]. Together, these three innovations lower the average memory consumption of finetuning a 65B model to under 48 GB, enabling training on a single professional GPU without any loss in predictive performance compared to a full 16‑bit baseline [Pac41b561de86][P45d9f67ab112][Pb1c036d89a96]. Consequently, the premise that QLoRA cannot finetune a 65B‑parameter model on a 48 GB GPU is contradicted by the reported results, which demonstrate successful finetuning within that memory budget.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:43:49+00:00"
+}

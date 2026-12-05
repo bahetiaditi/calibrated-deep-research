@@ -1,0 +1,52 @@
+{
+  "id": "B03",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B03:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How do the Chinchilla scaling conclusions differ from the approach of Kaplan et al. that earlier large models followed?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nKaplan et al. (2020) observed a power‑law link between model size and loss and concluded that, for a given compute budget, the optimal strategy is to grow parameters faster than the number of training tokens [1]. Their analysis assumed a fixed token count and learning‑rate schedule across model sizes, which led them to recommend that a ten‑fold increase in compute should be matched by roughly a five‑fold increase in parameters while tokens rise only by a factor of 1.8 [1][2]. This prescription underlies the training of earlier large models such as GPT‑3, which used about 2 tokens per parameter [3].\n\nChinchilla’s scaling study reached a different optimum. By fitting loss as a function of both parameters \\(N\\) and tokens \\(D\\), Hoffmann et al. (2022) found that the compute‑optimal allocation satisfies \\(N_{\\text{optimal}}\\propto C^{0.50}\\) and \\(D_{\\text{optimal}}\\propto C^{0.50}\\), i.e., parameters and tokens should scale in roughly equal proportion [4][5]. Their empirical results point to an optimal ratio of about 20 tokens per parameter [3][6], a stark contrast to the ≈2 tokens/parameter used in earlier work. The authors also note that their analysis includes models up to 16 billion parameters and observes curvature in the FLOP‑loss frontier, whereas Kaplan’s dataset was dominated by sub‑100 M‑parameter runs [7]. Moreover, Kaplan counted only non‑embedding parameters and performed the study at smaller scales, which biased their scaling coefficients upward; when these factors are corrected, the Kaplan estimates converge toward Chinchilla’s values [4].\n\nIn sum, the Chinchilla conclusions overturn the earlier Kaplan‑driven practice of prioritising parameter growth over data. Instead of training ever larger models on relatively few tokens, Chinchilla advocates matching token count to model size, yielding a much higher tokens‑per‑parameter ratio and better loss for the same compute budget. This shift explains why Chinchilla‑scaled models outperform larger contemporaries such as Gopher and GPT‑3 when evaluated on equal FLOP budgets [5][8].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Introduction — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — Related Work — 2022-03-29\n[3] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[4] Reconciling Kaplan and Chinchilla Scaling Laws — 2406.12907v3 — Abstract — 2024-06-12\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[6] Chinchilla scaling: A replication attempt | Epoch AI — https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt\n[7] Training Compute-Optimal Large Language Models — 2203.15556v1 — Related Work — 2022-03-29\n[8] Training Compute-Optimal Large Language Models — 2203.15556v1 — Introduction — 2022-03-29\n",
+  "draft": "Kaplan et al. (2020) observed a power‑law link between model size and loss and concluded that, for a given compute budget, the optimal strategy is to grow parameters faster than the number of training tokens [Pfa20df5acab5]. Their analysis assumed a fixed token count and learning‑rate schedule across model sizes, which led them to recommend that a ten‑fold increase in compute should be matched by roughly a five‑fold increase in parameters while tokens rise only by a factor of 1.8 [Pfa20df5acab5][P9b4b9d23e101]. This prescription underlies the training of earlier large models such as GPT‑3, which used about 2 tokens per parameter [P916998575d96].\n\nChinchilla’s scaling study reached a different optimum. By fitting loss as a function of both parameters \\(N\\) and tokens \\(D\\), Hoffmann et al. (2022) found that the compute‑optimal allocation satisfies \\(N_{\\text{optimal}}\\propto C^{0.50}\\) and \\(D_{\\text{optimal}}\\propto C^{0.50}\\), i.e., parameters and tokens should scale in roughly equal proportion [Pac2be391be6f][Pacf243238c07]. Their empirical results point to an optimal ratio of about 20 tokens per parameter [P916998575d96][P1bff5a5e81b4], a stark contrast to the ≈2 tokens/parameter used in earlier work. The authors also note that their analysis includes models up to 16 billion parameters and observes curvature in the FLOP‑loss frontier, whereas Kaplan’s dataset was dominated by sub‑100 M‑parameter runs [P4aed8de0f6a3]. Moreover, Kaplan counted only non‑embedding parameters and performed the study at smaller scales, which biased their scaling coefficients upward; when these factors are corrected, the Kaplan estimates converge toward Chinchilla’s values [Pac2be391be6f].\n\nIn sum, the Chinchilla conclusions overturn the earlier Kaplan‑driven practice of prioritising parameter growth over data. Instead of training ever larger models on relatively few tokens, Chinchilla advocates matching token count to model size, yielding a much higher tokens‑per‑parameter ratio and better loss for the same compute budget. This shift explains why Chinchilla‑scaled models outperform larger contemporaries such as Gopher and GPT‑3 when evaluated on equal FLOP budgets [Pacf243238c07][P6b4994dbafeb].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:50:15+00:00"
+}

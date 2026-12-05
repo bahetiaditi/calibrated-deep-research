@@ -1,0 +1,98 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B18:a0",
+  "record_finished_at": "2026-12-05T13:21:33+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Transformer’s original multi‑head attention computes a distinct query, key and value matrix for each head, so that every head attends independently and the results are concatenated at the end of the layer.",
+      "cites": [
+        "P435755508a2a",
+        "Pec91280db362",
+        "Pb39266838dfa"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "This design gives the model the ability to capture many different relationships, but it also requires a separate copy of the key and value tensors for every head, which makes the KV cache large during inference.",
+      "cites": [
+        "P435755508a2a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Multi‑query attention (MQA) and grouped‑query attention (GQA) are derived from this baseline by sharing the key and value tensors across heads.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In MQA all query heads attend to a single shared key/value pair, while GQA groups a subset of query heads to a common key/value pair; both approaches therefore keep the number of KV heads constant regardless of the number of query heads.",
+      "cites": [
+        "P45b70016fddd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "By eliminating the need to duplicate the KV cache, these variants reduce memory consumption at inference time, a benefit that is especially valuable for large language models where the KV cache dominates memory usage.",
+      "cites": [
+        "P435755508a2a",
+        "P45b70016fddd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "FlashAttention‑2 implements both MQA and GQA as part of its attention kernel.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The paper notes that the variants “reduce the size of KV cache during inference” and that the implementation “implicitly manipulates the indices into the head to perform the same computation,” allowing the same fast, low‑memory FlashAttention algorithm to be applied while sharing KV tensors.",
+      "cites": [
+        "P45b70016fddd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Thus, the multi‑query and grouped‑query forms can be seen as memory‑efficient specializations of the original multi‑head attention, preserving the core attention computation but altering the way queries, keys and values are allocated across heads.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "FlashAttention‑2’s support for these variants therefore extends the original multi‑head design to settings where memory and speed are critical, without changing the fundamental attention operation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

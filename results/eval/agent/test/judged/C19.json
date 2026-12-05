@@ -1,0 +1,11 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:C19:a1",
+  "record_finished_at": "2026-12-05T11:07:45+00:00",
+  "coverage_answer": [
+    "CONTRADICTED",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ]
+}

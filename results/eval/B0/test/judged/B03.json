@@ -1,0 +1,133 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B03:a0",
+  "record_finished_at": "2026-12-05T12:50:15+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Kaplan et al.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "(2020) observed a power‑law link between model size and loss and concluded that, for a given compute budget, the optimal strategy is to grow parameters faster than the number of training tokens.",
+      "cites": [
+        "Pfa20df5acab5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Their analysis assumed a fixed token count and learning‑rate schedule across model sizes, which led them to recommend that a ten‑fold increase in compute should be matched by roughly a five‑fold increase in parameters while tokens rise only by a factor of 1.8.",
+      "cites": [
+        "Pfa20df5acab5",
+        "P9b4b9d23e101"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This prescription underlies the training of earlier large models such as GPT‑3, which used about 2 tokens per parameter.",
+      "cites": [
+        "P916998575d96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Chinchilla’s scaling study reached a different optimum.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "By fitting loss as a function of both parameters \\(N\\) and tokens \\(D\\), Hoffmann et al.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "(2022) found that the compute‑optimal allocation satisfies \\(N_{\\text{optimal}}\\propto C^{0.50}\\) and \\(D_{\\text{optimal}}\\propto C^{0.50}\\), i.e., parameters and tokens should scale in roughly equal proportion.",
+      "cites": [
+        "Pac2be391be6f",
+        "Pacf243238c07"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Their empirical results point to an optimal ratio of about 20 tokens per parameter, a stark contrast to the ≈2 tokens/parameter used in earlier work.",
+      "cites": [
+        "P916998575d96",
+        "P1bff5a5e81b4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The authors also note that their analysis includes models up to 16 billion parameters and observes curvature in the FLOP‑loss frontier, whereas Kaplan’s dataset was dominated by sub‑100 M‑parameter runs.",
+      "cites": [
+        "P4aed8de0f6a3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Moreover, Kaplan counted only non‑embedding parameters and performed the study at smaller scales, which biased their scaling coefficients upward; when these factors are corrected, the Kaplan estimates converge toward Chinchilla’s values.",
+      "cites": [
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "In sum, the Chinchilla conclusions overturn the earlier Kaplan‑driven practice of prioritising parameter growth over data.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Instead of training ever larger models on relatively few tokens, Chinchilla advocates matching token count to model size, yielding a much higher tokens‑per‑parameter ratio and better loss for the same compute budget.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "This shift explains why Chinchilla‑scaled models outperform larger contemporaries such as Gopher and GPT‑3 when evaluated on equal FLOP budgets.",
+      "cites": [
+        "Pacf243238c07",
+        "P6b4994dbafeb"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,52 @@
+{
+  "id": "A07",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A07:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# According to the vLLM paper, how much of the KV cache memory in existing serving systems actually stores token states, and why?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nExisting LLM serving systems allocate the KV cache in a single contiguous block per request, sized for the request’s maximum possible length rather than its actual length. This design forces the system to reserve memory that will never be filled with token data, producing both internal fragmentation (unused slots within a pre‑allocated chunk) and external fragmentation (inefficient placement of chunks of differing sizes). As a result, only a modest portion of the KV cache holds the dynamic key‑value tensors that represent token states; the majority of the allocated space is idle or occupied by other transient data such as activations. Empirical profiling in the vLLM paper shows that merely 20.4 %–38.2 % of the KV cache memory is truly used for token states in current serving stacks[1]. Independent measurements reported in the same work describe the effective utilization as “close to 30 %” of the cache memory[2], and a summary of the original PagedAttention study reiterates the 20‑38 % figure[3]. The low utilization stems from the static, over‑provisioned allocation strategy required by deep‑learning frameworks that demand tensors be stored contiguously[4], which cannot adapt to the unpredictable output lengths of generation and therefore leaves large portions of the cache empty[5]. Consequently, most of the KV cache memory in existing systems does not store token states, but instead reflects wasted reservation and fragmentation caused by the contiguous‑allocation model.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[3] Paged Attention in LLMs — https://www.dailydoseofds.com/p/paged-attention-in-llms\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n",
+  "draft": "Existing LLM serving systems allocate the KV cache in a single contiguous block per request, sized for the request’s maximum possible length rather than its actual length. This design forces the system to reserve memory that will never be filled with token data, producing both internal fragmentation (unused slots within a pre‑allocated chunk) and external fragmentation (inefficient placement of chunks of differing sizes). As a result, only a modest portion of the KV cache holds the dynamic key‑value tensors that represent token states; the majority of the allocated space is idle or occupied by other transient data such as activations. Empirical profiling in the vLLM paper shows that merely 20.4 %–38.2 % of the KV cache memory is truly used for token states in current serving stacks[P3367ea1ac7de]. Independent measurements reported in the same work describe the effective utilization as “close to 30 %” of the cache memory[P2e2c8cf70035], and a summary of the original PagedAttention study reiterates the 20‑38 % figure[Pe76117d2bc58]. The low utilization stems from the static, over‑provisioned allocation strategy required by deep‑learning frameworks that demand tensors be stored contiguously[Pe94eaf2fb658], which cannot adapt to the unpredictable output lengths of generation and therefore leaves large portions of the cache empty[P26b16a4964cc]. Consequently, most of the KV cache memory in existing systems does not store token states, but instead reflects wasted reservation and fragmentation caused by the contiguous‑allocation model.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 5,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:48:21+00:00"
+}

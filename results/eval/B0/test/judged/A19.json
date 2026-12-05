@@ -1,0 +1,93 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A19:a0",
+  "record_finished_at": "2026-12-05T13:12:15+00:00",
+  "coverage_delivered": [
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "When the QLoRA team substituted GPT‑4 for human annotators, they found that the automated scores were broadly consistent with human rankings but exhibited several systematic differences.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Their tournament‑style evaluations showed that GPT‑4 and human judges largely agreed on the relative order of model performance, yet there were “instances of strong disagreement” between the two evaluation sources.",
+      "cites": [
+        "P8c0666bcf4c4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "A more detailed analysis revealed a weak sample‑level agreement, with a Fleiss κ of only 0.25, indicating that the preferences of GPT‑4 often diverged from those of human raters.",
+      "cites": [
+        "P76de56ccd43d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "GPT‑4 also displayed a pronounced ordering bias: it tended to assign higher scores to the response that appeared earlier in the prompt, an effect the authors observed and recommended averaging scores over both possible orderings to mitigate it.",
+      "cites": [
+        "P3ad9deba2816",
+        "P76de56ccd43d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Moreover, when the models being compared included GPT‑4’s own outputs, the system gave those responses significantly higher ratings than human evaluators did, yielding an Elo of 1 348 versus 1 176 for humans—a roughly 20 % increase in win probability.",
+      "cites": [
+        "P76de56ccd43d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This bias is reflected in the Elo rankings, where GPT‑4 consistently placed models higher than human judges (e.g., Guanaco‑65B ranked 1st with an Elo of 1 348 for GPT‑4 versus 1 176 for humans).",
+      "cites": [
+        "P94059ad2d766"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Despite these discrepancies, the authors concluded that GPT‑4 evaluations are a “cheap and reasonable alternative to human evaluation,” offering a scalable way to assess large numbers of models that would be infeasible with extensive human annotation.",
+      "cites": [
+        "Pcbd07acd5d7f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "They also noted that current chatbot benchmarks may not reliably capture true performance, suggesting that the observed differences between GPT‑4 and human judgments highlight the need for more trustworthy evaluation protocols.",
+      "cites": [
+        "Pcbd07acd5d7f"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

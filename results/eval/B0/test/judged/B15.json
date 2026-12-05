@@ -1,0 +1,112 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B15:a0",
+  "record_finished_at": "2026-12-05T13:19:29+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Parametric‑only language models store all factual information inside their weight matrices, which become immutable once training finishes.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "After pre‑training, the model is “frozen” and its internal knowledge cannot be altered without additional gradient updates.",
+      "cites": [
+        "P11faeeeb7976"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Updating that knowledge therefore requires fine‑tuning or full retraining, a process that is computationally costly and slow because the model must re‑encode the new facts into its parameters.",
+      "cites": [
+        "Pf0e05c90edf7",
+        "Pb353a5407096"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, when the world changes—e.g., new leaders appear or recent events occur—parametric‑only models must undergo another training phase to reflect those updates.",
+      "cites": [
+        "Pe7fed777ba40"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Retrieval‑augmented generation (RAG) augments a frozen parametric model with a non‑parametric external memory that is queried at inference time.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The pipeline first retrieves relevant documents from a searchable index and concatenates them to the prompt, allowing the generator to incorporate up‑to‑date information without touching its weights.",
+      "cites": [
+        "P22d32c40be05",
+        "P8c34ece2e39c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Because the external index can be refreshed independently of the model, adding or correcting facts is as simple as inserting new documents into the retrieval store.",
+      "cites": [
+        "P0e4dd708cbd6",
+        "P479abd294eb9",
+        "Pe7fed777ba40"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This “source knowledge” acts as a dynamic context that the model grounds its output on, enabling it to bypass retraining whenever the underlying data changes.",
+      "cites": [
+        "P11faeeeb7976",
+        "P479abd294eb9"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The distinction therefore lies in where knowledge resides: parametric‑only models embed facts permanently in parameters, requiring gradient‑based updates to learn new information; retrieval‑augmented models keep facts external, so updating the index suffices to provide the latest knowledge while the underlying generator remains unchanged.",
+      "cites": [
+        "Pb353a5407096",
+        "Pe7fed777ba40"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "This architectural split explains why a parametric‑only model must be retrained to acquire new facts, whereas a retrieval‑augmented system can stay current simply by refreshing its external memory.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,52 @@
+{
+  "id": "A11",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A11:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What three approaches did the Chinchilla authors use to estimate how to split compute between model size and training tokens, and did they agree?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe authors of the Chinchilla paper derived three distinct predictive methods for allocating a fixed FLOPs budget between model parameters and training tokens. All three start from the same empirical base: a large suite of over‑400 training runs that span model sizes from 70 M to 16 B parameters and token counts from 5 B to 500 B, allowing the authors to fit a scaling relationship between compute, model size and data volume [1][2].\n\nThe first method fits a parametric scaling law of the form L = E + A / N^α + B / D^β, where L is the final loss, N the number of parameters and D the number of training tokens [3]. This approach directly estimates the exponents α and β and thus predicts the optimal N‑D trade‑off for any compute budget.\n\nThe second method assumes a simple power‑law relationship between compute and model size, mirroring earlier work (Kaplan et al., 2020) and fits this relationship empirically to the observed training curves [2][4]. By treating compute as proportional to N × D, the method yields a closed‑form rule that the optimal scaling is “equal” – doubling parameters should be accompanied by a doubling of tokens [5].\n\nThe third method uses a different fitting methodology that places greater weight on high‑compute points and treats low‑compute observations as outliers, thereby producing a slightly different optimal curve that favours even smaller models at large compute budgets [6][4].\n\nDespite the methodological differences, the three approaches converge on the same qualitative conclusion: current large models such as Gopher are substantially over‑sized, and a compute‑optimal model should allocate roughly the same factor of increase to parameters and tokens [1][6]. The first two approaches give nearly identical quantitative predictions, while the third predicts modestly smaller optimal models at the highest compute levels [6]. Thus the authors agree on the overall direction of the scaling rule, but they note a minor disagreement in the precise optimal size for the largest compute budgets.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Discussion — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — Related Work — 2022-03-29\n[3] Chinchilla scaling: A replication attempt | Epoch AI — https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt\n[4] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n[6] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n",
+  "draft": "The authors of the Chinchilla paper derived three distinct predictive methods for allocating a fixed FLOPs budget between model parameters and training tokens. All three start from the same empirical base: a large suite of over‑400 training runs that span model sizes from 70 M to 16 B parameters and token counts from 5 B to 500 B, allowing the authors to fit a scaling relationship between compute, model size and data volume [P15345e8fa52c][P4c2158190f5c]. \n\nThe first method fits a parametric scaling law of the form L = E + A / N^α + B / D^β, where L is the final loss, N the number of parameters and D the number of training tokens [P1bff5a5e81b4]. This approach directly estimates the exponents α and β and thus predicts the optimal N‑D trade‑off for any compute budget. \n\nThe second method assumes a simple power‑law relationship between compute and model size, mirroring earlier work (Kaplan et al., 2020) and fits this relationship empirically to the observed training curves [P4c2158190f5c][Pacf243238c07]. By treating compute as proportional to N × D, the method yields a closed‑form rule that the optimal scaling is “equal” – doubling parameters should be accompanied by a doubling of tokens [Pbcc634befd2e]. \n\nThe third method uses a different fitting methodology that places greater weight on high‑compute points and treats low‑compute observations as outliers, thereby producing a slightly different optimal curve that favours even smaller models at large compute budgets [Pec68fe117f66][Pacf243238c07]. \n\nDespite the methodological differences, the three approaches converge on the same qualitative conclusion: current large models such as Gopher are substantially over‑sized, and a compute‑optimal model should allocate roughly the same factor of increase to parameters and tokens [P15345e8fa52c][Pec68fe117f66]. The first two approaches give nearly identical quantitative predictions, while the third predicts modestly smaller optimal models at the highest compute levels [Pec68fe117f66]. Thus the authors agree on the overall direction of the scaling rule, but they note a minor disagreement in the precise optimal size for the largest compute budgets.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:06:34+00:00"
+}

@@ -1,0 +1,139 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C14:a0",
+  "record_finished_at": "2026-12-05T13:32:13+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original Transformer introduced a fixed sinusoidal positional encoding in which each dimension follows a sine‑cosine wave of a different frequency, a design chosen because a constant offset in position can be expressed as a linear function of the encoding and because it might allow extrapolation to longer sequences.",
+      "cites": [
+        "P612ab0153cf1",
+        "P05e2480e90f2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors also evaluated learned positional embeddings and reported nearly identical performance, ultimately preferring the sinusoidal form for its theoretical advantages.",
+      "cites": [
+        "P612ab0153cf1",
+        "P58e7cc6e15d2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Since that paper, the community has explored a variety of alternatives.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Fixed sinusoidal encodings are still described as a baseline method that supplies a reusable representation of absolute position, with each token represented by sine‑cosine pairs on a unit circle.",
+      "cites": [
+        "P1c944172cba1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "However, many modern architectures replace them with learned embeddings, which are trained jointly with the model and can capture task‑specific positional patterns.",
+      "cites": [
+        "P58e7cc6e15d2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Beyond learned absolute embeddings, several relative‑position schemes have become common.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The Alibi method adds a bias proportional to the distance between tokens directly to attention scores, eliminating the need for explicit embeddings.",
+      "cites": [
+        "Pbfda384ff182"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Rotary positional embeddings (RoPE) and other Fourier‑based encodings embed position through complex rotations or sinusoidal transforms, and are used in variants such as Fourier Neural Operators.",
+      "cites": [
+        "Pbfda384ff182",
+        "P667ed29fbb82"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 8,
+      "sentence": "Evidence also shows that Transformers can acquire positional information without any explicit encoding.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "A recent study demonstrated that causal Transformers develop similarity patterns among nearby embeddings that allow reconstruction of token order, even when trained without positional encodings.",
+      "cites": [
+        "P3c4db852c621"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "This suggests that the attention mechanism itself can infer order from data under certain conditions.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Overall, while sinusoidal encodings remain a well‑understood and sometimes used baseline, they are no longer the dominant or exclusive way models represent word order.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "Contemporary models frequently employ learned absolute embeddings, relative‑bias methods like Alibi, rotary or Fourier‑based schemes, and in some cases rely on emergent positional cues without any dedicated encoding.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 13,
+      "sentence": "The field has thus moved beyond the original sinusoidal design toward a diverse set of position‑representation strategies.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

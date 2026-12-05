@@ -1,0 +1,88 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A04:a0",
+  "record_finished_at": "2026-12-04T11:13:56+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba reports that its inference speed is dramatically higher than that of comparably sized Transformers.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The abstract of the Mamba paper states a 5× higher throughput than Transformers, and a figure caption repeats that “as a recurrent model, Mamba can achieve 5× higher throughput than Transformers”.",
+      "cites": [
+        "P37c05e216866",
+        "Pe5e2d277c52d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "An additional description of generation speed also quantifies the gain as 4–5× higher inference throughput for a model of similar size, attributing the advantage to the absence of a KV cache and the ability to use larger batch sizes.",
+      "cites": [
+        "Pf8286b6624d3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In terms of quality, Mamba‑3B is said to “outperform Transformers of the same size and matches Transformers twice its size” in both pre‑training and downstream evaluation.",
+      "cites": [
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The introduction further clarifies that Mamba‑3B’s quality matches that of a Transformer twice as large, noting a 4‑point higher average on a common‑sense reasoning benchmark compared with a 3B Pythia baseline and even exceeding a 7B Pythia model.",
+      "cites": [
+        "P702fb650b24e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The paper also claims that Mamba achieves “Transformer‑quality performance” in pre‑training perplexity and downstream metrics, and that it matches the performance of a strong “Transformer++” recipe across scaling experiments.",
+      "cites": [
+        "Pea39ebcf9bf0",
+        "P91eda08b7d90"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The evidence does not establish on which hardware (GPU model, number of GPUs) the reported inference‑throughput measurements were taken.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not provide the language‑modeling perplexity numbers for Mamba models nor the corresponding perplexities for the Transformer baselines used for comparison.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

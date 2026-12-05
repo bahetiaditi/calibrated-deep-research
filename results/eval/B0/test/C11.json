@@ -1,0 +1,52 @@
+{
+  "id": "C11",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C11:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Has 4-bit QLoRA finetuning been shown to match full 16-bit finetuning at every scale?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe authors of QLoRA report that 4‑bit finetuning with the NF4 data type reproduces the results of full 16‑bit finetuning across a broad range of model sizes. In experiments on LLaMA models from 7 B to 65 B, NF4 with double quantization fully recovers the 5‑shot MMLU accuracy of 16‑bit LoRA and matches the 16‑bit full‑finetuning baseline, while FP4 lags by about one percentage point[1]. This claim is reinforced by a systematic study that shows k‑bit QLoRA matches 16‑bit full finetuning and 16‑bit LoRA performance on multiple tasks and datasets, including GLUE and Super‑NaturalInstructions, where 4‑bit adapter methods replicate the fully‑finetuned baseline without degradation[2][3]. The paper further states that “4‑bit QLoRA tuning reliably yields results matching 16‑bit methods” and that no performance loss was observed in their experiments with 4‑bit finetuning[4]. An explicit summary declares that the authors have “established that 4‑bit QLoRA matches 16‑bit performance across scales, tasks, and datasets”[5].\n\nHowever, the authors also acknowledge a limitation: they have not conclusively demonstrated matching performance at the largest scales (33 B and 65 B) because the required resources were prohibitive, and this question is left to future work[6]. Consequently, while the presented evidence shows consistent parity between 4‑bit QLoRA and 16‑bit full finetuning for models up to the 7 B–13 B range and suggests similar behavior for larger models, a definitive claim that 4‑bit QLoRA matches full 16‑bit finetuning at every scale remains unproven. The current literature therefore supports parity at many scales but lacks conclusive verification at the highest model sizes.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[5] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[6] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Limitations — 2023-05-23\n",
+  "draft": "The authors of QLoRA report that 4‑bit finetuning with the NF4 data type reproduces the results of full 16‑bit finetuning across a broad range of model sizes. In experiments on LLaMA models from 7 B to 65 B, NF4 with double quantization fully recovers the 5‑shot MMLU accuracy of 16‑bit LoRA and matches the 16‑bit full‑finetuning baseline, while FP4 lags by about one percentage point[P4d4438432558]. This claim is reinforced by a systematic study that shows k‑bit QLoRA matches 16‑bit full finetuning and 16‑bit LoRA performance on multiple tasks and datasets, including GLUE and Super‑NaturalInstructions, where 4‑bit adapter methods replicate the fully‑finetuned baseline without degradation[Pf12cf2b057af][Pc64f78840330]. The paper further states that “4‑bit QLoRA tuning reliably yields results matching 16‑bit methods” and that no performance loss was observed in their experiments with 4‑bit finetuning[Pe3395c306886]. An explicit summary declares that the authors have “established that 4‑bit QLoRA matches 16‑bit performance across scales, tasks, and datasets”[P6bd971390235].\n\nHowever, the authors also acknowledge a limitation: they have not conclusively demonstrated matching performance at the largest scales (33 B and 65 B) because the required resources were prohibitive, and this question is left to future work[P4ff74dcbc924]. Consequently, while the presented evidence shows consistent parity between 4‑bit QLoRA and 16‑bit full finetuning for models up to the 7 B–13 B range and suggests similar behavior for larger models, a definitive claim that 4‑bit QLoRA matches full 16‑bit finetuning at every scale remains unproven. The current literature therefore supports parity at many scales but lacks conclusive verification at the highest model sizes.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:29:36+00:00"
+}

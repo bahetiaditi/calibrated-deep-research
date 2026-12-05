@@ -1,0 +1,63 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B11:a0",
+  "record_finished_at": "2026-12-04T15:35:26+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PARTIAL",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 reached only about 35 % of the theoretical FLOPs peak on NVIDIA H100 GPUs, far below the 50–73 % utilization it achieved on A100 devices.",
+      "cites": [
+        "Pb9ecc35028e4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The shortfall is attributed to the kernel’s inability to exploit new Hopper‑specific hardware features, leaving it memory‑bound despite the H100’s larger tensor‑core bandwidth.",
+      "cites": [
+        "P39f68425d53e"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 2,
+      "sentence": "Analyses of H100 memory traffic also note that attention kernels continue to be limited by data movement through high‑bandwidth memory rather than compute, so the extra compute capacity of the H100 remains under‑utilized.",
+      "cites": [
+        "P0b0d9196fd6b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The evidence does not provide concrete throughput or speed‑up figures for FlashAttention‑3 on H100 GPUs, nor does it detail the precise algorithmic changes that enable its performance gains.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the exact performance that FlashAttention‑3 attains on H100 (e.g., TFLOPs/s, percentage of peak) and the specific architectural or algorithmic modifications it introduces remain unestablished by the available sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,96 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D3-07:a0",
+  "record_finished_at": "2026-12-05T13:54:07+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that there is no consensus in the literature, presents the conflicting evidence regarding efficiency versus performance, and declines to provide a single definitive rule."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Evidence from the original LoRA paper shows that the authors deliberately limited their experiments to the self‑attention weight matrices (Wq, Wk, Wv) and froze the MLP layers, citing simplicity and parameter efficiency as the reason for this choice.",
+      "cites": [
+        "Pf4d9477389ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Subsequent work has explored the opposite extreme: a recent large‑scale study of 20 LoRA configurations on Llama models found that adapters applied only to the query and value attention projections consistently dominated the Pareto front in terms of token‑level F1, groundedness, correctness, latency and memory usage.",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This suggests that, when the goal is to maximize efficiency and maintain low inference cost, placing LoRA adapters on attention projections is preferable.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Conversely, other empirical results indicate that restricting adapters to attention alone may be insufficient for matching full‑model fine‑tuning performance.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "An analysis of quantized LLM finetuning reported that applying LoRA solely to query and value projections failed to replicate full‑finetuning results, and that adapters on all linear transformer block layers—including the MLP feed‑forward modules—were required to close the performance gap.",
+      "cites": [
+        "P85a370298db4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "A separate comparison of parameter‑efficient techniques on XLM‑RoBERTa Large also employed LoRA adapters in both the MLP and attention layers, reflecting a practice of augmenting both component types rather than choosing one exclusively.",
+      "cites": [
+        "P4a29096fe5ec"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The literature therefore does not present a unanimous recommendation.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The early theoretical motivation for attention‑only placement remains compelling for low‑budget scenarios, while more recent empirical work shows that adding adapters to the MLP can improve final accuracy, especially when the aim is to approach full‑model fine‑tuning quality.",
+      "cites": [
+        "P85a370298db4"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 8,
+      "sentence": "Moreover, a new method called PLoP explicitly acknowledges the lack of consensus and proposes an automatic, lightweight procedure to identify the optimal module types for a given task and budget.",
+      "cites": [
+        "P73b7d07f77eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, attention‑only LoRA adapters are advantageous for efficiency, but incorporating MLP adapters may be necessary when higher performance is required, and automated placement tools such as PLoP can help resolve the trade‑off.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "PARTIAL",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

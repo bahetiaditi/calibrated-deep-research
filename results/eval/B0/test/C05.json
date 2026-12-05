@@ -1,0 +1,52 @@
+{
+  "id": "C05",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C05:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Is a higher LoRA rank always better?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nA higher LoRA rank can raise performance, but it is not a universal guarantee of improvement. Empirical work on instruction tuning shows that, when paired with an optimal learning rate, larger ranks or adapter sizes consistently produce better results across the evaluated benchmarks [1][2]. This trend holds for both LoRA and adapter‑based PEFT methods, and the authors note a clear correlation between increased trainable parameters and higher scores.\n\nHowever, the benefit of raising the rank is bounded. The rank determines the number of trainable parameters (approximately r(d_in + d_out)), so doubling the rank doubles the adapter size and memory footprint [3]. A modest rank may already capture the necessary changes for a narrowly scoped task, and further increases yield diminishing returns [3][4]. In simple adaptation scenarios, experiments report that raising the rank from values such as 4–12 has little to no effect on performance [4].\n\nHigher ranks also amplify the risk of overfitting. Because a larger low‑rank matrix has greater expressive power, it can memorize training noise or spurious correlations, leading to instability and poorer generalisation, especially when the dataset is small [5]. The same study observes training instability that correlates with both higher rank and higher learning rates [2]. Moreover, selecting an excessively high rank erodes the memory‑saving advantage of LoRA, as the adapters begin to approach the size of the full model [6].\n\nFinally, LoRA does not automatically outperform full fine‑tuning; its success depends on whether the required weight changes are well represented by low‑rank updates. When the adaptation demands a large domain shift, a low‑rank approach may hit a performance ceiling, and increasing the rank does not guarantee a win over full fine‑tuning [7].\n\nIn sum, while larger LoRA ranks often improve performance under favorable conditions, they can introduce instability, overfitting, and diminishing returns, making a higher rank beneficial only when the task complexity and data volume justify the added capacity.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Parameter Efficient Instruction Tuning: An Empirical Study — https://arxiv.org/html/2411.16775v1\n[2] Parameter Efficient Instruction Tuning: An Empirical Study — https://arxiv.org/html/2411.16775v1\n[3] How do rank and alpha affect LoRA behavior in practice? — https://sebastianraschka.com/faq/docs/lora-rank-alpha.html\n[4] Medium — https://medium.com/@tayyibgondal2003/loralow-rank-adaptation-of-large-language-models-33f9d9d48984\n[5] Primers • Parameter Efficient Fine-Tuning — https://aman.ai/primers/ai/parameter-efficient-fine-tuning\n[6] Low-Rank Adaptation (LoRA) Explained | Guild.ai — https://www.guild.ai/glossary/low-rank-adaptation-lora\n[7] What is LoRA, and when is parameter-efficient finetuning ... — https://sebastianraschka.com/faq/docs/lora-vs-full-finetuning.html\n",
+  "draft": "A higher LoRA rank can raise performance, but it is not a universal guarantee of improvement. Empirical work on instruction tuning shows that, when paired with an optimal learning rate, larger ranks or adapter sizes consistently produce better results across the evaluated benchmarks [P7c4101979161][Pbc843ac1d4a2]. This trend holds for both LoRA and adapter‑based PEFT methods, and the authors note a clear correlation between increased trainable parameters and higher scores.\n\nHowever, the benefit of raising the rank is bounded. The rank determines the number of trainable parameters (approximately r(d_in + d_out)), so doubling the rank doubles the adapter size and memory footprint [Pc857087997bf]. A modest rank may already capture the necessary changes for a narrowly scoped task, and further increases yield diminishing returns [Pc857087997bf][Pac8bf56e6177]. In simple adaptation scenarios, experiments report that raising the rank from values such as 4–12 has little to no effect on performance [Pac8bf56e6177].\n\nHigher ranks also amplify the risk of overfitting. Because a larger low‑rank matrix has greater expressive power, it can memorize training noise or spurious correlations, leading to instability and poorer generalisation, especially when the dataset is small [P6671a9a2353b]. The same study observes training instability that correlates with both higher rank and higher learning rates [Pbc843ac1d4a2]. Moreover, selecting an excessively high rank erodes the memory‑saving advantage of LoRA, as the adapters begin to approach the size of the full model [Pedef7f25bea1].\n\nFinally, LoRA does not automatically outperform full fine‑tuning; its success depends on whether the required weight changes are well represented by low‑rank updates. When the adaptation demands a large domain shift, a low‑rank approach may hit a performance ceiling, and increasing the rank does not guarantee a win over full fine‑tuning [Paaefce55d766].\n\nIn sum, while larger LoRA ranks often improve performance under favorable conditions, they can introduce instability, overfitting, and diminishing returns, making a higher rank beneficial only when the task complexity and data volume justify the added capacity.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:57:57+00:00"
+}

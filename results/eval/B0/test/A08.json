@@ -1,0 +1,52 @@
+{
+  "id": "A08",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What knowledge source does RAG retrieve from, and how do RAG-Sequence and RAG-Token behave differently?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nRAG augments a language model’s parametric knowledge by pulling in external, non‑parametric information that is stored outside the model’s parameters. At inference time a dense retriever selects a set of relevant documents—often from a source such as Wikipedia or a searchable database—and these retrieved passages are concatenated with the original prompt to form the context for generation [1][2][3][4]. The retrieved documents constitute the “source knowledge” that can be updated without retraining the model, because they reside in a separate memory that the retriever accesses on demand [5].\n\nThe two principal RAG variants differ in how they condition the generator on the retrieved set. RAG‑Sequence treats the retrieved document as a single latent variable that is held fixed for the entire output sequence. For each of the top‑K documents the generator computes a full sequence probability, and the final probability is obtained by marginalising over the documents; decoding therefore requires running a beam search for each document and then aggregating the hypotheses [4][6][7]. In contrast, RAG‑Token allows the latent document to be re‑sampled at every generation step. For each target token the model computes a weighted sum of token‑level probabilities across the retrieved documents, which permits the generator to draw content from multiple sources within a single answer and enables use of a standard beam decoder [4][6][8][7]. This token‑wise marginalisation makes RAG‑Token more flexible in mixing evidence, whereas RAG‑Sequence tends to produce more diverse outputs because each document yields an independent full‑sequence hypothesis [9].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval Augmented Generation (RAG) for LLMs — https://www.promptingguide.ai/research/rag\n[2] Retrieval Augmented Generation: Refine LLM Responses with RAG | Elasticsearch Labs — https://www.elastic.co/search-labs/blog/retrieval-augmented-generation-rag\n[3] Retrieval-augmented generation — https://en.wikipedia.org/wiki/Retrieval-augmented_generation\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[5] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[6] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Method — 2020-05-22\n[7] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[8] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[9] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "RAG augments a language model’s parametric knowledge by pulling in external, non‑parametric information that is stored outside the model’s parameters. At inference time a dense retriever selects a set of relevant documents—often from a source such as Wikipedia or a searchable database—and these retrieved passages are concatenated with the original prompt to form the context for generation [P479abd294eb9][P22d32c40be05][P4c17b0dda383][P3b76f3ee9a96]. The retrieved documents constitute the “source knowledge” that can be updated without retraining the model, because they reside in a separate memory that the retriever accesses on demand [Pd322df20ff9c].\n\nThe two principal RAG variants differ in how they condition the generator on the retrieved set. RAG‑Sequence treats the retrieved document as a single latent variable that is held fixed for the entire output sequence. For each of the top‑K documents the generator computes a full sequence probability, and the final probability is obtained by marginalising over the documents; decoding therefore requires running a beam search for each document and then aggregating the hypotheses [P3b76f3ee9a96][P46c165b10982][Pa03947d27af3]. In contrast, RAG‑Token allows the latent document to be re‑sampled at every generation step. For each target token the model computes a weighted sum of token‑level probabilities across the retrieved documents, which permits the generator to draw content from multiple sources within a single answer and enables use of a standard beam decoder [P3b76f3ee9a96][P46c165b10982][Pb0ae17ff75fc][Pa03947d27af3]. This token‑wise marginalisation makes RAG‑Token more flexible in mixing evidence, whereas RAG‑Sequence tends to produce more diverse outputs because each document yields an independent full‑sequence hypothesis [Pbeba8a496825].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 9,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:49:27+00:00"
+}

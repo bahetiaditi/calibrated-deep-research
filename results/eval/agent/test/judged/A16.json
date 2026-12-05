@@ -1,0 +1,97 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A16:a0",
+  "record_finished_at": "2026-12-04T14:22:32+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba is reported to beat prior state‑of‑the‑art models on audio waveform modeling, improving both pre‑training quality and downstream generation metrics.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In autoregressive audio modeling it “improves performance over prior state‑of‑the‑art (SaShiMi) …” and reduces the Fréchet Inception Distance on a challenging speech generation dataset by more than half.",
+      "cites": [
+        "Pea39ebcf9bf0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "On the SC09 benchmark of one‑second speech clips, a small Mamba model attains a lower negative log‑likelihood (1.852 vs. 2.042 for SampleRNN) and a substantially lower FID (0.94 vs. 8.96 for SampleRNN) than all listed baselines.",
+      "cites": [
+        "P56fb28b7e6e7",
+        "Pf6a0a32a5ac7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Figure 7 of the paper also notes that Mamba “improves performance over prior state‑of‑the‑art (Sashimi) in autoregressive audio modeling”.",
+      "cites": [
+        "Pc18e5336cc67"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "For genomics, the authors claim that the same selectivity mechanism yields “strong performance on dense modalities such as … genomics” and that Mamba “out‑performs prior state‑of‑the‑art models … on modeling … DNA sequences”.",
+      "cites": [
+        "Pea39ebcf9bf0",
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The conclusion emphasizes that Mamba achieves “state‑of‑the‑art results on a diverse set of domains … especially … genomics”.",
+      "cites": [
+        "Pc82a1cede949"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "No specific dataset names or numeric scores (e.g., AUROC, AUPRC, accuracy) are provided in the cited passages.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not include the quantitative audio benchmark results requested (such as accuracy, word‑error‑rate, or BLEU scores), nor does it identify the genomics datasets evaluated or report standard performance metrics for them.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "Consequently, the precise numeric results for audio benchmarks and for genomics tasks remain unestablished from the available sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

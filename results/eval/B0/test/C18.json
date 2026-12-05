@@ -1,0 +1,52 @@
+{
+  "id": "C18",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C18:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Is attention's quadratic cost in sequence length a practical problem?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nAttention’s cost grows as the square of the input length, a property that directly limits how many tokens a model can process. The analysis of self‑attention shows that doubling the sequence length quadruples the computation, while the cost is only linear in the model dimension; this trade‑off makes the quadratic term the “defining characteristic that limits context length” [1][2]. In practice the quadratic memory footprint dominates the runtime on modern GPUs. Multiple reads and writes to high‑bandwidth memory cause the GPU to stall, and the attention layer becomes the bottleneck once sequences reach roughly 4 K–8 K tokens [3][4]. Because the runtime and memory requirements increase quadratically, standard attention “hits a scaling wall” at these lengths, even though the underlying matrix‑multiply operations are fast [5][6].\n\nThe need for longer contexts is evident in recent large‑scale models: GPT‑4 uses 32 K tokens, MosaicML’s MPT 65 K, and Anthropic’s Claude 100 K, illustrating a demand that far exceeds the 2 K limit of vanilla attention [7]. Consequently, many works propose approximations or re‑engineered kernels to mitigate the quadratic burden. FlashAttention reorders the computation, reducing memory from quadratic to linear and delivering 2–4× wall‑clock speedups and 10–20× memory savings, yet it still reaches only 25–40 % of the theoretical FLOPs of a GEMM and remains slower than optimized matrix‑multiply primitives [5][8][6]. This indicates that, while the memory issue can be alleviated, the quadratic cost still imposes a practical performance ceiling.\n\nOther proposals aim to change the algorithmic complexity. Contextual Priority Attention (CPA) claims a reduction from \\(O(n^{2})\\) to \\(O(n\\log n)\\) theoretically and observes linear scaling experimentally, but the authors note that its inductive biases differ from standard attention, affecting learning dynamics [9]. A broader class of “efficient attention alternatives” employs linear, clustering, or windowed strategies to achieve near‑linear complexity while preserving accuracy [10]. These methods demonstrate that the quadratic cost is recognized as a practical obstacle and that multiple engineering and algorithmic routes are being explored.\n\nOverall, the evidence shows that the quadratic scaling of self‑attention is a concrete limitation on sequence length, manifesting as memory‑bandwidth stalls and restricting usable context to a few thousand tokens. Although techniques such as FlashAttention, CPA, and other efficient‑attention schemes mitigate the problem, they do not fully eliminate it, and the need for longer contexts in state‑of‑the‑art models confirms that the quadratic cost remains a practical challenge.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Attention Complexity: Quadratic Scaling, Memory Limits — https://mbrenndoerfer.com/writing/attention-complexity-quadratic-scaling-memory-efficient-transformers\n[2] Attention Complexity: Quadratic Scaling, Memory Limits — https://mbrenndoerfer.com/writing/attention-complexity-quadratic-scaling-memory-efficient-transformers\n[3] Medium — https://medium.com/@katherineolowookere/why-flashattention-4b0f6cca8653\n[4] Medium — https://medium.com/@katherineolowookere/why-flashattention-4b0f6cca8653\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[6] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[7] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[8] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[9] Contextual priority attention enables linear time sequence modeling in transformers | Scientific Reports — https://www.nature.com/articles/s41598-025-32639-x\n[10] Efficient Attention Alternatives — https://www.emergentmind.com/topics/efficient-attention-alternatives\n",
+  "draft": "Attention’s cost grows as the square of the input length, a property that directly limits how many tokens a model can process. The analysis of self‑attention shows that doubling the sequence length quadruples the computation, while the cost is only linear in the model dimension; this trade‑off makes the quadratic term the “defining characteristic that limits context length” [P88113b2fb0e5][Pda164e224a25]. In practice the quadratic memory footprint dominates the runtime on modern GPUs. Multiple reads and writes to high‑bandwidth memory cause the GPU to stall, and the attention layer becomes the bottleneck once sequences reach roughly 4 K–8 K tokens [Pdbe004462f0a][P0b0d9196fd6b]. Because the runtime and memory requirements increase quadratically, standard attention “hits a scaling wall” at these lengths, even though the underlying matrix‑multiply operations are fast [Pe2f66d5714a1][P3fc5de2a2483].\n\nThe need for longer contexts is evident in recent large‑scale models: GPT‑4 uses 32 K tokens, MosaicML’s MPT 65 K, and Anthropic’s Claude 100 K, illustrating a demand that far exceeds the 2 K limit of vanilla attention [P7c916c852c55]. Consequently, many works propose approximations or re‑engineered kernels to mitigate the quadratic burden. FlashAttention reorders the computation, reducing memory from quadratic to linear and delivering 2–4× wall‑clock speedups and 10–20× memory savings, yet it still reaches only 25–40 % of the theoretical FLOPs of a GEMM and remains slower than optimized matrix‑multiply primitives [Pe2f66d5714a1][P5cf8c2ca505a][P3fc5de2a2483]. This indicates that, while the memory issue can be alleviated, the quadratic cost still imposes a practical performance ceiling.\n\nOther proposals aim to change the algorithmic complexity. Contextual Priority Attention (CPA) claims a reduction from \\(O(n^{2})\\) to \\(O(n\\log n)\\) theoretically and observes linear scaling experimentally, but the authors note that its inductive biases differ from standard attention, affecting learning dynamics [P035a42a718d7]. A broader class of “efficient attention alternatives” employs linear, clustering, or windowed strategies to achieve near‑linear complexity while preserving accuracy [P9b69ec7fa334]. These methods demonstrate that the quadratic cost is recognized as a practical obstacle and that multiple engineering and algorithmic routes are being explored.\n\nOverall, the evidence shows that the quadratic scaling of self‑attention is a concrete limitation on sequence length, manifesting as memory‑bandwidth stalls and restricting usable context to a few thousand tokens. Although techniques such as FlashAttention, CPA, and other efficient‑attention schemes mitigate the problem, they do not fully eliminate it, and the need for longer contexts in state‑of‑the‑art models confirms that the quadratic cost remains a practical challenge.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 10,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 8,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:36:55+00:00"
+}

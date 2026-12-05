@@ -1,0 +1,52 @@
+{
+  "id": "A12",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A12:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How did the learning-rate schedule affect the Chinchilla scaling analysis?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe Chinchilla analysis showed that the choice of learning‑rate schedule directly shaped the inferred scaling relationship between model size and training data. By aligning the schedule length with the total number of training tokens—so that the decay period grows proportionally to the data—the authors observed the lowest final loss across all model sizes, whereas a fixed cosine schedule (set for 130 B tokens) produced intermediate loss estimates that over‑predicted the loss of models trained on fewer tokens [1]. Those inflated intermediate losses led to an under‑estimation of the benefit of training on less data and consequently supported the earlier conclusion that model size should increase faster than data as compute grows. In contrast, the schedule‑matched analysis predicted that model size and data should scale at roughly the same rate, yielding the “20 tokens per parameter” compute‑optimal policy now known as Chinchilla scaling [2].\n\nThe impact of the schedule is highlighted by comparison with prior work that kept both token count and learning‑rate schedule fixed for all models, which prevented any assessment of how schedule length influences loss [3]. Because Kaplan et al. (2020) used a static schedule, their scaling law suggested parameters should grow more quickly than data, a view revised by Chinchilla once the schedule was allowed to vary with token count [1][3].\n\nThe optimizer change (Adam → AdamW) improved performance independently of the schedule, confirming that the observed scaling shift is attributable to the schedule rather than optimizer effects [4][5]. Thus, matching the learning‑rate schedule to the token budget was essential for obtaining accurate loss measurements, which in turn altered the derived optimal scaling law from a parameter‑dominant regime to the balanced token‑per‑parameter ratio reported by Chinchilla.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Related Work — 2022-03-29\n[2] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[3] Training Compute-Optimal Large Language Models — 2203.15556v1 — Related Work — 2022-03-29\n[4] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n",
+  "draft": "The Chinchilla analysis showed that the choice of learning‑rate schedule directly shaped the inferred scaling relationship between model size and training data. By aligning the schedule length with the total number of training tokens—so that the decay period grows proportionally to the data—the authors observed the lowest final loss across all model sizes, whereas a fixed cosine schedule (set for 130 B tokens) produced intermediate loss estimates that over‑predicted the loss of models trained on fewer tokens [Pf3481f6f16bd]. Those inflated intermediate losses led to an under‑estimation of the benefit of training on less data and consequently supported the earlier conclusion that model size should increase faster than data as compute grows. In contrast, the schedule‑matched analysis predicted that model size and data should scale at roughly the same rate, yielding the “20 tokens per parameter” compute‑optimal policy now known as Chinchilla scaling [P916998575d96].\n\nThe impact of the schedule is highlighted by comparison with prior work that kept both token count and learning‑rate schedule fixed for all models, which prevented any assessment of how schedule length influences loss [P9b4b9d23e101]. Because Kaplan et al. (2020) used a static schedule, their scaling law suggested parameters should grow more quickly than data, a view revised by Chinchilla once the schedule was allowed to vary with token count [Pf3481f6f16bd][P9b4b9d23e101].\n\nThe optimizer change (Adam → AdamW) improved performance independently of the schedule, confirming that the observed scaling shift is attributable to the schedule rather than optimizer effects [Pca38c0dc134e][Pa03eb70444d4]. Thus, matching the learning‑rate schedule to the token budget was essential for obtaining accurate loss measurements, which in turn altered the derived optimal scaling law from a parameter‑dominant regime to the balanced token‑per‑parameter ratio reported by Chinchilla.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:07:18+00:00"
+}

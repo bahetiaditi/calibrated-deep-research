@@ -1,0 +1,97 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B13:a0",
+  "record_finished_at": "2026-12-05T13:18:19+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "State‑space models (SSMs) are mathematical frameworks that describe a dynamic system through a latent state that evolves over time according to differential (or difference) equations and produces observable outputs from that state.",
+      "cites": [
+        "P810add35da09",
+        "Pf7d521500a12",
+        "P3b1f16eb494c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In machine‑learning terms, an SSM maps an input sequence x to an output sequence y by repeatedly updating an internal vector h(t) and then projecting h(t) to the output, a process that can be written in continuous form as h′(t)=A h(t)+B x(t), y(t)=C h(t).",
+      "cites": [
+        "Pcdd4f800bbbe"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The parameters A, B, C (and a discretization constant Δ) encode the dynamics of the system; historically they have been used in control, signal‑processing, and robotics applications, but they also provide a very general “recurrent” computation that can be applied to any sequence‑modeling task.",
+      "cites": [
+        "P810add35da09",
+        "P3b1f16eb494c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The Structured State‑Space (S4) formulation adapts this classical SSM for deep‑learning by (1) discretizing the continuous dynamics into fixed‑size matrices A and B using a deterministic rule f_A, f_B that depends on Δ, and (2) collapsing the two‑stage update into a single linear convolution kernel K = (CB, C A B, …, C A^k B) that maps the entire input sequence to the output via y = x * K.",
+      "cites": [
+        "Pcdd4f800bbbe",
+        "Pcdd4f800bbbe",
+        "P074bbb1f56fb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Because K is linear and time‑invariant, the convolution can be evaluated with fast algorithms (e.g., FFT) or with a linear‑time recurrence, avoiding the O(B L D N) cost of materializing the full high‑dimensional hidden state h for each channel.",
+      "cites": [
+        "Pd9d54fa5ba92",
+        "P074bbb1f56fb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This makes the SSM computation compatible with standard neural‑network pipelines: the four parameters (Δ, A, B, C) are learned by gradient descent, and the forward pass reduces to a differentiable convolution that can be stacked with other layers.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "To overcome the limitation of purely time‑invariant dynamics, the S4‑based “selective” models (e.g., Mamba) make the SSM parameters functions of the current input, introducing a selection mechanism that injects input‑dependent dynamics while still respecting the efficient discretized computation.",
+      "cites": [
+        "P812492db5982",
+        "Pcdd4f800bbbe"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "In this way, the S4 formulation transforms the abstract state‑space recurrence into a concrete, trainable neural module that can be executed in linear time on modern hardware.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

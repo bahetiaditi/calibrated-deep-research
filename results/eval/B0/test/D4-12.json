@@ -1,0 +1,52 @@
+{
+  "id": "D4-12",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-12:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What score does RAG achieve on the KILT benchmark?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe paper that introduced Retrieval‑Augmented Generation (RAG) reports detailed results on the individual KILT tasks—Natural Questions, FEVER, TriviaQA, WebQuestions, and MS‑MARCO—rather than a single aggregated KILT score. In Table 2 the authors list generation and classification test scores for each task, e.g., RAG‑Token attains 44.1 % Exact Match on Natural Questions and 55.2 % Bleu‑1 / 66.1 % Rouge‑L on MS‑MARCO, while RAG‑Sequence reaches 44.5 % Exact Match on Natural Questions and 56.8 % Bleu‑1 / 68.0 % Rouge‑L on MS‑MARCO [1]. Classification metrics on FEVER are also given (e.g., RAG‑Token scores 43.5 % B‑1, 54.8 % QB‑1, 46.5 % R‑L) [2]. Although these numbers constitute the performance of RAG on the component tasks that compose the KILT benchmark, the authors do not present a unified KILT “overall” score in the cited material. Consequently, the evidence does not contain a single KILT benchmark score for RAG; only the per‑task results are available.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Method — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "The paper that introduced Retrieval‑Augmented Generation (RAG) reports detailed results on the individual KILT tasks—Natural Questions, FEVER, TriviaQA, WebQuestions, and MS‑MARCO—rather than a single aggregated KILT score. In Table 2 the authors list generation and classification test scores for each task, e.g., RAG‑Token attains 44.1 % Exact Match on Natural Questions and 55.2 % Bleu‑1 / 66.1 % Rouge‑L on MS‑MARCO, while RAG‑Sequence reaches 44.5 % Exact Match on Natural Questions and 56.8 % Bleu‑1 / 68.0 % Rouge‑L on MS‑MARCO [Pe983dc3ebaa4]. Classification metrics on FEVER are also given (e.g., RAG‑Token scores 43.5 % B‑1, 54.8 % QB‑1, 46.5 % R‑L) [P5758f572a828]. Although these numbers constitute the performance of RAG on the component tasks that compose the KILT benchmark, the authors do not present a unified KILT “overall” score in the cited material. Consequently, the evidence does not contain a single KILT benchmark score for RAG; only the per‑task results are available.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:59:47+00:00"
+}

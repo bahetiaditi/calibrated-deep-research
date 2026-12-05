@@ -1,0 +1,52 @@
+{
+  "id": "C17",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C17:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Should more of a model's compute budget go to inference rather than to training?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nInference‑time scaling offers a way to improve model performance by spending more compute at test time rather than by enlarging the model during pre‑training. The OpenAI o‑1 report frames this as “another way to get more performant models” and argues that “rather than spending 10× or more making them larger at training time, we can give them more time to think at inference time” [1][2]. It further predicts a “faster increase in the shift of compute towards inference,” turning a capital‑expense (capex) training cost into an operational‑expense (opex) that can be measured and billed [3]. Early observations of a “new scaling law” at test time support the intuition that additional inference compute can yield gains, although the same source notes that extra inference steps can sometimes cause correct answers to become incorrect [4].\n\nConversely, the Chinchilla scaling analysis shows that for a fixed training compute budget the most efficient allocation is to scale model size and training tokens together, producing a smaller model that outperforms larger ones while also reducing inference cost [5][6][7]. Because the smaller model’s memory footprint and FLOP demand at inference are lower, downstream usage becomes cheaper and more accessible.\n\nRecent work that explicitly incorporates inference demand into scaling laws refines this picture. When a developer expects a very large inference workload (e.g., 10¹³ tokens for a 30 B‑parameter Chinchilla‑quality model), training a substantially smaller model (13.6 B parameters) on proportionally more data can cut total FLOPs by about 28 % [8]. The “Beyond Chinchilla‑Optimal” analysis reaches a similar conclusion: with “reasonably large inference demand (~1 B requests) … researchers should train models smaller and longer than Chinchilla‑optimal” [9]. In other words, high inference demand shifts the compute‑optimal point toward more training compute (more tokens) and a smaller model, which in turn reduces the per‑query inference cost.\n\nTaken together, the evidence suggests that allocating more of a compute budget to inference can improve performance for specific tasks, especially when test‑time compute is cheap and latency tolerable. However, for large‑scale deployment where inference demand dominates, the optimal strategy is to invest additional compute in training a smaller, better‑trained model, thereby lowering the ongoing inference burden. The appropriate balance therefore depends on the expected inference workload: modest or latency‑insensitive use cases may benefit from inference‑time scaling, while high‑throughput scenarios are better served by training‑optimal allocations that reduce inference cost.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Inference Time Scaling Laws - by Tanay Jaipuria — https://www.tanayj.com/p/openais-o-1-and-inference-time-scaling\n[2] Inference Time Scaling Laws - by Tanay Jaipuria — https://www.tanayj.com/p/openais-o-1-and-inference-time-scaling\n[3] Inference Time Scaling Laws - by Tanay Jaipuria — https://www.tanayj.com/p/openais-o-1-and-inference-time-scaling\n[4] Scaling LLM Test Time Compute - Jonas Vetterle Personal Page & Blog — https://www.jonvet.com/blog/llm-test-time-compute\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n[6] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[7] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[8] Beyond Chinchilla-Optimal:Accounting for Inference in Language Model Scaling Laws — https://arxiv.org/html/2401.00448v3\n[9] Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws — 2401.00448v3 — Abstract — 2023-12-31\n",
+  "draft": "Inference‑time scaling offers a way to improve model performance by spending more compute at test time rather than by enlarging the model during pre‑training. The OpenAI o‑1 report frames this as “another way to get more performant models” and argues that “rather than spending 10× or more making them larger at training time, we can give them more time to think at inference time” [P1de368465650][P7fcdda2701ac]. It further predicts a “faster increase in the shift of compute towards inference,” turning a capital‑expense (capex) training cost into an operational‑expense (opex) that can be measured and billed [P755714be11ab]. Early observations of a “new scaling law” at test time support the intuition that additional inference compute can yield gains, although the same source notes that extra inference steps can sometimes cause correct answers to become incorrect [P2e6119b6ea03].\n\nConversely, the Chinchilla scaling analysis shows that for a fixed training compute budget the most efficient allocation is to scale model size and training tokens together, producing a smaller model that outperforms larger ones while also reducing inference cost [Pbcc634befd2e][Pf21da1904113][Pb11df698114d]. Because the smaller model’s memory footprint and FLOP demand at inference are lower, downstream usage becomes cheaper and more accessible.\n\nRecent work that explicitly incorporates inference demand into scaling laws refines this picture. When a developer expects a very large inference workload (e.g., 10¹³ tokens for a 30 B‑parameter Chinchilla‑quality model), training a substantially smaller model (13.6 B parameters) on proportionally more data can cut total FLOPs by about 28 % [Pfcb5e50ce286]. The “Beyond Chinchilla‑Optimal” analysis reaches a similar conclusion: with “reasonably large inference demand (~1 B requests) … researchers should train models smaller and longer than Chinchilla‑optimal” [Pe44e9ae00164]. In other words, high inference demand shifts the compute‑optimal point toward more training compute (more tokens) and a smaller model, which in turn reduces the per‑query inference cost.\n\nTaken together, the evidence suggests that allocating more of a compute budget to inference can improve performance for specific tasks, especially when test‑time compute is cheap and latency tolerable. However, for large‑scale deployment where inference demand dominates, the optimal strategy is to invest additional compute in training a smaller, better‑trained model, thereby lowering the ongoing inference burden. The appropriate balance therefore depends on the expected inference workload: modest or latency‑insensitive use cases may benefit from inference‑time scaling, while high‑throughput scenarios are better served by training‑optimal allocations that reduce inference cost.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 9,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 7,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:35:14+00:00"
+}

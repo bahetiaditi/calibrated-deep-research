@@ -1,0 +1,125 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B24:a0",
+  "record_finished_at": "2026-12-05T13:26:43+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA alters a frozen pretrained model by inserting small, train‑able rank‑decomposition matrices into each Transformer layer, leaving the original weight tensors untouched while providing a low‑dimensional “delta” that can be optimized for a downstream task.",
+      "cites": [
+        "P2646ca0395b3",
+        "P32f4ecc78d46"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Because the added matrices have rank r that can be as low as one or two even when the full weight dimension d is thousands, the number of trainable parameters drops by orders of magnitude (up to 10 000‑fold) and GPU memory use falls by roughly three times.",
+      "cites": [
+        "P2646ca0395b3",
+        "P84c1e1634e66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The adaptation works by representing the weight change as the product BA, which is initialized to zero so that the model’s behavior initially matches the pretrained baseline.",
+      "cites": [
+        "P22913263a591"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "During fine‑tuning only the A and B matrices receive gradient updates, so the bulk of the model’s parameters remain frozen and do not require optimizer state storage.",
+      "cites": [
+        "P91995c1f3443"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "After training, the low‑rank adapters can be merged into the original weights (W = W₀ + BA) for inference, incurring no extra latency compared to a fully fine‑tuned model.",
+      "cites": [
+        "P91995c1f3443",
+        "Pe8d5b646c220"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The practical effect of LoRA depends on whether the required adaptation can be captured by a low‑rank update.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "When the target task’s needed weight changes are well approximated by such updates, LoRA matches full fine‑tuning in quality, making it suitable for instruction tuning, classification, or modest domain shifts.",
+      "cites": [
+        "Paaefce55d766"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Conversely, tasks that demand large, high‑dimensional changes may exceed LoRA’s capacity, in which case full fine‑tuning—allowing every weight to move independently—can achieve higher performance.",
+      "cites": [
+        "Paaefce55d766"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "LoRA’s modularity also enables rapid task switching: a single shared backbone can serve many tasks simply by swapping the small adapter matrices, reducing storage and deployment overhead.",
+      "cites": [
+        "P91995c1f3443"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The evidence provided does not contain any description of Retrieval‑Augmented Generation (RAG) or how it modifies a pretrained model without updating all weights.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 10,
+      "sentence": "Consequently, the mechanism by which RAG changes model behavior cannot be reported from the available sources.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 11,
+      "sentence": "Further documentation on RAG would be needed to answer that portion of the question.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

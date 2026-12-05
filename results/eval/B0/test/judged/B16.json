@@ -1,0 +1,102 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B16:a0",
+  "record_finished_at": "2026-12-05T13:20:10+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Retrieval‑augmented generation (RAG) first uses a dense retriever to select a small set of documents that are most relevant to the user query x, typically by performing Maximum Inner Product Search over a pre‑indexed corpus and returning the top‑K hits.",
+      "cites": [
+        "P941e15179e5b",
+        "P376cfa74986a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "These retrieved passages are then combined with the original input in the generation stage.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "One common implementation concatenates the query and the K documents into a single context window that is fed to a seq2seq generator such as BART or T5, allowing the model to attend to both the prompt and the external text when producing each token.",
+      "cites": [
+        "P479abd294eb9"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Beyond simple concatenation, the original RAG formulation treats each retrieved document z as a latent variable and computes a separate token‑level distribution pθ(y_i | x, z, y_{1:i‑1}) for every document z ∈ top‑K.",
+      "cites": [
+        "Pb0ae17ff75fc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The final probability for the next token is obtained by marginalizing over the K documents, i.e. summing the per‑document distributions weighted by the retriever scores pη(z | x).",
+      "cites": [
+        "Pb0ae17ff75fc",
+        "P941e15179e5b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This marginalization can be applied per‑output (assuming a single document governs the whole answer) or per‑token (allowing different documents to influence different parts of the answer).",
+      "cites": [
+        "Pb0ae17ff75fc",
+        "P941e15179e5b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Because the retriever and generator are fine‑tuned jointly, the system learns to align the retrieved content with the generation objective, effectively conditioning the language model on both its parametric knowledge and the non‑parametric memory.",
+      "cites": [
+        "P941e15179e5b",
+        "P376cfa74986a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The resulting architecture lets large language models bypass retraining when new information becomes available: the external index can be updated and the generator will automatically incorporate the fresh documents during inference.",
+      "cites": [
+        "P0e4dd708cbd6",
+        "P4c17b0dda383"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "In sum, RAG combines retrieved documents with the input either by concatenating them as extended context or by probabilistically mixing per‑document token distributions, with the choice of method governed by the marginalization strategy and the training regime.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

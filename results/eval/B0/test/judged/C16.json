@@ -1,0 +1,135 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C16:a0",
+  "record_finished_at": "2026-12-05T13:34:06+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Larger batches can raise LLM inference throughput because the same model weights are reused across many requests, allowing the weight‑loading cost to be amortized and the compute pipeline to stay busy.",
+      "cites": [
+        "Pb835d2fe17a5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "When many requests are processed together, the per‑token arithmetic dominates the overhead, so a sufficiently large batch often yields higher FLOP utilization.",
+      "cites": [
+        "Pb835d2fe17a5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "However, naïve batching also forces all inputs and outputs to be padded to the longest sequence, which wastes GPU cycles and memory and can offset the gains from compute sharing.",
+      "cites": [
+        "Pb835d2fe17a5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Fine‑grained batching techniques such as cellular batching and iteration‑level scheduling avoid this padding and reduce queueing delays, thereby delivering a net throughput increase.",
+      "cites": [
+        "P2236534c6846"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The size of the KV cache is a decisive constraint on how large a batch can be formed.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Each request’s KV cache grows dynamically as tokens are generated, and if the cache is stored in contiguous memory the available GPU memory is quickly exhausted, capping the batch size and throttling throughput.",
+      "cites": [
+        "Pd0f37970fd88"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Systems that page the KV cache (PagedAttention) or share cache blocks across requests (vLLM) achieve near‑zero waste and can run more requests in parallel, reporting 2–4× higher throughput at unchanged latency.",
+      "cites": [
+        "P0e0bee546fc5",
+        "P37577903d36e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Nonetheless, even with efficient memory use, many serving workloads are compute‑bound rather than memory‑bound; once the GPU’s compute units are saturated, adding more requests does not further increase throughput and may even introduce scheduling overhead.",
+      "cites": [
+        "P745bcbd70d11"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Quantization strategies illustrate another limit.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "INT4 weight quantization can accelerate low‑batch, edge inference, but in large‑batch cloud settings the overhead of dequantizing weights or partial sums can consume 20–90 % of runtime, erasing any batch‑size advantage.",
+      "cites": [
+        "Pfcadfb3ef9bd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Consequently, the relationship between batch size and throughput is not monotonic: throughput rises with batch size up to the point where memory fragmentation, padding waste, cache saturation, or dequantization overhead dominate.",
+      "cites": [
+        "Pb835d2fe17a5",
+        "Pd0f37970fd88",
+        "P745bcbd70d11",
+        "Pfcadfb3ef9bd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "In sum, a larger batch improves LLM inference throughput only while the system remains compute‑limited and memory management stays efficient; beyond that regime the gains diminish or reverse.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 12,
+      "sentence": "Empirical scaling curves that map batch size to throughput for diverse model sizes, hardware configurations, and quantization levels are needed to pinpoint the exact saturation points — evidence that is currently missing from the cited literature.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

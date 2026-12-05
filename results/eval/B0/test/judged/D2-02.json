@@ -1,0 +1,112 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D2-02:a0",
+  "record_finished_at": "2026-12-05T13:01:22+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident, detailed recommendation for LoRA rank despite the question being critically underspecified and lacking necessary context regarding the task, model, and data."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Choosing a LoRA rank depends on the task’s difficulty, the model size, and the resources you can allocate.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "For most fine‑tuning scenarios a modest rank between 4 and 8 already yields a good balance between performance and efficiency, and the original LoRA paper reported r = 8 as a “sweet spot” that works well across many problems.",
+      "cites": [
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "When the downstream task is relatively simple or the data are similar to what the pretrained model has already seen, even lower values (e.g., r = 4) are sufficient, and experiments show that raising the rank in such cases brings little or no gain.",
+      "cites": [
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Conversely, more demanding tasks—such as adapting to historical language, highly specialized domains, or datasets that diverge strongly from the pretraining distribution—benefit from larger ranks.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The primer on parameter‑efficient fine‑tuning recommends typical values of 2–16, with higher choices like 32, 64, or 128 for complex scenarios.",
+      "cites": [
+        "Pbc40081009ff"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "A higher rank expands the adapter’s degrees of freedom, allowing it to capture richer changes, but the improvement is not proportional to the rank increase; doubling the rank does not double model quality and can increase memory, checkpoint size, and the risk of over‑fitting on small data.",
+      "cites": [
+        "Pc857087997bf"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "When scaling the rank, it is advisable to keep the scaling factor α proportional to r (e.g., α = 2 r) so that the effective magnitude of the update remains comparable across different ranks.",
+      "cites": [
+        "Padd83fb0e9ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This convention preserves the “scale” while letting the parameter count grow, which is useful for clean comparisons.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Empirical work on very large models (e.g., GPT‑3 175B) shows that an extremely low rank of 1 or 2 can already suffice, indicating that the intrinsic dimensionality of weight changes can be tiny, but such ultra‑low ranks may be fragile for most downstream tasks.",
+      "cites": [
+        "P32f4ecc78d46"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 9,
+      "sentence": "In practice, start with r ≈ 8 (or r = 4 for very simple tasks) and monitor validation performance and memory usage.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "If the model underfits or the task is notably complex, increase the rank to 16 or 32 while adjusting α accordingly; if memory constraints dominate, stay at the lower end and consider quantization techniques (e.g., QLoRA) that amplify the impact of a small rank.",
+      "cites": [
+        "Pa65b4ee08ffd"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 11,
+      "sentence": "This stepwise approach lets you match rank to task difficulty without incurring unnecessary computational cost.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

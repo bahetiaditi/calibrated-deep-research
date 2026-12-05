@@ -1,0 +1,102 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B16:a0",
+  "record_finished_at": "2026-12-04T16:25:27+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Retrieval‑augmented generation (RAG) first runs a dense retriever on the user query \\(x\\) to obtain a set of top‑\\(K\\) passages \\(z_{1},\\dots,z_{K}\\) from a non‑parametric index.",
+      "cites": [
+        "P376cfa74986a",
+        "P0fe66410c5a2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The generator, a pre‑trained seq2seq transformer, then conditions on both the original input \\(x\\) and each retrieved passage \\(z\\) when producing the next token \\(y_{i}\\).",
+      "cites": [
+        "P0fe66410c5a2",
+        "P179f4a6db00a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Concretely, for every candidate passage the model computes a token‑level distribution \\(p_{\\theta}(y_{i}\\mid x,z,y_{1:i-1})\\) and a marginal probability over the passages is obtained by weighting each distribution with the retriever score \\(p_{\\eta}(z\\mid x)\\).",
+      "cites": [
+        "Pb0ae17ff75fc",
+        "P3b76f3ee9a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Two marginalisation strategies are described.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In the RAG‑Sequence variant the same retrieved document is used for all tokens of the output, so the full sequence probability is summed over the \\(K\\) documents.",
+      "cites": [
+        "P3b76f3ee9a96",
+        "P46c165b10982"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "In the RAG‑Token variant a different document may be selected for each token, allowing the generator to draw content from multiple passages within a single answer.",
+      "cites": [
+        "P3b76f3ee9a96",
+        "P46c165b10982",
+        "Pb0ae17ff75fc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "This mechanism effectively augments the parametric memory of the language model with non‑parametric evidence, enabling more factual and specific generations.",
+      "cites": [
+        "P8c34ece2e39c",
+        "Pbeba8a496825"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not establish the main methods such as concatenation of query and passages, cross‑attention between retrieved documents and the query, fusion‑in‑decoder architectures, or prefix‑tuning.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "The evidence also does not establish how the Fusion‑in‑Decoder (FiD) model combines multiple retrieved passages with the input prompt.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

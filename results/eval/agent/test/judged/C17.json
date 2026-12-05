@@ -1,0 +1,91 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:C17:a0",
+  "record_finished_at": "2026-12-04T18:10:12+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The evidence shows that allocating a larger share of a model’s compute budget to inference can be advantageous when inference demand is high.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Beyond‑Chinchilla scaling laws explicitly incorporate inference cost and find that for roughly one‑billion requests a developer should train a smaller model for longer rather than a larger Chinchilla‑optimal one, thereby shifting compute from pre‑training to serving.",
+      "cites": [
+        "Pe44e9ae00164",
+        "Pfcb5e50ce286"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The same analysis quantifies the benefit: a 30 B‑parameter target quality model with massive inference traffic can reduce total FLOPs by about 28 % by training a 13.6 B model and using the saved compute for inference.",
+      "cites": [
+        "Pfcb5e50ce286"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Independent work on test‑time compute also reports that “letting models think” – i.e., spending more inference compute – yields measurable performance gains, suggesting that inference compute is a productive lever.",
+      "cites": [
+        "P2e6119b6ea03"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In the reinforcement‑learning context, scaling laws identify inference‑time compute (sampling multiple completions) as a key factor for improvement, and they recommend allocating more compute to this stage.",
+      "cites": [
+        "P199b305d7dc8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Training‑compute‑optimal studies note that inference cost constitutes a substantial portion of a model’s overall compute budget, and that smaller, better‑trained models lower inference expense while preserving performance.",
+      "cites": [
+        "P1826d72a8cac",
+        "Pb11df698114d",
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Together, these findings imply that when a deployment expects heavy inference workloads, a strategy that reduces training size and reallocates saved compute to inference can improve overall efficiency and model quality.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "However, the corpus does not provide data on the typical proportion of compute spent on training versus inference for large language models, so that question remains unresolved [UNRESOLVED].",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

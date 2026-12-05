@@ -1,0 +1,117 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D2-11:a0",
+  "record_finished_at": "2026-12-05T13:52:16+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident answer despite the question being underspecified regarding the model, method, and precision, explicitly overriding its own abstention mechanism."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Finetuning a large language model can demand hundreds of gigabytes of GPU memory when the model is kept in full 16‑bit precision; a 65‑billion‑parameter LLaMA model exceeds 780 GB of memory in that setting.",
+      "cites": [
+        "P14532193a403"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Quantization to 4 bits combined with low‑rank adapters (QLoRA) shrinks the requirement dramatically: the same 65 B model can be finetuned on a single GPU with under 48 GB of memory, and the authors report successful runs on a 46 GB consumer card without any loss of predictive performance.",
+      "cites": [
+        "Pac41b561de86",
+        "Pb1c036d89a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The technique also scales to mid‑size models: a 33 B model fits on a 24 GB GPU, and even a 70 B model becomes feasible on a 24 GB device when QLoRA is used, achieving roughly a five‑ to ten‑fold memory reduction compared with standard LoRA.",
+      "cites": [
+        "Pa65b4ee08ffd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In contrast, traditional full‑parameter finetuning of a 7 B model previously required an 80 GB A100 and careful management to avoid out‑of‑memory failures.",
+      "cites": [
+        "Pa65b4ee08ffd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The underlying hardware landscape reinforces the importance of these savings.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Modern GPUs typically provide tens of gigabytes of high‑bandwidth memory (HBM), with the A100 offering 40–80 GB and the H100 remaining at 80 GB despite a more than two‑fold increase in FLOPS.",
+      "cites": [
+        "P795e20101baf"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 6,
+      "sentence": "As compute speed outpaces memory growth, memory becomes the dominant bottleneck for both training and serving large models.",
+      "cites": [
+        "P59487b06e25c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "QLoRA’s approach relies on 4‑bit quantization (NF4 format) and optionally a second “double‑quantization” step that further compresses the quantization constants, enabling the frozen base model to occupy a fraction of its original footprint.",
+      "cites": [
+        "P4c3d3fc58568"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "During finetuning only the LoRA adapter weights are updated, which are orders of magnitude smaller than the full parameter set.",
+      "cites": [
+        "Pb1c036d89a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Paged optimizers are reported to keep training speed comparable to regular optimizers even on 48 GB GPUs, though detailed slowdown measurements are still lacking.",
+      "cites": [
+        "P35c76980fc42"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "In practice, to finetune a state‑of‑the‑art LLM you should target a GPU with at least 24 GB of memory for models up to 33 B, and around 48 GB for the largest 65 B models when using QLoRA.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Without quantization or adapter techniques, the memory demand quickly exceeds the capacity of most consumer‑grade GPUs, making such methods essential for affordable finetuning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

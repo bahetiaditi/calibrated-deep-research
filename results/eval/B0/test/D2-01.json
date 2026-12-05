@@ -1,0 +1,52 @@
+{
+  "id": "D2-01",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D2-01:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Is the newer attention kernel faster?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention‑2, a recent reordering of the attention computation that applies tiling, online softmax and careful work‑partitioning, delivers a measurable speed advantage over conventional attention implementations. By loading blocks of inputs into on‑chip SRAM, computing attention locally and avoiding writes of large intermediate matrices, FlashAttention‑2 reduces memory I/O and achieves a 2–4× wall‑clock speedup relative to optimized baselines while also cutting memory usage by an order of magnitude [1][2]. These gains are reported without any approximation, indicating that the newer kernel is intrinsically faster than the standard dot‑product attention that dominates large‑scale training [1].\n\nHowever, the broader class of attention kernels remains fundamentally memory‑bound. Analyses of large‑batch inference show that the arithmetic intensity of attention kernels stays nearly constant as batch size grows, unlike matrix‑multiply kernels whose intensity rises with batching [3][4]. Consequently, even highly optimized kernels such as FlashAttention‑2 cannot escape the DRAM‑bandwidth ceiling that limits throughput in batch‑heavy scenarios [3][4].\n\nOther recent kernels introduce additional functionality at a modest cost. PagedAttention augments the attention operator with block‑level KV‑cache management, which incurs extra table lookups, branching and variable‑length handling. Benchmarks report a 20–26% increase in attention‑kernel latency compared with the highly‑optimized FasterTransformer implementation [5]. Despite this overhead, the overall system (vLLM) still outperforms FasterTransformer in end‑to‑end latency because the memory‑management benefits outweigh the kernel‑level slowdown [5].\n\nIn sum, the newer FlashAttention‑2 kernel is demonstrably faster than standard attention, delivering 2–4× speedups by reducing memory traffic. Yet, attention kernels as a whole remain constrained by memory bandwidth, limiting the extent of speed gains achievable through algorithmic redesign alone. Other newer kernels that add features (e.g., PagedAttention) may incur modest latency penalties while offering system‑level advantages.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[3] Unveiling GPU Bottlenecks in Large-Batch LLM Inference — https://arxiv.org/html/2503.08311v2\n[4] Unveiling GPU Bottlenecks in Large-Batch LLM Inference — https://arxiv.org/html/2503.08311v2\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "FlashAttention‑2, a recent reordering of the attention computation that applies tiling, online softmax and careful work‑partitioning, delivers a measurable speed advantage over conventional attention implementations. By loading blocks of inputs into on‑chip SRAM, computing attention locally and avoiding writes of large intermediate matrices, FlashAttention‑2 reduces memory I/O and achieves a 2–4× wall‑clock speedup relative to optimized baselines while also cutting memory usage by an order of magnitude [P5cf8c2ca505a][P0d052347f438]. These gains are reported without any approximation, indicating that the newer kernel is intrinsically faster than the standard dot‑product attention that dominates large‑scale training [P5cf8c2ca505a].\n\nHowever, the broader class of attention kernels remains fundamentally memory‑bound. Analyses of large‑batch inference show that the arithmetic intensity of attention kernels stays nearly constant as batch size grows, unlike matrix‑multiply kernels whose intensity rises with batching [Pd06c63d25ae0][P4a42c9989c1c]. Consequently, even highly optimized kernels such as FlashAttention‑2 cannot escape the DRAM‑bandwidth ceiling that limits throughput in batch‑heavy scenarios [Pd06c63d25ae0][P4a42c9989c1c].\n\nOther recent kernels introduce additional functionality at a modest cost. PagedAttention augments the attention operator with block‑level KV‑cache management, which incurs extra table lookups, branching and variable‑length handling. Benchmarks report a 20–26% increase in attention‑kernel latency compared with the highly‑optimized FasterTransformer implementation [P5d184b5aec2f]. Despite this overhead, the overall system (vLLM) still outperforms FasterTransformer in end‑to‑end latency because the memory‑management benefits outweigh the kernel‑level slowdown [P5d184b5aec2f].\n\nIn sum, the newer FlashAttention‑2 kernel is demonstrably faster than standard attention, delivering 2–4× speedups by reducing memory traffic. Yet, attention kernels as a whole remain constrained by memory bandwidth, limiting the extent of speed gains achievable through algorithmic redesign alone. Other newer kernels that add features (e.g., PagedAttention) may incur modest latency penalties while offering system‑level advantages.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 7,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:00:18+00:00"
+}

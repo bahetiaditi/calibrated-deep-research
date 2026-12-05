@@ -1,0 +1,109 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D2-06:a0",
+  "record_finished_at": "2026-12-05T13:48:19+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident, specific numerical answer despite the question being underspecified regarding the kernel and baseline, explicitly overriding the need for clarification."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention’s performance on NVIDIA H100 GPUs is markedly higher than on the preceding A100 generation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In end‑to‑end GPT‑style training the A100 sustains roughly 225 TFLOP/s per GPU.",
+      "cites": [
+        "P6909801b5b6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The same workload on an H100 using FlashAttention‑3 in FP16/BF16 reaches a peak of about 740 TFLOP/s, which is roughly 3.3 times the A100 figure.",
+      "cites": [
+        "P6909801b5b6f",
+        "Pba73220f2046"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "When the kernel runs in FP8 (e4m3 or e5m2) the throughput climbs to ≈1.2 PFLOP/s, i.e. about 5.3 times the A100 baseline.",
+      "cites": [
+        "P6909801b5b6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Relative to earlier FlashAttention versions, the H100 gains are also substantial.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "FlashAttention‑3 delivers 1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes compared with FlashAttention‑2.",
+      "cites": [
+        "Pba73220f2046"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "For medium‑to‑long sequences (≥1 k tokens) it even outperforms vendor‑optimized H100 libraries such as cuDNN for the attention kernel.",
+      "cites": [
+        "Pba73220f2046"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "If the same implementation is run on H100 without exploiting new instructions (e.g., TMA or fourth‑generation Tensor Cores), the observed peak is ≈335 TFLOP/s.",
+      "cites": [
+        "P513c4bf954be"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "This represents about 1.5× the A100 baseline, confirming that even a naïve port gains a sizable uplift.",
+      "cites": [
+        "P513c4bf954be",
+        "P6909801b5b6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Future work anticipates further gains: the authors project an additional 1.5–2× speedup on H100 by leveraging new hardware instructions.",
+      "cites": [
+        "P2fd6ca2c4804"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Thus, current measurements show a 3–5× improvement over A100 for the best‑case FP16/FP8 kernels, while a modest 1.5× uplift is already achievable without specialized code paths, and further acceleration is expected as H100‑specific optimizations mature.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

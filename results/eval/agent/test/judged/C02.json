@@ -1,0 +1,103 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:C02:a0",
+  "record_finished_at": "2026-12-04T11:54:09+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original Chinchilla analysis identified a compute‑optimal training regime in which roughly twenty tokens are consumed per model parameter, a ratio that has been widely cited as the “right” target for large‑language‑model pre‑training.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pa48e65c2d86b",
+        "P916998575d96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Subsequent work that revisited the scaling derivations confirms the robustness of this prescription: Hoffmann et al.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "(2022) found that ambiguities in how parameters are counted do not materially alter the scaling‑law estimates or the compute‑optimal point, and a later reconciliation of Kaplan’s and Chinchilla’s laws re‑affirms Chinchilla’s exponents after accounting for methodological differences.",
+      "cites": [
+        "Pd451a259af7b",
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "However, the rule was derived under the assumption that inference cost is negligible relative to training cost.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "When inference demand is substantial—on the order of a billion requests—the optimal allocation shifts.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "By extending the Chinchilla formulas to include inference compute, researchers showed that models should be trained “smaller and longer” than the original Chinchilla optimum, meaning a higher tokens‑per‑parameter ratio improves quality under heavy inference workloads.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Empirical validation with 47 models further demonstrated that model performance keeps rising as the tokens‑per‑parameter ratio is pushed to extreme values, well beyond the canonical twenty‑to‑one balance.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Thus, the twenty‑tokens‑per‑parameter guideline remains well‑supported for compute‑optimal pre‑training when inference is modest, and the underlying scaling coefficients have survived robustness checks.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Yet, for scenarios with large inference budgets, the optimal target moves toward higher token counts per parameter, and the simple 20× rule no longer captures the best trade‑off.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The current evidence therefore suggests that the Chinchilla ratio is still a useful baseline, but it is not universally optimal; practitioners must adjust the target upward when inference demand dominates the overall compute budget.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

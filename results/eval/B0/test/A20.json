@@ -1,0 +1,52 @@
+{
+  "id": "A20",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A20:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How did the RAG authors test whether swapping the retrieval index updates the model's world knowledge, and what accuracies did they find?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe authors demonstrated that RAG’s world knowledge can be refreshed simply by replacing its retrieval index. They constructed two separate Wikipedia dumps—one from December 2016 and a newer one from December 2018—using the DrQA snapshot as the non‑parametric memory source [1]. A curated list of 82 political leaders who changed between those dates served as the test set, and the same RAG model was run with each index without any further training [1].\n\nWhen the index matched the temporal period of the queried leaders, the model answered correctly about seven‑tenths of the questions: roughly 70 % accuracy with the 2016 index on 2016 leaders and 68 % with the 2018 index on 2018 leaders [2]. By contrast, swapping a mismatched index caused performance to collapse, yielding only 12 % correct answers when the 2018 index was paired with 2016 leaders and merely 4 % when the 2016 index was paired with 2018 leaders [2][3].\n\nThese results show that the retrieval component alone carries up‑to‑date factual information, and that swapping the external index is sufficient to update the model’s world knowledge without any parameter fine‑tuning. The stark drop in accuracy for mismatched indices underscores the dependence of RAG’s factual output on the currentness of its non‑parametric memory.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "The authors demonstrated that RAG’s world knowledge can be refreshed simply by replacing its retrieval index. They constructed two separate Wikipedia dumps—one from December 2016 and a newer one from December 2018—using the DrQA snapshot as the non‑parametric memory source [Pe7fed777ba40]. A curated list of 82 political leaders who changed between those dates served as the test set, and the same RAG model was run with each index without any further training [Pe7fed777ba40]. \n\nWhen the index matched the temporal period of the queried leaders, the model answered correctly about seven‑tenths of the questions: roughly 70 % accuracy with the 2016 index on 2016 leaders and 68 % with the 2018 index on 2018 leaders [P5758f572a828]. By contrast, swapping a mismatched index caused performance to collapse, yielding only 12 % correct answers when the 2018 index was paired with 2016 leaders and merely 4 % when the 2016 index was paired with 2018 leaders [P5758f572a828][Pd322df20ff9c]. \n\nThese results show that the retrieval component alone carries up‑to‑date factual information, and that swapping the external index is sufficient to update the model’s world knowledge without any parameter fine‑tuning. The stark drop in accuracy for mismatched indices underscores the dependence of RAG’s factual output on the currentness of its non‑parametric memory.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:12:56+00:00"
+}

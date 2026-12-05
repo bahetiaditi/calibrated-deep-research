@@ -1,0 +1,52 @@
+{
+  "id": "C09",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C09:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How robust is Chinchilla's conclusion that model size and training data should be scaled equally?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nChinchilla’s central claim—that model parameters and training tokens should be increased in lock‑step for compute‑optimal performance—is grounded in a large empirical sweep of over 400 language‑model training runs, which the authors use to fit scaling‑law formulas and to predict that a doubling of model size requires a doubling of token count [1][2]. Three independent fitting approaches, each employing different methodologies and subsets of the data, converge on the same proportional scaling rule, reinforcing the claim despite methodological variation [3]. The authors further validate the rule by training Chinchilla, a 70‑billion‑parameter model on roughly four times more data than a comparably compute‑budgeted larger model (Gopher), and report uniform superiority across a broad suite of downstream tasks [1][4].\n\nNevertheless, the robustness of this conclusion is limited by the sparsity of large‑scale training points. The study acknowledges that only two comparable runs at the highest compute tier (Chinchilla and Gopher) are available, and that intermediate‑scale experiments are absent, which constrains confidence in extrapolations beyond the observed regime [4]. Moreover, the authors note larger residuals for low‑compute points, indicating that the fitted law may be less reliable when compute budgets are modest [3]. Extrapolating the equal‑scaling rule many orders of magnitude also introduces uncertainty, as the authors themselves caution, even though the analysis still suggests smaller models trained on more data would be optimal for typical compute budgets [5].\n\nSubsequent work questions the universality of the equal‑scaling prescription when inference costs are taken into account. By extending the original scaling law to include inference demand, researchers find that for models expected to serve billions of requests, the compute‑optimal point shifts toward smaller, longer‑trained models, deviating from the strict 1:1 parameter‑token ratio [6][7]. A replication attempt confirms that the optimal token‑per‑parameter ratio remains near the Chinchilla estimate (≈20 tokens per parameter) but reports confidence intervals that allow for modest variation, suggesting the underlying parametric model is not uniquely determined [8]. Overall, while the equal‑scaling rule is strongly supported by the extensive training data and multiple fitting methods, its robustness is tempered by limited high‑compute observations, extrapolation uncertainty, and emerging evidence that inference considerations can alter the optimal scaling balance [1][3][5][4][6][7][8].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — Introduction — 2022-03-29\n[3] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[4] Training Compute-Optimal Large Language Models — 2203.15556v1 — Discussion — 2022-03-29\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[6] Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws — 2401.00448v3 — Abstract — 2023-12-31\n[7] Beyond Chinchilla-Optimal:Accounting for Inference in Language Model Scaling Laws — https://arxiv.org/html/2401.00448v3\n[8] Chinchilla scaling: A replication attempt | Epoch AI — https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt\n",
+  "draft": "Chinchilla’s central claim—that model parameters and training tokens should be increased in lock‑step for compute‑optimal performance—is grounded in a large empirical sweep of over 400 language‑model training runs, which the authors use to fit scaling‑law formulas and to predict that a doubling of model size requires a doubling of token count [Pbcc634befd2e][P6b4994dbafeb]. Three independent fitting approaches, each employing different methodologies and subsets of the data, converge on the same proportional scaling rule, reinforcing the claim despite methodological variation [Pec68fe117f66]. The authors further validate the rule by training Chinchilla, a 70‑billion‑parameter model on roughly four times more data than a comparably compute‑budgeted larger model (Gopher), and report uniform superiority across a broad suite of downstream tasks [Pbcc634befd2e][P15345e8fa52c].\n\nNevertheless, the robustness of this conclusion is limited by the sparsity of large‑scale training points. The study acknowledges that only two comparable runs at the highest compute tier (Chinchilla and Gopher) are available, and that intermediate‑scale experiments are absent, which constrains confidence in extrapolations beyond the observed regime [P15345e8fa52c]. Moreover, the authors note larger residuals for low‑compute points, indicating that the fitted law may be less reliable when compute budgets are modest [Pec68fe117f66]. Extrapolating the equal‑scaling rule many orders of magnitude also introduces uncertainty, as the authors themselves caution, even though the analysis still suggests smaller models trained on more data would be optimal for typical compute budgets [P573d86a13fe7].\n\nSubsequent work questions the universality of the equal‑scaling prescription when inference costs are taken into account. By extending the original scaling law to include inference demand, researchers find that for models expected to serve billions of requests, the compute‑optimal point shifts toward smaller, longer‑trained models, deviating from the strict 1:1 parameter‑token ratio [Pe44e9ae00164][Pfcb5e50ce286]. A replication attempt confirms that the optimal token‑per‑parameter ratio remains near the Chinchilla estimate (≈20 tokens per parameter) but reports confidence intervals that allow for modest variation, suggesting the underlying parametric model is not uniquely determined [P1bff5a5e81b4]. Overall, while the equal‑scaling rule is strongly supported by the extensive training data and multiple fitting methods, its robustness is tempered by limited high‑compute observations, extrapolation uncertainty, and emerging evidence that inference considerations can alter the optimal scaling balance [Pbcc634befd2e][Pec68fe117f66][P573d86a13fe7][P15345e8fa52c][Pe44e9ae00164][Pfcb5e50ce286][P1bff5a5e81b4].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:28:08+00:00"
+}

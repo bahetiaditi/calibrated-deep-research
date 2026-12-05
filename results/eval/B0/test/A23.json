@@ -1,0 +1,52 @@
+{
+  "id": "A23",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A23:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How well did the Transformer do on English constituency parsing?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe original Transformer was evaluated on the Wall Street Journal portion of the Penn Treebank, using a 4‑layer model with a hidden size of 1024 and a vocabulary of 16 K tokens trained on roughly 40 K sentences; a semi‑supervised variant was also trained on about 17 M sentences from larger corpora[1]. In the limited‑data setting, the model achieved an F1 score of 91.3 on Section 23 of the WSJ test set, which placed it just below the best previously reported discriminative parser (Dyer et al., 91.7) and above several strong baselines such as Vinyals & Kaiser (88.3), Petrov et al. (90.4) and Zhu et al. (90.4)[2]. The authors therefore concluded that the Transformer “generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data”[3]. These results demonstrate that a pure self‑attention architecture can match or exceed the performance of traditional recurrent or convolutional sequence‑to‑sequence models on a structurally constrained parsing task, even when trained on a relatively small annotated corpus. The reported semi‑supervised experiments suggest that scaling up training data does not degrade performance, although the paper does not provide a separate F1 figure for the Transformer in that regime. Overall, the Transformer achieved state‑of‑the‑art‑level accuracy on English constituency parsing, confirming its ability to handle long, structured outputs despite the challenges noted for RNN‑based approaches[1].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[2] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[3] Attention Is All You Need — 1706.03762v7 — Abstract — 2017-06-12\n",
+  "draft": "The original Transformer was evaluated on the Wall Street Journal portion of the Penn Treebank, using a 4‑layer model with a hidden size of 1024 and a vocabulary of 16 K tokens trained on roughly 40 K sentences; a semi‑supervised variant was also trained on about 17 M sentences from larger corpora[P5d1454f64698]. In the limited‑data setting, the model achieved an F1 score of 91.3 on Section 23 of the WSJ test set, which placed it just below the best previously reported discriminative parser (Dyer et al., 91.7) and above several strong baselines such as Vinyals & Kaiser (88.3), Petrov et al. (90.4) and Zhu et al. (90.4)[P2ca4c5cff8e3]. The authors therefore concluded that the Transformer “generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data”[P5161f085f285]. These results demonstrate that a pure self‑attention architecture can match or exceed the performance of traditional recurrent or convolutional sequence‑to‑sequence models on a structurally constrained parsing task, even when trained on a relatively small annotated corpus. The reported semi‑supervised experiments suggest that scaling up training data does not degrade performance, although the paper does not provide a separate F1 figure for the Transformer in that regime. Overall, the Transformer achieved state‑of‑the‑art‑level accuracy on English constituency parsing, confirming its ability to handle long, structured outputs despite the challenges noted for RNN‑based approaches[P5d1454f64698].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 4,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:14:40+00:00"
+}

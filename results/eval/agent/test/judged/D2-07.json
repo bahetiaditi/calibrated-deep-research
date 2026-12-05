@@ -1,0 +1,107 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D2-07:a0",
+  "record_finished_at": "2026-12-05T11:26:12+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident, detailed answer regarding context lengths for various models instead of asking the user to clarify which specific system they were inquiring about."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Transformers built with the standard dense attention kernel are typically constrained to about 2 k tokens, a limit that stems from the quadratic memory and compute cost of the attention matrix.",
+      "cites": [
+        "P7c916c852c55"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Recent large‑scale models have pushed this boundary dramatically: GPT‑4 is trained with a 32 k token context, MosaicML’s MPT uses 65 k, and Anthropic’s Claude can attend to 100 k tokens.",
+      "cites": [
+        "P7c916c852c55"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "These extensions rely on architectural or engineering changes rather than on the original FlashAttention implementation; FlashAttention‑2 itself does not state a hard maximum context length, only that it reduces the memory scaling from quadratic to linear and therefore “enables longer context” but without quantifying how long.",
+      "cites": [
+        "P5cf8c2ca505a",
+        "P7c916c852c55"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Separate lines of work that replace dense attention with sparse or content‑based mechanisms also report much larger contexts.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The Routing Transformer introduces dynamic sparse patterns to avoid the quadratic blow‑up, but the passage does not give a concrete token limit.",
+      "cites": [
+        "P0147d8754585"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Gated Sparse Attention (GSA) is presented as a method for long‑context language models, yet the abstract provides no explicit maximum length.",
+      "cites": [
+        "P74479ca06fc4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "A different architecture, the Mamba linear‑time sequence model, is evaluated on sequence lengths up to 2²⁰ ≈ 1 048 576 tokens, limited only by the dataset’s 960 000‑token bound.",
+      "cites": [
+        "Pf76dc5b131c7",
+        "Pdac40b76b815"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This demonstrates that, with a selective state‑space design, contexts approaching one million tokens are feasible.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The test‑time training approach for long‑context language modeling (TTT‑E2E) claims to “scale with context length in the same way as a Transformer with full attention,” but it does not report a specific ceiling, leaving the ultimate reachable length undetermined.",
+      "cites": [
+        "P39f62b56a0f2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, the evidence shows that vanilla Transformers are limited to roughly 2 k tokens, while engineered systems have achieved 32 k–100 k tokens, and specialized linear‑time models such as Mamba can handle on the order of 10⁶ tokens.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "FlashAttention‑2 improves memory efficiency enough to permit longer contexts, but the exact maximum it can support is not disclosed in the cited material.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

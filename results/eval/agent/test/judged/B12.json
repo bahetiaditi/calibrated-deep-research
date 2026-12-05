@@ -1,0 +1,115 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B12:a0",
+  "record_finished_at": "2026-12-04T15:47:34+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA updates are typically introduced by freezing the pretrained weight matrix W₀ and adding a low‑rank change ΔW = B A, where A ∈ ℝ^{r×k} and B ∈ ℝ^{d×r} are trainable.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The common initialization sets A to a random Gaussian matrix and B to zero, which makes ΔW zero at the start of training and therefore leaves the model’s output unchanged initially.",
+      "cites": [
+        "P22913263a591",
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "An alternative scheme that swaps the zero and random initializations is also possible, but the default in the PEFT package follows the zero‑for‑B, random‑for‑A choice.",
+      "cites": [
+        "P22913263a591"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "During the forward pass the contribution of the LoRA branch is scaled by a factor α divided by the rank r, i.e.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "(α/r) · B A x, so that the magnitude of the update can be controlled independently of the rank.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The original LoRA paper set α to the first rank value tried and did not tune it further, noting that this scaling reduces the need to retune hyper‑parameters when r changes.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In practice implementations adopt different concrete values for α.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "One article reports using α = 32 as a standard choice, following conventions from other code bases.",
+      "cites": [
+        "Pde14ada873fc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Another source mentions that the original experiments used α = 16 and that a common rule of thumb is to choose α ≈ 2 r for language‑model fine‑tuning.",
+      "cites": [
+        "Pac8bf56e6177"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "However, the evidence does not establish a single, universally accepted default or guideline for setting α across implementations.",
+      "cites": [
+        "Pde14ada873fc",
+        "Pac8bf56e6177"
+      ],
+      "label": "GAP"
+    },
+    {
+      "i": 10,
+      "sentence": "The precise practical recommendation for the scaling factor therefore remains unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

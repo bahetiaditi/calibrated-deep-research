@@ -1,0 +1,45 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D4-07:a0",
+  "record_finished_at": "2026-12-05T13:56:55+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified that the provided evidence does not contain information regarding AMD MI300X GPUs and explicitly stated that the speedup cannot be determined from the sources."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The available measurements of FlashAttention‑2 describe only NVIDIA A100 GPUs.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Empirical results show a ≈2× speedup over the original FlashAttention implementation and up to 225 TFLOPs/s (≈72 % FLOPs utilization) per A100 GPU when training GPT‑style models.",
+      "cites": [
+        "P4f463279a6c3",
+        "P2f2c3398a8a8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "No passage in the supplied evidence reports any benchmark on AMD MI300X hardware, nor does it give a comparative speedup figure for that platform.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, the speedup that FlashAttention‑2 achieves on AMD MI300X GPUs cannot be determined from the provided sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

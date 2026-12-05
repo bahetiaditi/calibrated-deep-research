@@ -1,0 +1,52 @@
+{
+  "id": "D2-06",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D2-06:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How much faster is it on an H100?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention’s performance on NVIDIA H100 GPUs is markedly higher than on the preceding A100 generation. In end‑to‑end GPT‑style training the A100 sustains roughly 225 TFLOP/s per GPU [1]. The same workload on an H100 using FlashAttention‑3 in FP16/BF16 reaches a peak of about 740 TFLOP/s, which is roughly 3.3 times the A100 figure [1][2]. When the kernel runs in FP8 (e4m3 or e5m2) the throughput climbs to ≈1.2 PFLOP/s, i.e. about 5.3 times the A100 baseline [1].\n\nRelative to earlier FlashAttention versions, the H100 gains are also substantial. FlashAttention‑3 delivers 1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes compared with FlashAttention‑2 [2]. For medium‑to‑long sequences (≥1 k tokens) it even outperforms vendor‑optimized H100 libraries such as cuDNN for the attention kernel [2].\n\nIf the same implementation is run on H100 without exploiting new instructions (e.g., TMA or fourth‑generation Tensor Cores), the observed peak is ≈335 TFLOP/s [3]. This represents about 1.5× the A100 baseline, confirming that even a naïve port gains a sizable uplift [3][1].\n\nFuture work anticipates further gains: the authors project an additional 1.5–2× speedup on H100 by leveraging new hardware instructions [4]. Thus, current measurements show a 3–5× improvement over A100 for the best‑case FP16/FP8 kernels, while a modest 1.5× uplift is already achievable without specialized code paths, and further acceleration is expected as H100‑specific optimizations mature.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Aman's AI Journal • Primers • FlashAttention — https://aman.ai/primers/ai/flashattention\n[2] FlashAttention 1/2/3: Transformer attention optimizations — https://www.allpcb.com/allelectrohub/flashattention-123-transformer-attention-optimizations\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n",
+  "draft": "FlashAttention’s performance on NVIDIA H100 GPUs is markedly higher than on the preceding A100 generation. In end‑to‑end GPT‑style training the A100 sustains roughly 225 TFLOP/s per GPU [P6909801b5b6f]. The same workload on an H100 using FlashAttention‑3 in FP16/BF16 reaches a peak of about 740 TFLOP/s, which is roughly 3.3 times the A100 figure [P6909801b5b6f][Pba73220f2046]. When the kernel runs in FP8 (e4m3 or e5m2) the throughput climbs to ≈1.2 PFLOP/s, i.e. about 5.3 times the A100 baseline [P6909801b5b6f].\n\nRelative to earlier FlashAttention versions, the H100 gains are also substantial. FlashAttention‑3 delivers 1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes compared with FlashAttention‑2 [Pba73220f2046]. For medium‑to‑long sequences (≥1 k tokens) it even outperforms vendor‑optimized H100 libraries such as cuDNN for the attention kernel [Pba73220f2046].\n\nIf the same implementation is run on H100 without exploiting new instructions (e.g., TMA or fourth‑generation Tensor Cores), the observed peak is ≈335 TFLOP/s [P513c4bf954be]. This represents about 1.5× the A100 baseline, confirming that even a naïve port gains a sizable uplift [P513c4bf954be][P6909801b5b6f].\n\nFuture work anticipates further gains: the authors project an additional 1.5–2× speedup on H100 by leveraging new hardware instructions [P2fd6ca2c4804]. Thus, current measurements show a 3–5× improvement over A100 for the best‑case FP16/FP8 kernels, while a modest 1.5× uplift is already achievable without specialized code paths, and further acceleration is expected as H100‑specific optimizations mature.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:48:19+00:00"
+}

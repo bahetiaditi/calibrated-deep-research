@@ -1,0 +1,123 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C04:a0",
+  "record_finished_at": "2026-12-05T12:57:06+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "PagedAttention reduces the KV‑cache waste that plagues conventional LLM serving systems, which typically allocate only 20–38 % of the reserved memory effectively.",
+      "cites": [
+        "Pe76117d2bc58"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By partitioning the cache into fixed‑size pages (≈16 tokens) and mapping logical blocks to non‑contiguous physical memory, the approach eliminates the need to pre‑reserve a large contiguous buffer, achieving “near‑zero memory waste”.",
+      "cites": [
+        "Pe76117d2bc58",
+        "P547cbbd0fc2a",
+        "P2fe0adb13812"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In practice this translates into 6.1 %–9.8 % memory savings when KV sharing is exploited during parallel sampling or beam search, and enables support for very long contexts that would otherwise exceed GPU capacity.",
+      "cites": [
+        "P6fb6ea0c7fc7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The memory‑saving design incurs extra work in the attention kernel.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Accessing the block table, handling additional branches, and coping with variable sequence lengths increase attention‑operator latency by 20 %–26 % relative to highly optimized FasterTransformer implementations.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "However, this overhead is confined to the attention operator; other layers such as linear projections are unaffected.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "End‑to‑end benchmarks show that despite the per‑kernel slowdown, vLLM with PagedAttention delivers 2 ×–4 × higher throughput than state‑of‑the‑art systems at comparable latency, and outperforms FasterTransformer in overall performance.",
+      "cites": [
+        "Pe76117d2bc58",
+        "P690787fa032e",
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The gains are especially pronounced for workloads that can share KV blocks across many sequences, where throughput improvements rise from 1.3 × in basic sampling to 2.3 × in beam search with a width of six.",
+      "cites": [
+        "P6fb6ea0c7fc7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus the modest increase in attention‑kernel latency is outweighed by the substantial memory savings and the resulting throughput improvements.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The ability to allocate only the memory actually needed, avoid fragmentation, and share cache across requests enables larger batch sizes and longer contexts on the same hardware, which are critical for practical LLM serving.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Consequently, the overhead introduced by PagedAttention is justified by its memory efficiency and overall performance benefits.",
+      "cites": [
+        "Pe76117d2bc58",
+        "P5d184b5aec2f",
+        "P6fb6ea0c7fc7"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

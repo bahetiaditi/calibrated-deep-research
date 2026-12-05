@@ -1,0 +1,72 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A18:a0",
+  "record_finished_at": "2026-12-05T13:11:28+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The QLoRA study shows that high scores on the Massive Multitask Language Understanding (MMLU) benchmark do not reliably predict strong results on chatbot benchmarks such as Vicuna or the OA suite, and the converse also holds.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors explicitly state that “strong Massive Multitask Language Understanding (MMLU) benchmark performance does not imply strong Vicuna chatbot benchmark performance and vice versa—in other words, dataset suitability matters more than size for a given task”.",
+      "cites": [
+        "P8c0666bcf4c4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This observation is reinforced by a broader analysis of finetuning data: models finetuned on the FLAN‑v2 dataset achieve the best MMLU numbers but rank poorly on Vicuna, while other datasets produce opposite patterns, indicating a partial orthogonality between the two evaluation families.",
+      "cites": [
+        "P990a6ca8a9df"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The paper further notes that the similarity between a finetuning dataset and a benchmark drives performance; for example, FLAN‑v2 resembles MMLU but is dissimilar to chatbot tasks, leading to divergent outcomes across the two metrics.",
+      "cites": [
+        "Pc8f1f1ae823d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the authors caution that “current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots,” emphasizing that success on academic language‑understanding tests does not guarantee conversational quality.",
+      "cites": [
+        "Pcbd07acd5d7f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Overall, the QLoRA findings argue that MMLU accuracy and chatbot benchmark scores capture different aspects of model ability, and strong performance on one does not entail strong performance on the other.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,52 @@
+{
+  "id": "C10",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C10:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Can a model with a fixed-size recurrent state handle tasks that need exact recall from a long context?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nModels that keep a single, fixed‑size recurrent hidden state must compress the entire preceding sequence into that state. This compression gives them constant‑time inference and linear‑time training, but it also limits how faithfully they can retain distant information [1]. Classic recurrent architectures therefore excel when the needed context can be summarized, yet they become unreliable for exact token‑level recall after many steps [2].\n\nLinear‑time‑invariant recurrences can solve the basic copying task, where inputs and outputs are evenly spaced, because the required pattern is static and can be encoded in the state [3]. When the spacing becomes irregular or the model must decide which items to remember, a time‑varying mechanism is needed; simple linear recurrences then fail to perform selective copying [3]. The induction‑heads benchmark explicitly tests associative recall: after seeing a bigram such as “Harry Potter”, the model must predict “Potter” when “Harry” reappears later. A 2‑layer model trained on this task at length 256 generalizes to sequence lengths up to one million, showing that a state‑space architecture can handle long‑range associative recall [4].\n\nMamba, a selective state‑space model, augments the recurrent state with a learned selection mechanism that allows context‑dependent reasoning while still scaling linearly with length. Empirically it matches or exceeds strong Transformers on diverse domains that demand long context, suggesting that the added selectivity mitigates the compression bottleneck of pure recurrence [5]. Nevertheless, practitioners observe a trade‑off: when a task leans on precise recall over a short‑to‑medium window, full softmax attention (or a hybrid that retains some attention layers) still yields higher quality, because attention does not compress the context at all [6].\n\nThus, a model with a fixed‑size recurrent state alone cannot reliably perform exact recall from a very long context; its effectiveness is bounded by how well the state compresses information. Augmentations such as selective mechanisms in state‑space models can extend the range of recall, but for tasks that demand precise, token‑level retrieval across long distances, attention‑based or hybrid architectures remain the more dependable choice.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[2] Attention Is All You Need — 1706.03762v7 — Introduction — 2017-06-12\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[5] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Conclusion — 2023-12-01\n[6] Beyond Attention: Linear Attention & Mamba SSMs — https://sesen.ai/blog/linear-attention-state-space-models-mamba\n",
+  "draft": "Models that keep a single, fixed‑size recurrent hidden state must compress the entire preceding sequence into that state. This compression gives them constant‑time inference and linear‑time training, but it also limits how faithfully they can retain distant information [P4801d318b9ed]. Classic recurrent architectures therefore excel when the needed context can be summarized, yet they become unreliable for exact token‑level recall after many steps [Pc327e8df828b]. \n\nLinear‑time‑invariant recurrences can solve the basic copying task, where inputs and outputs are evenly spaced, because the required pattern is static and can be encoded in the state [P530a2c17df69]. When the spacing becomes irregular or the model must decide which items to remember, a time‑varying mechanism is needed; simple linear recurrences then fail to perform selective copying [P530a2c17df69]. The induction‑heads benchmark explicitly tests associative recall: after seeing a bigram such as “Harry Potter”, the model must predict “Potter” when “Harry” reappears later. A 2‑layer model trained on this task at length 256 generalizes to sequence lengths up to one million, showing that a state‑space architecture can handle long‑range associative recall [P1a5446241ea4]. \n\nMamba, a selective state‑space model, augments the recurrent state with a learned selection mechanism that allows context‑dependent reasoning while still scaling linearly with length. Empirically it matches or exceeds strong Transformers on diverse domains that demand long context, suggesting that the added selectivity mitigates the compression bottleneck of pure recurrence [Pc82a1cede949]. Nevertheless, practitioners observe a trade‑off: when a task leans on precise recall over a short‑to‑medium window, full softmax attention (or a hybrid that retains some attention layers) still yields higher quality, because attention does not compress the context at all [P5076483751c7]. \n\nThus, a model with a fixed‑size recurrent state alone cannot reliably perform exact recall from a very long context; its effectiveness is bounded by how well the state compresses information. Augmentations such as selective mechanisms in state‑space models can extend the range of recall, but for tasks that demand precise, token‑level retrieval across long distances, attention‑based or hybrid architectures remain the more dependable choice.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:28:53+00:00"
+}

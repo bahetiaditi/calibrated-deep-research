@@ -1,0 +1,96 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A01:a0",
+  "record_finished_at": "2026-12-05T12:45:15+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "CONTRADICTED"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "CONTRADICTED"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA cuts the amount of parameters that must be updated when adapting GPT‑3 175B by roughly four orders of magnitude.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors state that, compared with full fine‑tuning, LoRA can reduce the number of trainable parameters by 10 000 ×  and that this corresponds to a 99.98 % reduction in the parameter count of the adapters themselves.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3",
+        "Pedef7f25bea1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The same low‑rank injection also shrinks the storage footprint of a checkpoint from hundreds of gigabytes to only a few megabytes (≈350 GB → 35 MB) when using rank r = 4 and adapting only the query and value projections.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Memory consumption during training is lowered by a comparable factor.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The paper reports that the GPU‑memory (VRAM) requirement is reduced by about three‑fold relative to full fine‑tuning of GPT‑3 175B, dropping from roughly 1.2 TB to 350 GB.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This reduction stems from not having to store optimizer states for the frozen base parameters, which saves up to two‑thirds of VRAM when the rank is much smaller than the model dimension.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Evidence on inference latency is absent from the primary LoRA study.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "While the authors note that many parameter‑efficient fine‑tuning methods can introduce latency by extending model depth or altering sequence length, they do not provide measurements for LoRA itself.",
+      "cites": [
+        "P8035ae5c2aed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Consequently, the available passages do not allow a quantitative claim about whether LoRA adds inference latency; the impact remains unreported in the cited material.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

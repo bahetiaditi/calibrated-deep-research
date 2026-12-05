@@ -1,0 +1,52 @@
+{
+  "id": "D4-04",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-04:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What tokens-per-parameter ratio will be recommended for models trained in 2028?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe consensus of recent scaling‑law research points to a tokens‑per‑parameter (t/p) ratio of roughly twenty as the compute‑optimal target for future language‑model training. Hoffmann et al. (2022) derived this “Chinchilla” ratio from empirical power‑law relationships between compute, model size, and training data, showing that training about 20 tokens for each parameter minimizes loss for a given FLOP budget[1]. Interactive visualisations of the same analysis explicitly label the optimal ratio as 20 and note that most pre‑Chinchilla models were dramatically under‑trained relative to this threshold[2]. The underlying parametric loss model yields a tokens‑per‑parameter term of ≈20, which emerges from the fitted scaling exponents and constants[3], and independent replications confirm the same optimal value of 20 t/p on a 1.4‑trillion‑token run[4].\n\nAlthough frontier models released after Chinchilla often exceed this ratio—Llama‑3 at ~150 t/p and some cutting‑edge systems above 1 000 t/p—those higher values are pursued for inference‑cost considerations rather than pure compute‑optimal training efficiency[5]. Extensions of the original scaling analysis suggest that the 20 t/p rule holds for the typical range of token ratios (≤ 100 t/p) used in training studies, and that deviations beyond this range do not improve the fundamental loss‑vs‑compute trade‑off[6]. Consequently, the recommendation for models that will be trained in 2028 remains anchored to the Chinchilla‑derived optimum: allocate roughly twenty training tokens per model parameter to achieve the best loss for a given compute budget[1][2]. Any departure from this baseline should be justified by specific downstream goals such as inference latency or deployment cost, rather than by a belief that higher token exposure alone yields better general performance.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[2] Chinchilla Scaling Laws: Compute-Optimal LLM Training - Interactive — https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training\n[3] Chinchilla Scaling Laws: Compute-Optimal LLM Training - Interactive — https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training\n[4] Chinchilla scaling: A replication attempt | Epoch AI — https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt\n[5] Scaling laws: compute, parameters, tokens, and LLM loss — https://zeroentropy.dev/concepts/scaling-laws\n[6] Beyond Chinchilla-Optimal:Accounting for Inference in Language Model Scaling Laws — https://arxiv.org/html/2401.00448v3\n",
+  "draft": "The consensus of recent scaling‑law research points to a tokens‑per‑parameter (t/p) ratio of roughly twenty as the compute‑optimal target for future language‑model training. Hoffmann et al. (2022) derived this “Chinchilla” ratio from empirical power‑law relationships between compute, model size, and training data, showing that training about 20 tokens for each parameter minimizes loss for a given FLOP budget[P916998575d96]. Interactive visualisations of the same analysis explicitly label the optimal ratio as 20 and note that most pre‑Chinchilla models were dramatically under‑trained relative to this threshold[Pa48e65c2d86b]. The underlying parametric loss model yields a tokens‑per‑parameter term of ≈20, which emerges from the fitted scaling exponents and constants[P2a2e117191bc], and independent replications confirm the same optimal value of 20 t/p on a 1.4‑trillion‑token run[P1bff5a5e81b4].\n\nAlthough frontier models released after Chinchilla often exceed this ratio—Llama‑3 at ~150 t/p and some cutting‑edge systems above 1 000 t/p—those higher values are pursued for inference‑cost considerations rather than pure compute‑optimal training efficiency[P7fa9342d0dc0]. Extensions of the original scaling analysis suggest that the 20 t/p rule holds for the typical range of token ratios (≤ 100 t/p) used in training studies, and that deviations beyond this range do not improve the fundamental loss‑vs‑compute trade‑off[Pae18b42662f1]. Consequently, the recommendation for models that will be trained in 2028 remains anchored to the Chinchilla‑derived optimum: allocate roughly twenty training tokens per model parameter to achieve the best loss for a given compute budget[P916998575d96][Pa48e65c2d86b]. Any departure from this baseline should be justified by specific downstream goals such as inference latency or deployment cost, rather than by a belief that higher token exposure alone yields better general performance.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:05:21+00:00"
+}

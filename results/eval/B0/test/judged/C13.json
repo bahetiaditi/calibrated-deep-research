@@ -1,0 +1,114 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C13:a0",
+  "record_finished_at": "2026-12-05T13:31:29+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Retrieval‑augmented generation (RAG) models are built on a large pre‑trained language model that already encodes factual information in its parameters, and they retain that parametric knowledge even after a retrieval component is added.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The literature notes that “large pre‑trained language models have been shown to store factual knowledge in their parameters” and that RAG “combine[s] pre‑trained parametric and non‑parametric memory for language generation”.",
+      "cites": [
+        "P8c34ece2e39c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "When RAG is compared to “Closed‑Book QA” approaches that rely purely on parametric knowledge, the authors treat the latter as a distinct baseline, implying that the RAG system still uses its internal model for generation while also consulting retrieved documents.",
+      "cites": [
+        "P31e6f14cd095"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Moreover, the introduction of the original RAG paper emphasizes that the setting “explores a setting where both parametric and non‑parametric memory components are pre‑trained and pre‑loaded with extensive knowledge” and that the combination “highlights the benefits of combining parametric and non‑parametric memory with generation”.",
+      "cites": [
+        "Pad53f76e7ea0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The parametric component is not merely a fallback; it provides the generative engine that transforms retrieved text into fluent output.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Retrieval‑augmented systems are described as “grounding the parametric knowledge of a generative model with an external source knowledge”, and the same paper observes that “the non‑parametric memory can be replaced to update the models’ knowledge as the world changes,” which presumes that the underlying parametric model remains unchanged while the external store is swapped.",
+      "cites": [
+        "P22d32c40be05",
+        "P6445fb5a66ae"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "This suggests that the model’s internal knowledge continues to influence the answer, especially for aspects not covered by the retrieved passages.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Hybrid models are motivated by the limits of pure parametric memory—such models “cannot easily expand or revise their memory” and may produce hallucinations.",
+      "cites": [
+        "Pb353a5407096"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "By adding retrieval, they can “directly revise and expand” knowledge, but the parametric backbone still supplies the language‑modeling capacity and contributes factual content when retrieval fails or is incomplete.",
+      "cites": [
+        "P0e4dd708cbd6"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 9,
+      "sentence": "Consequently, a retrieval‑augmented model does depend on knowledge stored in its own parameters, though the reliance is mitigated by the external, non‑parametric source that can be updated without retraining the parametric component.",
+      "cites": [
+        "Pf0e05c90edf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "The overall picture is one of a hybrid system where parametric and non‑parametric memories are both essential, with the former providing the generative core and the latter supplying up‑to‑date factual grounding.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

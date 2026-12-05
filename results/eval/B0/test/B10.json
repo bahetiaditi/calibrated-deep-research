@@ -1,0 +1,52 @@
+{
+  "id": "B10",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B10:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How much accuracy is retained when models are quantized to 4 bits, according to QLoRA and to later benchmark reports?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nQLoRA quantizes the frozen base model to 4‑bit NF4 while keeping LoRA adapters in higher precision, and the resulting fine‑tuned models achieve accuracy within roughly one percentage point of full‑precision LoRA, i.e., about 99 % of the original performance [1]. The method therefore retains almost all of the predictive quality of the base model despite the aggressive compression [2].\n\nSubsequent benchmark reports confirm that 4‑bit quantization can preserve near‑full accuracy across a range of tasks. A public benchmark of OpenLLM models shows “over 99 % accuracy recovery” for the first version and “nearly 99 %” for the second, while on coding evaluations the 4‑bit models maintain 98.9 % of the baseline accuracy (the 8‑bit counterpart retains 99.9 %) [3]. A separate cost‑performance study reports a similar “98.9 % recovery” when advanced techniques such as AWQ or GPTQ are applied to 4‑bit LLMs [4].\n\nEmpirical studies of 4‑bit quantization more broadly note that the typical accuracy loss lies below 1–2 %, implying retained accuracy of at least 98 % for most models [5][6]. In smaller “tiny” neural networks, quantization to 4 bits has been observed to cause a loss ranging from 0.9 % to 5.2 % relative to floating‑point baselines, corresponding to retained accuracy between 94.8 % and 99.1 % [7].\n\nOverall, the evidence indicates that QLoRA’s 4‑bit quantization preserves roughly 99 % of the original performance, and later benchmark suites report retained accuracies typically in the high‑ninety‑percent range (≈ 98–99 %) with occasional larger drops for very small models.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA vs QLoRA: Parameter-Efficient Fine-Tuning | MetricGate — https://metricgate.com/blogs/lora-vs-qlora-fine-tuning\n[2] LoRA vs QLoRA: Parameter-Efficient Fine-Tuning | MetricGate — https://metricgate.com/blogs/lora-vs-qlora-fine-tuning\n[3] 🤔How much performance is lost with LLM quantization? Reportedly, very little in most cases. Quantization reduces model weights and activations to lower-bit formats (e.g., 8-bit or 4-bit), cutting… | Aishwarya Naresh Reganti — https://www.linkedin.com/posts/areganti_how-much-performance-is-lost-with-llm-quantization-activity-7257738146296025089-ze68\n[4] We tested quantized LLMs: Cost and performance results - Latitude.so — https://latitude.so/blog/quantized-llms-cost-performance-results\n[5] 4-Bit Model Quantization — https://www.emergentmind.com/topics/4-bit-model-quantization\n[6] 4-Bit Model Quantization — https://www.emergentmind.com/topics/4-bit-model-quantization\n[7] The Impact of 8- and 4-Bit Quantization on the Accuracy and Silicon Area Footprint of Tiny Neural Networks — https://www.mdpi.com/2079-9292/14/1/14\n",
+  "draft": "QLoRA quantizes the frozen base model to 4‑bit NF4 while keeping LoRA adapters in higher precision, and the resulting fine‑tuned models achieve accuracy within roughly one percentage point of full‑precision LoRA, i.e., about 99 % of the original performance [Pa65b4ee08ffd]. The method therefore retains almost all of the predictive quality of the base model despite the aggressive compression [P3bac001addac].\n\nSubsequent benchmark reports confirm that 4‑bit quantization can preserve near‑full accuracy across a range of tasks. A public benchmark of OpenLLM models shows “over 99 % accuracy recovery” for the first version and “nearly 99 %” for the second, while on coding evaluations the 4‑bit models maintain 98.9 % of the baseline accuracy (the 8‑bit counterpart retains 99.9 %) [P5d7a9bf2b58f]. A separate cost‑performance study reports a similar “98.9 % recovery” when advanced techniques such as AWQ or GPTQ are applied to 4‑bit LLMs [P5d180b716aff]. \n\nEmpirical studies of 4‑bit quantization more broadly note that the typical accuracy loss lies below 1–2 %, implying retained accuracy of at least 98 % for most models [P4e885649d967][Pa15a4bc88726]. In smaller “tiny” neural networks, quantization to 4 bits has been observed to cause a loss ranging from 0.9 % to 5.2 % relative to floating‑point baselines, corresponding to retained accuracy between 94.8 % and 99.1 % [P27b6a27d4140]. \n\nOverall, the evidence indicates that QLoRA’s 4‑bit quantization preserves roughly 99 % of the original performance, and later benchmark suites report retained accuracies typically in the high‑ninety‑percent range (≈ 98–99 %) with occasional larger drops for very small models.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:54:13+00:00"
+}

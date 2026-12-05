@@ -1,0 +1,128 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C09:a0",
+  "record_finished_at": "2026-12-05T13:28:08+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Chinchilla’s central claim—that model parameters and training tokens should be increased in lock‑step for compute‑optimal performance—is grounded in a large empirical sweep of over 400 language‑model training runs, which the authors use to fit scaling‑law formulas and to predict that a doubling of model size requires a doubling of token count.",
+      "cites": [
+        "Pbcc634befd2e",
+        "P6b4994dbafeb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Three independent fitting approaches, each employing different methodologies and subsets of the data, converge on the same proportional scaling rule, reinforcing the claim despite methodological variation.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The authors further validate the rule by training Chinchilla, a 70‑billion‑parameter model on roughly four times more data than a comparably compute‑budgeted larger model (Gopher), and report uniform superiority across a broad suite of downstream tasks.",
+      "cites": [
+        "Pbcc634befd2e",
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Nevertheless, the robustness of this conclusion is limited by the sparsity of large‑scale training points.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "The study acknowledges that only two comparable runs at the highest compute tier (Chinchilla and Gopher) are available, and that intermediate‑scale experiments are absent, which constrains confidence in extrapolations beyond the observed regime.",
+      "cites": [
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Moreover, the authors note larger residuals for low‑compute points, indicating that the fitted law may be less reliable when compute budgets are modest.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Extrapolating the equal‑scaling rule many orders of magnitude also introduces uncertainty, as the authors themselves caution, even though the analysis still suggests smaller models trained on more data would be optimal for typical compute budgets.",
+      "cites": [
+        "P573d86a13fe7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Subsequent work questions the universality of the equal‑scaling prescription when inference costs are taken into account.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "By extending the original scaling law to include inference demand, researchers find that for models expected to serve billions of requests, the compute‑optimal point shifts toward smaller, longer‑trained models, deviating from the strict 1:1 parameter‑token ratio.",
+      "cites": [
+        "Pe44e9ae00164",
+        "Pfcb5e50ce286"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "A replication attempt confirms that the optimal token‑per‑parameter ratio remains near the Chinchilla estimate (≈20 tokens per parameter) but reports confidence intervals that allow for modest variation, suggesting the underlying parametric model is not uniquely determined.",
+      "cites": [
+        "P1bff5a5e81b4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Overall, while the equal‑scaling rule is strongly supported by the extensive training data and multiple fitting methods, its robustness is tempered by limited high‑compute observations, extrapolation uncertainty, and emerging evidence that inference considerations can alter the optimal scaling balance.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pec68fe117f66",
+        "P573d86a13fe7",
+        "P15345e8fa52c",
+        "Pe44e9ae00164",
+        "Pfcb5e50ce286",
+        "P1bff5a5e81b4"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

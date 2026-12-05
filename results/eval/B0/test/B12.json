@@ -1,0 +1,52 @@
+{
+  "id": "B12",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B12:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How is a LoRA update initialised and scaled, and how is the scaling factor set in practice?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLoRA augments a frozen linear projection W₀ with a low‑rank update ΔW = B A, where the two adapter matrices A ∈ ℝ^{r×d} and B ∈ ℝ^{d×r} are introduced at the start of fine‑tuning. The standard implementation initializes one matrix with random Gaussian entries and the other with exact zeros, so that the product B A is zero and the model’s output initially equals the pretrained forward pass W₀x [1]. In the widely used PEFT library this default is to set B to zero and draw A from a Gaussian distribution, a choice that empirical work shows yields better downstream performance than the opposite ordering [2]. Because the product is zero, the LoRA update does not perturb the pretrained weights until training begins.\n\nDuring the forward pass the contribution of the adapter is multiplied by a scalar scaling factor α that is divided by the rank r (e.g. α/r) before being added to W₀x [1]. This scaling makes the magnitude of the low‑rank update comparable to the original weight matrix and reduces the need to retune other hyper‑parameters when the rank changes [1]. In practice researchers often fix α to a constant that is proportional to the rank; the original LoRA code simply set α to the first rank value tried and left it unchanged, noting that tuning α has a similar effect to tuning the learning rate [1]. A common default adopted in later experiments is α = 32, following the practice of other implementations [3]. Thus, the initialization is deterministic (zero B, random A) and the scaling factor is typically chosen as a fixed constant—often 32—or set equal to the rank and left untouched during training.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[2] The Impact of Initialization on LoRA Finetuning Dynamics — 2406.08447v1 — Abstract — 2024-06-12\n[3] LoRA Without Regret - Thinking Machines Lab — https://thinkingmachines.ai/blog/lora\n",
+  "draft": "LoRA augments a frozen linear projection W₀ with a low‑rank update ΔW = B A, where the two adapter matrices A ∈ ℝ^{r×d} and B ∈ ℝ^{d×r} are introduced at the start of fine‑tuning. The standard implementation initializes one matrix with random Gaussian entries and the other with exact zeros, so that the product B A is zero and the model’s output initially equals the pretrained forward pass W₀x [P2a030c1cacf7]. In the widely used PEFT library this default is to set B to zero and draw A from a Gaussian distribution, a choice that empirical work shows yields better downstream performance than the opposite ordering [P22913263a591]. Because the product is zero, the LoRA update does not perturb the pretrained weights until training begins.\n\nDuring the forward pass the contribution of the adapter is multiplied by a scalar scaling factor α that is divided by the rank r (e.g. α/r) before being added to W₀x [P2a030c1cacf7]. This scaling makes the magnitude of the low‑rank update comparable to the original weight matrix and reduces the need to retune other hyper‑parameters when the rank changes [P2a030c1cacf7]. In practice researchers often fix α to a constant that is proportional to the rank; the original LoRA code simply set α to the first rank value tried and left it unchanged, noting that tuning α has a similar effect to tuning the learning rate [P2a030c1cacf7]. A common default adopted in later experiments is α = 32, following the practice of other implementations [Pde14ada873fc]. Thus, the initialization is deterministic (zero B, random A) and the scaling factor is typically chosen as a fixed constant—often 32—or set equal to the rank and left untouched during training.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:17:31+00:00"
+}

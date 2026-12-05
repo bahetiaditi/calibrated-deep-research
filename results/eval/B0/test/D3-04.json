@@ -1,0 +1,52 @@
+{
+  "id": "D3-04",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D3-04:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Which architecture is better for language modelling: Mamba or the Transformer?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nMamba currently appears to be the more advantageous architecture for language modelling when both predictive quality and computational efficiency are considered. Transformer decoders have been the foundation of large‑scale autoregressive language models since the original GPT work, and scaling the number of parameters has repeatedly yielded better perplexity and downstream performance, establishing Transformers as the dominant paradigm in NLP research [1][2]. Nevertheless, the Transformer’s quadratic attention cost limits throughput as sequence length grows, prompting the search for sub‑quadratic alternatives.\n\nMamba is a selective state‑space model that replaces attention with a structured recurrent kernel. Empirical results show that Mamba attains “Transformer‑quality” perplexity while scaling linearly with sequence length, and it surpasses prior state‑of‑the‑art models—including strong Transformer recipes such as LLaMa‑based “Transformer++”—across a range of parameter budgets from 125 M to 1.3 B [3][4]. In direct language‑modeling experiments, a 3 B‑parameter Mamba matches the quality of Transformers roughly twice its size and exceeds a 7 B Pythia model on common‑sense reasoning benchmarks, while delivering five times higher generation throughput than comparably sized Transformers [5][6]. The authors also note that Mamba’s performance continues to improve with context lengths up to a million tokens, a regime where attention‑based models become prohibitively expensive [3][6].\n\nThe evidence therefore supports the claim that Mamba not only rivals Transformers in predictive accuracy but also provides substantial speedups and better scaling with long contexts. While Transformers remain the historically dominant and well‑understood architecture, the reported experiments suggest that, for language modelling, Mamba offers a superior trade‑off between quality and efficiency, especially at larger sequence lengths and when inference speed is critical. Further head‑to‑head evaluations across more diverse tasks would be needed to confirm these findings universally, but the current data favor Mamba over the standard Transformer for language modelling. [7][8][3][4][5][6]\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[2] Attention Is All You Need — 1706.03762v7 — Conclusion — 2017-06-12\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[5] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[6] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Abstract — 2023-12-01\n[7] What Are State Space Models? | IBM — https://www.ibm.com/think/topics/state-space-model\n[8] [PDF] Theoretical Foundations of Deep Selective State-Space Models — https://proceedings.neurips.cc/paper_files/paper/2024/file/e6231c5f46598cfd09ff1970524e0436-Paper-Conference.pdf\n",
+  "draft": "Mamba currently appears to be the more advantageous architecture for language modelling when both predictive quality and computational efficiency are considered. Transformer decoders have been the foundation of large‑scale autoregressive language models since the original GPT work, and scaling the number of parameters has repeatedly yielded better perplexity and downstream performance, establishing Transformers as the dominant paradigm in NLP research [Pc6d1f6892214][Pabcec78c3ca1]. Nevertheless, the Transformer’s quadratic attention cost limits throughput as sequence length grows, prompting the search for sub‑quadratic alternatives.\n\nMamba is a selective state‑space model that replaces attention with a structured recurrent kernel. Empirical results show that Mamba attains “Transformer‑quality” perplexity while scaling linearly with sequence length, and it surpasses prior state‑of‑the‑art models—including strong Transformer recipes such as LLaMa‑based “Transformer++”—across a range of parameter budgets from 125 M to 1.3 B [Pea39ebcf9bf0][P91eda08b7d90]. In direct language‑modeling experiments, a 3 B‑parameter Mamba matches the quality of Transformers roughly twice its size and exceeds a 7 B Pythia model on common‑sense reasoning benchmarks, while delivering five times higher generation throughput than comparably sized Transformers [P702fb650b24e][P37c05e216866]. The authors also note that Mamba’s performance continues to improve with context lengths up to a million tokens, a regime where attention‑based models become prohibitively expensive [Pea39ebcf9bf0][P37c05e216866].\n\nThe evidence therefore supports the claim that Mamba not only rivals Transformers in predictive accuracy but also provides substantial speedups and better scaling with long contexts. While Transformers remain the historically dominant and well‑understood architecture, the reported experiments suggest that, for language modelling, Mamba offers a superior trade‑off between quality and efficiency, especially at larger sequence lengths and when inference speed is critical. Further head‑to‑head evaluations across more diverse tasks would be needed to confirm these findings universally, but the current data favor Mamba over the standard Transformer for language modelling. [Pdf96c23bfe03][Pd22ca6e1ba7c][Pea39ebcf9bf0][P91eda08b7d90][P702fb650b24e][P37c05e216866]",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:03:58+00:00"
+}

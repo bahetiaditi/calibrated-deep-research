@@ -1,0 +1,104 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C12:a0",
+  "record_finished_at": "2026-12-05T13:30:28+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Retrieval‑augmented generation (RAG) is promoted as a way to curb the “hallucinations” that arise when large language models (LLMs) rely solely on their parametric memory.",
+      "cites": [
+        "Pb353a5407096"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By attaching a non‑parametric store that can be consulted at inference time, a model can expose the evidence behind each token, revise its knowledge base, and therefore reduce the likelihood of fabricating facts.",
+      "cites": [
+        "Pb353a5407096"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Recent work explicitly frames retrieval as a mitigation strategy: adaptive retrieval schemes that trigger only when the model is uncertain are proposed to directly target hallucination reduction.",
+      "cites": [
+        "Pded9f8af2cba"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Empirical reports on open‑domain question answering and conversational agents corroborate this intuition, noting that retrieval‑augmented LLMs consistently achieve “drastic reductions in factual hallucination and higher knowledge fidelity” compared with purely generative baselines.",
+      "cites": [
+        "P761e3c2ea21d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The mechanism is straightforward: retrieved passages are injected as grounding context, which steers the generator toward answers that are supported by external sources.",
+      "cites": [
+        "P11faeeeb7976"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "However, retrieval alone does not guarantee epistemic awareness.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Studies of decision‑aware query resolution show that standard RAG pipelines still default to answering even when the retrieved information is insufficient, leading to overconfident or hallucinated outputs.",
+      "cites": [
+        "Pa8b576a9da4c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This suggests that while retrieval improves factual grounding, it does not fully stop hallucination without additional controls such as asking for clarification or abstaining.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "The current evidence therefore points to a partial solution: retrieval markedly lowers the frequency of hallucinations but does not eliminate them, and further mechanisms are needed to ensure models recognize when their knowledge is inadequate.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 9,
+      "sentence": "More systematic evaluations across diverse tasks would be required to quantify the residual hallucination rate and to compare retrieval‑only approaches with hybrid decision‑aware frameworks.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

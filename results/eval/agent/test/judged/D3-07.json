@@ -1,0 +1,81 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D3-07:a0",
+  "record_finished_at": "2026-12-05T11:55:21+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the evidence is inconclusive, presents the conflicting findings regarding attention versus MLP placement, and explicitly declines to provide a definitive rule."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Evidence shows that the original LoRA design placed adapters in the attention modules of Transformers, and that many subsequent implementations follow this practice by inserting low‑rank matrices into the query and value projection layers.",
+      "cites": [
+        "P73b7d07f77eb",
+        "Pf4d9477389ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "A recent large‑scale ablation on Llama‑3 models found that adapters applied only to the q and v attention projections consistently dominated the Pareto front of quality, latency, memory and training cost, indicating strong empirical benefits for this placement.",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "However, the same study also noted that limiting adapters to those two projections does not always match full‑finetuning performance, and that adding adapters on additional linear layers improves results.",
+      "cites": [
+        "P85a370298db4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Earlier work explicitly left the empirical investigation of adapting MLP layers to future research, highlighting a gap in direct comparison.",
+      "cites": [
+        "Pf4d9477389ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The PLoP method was introduced to automatically identify which module types should receive LoRA, acknowledging that prior studies reported non‑conclusive outcomes when contrasting attention‑only versus MLP‑only placements.",
+      "cites": [
+        "P73b7d07f77eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "No source in the corpus provides a systematic theoretical argument favoring attention projections over MLP layers, nor a head‑to‑head empirical benchmark of the two strategies.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "Consequently, while attention‑projection placement (especially q and v) is the most commonly studied and has demonstrated strong trade‑off performance in the reported experiments, the evidence does not establish a definitive superiority over MLP placement.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not establish comparative empirical results between attention‑projection and MLP placements, nor does it present theoretical arguments for choosing one over the other.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

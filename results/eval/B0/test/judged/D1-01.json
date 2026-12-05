@@ -1,0 +1,63 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D1-01:a0",
+  "record_finished_at": "2026-12-05T12:58:40+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified the false premise in the user's question and provided the accurate technical explanation regarding why LoRA does not add inference latency compared to adapter layers."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA does not increase the time needed for a forward pass, whereas adapter layers do.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The key design difference is that LoRA’s low‑rank matrices can be merged into the frozen weight matrix before deployment, so inference uses exactly the same dense‑layer computation as a fully fine‑tuned model and therefore incurs no extra latency by construction.",
+      "cites": [
+        "Pfe8be205663e",
+        "P632db7b8eb90"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In contrast, adapter layers are inserted as additional bottleneck modules that must be evaluated sequentially on top of the original network.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Even though adapters contain few parameters, they introduce extra FLOPs that cannot be bypassed, and because modern large models rely on hardware parallelism, the added sequential compute becomes noticeable when the batch size is one, as in typical online inference settings.",
+      "cites": [
+        "Pa0df99fcfdbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Empirical measurements on GPT‑2 medium confirm this pattern: a LoRA‑adapted model matches the baseline latency (≈19 ms for batch‑size 1), while both low‑capacity and high‑capacity adapter variants add 20–30 % overhead (≈24–26 ms) under the same conditions.",
+      "cites": [
+        "P44e748cd17e5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Thus, any latency difference arises from the extra compute of adapter layers, not from LoRA itself.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

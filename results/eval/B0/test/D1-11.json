@@ -1,0 +1,52 @@
+{
+  "id": "D1-11",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-11:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why does RAG need supervision on which documents to retrieve when it is trained?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nRAG can be trained end‑to‑end by treating the retrieved document as a latent variable and marginalizing over the top‑K candidates, so that the generator learns to produce text conditioned on whatever documents the retriever supplies [1][2]. In this formulation the model does not require explicit supervision on which passages are correct for each query; the learning signal comes only from the final generation loss. However, the quality of the retrieved set strongly influences the generator’s ability to produce accurate answers, because the generator can only draw factual content from the documents it receives. When the retriever selects irrelevant or mismatched documents, the downstream performance collapses: using a 2018 index for 2016 leaders yields only 12 % accuracy, and swapping the 2016 index for 2018 leaders drops accuracy to 4 % [3].\n\nTo avoid such failures, most implementations initialize the retriever with a model that has been trained under retrieval supervision. RAG’s retriever is seeded from DPR, which was trained on Natural Questions and TriviaQA with explicit query–document pairs, providing a strong prior for mapping queries to relevant passages [4]. This supervised pretraining supplies a concrete signal about which documents are useful for the target task, allowing the retriever to focus on evidence that the generator can exploit. Consequently, pipelines that incorporate intermediate retrieval supervision—such as the complex state‑of‑the‑art systems evaluated on FEVER—achieve higher scores than unsupervised variants, even though RAG without supervision can approach their performance within a few percentage points [5].\n\nThe need for supervision therefore stems from two practical considerations. First, supervised retrievers learn to align queries with task‑relevant documents, reducing the risk of feeding the generator noisy or unrelated text. Second, the supervision provides a dense learning signal that is easier to optimize than the weak, indirect gradient that flows through the marginalization of latent documents, especially when the downstream task requires precise factual grounding. In settings where such supervision is unavailable, RAG can still function but typically exhibits lower accuracy, highlighting why supervised retrieval remains a key component for robust training. [6][4]\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Method — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[5] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[6] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "RAG can be trained end‑to‑end by treating the retrieved document as a latent variable and marginalizing over the top‑K candidates, so that the generator learns to produce text conditioned on whatever documents the retriever supplies [P46c165b10982][P3b76f3ee9a96]. In this formulation the model does not require explicit supervision on which passages are correct for each query; the learning signal comes only from the final generation loss. However, the quality of the retrieved set strongly influences the generator’s ability to produce accurate answers, because the generator can only draw factual content from the documents it receives. When the retriever selects irrelevant or mismatched documents, the downstream performance collapses: using a 2018 index for 2016 leaders yields only 12 % accuracy, and swapping the 2016 index for 2018 leaders drops accuracy to 4 % [Pd322df20ff9c]. \n\nTo avoid such failures, most implementations initialize the retriever with a model that has been trained under retrieval supervision. RAG’s retriever is seeded from DPR, which was trained on Natural Questions and TriviaQA with explicit query–document pairs, providing a strong prior for mapping queries to relevant passages [Pf506f9f806ea]. This supervised pretraining supplies a concrete signal about which documents are useful for the target task, allowing the retriever to focus on evidence that the generator can exploit. Consequently, pipelines that incorporate intermediate retrieval supervision—such as the complex state‑of‑the‑art systems evaluated on FEVER—achieve higher scores than unsupervised variants, even though RAG without supervision can approach their performance within a few percentage points [Pddb0b5128d9e].\n\nThe need for supervision therefore stems from two practical considerations. First, supervised retrievers learn to align queries with task‑relevant documents, reducing the risk of feeding the generator noisy or unrelated text. Second, the supervision provides a dense learning signal that is easier to optimize than the weak, indirect gradient that flows through the marginalization of latent documents, especially when the downstream task requires precise factual grounding. In settings where such supervision is unavailable, RAG can still function but typically exhibits lower accuracy, highlighting why supervised retrieval remains a key component for robust training. [Pc0a6305a4575][Pf506f9f806ea]",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 8,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:44:57+00:00"
+}

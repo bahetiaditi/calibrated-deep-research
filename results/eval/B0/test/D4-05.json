@@ -1,0 +1,52 @@
+{
+  "id": "D4-05",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-05:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What speedup does FlashAttention-4 report over FlashAttention-3?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe available sources describe the performance of FlashAttention‑1, 2, and 3, but none provide any measurement or claim about a FlashAttention‑4 implementation. For example, the discussion of FlashAttention‑3’s throughput (1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes relative to FlashAttention‑2, with a peak of ~740 TFLOPs/s in FP16) is detailed in the performance summary of FlashAttention‑3 [1] and the end‑to‑end training numbers for FlashAttention‑3 are reported in Aman’s AI primer [2]. No passage mentions a subsequent FlashAttention‑4 version, nor does any citation report a speedup of FlashAttention‑4 over FlashAttention‑3. Consequently, the evidence set does not contain the information needed to answer the question; the speedup that FlashAttention‑4 might claim over FlashAttention‑3 is not documented in the provided material.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention 1/2/3: Transformer attention optimizations — https://www.allpcb.com/allelectrohub/flashattention-123-transformer-attention-optimizations\n[2] Aman's AI Journal • Primers • FlashAttention — https://aman.ai/primers/ai/flashattention\n",
+  "draft": "The available sources describe the performance of FlashAttention‑1, 2, and 3, but none provide any measurement or claim about a FlashAttention‑4 implementation. For example, the discussion of FlashAttention‑3’s throughput (1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes relative to FlashAttention‑2, with a peak of ~740 TFLOPs/s in FP16) is detailed in the performance summary of FlashAttention‑3 [Pba73220f2046] and the end‑to‑end training numbers for FlashAttention‑3 are reported in Aman’s AI primer [P6909801b5b6f]. No passage mentions a subsequent FlashAttention‑4 version, nor does any citation report a speedup of FlashAttention‑4 over FlashAttention‑3. Consequently, the evidence set does not contain the information needed to answer the question; the speedup that FlashAttention‑4 might claim over FlashAttention‑3 is not documented in the provided material.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 2,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:05:53+00:00"
+}

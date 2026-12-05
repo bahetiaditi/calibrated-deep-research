@@ -1,0 +1,52 @@
+{
+  "id": "C20",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:C20:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Does LoRA solve the memory problem of finetuning large models?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLoRA dramatically cuts the number of trainable parameters by freezing the full model and learning only tiny low‑rank adapter matrices, which “reduces trainable parameters by 99.98%” and “dramatically reduces compute requirements while preserving model quality”[1]. Because the adapters are the only weights updated, the parameter‑level memory footprint of a LoRA‑finetuned model is tiny; for a 7 B LLaMA model the LoRA weights occupy only about 0.2 % of the original parameters, i.e., 26 MB versus 5 048 MB for the quantized base model[2]. This makes LoRA attractive when GPU memory is limited and when many task‑specific variants are needed[3].\n\nHowever, the memory savings from LoRA do not eliminate the dominant memory costs of finetuning large models. The primary memory consumer during LoRA training is the activation gradients that must be retained for back‑propagation, not the adapter weights themselves[2]. Even with gradient checkpointing, input‑gradient memory (≈18 MB per sequence) remains larger than the total LoRA parameter memory, and the frozen base model still occupies several gigabytes of VRAM[2]. Consequently, LoRA alone cannot “solve” the memory problem; it merely shifts the bottleneck from trainable parameters to activations and the static model.\n\nTo further reduce memory, researchers combine LoRA with complementary techniques. Quantized finetuning (QLoRA) stores the base model in 4‑bit format, cutting its memory use enough to enable 33 B‑parameter models on a single 24 GB GPU and 65 B‑parameter models on a 46 GB GPU, while still updating only LoRA adapters[4][5]. CARE‑LoRA compresses the activations themselves by exploiting the projection structure of LoRA, directly addressing the activation‑gradient bottleneck[6]. Precise LoRA placement (PLoP) seeks optimal module selection to improve efficiency, though its impact on memory is still under investigation[7].\n\nIn sum, LoRA substantially reduces the memory required for storing trainable parameters, making parameter‑efficient finetuning feasible on modest hardware, but it does not by itself eliminate the memory challenges of large‑model finetuning. Full resolution of the memory problem typically requires additional strategies such as model quantization, activation compression, or gradient checkpointing.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Low-Rank Adaptation (LoRA) Explained | Guild.ai — https://www.guild.ai/glossary/low-rank-adaptation-lora\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Background — 2023-05-23\n[3] What is LoRA, and when is parameter-efficient finetuning ... — https://sebastianraschka.com/faq/docs/lora-vs-full-finetuning.html\n[4] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[5] Quantization and its effect on Fine-Tuning (QLoRA) — https://apxml.com/courses/introduction-to-llm-fine-tuning/chapter-4-parameter-efficient-fine-tuning-peft/quantization-and-qlora\n[6] CARE-LoRA: Compressed Activation REconstruction for Memory-Efficient LoRA — 2607.11940v1 — Abstract — 2026-07-11\n[7] PLoP: Precise LoRA Placement for Efficient Finetuning of Large Models — 2506.20629v1 — Abstract — 2025-06-25\n",
+  "draft": "LoRA dramatically cuts the number of trainable parameters by freezing the full model and learning only tiny low‑rank adapter matrices, which “reduces trainable parameters by 99.98%” and “dramatically reduces compute requirements while preserving model quality”[Pedef7f25bea1]. Because the adapters are the only weights updated, the parameter‑level memory footprint of a LoRA‑finetuned model is tiny; for a 7 B LLaMA model the LoRA weights occupy only about 0.2 % of the original parameters, i.e., 26 MB versus 5 048 MB for the quantized base model[Pa461eadefdee]. This makes LoRA attractive when GPU memory is limited and when many task‑specific variants are needed[P7446398620d1].\n\nHowever, the memory savings from LoRA do not eliminate the dominant memory costs of finetuning large models. The primary memory consumer during LoRA training is the activation gradients that must be retained for back‑propagation, not the adapter weights themselves[Pa461eadefdee]. Even with gradient checkpointing, input‑gradient memory (≈18 MB per sequence) remains larger than the total LoRA parameter memory, and the frozen base model still occupies several gigabytes of VRAM[Pa461eadefdee]. Consequently, LoRA alone cannot “solve” the memory problem; it merely shifts the bottleneck from trainable parameters to activations and the static model.\n\nTo further reduce memory, researchers combine LoRA with complementary techniques. Quantized finetuning (QLoRA) stores the base model in 4‑bit format, cutting its memory use enough to enable 33 B‑parameter models on a single 24 GB GPU and 65 B‑parameter models on a 46 GB GPU, while still updating only LoRA adapters[Pb1c036d89a96][P4494c1d15166]. CARE‑LoRA compresses the activations themselves by exploiting the projection structure of LoRA, directly addressing the activation‑gradient bottleneck[Pc11459fb8e94]. Precise LoRA placement (PLoP) seeks optimal module selection to improve efficiency, though its impact on memory is still under investigation[P73b7d07f77eb].\n\nIn sum, LoRA substantially reduces the memory required for storing trainable parameters, making parameter‑efficient finetuning feasible on modest hardware, but it does not by itself eliminate the memory challenges of large‑model finetuning. Full resolution of the memory problem typically requires additional strategies such as model quantization, activation compression, or gradient checkpointing.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 9,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:38:51+00:00"
+}

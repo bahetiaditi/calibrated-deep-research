@@ -1,0 +1,78 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A23:a0",
+  "record_finished_at": "2026-12-04T15:15:26+00:00",
+  "coverage_delivered": [
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original paper reports that a four‑layer Transformer trained on the Wall Street Journal portion of the Penn Treebank achieved an F1 score of 91.3 on the WSJ‑only test set.",
+      "cites": [
+        "P2ca4c5cff8e3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "When the same architecture was trained in a semi‑supervised setting using additional high‑confidence and BerkeleyParser corpora, its F1 rose to 92.7.",
+      "cites": [
+        "Pb8e2a669a0eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "These results are described as “surprisingly well” because the model outperformed all previously reported discriminative parsers except the Recurrent Neural Network Grammar, and it also beat the BerkeleyParser despite being trained only on the 40 K WSJ sentences.",
+      "cites": [
+        "Pb8e2a669a0eb",
+        "Pb8e2a669a0eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The evidence therefore shows that the Transformer attained high‑accuracy constituency parsing, reaching above 91 F1 in the standard WSJ setting and surpassing most earlier discriminative models.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "However, the sources do not provide a complete list of every Transformer variant evaluated, nor do they give a systematic comparison of these scores to the full set of prior state‑of‑the‑art results across all papers.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, the exact margin by which the Transformer exceeded or fell short of every earlier benchmark cannot be established from the available evidence.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "The evidence also lacks detailed per‑model F1 numbers beyond the four‑layer case, so a comprehensive performance table for all identified Transformer models is unavailable.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

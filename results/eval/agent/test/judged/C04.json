@@ -1,0 +1,91 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:C04:a0",
+  "record_finished_at": "2026-12-04T12:04:49+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "PagedAttention introduces extra work in the attention kernel, but the overall system gains outweigh this cost.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors report that the dynamic block mapping used by PagedAttention adds “20–26% higher attention kernel latency” compared with the highly‑optimized FasterTransformer implementation.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Despite this per‑kernel slowdown, the vLLM serving system built on PagedAttention achieves “2‑4× throughput improvements over the state‑of‑the‑art systems” while keeping latency at the same level as competitors.",
+      "cites": [
+        "P0e0bee546fc5",
+        "P690787fa032e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because the overhead only affects the attention operator and not other model components, the net effect is a faster end‑to‑end service, indicating that the overhead is justified by the performance benefit.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The memory advantage of PagedAttention is described as “near‑zero waste in KV cache memory” and flexible sharing of KV cache that further reduces usage.",
+      "cites": [
+        "P0e0bee546fc5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "However, the papers do not provide quantitative figures for how many gigabytes are saved for specific model sizes or sequence lengths, nor do they break down the trade‑off between the 20‑26% kernel latency increase and the overall throughput gain.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "Consequently, while the evidence shows that the overhead is modest and the system’s throughput improves substantially, the precise magnitude of memory savings and the detailed cost‑benefit balance for particular models remain unestablished.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence does not allow a definitive statement about the exact memory saved or the overhead’s impact on latency for all workloads.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

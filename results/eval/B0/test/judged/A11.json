@@ -1,0 +1,110 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A11:a0",
+  "record_finished_at": "2026-12-05T13:06:34+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The authors of the Chinchilla paper derived three distinct predictive methods for allocating a fixed FLOPs budget between model parameters and training tokens.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "All three start from the same empirical base: a large suite of over‑400 training runs that span model sizes from 70 M to 16 B parameters and token counts from 5 B to 500 B, allowing the authors to fit a scaling relationship between compute, model size and data volume.",
+      "cites": [
+        "P15345e8fa52c",
+        "P4c2158190f5c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The first method fits a parametric scaling law of the form L = E + A / N^α + B / D^β, where L is the final loss, N the number of parameters and D the number of training tokens.",
+      "cites": [
+        "P1bff5a5e81b4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This approach directly estimates the exponents α and β and thus predicts the optimal N‑D trade‑off for any compute budget.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The second method assumes a simple power‑law relationship between compute and model size, mirroring earlier work (Kaplan et al., 2020) and fits this relationship empirically to the observed training curves.",
+      "cites": [
+        "P4c2158190f5c",
+        "Pacf243238c07"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "By treating compute as proportional to N × D, the method yields a closed‑form rule that the optimal scaling is “equal” – doubling parameters should be accompanied by a doubling of tokens.",
+      "cites": [
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The third method uses a different fitting methodology that places greater weight on high‑compute points and treats low‑compute observations as outliers, thereby producing a slightly different optimal curve that favours even smaller models at large compute budgets.",
+      "cites": [
+        "Pec68fe117f66",
+        "Pacf243238c07"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Despite the methodological differences, the three approaches converge on the same qualitative conclusion: current large models such as Gopher are substantially over‑sized, and a compute‑optimal model should allocate roughly the same factor of increase to parameters and tokens.",
+      "cites": [
+        "P15345e8fa52c",
+        "Pec68fe117f66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "The first two approaches give nearly identical quantitative predictions, while the third predicts modestly smaller optimal models at the highest compute levels.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Thus the authors agree on the overall direction of the scaling rule, but they note a minor disagreement in the precise optimal size for the largest compute budgets.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

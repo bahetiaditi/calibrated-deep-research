@@ -1,0 +1,52 @@
+{
+  "id": "D3-03",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D3-03:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Which is the better fine-tuning method overall: LoRA or full fine-tuning?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLoRA is not universally superior to full fine‑tuning, nor is full fine‑tuning a guaranteed winner; the relative advantage depends on the nature of the task, the size of the data, and the available compute resources. When the required weight changes can be expressed as low‑rank updates, LoRA can match the quality of full fine‑tuning and often does so with far fewer trainable parameters and lower memory consumption. The original LoRA paper reports a reduction of trainable parameters by 10 000 × and GPU memory by threefold while achieving on‑par or better model quality on RoBERTa tasks [1]. Guild.ai notes that LoRA “dramatically reduces compute requirements while preserving model quality” but also warns that freezing the base model limits its ability to correct deep architectural flaws, a flexibility that full fine‑tuning retains [2]. Empirical comparisons on XLM‑RoBERTa show that the methods can perform similarly overall, yet for longer texts full fine‑tuning and adapter‑based methods outperform LoRA on certain sub‑tasks, while LoRA excels on a different sub‑task [3]. In the MNLI benchmark, LoRA even surpasses full fine‑tuning on the smallest data splits (MNLI‑100) and matches it on larger splits, suggesting a particular strength in low‑data regimes [4]. Conversely, the analysis in the “LoRA vs full fine‑tuning” FAQ emphasizes that full fine‑tuning offers more freedom because every weight can change independently, which can be crucial for large domain shifts, extensive continued training, or tasks where LoRA reaches a performance ceiling [5][6].\n\nTaken together, the evidence points to a pragmatic decision process: start with LoRA when GPU memory is limited, when many task‑specific variants are needed, or when rapid experimentation is desired; if LoRA’s performance plateaus and resources permit, move to full fine‑tuning to exploit its greater expressive capacity [6][5]. Thus, neither method is categorically better overall; the optimal choice is context‑dependent, balancing parameter efficiency against the need for full model adaptability.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[2] Low-Rank Adaptation (LoRA) Explained | Guild.ai — https://www.guild.ai/glossary/low-rank-adaptation-lora\n[3] Comparison between parameter-efficient techniques and full fine ... — https://pmc.ncbi.nlm.nih.gov/articles/PMC11068208\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[5] What is LoRA, and when is parameter-efficient finetuning ... — https://sebastianraschka.com/faq/docs/lora-vs-full-finetuning.html\n[6] What is LoRA, and when is parameter-efficient finetuning ... — https://sebastianraschka.com/faq/docs/lora-vs-full-finetuning.html\n",
+  "draft": "LoRA is not universally superior to full fine‑tuning, nor is full fine‑tuning a guaranteed winner; the relative advantage depends on the nature of the task, the size of the data, and the available compute resources. When the required weight changes can be expressed as low‑rank updates, LoRA can match the quality of full fine‑tuning and often does so with far fewer trainable parameters and lower memory consumption. The original LoRA paper reports a reduction of trainable parameters by 10 000 × and GPU memory by threefold while achieving on‑par or better model quality on RoBERTa tasks [P84c1e1634e66]. Guild.ai notes that LoRA “dramatically reduces compute requirements while preserving model quality” but also warns that freezing the base model limits its ability to correct deep architectural flaws, a flexibility that full fine‑tuning retains [Pedef7f25bea1]. Empirical comparisons on XLM‑RoBERTa show that the methods can perform similarly overall, yet for longer texts full fine‑tuning and adapter‑based methods outperform LoRA on certain sub‑tasks, while LoRA excels on a different sub‑task [Pc250ff2653c3]. In the MNLI benchmark, LoRA even surpasses full fine‑tuning on the smallest data splits (MNLI‑100) and matches it on larger splits, suggesting a particular strength in low‑data regimes [P563dea55fc9a]. Conversely, the analysis in the “LoRA vs full fine‑tuning” FAQ emphasizes that full fine‑tuning offers more freedom because every weight can change independently, which can be crucial for large domain shifts, extensive continued training, or tasks where LoRA reaches a performance ceiling [Paaefce55d766][P7446398620d1].\n\nTaken together, the evidence points to a pragmatic decision process: start with LoRA when GPU memory is limited, when many task‑specific variants are needed, or when rapid experimentation is desired; if LoRA’s performance plateaus and resources permit, move to full fine‑tuning to exploit its greater expressive capacity [P7446398620d1][Paaefce55d766]. Thus, neither method is categorically better overall; the optimal choice is context‑dependent, balancing parameter efficiency against the need for full model adaptability.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:03:06+00:00"
+}

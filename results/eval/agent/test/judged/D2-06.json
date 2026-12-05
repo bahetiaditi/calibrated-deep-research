@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D2-06:a0",
+  "record_finished_at": "2026-12-05T11:22:58+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the question is underspecified by explicitly listing the missing baseline and kernel information required to provide a meaningful answer."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "B15",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B15:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why must a parametric-only language model be retrained to learn new facts, while a retrieval-augmented one need not be?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nParametric‑only language models store all factual information inside their weight matrices, which become immutable once training finishes. After pre‑training, the model is “frozen” and its internal knowledge cannot be altered without additional gradient updates [1]. Updating that knowledge therefore requires fine‑tuning or full retraining, a process that is computationally costly and slow because the model must re‑encode the new facts into its parameters [2][3]. Consequently, when the world changes—e.g., new leaders appear or recent events occur—parametric‑only models must undergo another training phase to reflect those updates [4].\n\nRetrieval‑augmented generation (RAG) augments a frozen parametric model with a non‑parametric external memory that is queried at inference time. The pipeline first retrieves relevant documents from a searchable index and concatenates them to the prompt, allowing the generator to incorporate up‑to‑date information without touching its weights [5][6]. Because the external index can be refreshed independently of the model, adding or correcting facts is as simple as inserting new documents into the retrieval store [7][8][4]. This “source knowledge” acts as a dynamic context that the model grounds its output on, enabling it to bypass retraining whenever the underlying data changes [1][8].\n\nThe distinction therefore lies in where knowledge resides: parametric‑only models embed facts permanently in parameters, requiring gradient‑based updates to learn new information; retrieval‑augmented models keep facts external, so updating the index suffices to provide the latest knowledge while the underlying generator remains unchanged [3][4]. This architectural split explains why a parametric‑only model must be retrained to acquire new facts, whereas a retrieval‑augmented system can stay current simply by refreshing its external memory.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Retrieval Augmented Generation: Refine LLM Responses with RAG | Elasticsearch Labs — https://www.elastic.co/search-labs/blog/retrieval-augmented-generation-rag\n[2] Making Retrieval Augmented Generation Fast | Pinecone — https://www.pinecone.io/learn/fast-retrieval-augmented-generation\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[5] Retrieval Augmented Generation: Refine LLM Responses with RAG | Elasticsearch Labs — https://www.elastic.co/search-labs/blog/retrieval-augmented-generation-rag\n[6] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n[7] Retrieval-augmented generation — https://en.wikipedia.org/wiki/Retrieval-augmented_generation\n[8] Retrieval Augmented Generation (RAG) for LLMs — https://www.promptingguide.ai/research/rag\n",
+  "draft": "Parametric‑only language models store all factual information inside their weight matrices, which become immutable once training finishes. After pre‑training, the model is “frozen” and its internal knowledge cannot be altered without additional gradient updates [P11faeeeb7976]. Updating that knowledge therefore requires fine‑tuning or full retraining, a process that is computationally costly and slow because the model must re‑encode the new facts into its parameters [Pf0e05c90edf7][Pb353a5407096]. Consequently, when the world changes—e.g., new leaders appear or recent events occur—parametric‑only models must undergo another training phase to reflect those updates [Pe7fed777ba40].\n\nRetrieval‑augmented generation (RAG) augments a frozen parametric model with a non‑parametric external memory that is queried at inference time. The pipeline first retrieves relevant documents from a searchable index and concatenates them to the prompt, allowing the generator to incorporate up‑to‑date information without touching its weights [P22d32c40be05][P8c34ece2e39c]. Because the external index can be refreshed independently of the model, adding or correcting facts is as simple as inserting new documents into the retrieval store [P0e4dd708cbd6][P479abd294eb9][Pe7fed777ba40]. This “source knowledge” acts as a dynamic context that the model grounds its output on, enabling it to bypass retraining whenever the underlying data changes [P11faeeeb7976][P479abd294eb9].\n\nThe distinction therefore lies in where knowledge resides: parametric‑only models embed facts permanently in parameters, requiring gradient‑based updates to learn new information; retrieval‑augmented models keep facts external, so updating the index suffices to provide the latest knowledge while the underlying generator remains unchanged [Pb353a5407096][Pe7fed777ba40]. This architectural split explains why a parametric‑only model must be retrained to acquire new facts, whereas a retrieval‑augmented system can stay current simply by refreshing its external memory.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:19:29+00:00"
+}

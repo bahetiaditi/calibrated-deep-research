@@ -1,0 +1,52 @@
+{
+  "id": "D2-09",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D2-09:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How many layers does the model have?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe depth of a Transformer‑style model is not fixed across the literature; different works report different numbers of layers for the architectures they study. The original “Attention Is All You Need” model uses a stack of six identical encoder layers and six identical decoder layers, each containing a self‑attention sub‑layer and a feed‑forward network [1]. In a later empirical study of linear versus quadratic attention, the authors compare a three‑layer linear model with a six‑layer linear model, noting that the deeper model continues improving beyond the shallower one [2]. A tutorial implementation of a small Transformer for image tasks explicitly builds a four‑layer network with four attention heads per layer [3]. The Mamba paper, which investigates induction‑head mechanisms, employs a two‑layer architecture for its experiments [4]. Finally, the compute‑optimal large‑language‑model experiments enumerate many configurations, ranging from eight layers up to thirty‑two layers, depending on the model size and training budget [5][6]. Thus, the number of layers in a model depends on the specific design: the canonical Transformer has six layers per stack, but variants in the literature span from two to thirty‑two layers.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[2] In-Context Learning in Linear vs. Quadratic Attention Models: An Empirical Study on Regression Tasks — https://arxiv.org/html/2602.17171\n[3] Tutorial 6: Transformers and Multi-Head Attention — UvA DL Notebooks v1.2 documentation — https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial6/Transformers_and_MHAttention.html\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Experiments — 2022-03-29\n[6] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n",
+  "draft": "The depth of a Transformer‑style model is not fixed across the literature; different works report different numbers of layers for the architectures they study. The original “Attention Is All You Need” model uses a stack of six identical encoder layers and six identical decoder layers, each containing a self‑attention sub‑layer and a feed‑forward network [P13141459dbda]. In a later empirical study of linear versus quadratic attention, the authors compare a three‑layer linear model with a six‑layer linear model, noting that the deeper model continues improving beyond the shallower one [P33e08d1b19e2]. A tutorial implementation of a small Transformer for image tasks explicitly builds a four‑layer network with four attention heads per layer [P29d7e23e4da6]. The Mamba paper, which investigates induction‑head mechanisms, employs a two‑layer architecture for its experiments [Pc7572f75267b]. Finally, the compute‑optimal large‑language‑model experiments enumerate many configurations, ranging from eight layers up to thirty‑two layers, depending on the model size and training budget [P9dc42be1237e][Pb169f08b8020]. Thus, the number of layers in a model depends on the specific design: the canonical Transformer has six layers per stack, but variants in the literature span from two to thirty‑two layers.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:50:45+00:00"
+}

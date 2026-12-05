@@ -1,0 +1,108 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B11:a0",
+  "record_finished_at": "2026-12-05T13:16:50+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 did not translate the efficiency it achieved on Ampere (A100) GPUs to Hopper (H100) devices because its algorithmic design did not exploit the new hardware primitives that H100 provides.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "On A100, FlashAttention‑2 reached a forward‑pass peak of about 230 TFLOPs s⁻¹, roughly 70–73 % of the theoretical FP16/BF16 peak, and about 63 % on the backward pass.",
+      "cites": [
+        "Pb9ecc35028e4",
+        "P3d0e7601963b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "By contrast, on H100 it attained only about 35 % of the theoretical maximum FLOPs, a drop that the authors attribute to “suboptimal work partitioning” and the lack of use of Hopper‑specific features such as asynchronous Tensor‑Core execution and the Tile‑Mapping‑Accelerator (TMA).",
+      "cites": [
+        "P39f68425d53e",
+        "Pb9ecc35028e4"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 3,
+      "sentence": "The same passages note that FlashAttention‑2’s partitioning of work across thread blocks and warps remained unchanged from earlier generations, limiting occupancy and causing unnecessary shared‑memory traffic on the newer architecture.",
+      "cites": [
+        "Pba73220f2046",
+        "Pe2f66d5714a1"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the kernel could not overlap computation with data movement or interleave the block‑wise matrix‑multiply and soft‑max steps that Hopper’s hardware can accelerate.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "FlashAttention‑3 was built to address these shortcomings.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "It introduces three Hopper‑oriented techniques: (1) exploiting the asynchrony of Tensor Cores and TMA to overlap overall computation and data movement via warp‑specialization, and (2) interleaving block‑wise matmul and softmax to keep the Tensor Cores busy, and (3) low‑precision pathways that further increase throughput.",
+      "cites": [
+        "P39f68425d53e"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "These changes raise the forward‑pass throughput to a peak of 740 TFLOPs s⁻¹ in FP16, which corresponds to about 75 % of the H100 theoretical peak, and deliver 1.5–2.0× faster forward passes and 1.5–1.75× faster backward passes relative to FlashAttention‑2.",
+      "cites": [
+        "Pba73220f2046",
+        "P6909801b5b6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "For medium‑to‑long sequences (≥1 k tokens) FlashAttention‑3 also surpasses vendor‑optimized libraries such as cuDNN on H100, confirming that the new asynchrony‑driven design successfully leverages Hopper’s capabilities.",
+      "cites": [
+        "Pba73220f2046"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, FlashAttention‑2’s limited H100 efficiency stemmed from unchanged work‑partitioning that ignored Hopper’s asynchronous Tensor‑Core and TMA features, while FlashAttention‑3’s redesign harnessed those features to achieve roughly three‑quarters of H100’s peak FLOPs and substantial speedups over its predecessor.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

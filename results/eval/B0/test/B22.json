@@ -1,0 +1,52 @@
+{
+  "id": "B22",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B22:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How do the Transformer and FlashAttention-2 papers estimate the FLOPs they report?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention‑2 estimates the FLOPs of a Transformer model by applying a concrete arithmetic formula that has become standard in large‑scale language‑model benchmarking. The authors explicitly state that they “calculate the FLOPs by the formula, following Megatron‑LM …: 6·seqlen·number of params + 12·number of layers·hidden dim·seqlen²” [1]. The first term counts the matrix‑multiply operations that arise from each weight‑input multiplication (three multiply‑adds per element, hence the factor 6), while the second term counts the attention work (two matrix multiplies QKᵀ and QV, each with three multiply‑adds, giving the factor 12). They deliberately do not halve the attention term even for causal masking, to stay consistent with prior literature [1]. In addition, the paper notes that the attention kernel itself requires O(N² d) FLOPs, where N is the sequence length and d the hidden dimension [2]. This theoretical count underlies the formula and is used to translate measured runtime into “TFLOPs/s” figures such as 225 TFLOPs/s (≈72 % model FLOPs utilization) reported for A100 GPUs [3][4][5].\n\nThe original Transformer paper (Vaswani et al.) does not provide a detailed FLOPs‑counting recipe; instead it describes the computational complexity of each component. It states that the self‑attention operation scales quadratically with sequence length, requiring O(N² d) operations, and that the feed‑forward layers scale linearly with N and quadratically with the hidden size d (essentially O(N d²)) [2]. No explicit scalar formula (e.g., the 6·seqlen·params + 12·layers·hidden·seqlen² used by FlashAttention‑2) is given, so the reported FLOPs in that work are derived from these asymptotic counts rather than a concrete arithmetic expression.\n\nThus, FlashAttention‑2 grounds its FLOPs estimates in a concrete, literature‑adopted formula that separates weight‑input and attention costs, while the Transformer paper relies on big‑O complexity statements (O(N² d) for attention) without a detailed counting scheme.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Discussion — 2023-07-17\n",
+  "draft": "FlashAttention‑2 estimates the FLOPs of a Transformer model by applying a concrete arithmetic formula that has become standard in large‑scale language‑model benchmarking. The authors explicitly state that they “calculate the FLOPs by the formula, following Megatron‑LM …: 6·seqlen·number of params + 12·number of layers·hidden dim·seqlen²” [Pee4c6714d0ed]. The first term counts the matrix‑multiply operations that arise from each weight‑input multiplication (three multiply‑adds per element, hence the factor 6), while the second term counts the attention work (two matrix multiplies QKᵀ and QV, each with three multiply‑adds, giving the factor 12). They deliberately do not halve the attention term even for causal masking, to stay consistent with prior literature [Pee4c6714d0ed]. In addition, the paper notes that the attention kernel itself requires O(N² d) FLOPs, where N is the sequence length and d the hidden dimension [Pcecd6448635a]. This theoretical count underlies the formula and is used to translate measured runtime into “TFLOPs/s” figures such as 225 TFLOPs/s (≈72 % model FLOPs utilization) reported for A100 GPUs [P2f2c3398a8a8][P4f463279a6c3][Pa9b3aa9edf32].\n\nThe original Transformer paper (Vaswani et al.) does not provide a detailed FLOPs‑counting recipe; instead it describes the computational complexity of each component. It states that the self‑attention operation scales quadratically with sequence length, requiring O(N² d) operations, and that the feed‑forward layers scale linearly with N and quadratically with the hidden size d (essentially O(N d²)) [Pcecd6448635a]. No explicit scalar formula (e.g., the 6·seqlen·params + 12·layers·hidden·seqlen² used by FlashAttention‑2) is given, so the reported FLOPs in that work are derived from these asymptotic counts rather than a concrete arithmetic expression.\n\nThus, FlashAttention‑2 grounds its FLOPs estimates in a concrete, literature‑adopted formula that separates weight‑input and attention costs, while the Transformer paper relies on big‑O complexity statements (O(N² d) for attention) without a detailed counting scheme.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:24:57+00:00"
+}

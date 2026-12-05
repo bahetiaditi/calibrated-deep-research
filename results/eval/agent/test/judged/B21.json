@@ -1,0 +1,101 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B21:a0",
+  "record_finished_at": "2026-12-04T16:51:33+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention reduces memory traffic by deliberately moving the bulk of the attention computation into the fast on‑chip SRAM (shared memory) and by avoiding the storage of large quadratic‑size intermediates.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The algorithm “exploits the asymmetric GPU memory hierarchy” so that the required memory grows linearly with sequence length rather than quadratically.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In the forward and backward passes the kernels tile the Q, K, V tensors, load each tile into SRAM, and keep them resident while performing the matrix‑multiply steps, thereby limiting accesses to high‑bandwidth memory (HBM).",
+      "cites": [
+        "P795e20101baf"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "By recomputing the attention matrices S and P instead of materialising them, FlashAttention saves 10–20× memory and cuts the number of HBM reads/writes.",
+      "cites": [
+        "P8c2166aab21e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Work is further partitioned across thread blocks and, within a block, across warps; each warp processes a slice of QKᵀ and multiplies it with a shared slice of V, eliminating inter‑warp communication and reducing shared‑memory traffic.",
+      "cites": [
+        "P40877f7dab8b",
+        "Pedb49062d232",
+        "P8296920578ee",
+        "P66d270e11334"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "These tiling, recomputation, and warp‑level partitioning steps together achieve 2–4× wall‑clock speedup and raise arithmetic intensity, allowing the kernel to reach 50–73% of the theoretical FLOPs/s peak on A100 GPUs.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P8296920578ee",
+        "Pb9ecc35028e4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In contrast, the evidence does not describe how Mamba’s scan kernel leverages registers, shared memory, L2 cache, or any other level of the GPU memory hierarchy to cut memory traffic.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The corpus provides no details on the techniques employed by the Mamba scan kernel, so this aspect cannot be established from the available sources.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "Consequently, the report can only confirm FlashAttention’s memory‑hierarchy optimisations and must acknowledge the unresolved status of Mamba’s approach.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

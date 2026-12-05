@@ -1,0 +1,86 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A23:a0",
+  "record_finished_at": "2026-12-05T13:14:40+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PARTIAL",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original Transformer was evaluated on the Wall Street Journal portion of the Penn Treebank, using a 4‑layer model with a hidden size of 1024 and a vocabulary of 16 K tokens trained on roughly 40 K sentences; a semi‑supervised variant was also trained on about 17 M sentences from larger corpora.",
+      "cites": [
+        "P5d1454f64698"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the limited‑data setting, the model achieved an F1 score of 91.3 on Section 23 of the WSJ test set, which placed it just below the best previously reported discriminative parser (Dyer et al., 91.7) and above several strong baselines such as Vinyals & Kaiser (88.3), Petrov et al.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "(90.4) and Zhu et al.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "(90.4).",
+      "cites": [
+        "P2ca4c5cff8e3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The authors therefore concluded that the Transformer “generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data”.",
+      "cites": [
+        "P5161f085f285"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "These results demonstrate that a pure self‑attention architecture can match or exceed the performance of traditional recurrent or convolutional sequence‑to‑sequence models on a structurally constrained parsing task, even when trained on a relatively small annotated corpus.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The reported semi‑supervised experiments suggest that scaling up training data does not degrade performance, although the paper does not provide a separate F1 figure for the Transformer in that regime.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "Overall, the Transformer achieved state‑of‑the‑art‑level accuracy on English constituency parsing, confirming its ability to handle long, structured outputs despite the challenges noted for RNN‑based approaches.",
+      "cites": [
+        "P5d1454f64698"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

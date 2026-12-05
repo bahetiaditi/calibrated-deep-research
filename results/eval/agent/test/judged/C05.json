@@ -1,0 +1,91 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:C05:a0",
+  "record_finished_at": "2026-12-04T12:11:45+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original LoRA paper introduced low‑rank adapters for large language models but did not assert that increasing the rank always improves performance.",
+      "cites": [
+        "P2646ca0395b3",
+        "P84c1e1634e66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Empirical data from a study on GPT‑2 Medium shows that validation loss is lowest at rank 16 and BLEU peaks at rank 4, while larger ranks up to 1024 yield no further gains and sometimes slight declines, indicating that performance does not monotonically increase with rank.",
+      "cites": [
+        "P6b382eed0138"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The authors explicitly note that, unlike GPT‑3 where rank 1 often suffices, GPT‑2 Medium has an intrinsic optimal rank, suggesting that the rank‑performance relationship is model‑dependent.",
+      "cites": [
+        "P6b382eed0138"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "A theoretical discussion observes that as rank grows, LoRA adapters approach the expressiveness of full fine‑tuning, but this convergence does not guarantee better results; it merely means very high ranks can recover full‑model capacity.",
+      "cites": [
+        "Pe8d5b646c220"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Another analysis points out that scaling the α factor with rank reduces the need to retune hyperparameters, yet provides no evidence that larger ranks yield higher accuracy.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Taken together, the available evidence contradicts the claim that a higher LoRA rank is always better; performance can peak at intermediate ranks and may plateau or decline for larger values.",
+      "cites": [
+        "P6b382eed0138",
+        "Pe8d5b646c220",
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The corpus does not contain later studies reporting systematic trends when varying LoRA rank on similar downstream tasks, so such trends could not be established.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "Likewise, the evidence does not establish whether empirical evaluations observe diminishing returns or performance degradation beyond a certain rank.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

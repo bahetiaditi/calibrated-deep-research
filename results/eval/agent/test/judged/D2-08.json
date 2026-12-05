@@ -1,0 +1,76 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:D2-08:a0",
+  "record_finished_at": "2026-12-05T11:29:39+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the question cannot be answered with a specific number and explains that the choice of K is a design decision dependent on task-specific trade-offs."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The evidence shows that retrieval‑augmented generation systems typically retrieve a *set* of the highest‑scoring documents rather than a single item.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the original RAG formulation the retriever returns the “top‑K” documents, which are then used by the generator to produce an answer or to marginalize over latent documents.",
+      "cites": [
+        "P5bd9ede138b1",
+        "Pb0ae17ff75fc",
+        "P3b76f3ee9a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Subsequent work on RAG‑style assistants also follows this pattern, employing a fixed‑size candidate list (e.g., a hybrid dense‑sparse pipeline that supplies a ranked set of documents to a downstream model).",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "However, none of the cited sources specify an exact numeric value for K, nor do they provide a universally accepted retrieval depth for evaluation.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "The literature treats the choice of K as a design decision that depends on the particular task, the size of the corpus, and the trade‑off between relevance and computational cost, but no concrete standard is documented in the provided material.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, the question “How many documents should I retrieve?” cannot be answered with a precise number from the available evidence.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "The evidence only supports the practice of retrieving a top‑K list, without establishing what K should be.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The specific standard retrieval depth used by major IR evaluation campaigns such as TREC remains unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

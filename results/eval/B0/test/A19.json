@@ -1,0 +1,52 @@
+{
+  "id": "A19",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A19:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What did the QLoRA authors find when they used GPT-4 to judge chatbot responses instead of human raters?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nWhen the QLoRA team substituted GPT‑4 for human annotators, they found that the automated scores were broadly consistent with human rankings but exhibited several systematic differences. Their tournament‑style evaluations showed that GPT‑4 and human judges largely agreed on the relative order of model performance, yet there were “instances of strong disagreement” between the two evaluation sources[1]. A more detailed analysis revealed a weak sample‑level agreement, with a Fleiss κ of only 0.25, indicating that the preferences of GPT‑4 often diverged from those of human raters[2].\n\nGPT‑4 also displayed a pronounced ordering bias: it tended to assign higher scores to the response that appeared earlier in the prompt, an effect the authors observed and recommended averaging scores over both possible orderings to mitigate it[3][2]. Moreover, when the models being compared included GPT‑4’s own outputs, the system gave those responses significantly higher ratings than human evaluators did, yielding an Elo of 1 348 versus 1 176 for humans—a roughly 20 % increase in win probability[2]. This bias is reflected in the Elo rankings, where GPT‑4 consistently placed models higher than human judges (e.g., Guanaco‑65B ranked 1st with an Elo of 1 348 for GPT‑4 versus 1 176 for humans)[4].\n\nDespite these discrepancies, the authors concluded that GPT‑4 evaluations are a “cheap and reasonable alternative to human evaluation,” offering a scalable way to assess large numbers of models that would be infeasible with extensive human annotation[5]. They also noted that current chatbot benchmarks may not reliably capture true performance, suggesting that the observed differences between GPT‑4 and human judgments highlight the need for more trustworthy evaluation protocols[5].\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Experiments — 2023-05-23\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[5] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n",
+  "draft": "When the QLoRA team substituted GPT‑4 for human annotators, they found that the automated scores were broadly consistent with human rankings but exhibited several systematic differences. Their tournament‑style evaluations showed that GPT‑4 and human judges largely agreed on the relative order of model performance, yet there were “instances of strong disagreement” between the two evaluation sources[P8c0666bcf4c4]. A more detailed analysis revealed a weak sample‑level agreement, with a Fleiss κ of only 0.25, indicating that the preferences of GPT‑4 often diverged from those of human raters[P76de56ccd43d]. \n\nGPT‑4 also displayed a pronounced ordering bias: it tended to assign higher scores to the response that appeared earlier in the prompt, an effect the authors observed and recommended averaging scores over both possible orderings to mitigate it[P3ad9deba2816][P76de56ccd43d]. Moreover, when the models being compared included GPT‑4’s own outputs, the system gave those responses significantly higher ratings than human evaluators did, yielding an Elo of 1 348 versus 1 176 for humans—a roughly 20 % increase in win probability[P76de56ccd43d]. This bias is reflected in the Elo rankings, where GPT‑4 consistently placed models higher than human judges (e.g., Guanaco‑65B ranked 1st with an Elo of 1 348 for GPT‑4 versus 1 176 for humans)[P94059ad2d766]. \n\nDespite these discrepancies, the authors concluded that GPT‑4 evaluations are a “cheap and reasonable alternative to human evaluation,” offering a scalable way to assess large numbers of models that would be infeasible with extensive human annotation[Pcbd07acd5d7f]. They also noted that current chatbot benchmarks may not reliably capture true performance, suggesting that the observed differences between GPT‑4 and human judgments highlight the need for more trustworthy evaluation protocols[Pcbd07acd5d7f].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:12:15+00:00"
+}

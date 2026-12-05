@@ -1,0 +1,147 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:C03:a0",
+  "record_finished_at": "2026-12-05T12:56:10+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba replaces the static matrices of traditional structured state‑space models (SSMs) with functions of the current token, so that the forgetting matrix A, the input‑to‑state matrix B, and the output matrix C become context‑dependent rather than fixed parameters.",
+      "cites": [
+        "P268d0e13492e",
+        "Pb98c0a0cf346"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "This “selection mechanism” lets each token be transformed into the state in a way that matches its own needs, effectively providing a form of data‑dependent gating that resembles fast‑weight or hypernetwork ideas.",
+      "cites": [
+        "P8d8ea25ec594"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The primary advantage is that the model can perform context‑dependent reasoning while still scaling linearly in sequence length.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "When incorporated into an attention‑free architecture, Mamba attains state‑of‑the‑art results on a wide range of domains and often matches or exceeds strong Transformer baselines.",
+      "cites": [
+        "P8d8ea25ec594",
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Because the selection mechanism enables selective compression of past inputs, performance improves as context length grows, unlike many baselines whose quality degrades with longer sequences.",
+      "cites": [
+        "Pdac40b76b815"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Moreover, the selective scan implementation is reported to be roughly 40 × faster than a standard SSM scan and to deliver up to five times the throughput of a Transformer, while inference requires only constant time per step and no cache of previous elements.",
+      "cites": [
+        "Pe3b3f39fba3e",
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Interpretability also benefits: the dynamic state representation makes it easier to understand which parts of the history are being emphasized or ignored.",
+      "cites": [
+        "P268d0e13492e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The mechanism is flexible enough to be applied to other architectures such as RNNs or CNNs, suggesting broad applicability beyond the original SSM design.",
+      "cites": [
+        "Pa523752c0771"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "These gains come with trade‑offs.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Making A, B, C functions of the input introduces additional gating and hypernetwork components, increasing architectural complexity and the number of learnable parameters needed to realize the benefits.",
+      "cites": [
+        "P8d8ea25ec594"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 10,
+      "sentence": "Empirically, larger models (from ≈200 K to ≈40 M parameters) show better scaling, implying that the selection mechanism may demand more capacity to outperform baselines.",
+      "cites": [
+        "Pdac40b76b815"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "The authors also note that the data‑dependent selection incurs a cost, though the precise overhead is not quantified in the available evidence.",
+      "cites": [
+        "Pe3b3f39fba3e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "Finally, the choice of state size remains a balance: a smaller state is more efficient, while a larger state can capture richer information, and the selection mechanism must compress data appropriately to navigate this efficiency‑effectiveness trade‑off.",
+      "cites": [
+        "P268d0e13492e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 13,
+      "sentence": "In sum, Mamba’s selection mechanism trades added gating complexity and parameter growth for markedly improved performance on long contexts, linear‑time computation, higher throughput, and better interpretability, while the exact computational cost of the added selectivity remains an open empirical question.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

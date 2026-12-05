@@ -1,0 +1,71 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:A21:a0",
+  "record_finished_at": "2026-12-04T14:56:36+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "RAG combines a pre‑trained neural retriever with a pre‑trained sequence‑to‑sequence generator, training them end‑to‑end so that the retrieved passages become a latent variable for generation.",
+      "cites": [
+        "P179f4a6db00a",
+        "P941e15179e5b",
+        "P0fe66410c5a2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The retriever is a dense vector index of Wikipedia accessed by a query encoder, while the generator is a transformer‑based seq2seq model that conditions on the input and the retrieved text.",
+      "cites": [
+        "P941e15179e5b",
+        "P0fe66410c5a2"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 2,
+      "sentence": "During fine‑tuning both components are jointly learned: the query encoder of the retriever is updated, the generator’s parameters are updated, and the document encoder (and its index) are kept fixed to avoid costly re‑indexing.",
+      "cites": [
+        "P3d4b842e0ace"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The evidence does not establish which specific retriever model (e.g., Dense Passage Retriever) is used in the original RAG architecture [unresolved].",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "The evidence does not establish which particular generator model (e.g., BART) is employed in the original RAG description [unresolved].",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "The evidence does not establish which sub‑modules or parameters of the generator are updated versus frozen during fine‑tuning [unresolved].",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

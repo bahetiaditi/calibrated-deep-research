@@ -1,0 +1,52 @@
+{
+  "id": "D4-09",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D4-09:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What top-1 accuracy does Mamba report on ImageNet classification?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe Mamba paper does not provide a top‑1 ImageNet classification result. Its empirical evaluation is limited to language modeling, DNA‑sequence classification, and audio‑waveform tasks, as described in the experimental overview [1]. The introduction further emphasizes high‑quality performance on dense modalities such as language and genomics, without mentioning vision or ImageNet [2]. Consequently, no top‑1 accuracy on ImageNet is reported in the available evidence.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[2] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n",
+  "draft": "The Mamba paper does not provide a top‑1 ImageNet classification result. Its empirical evaluation is limited to language modeling, DNA‑sequence classification, and audio‑waveform tasks, as described in the experimental overview [P9704e96d5598]. The introduction further emphasizes high‑quality performance on dense modalities such as language and genomics, without mentioning vision or ImageNet [P889aede2b9cb]. Consequently, no top‑1 accuracy on ImageNet is reported in the available evidence.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:58:07+00:00"
+}

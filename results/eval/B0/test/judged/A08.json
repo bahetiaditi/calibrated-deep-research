@@ -1,0 +1,101 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A08:a0",
+  "record_finished_at": "2026-12-05T12:49:27+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "RAG augments a language model’s parametric knowledge by pulling in external, non‑parametric information that is stored outside the model’s parameters.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "At inference time a dense retriever selects a set of relevant documents—often from a source such as Wikipedia or a searchable database—and these retrieved passages are concatenated with the original prompt to form the context for generation.",
+      "cites": [
+        "P479abd294eb9",
+        "P22d32c40be05",
+        "P4c17b0dda383",
+        "P3b76f3ee9a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The retrieved documents constitute the “source knowledge” that can be updated without retraining the model, because they reside in a separate memory that the retriever accesses on demand.",
+      "cites": [
+        "Pd322df20ff9c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The two principal RAG variants differ in how they condition the generator on the retrieved set.",
+      "cites": [],
+      "label": "NOT_A_CLAIM"
+    },
+    {
+      "i": 4,
+      "sentence": "RAG‑Sequence treats the retrieved document as a single latent variable that is held fixed for the entire output sequence.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "For each of the top‑K documents the generator computes a full sequence probability, and the final probability is obtained by marginalising over the documents; decoding therefore requires running a beam search for each document and then aggregating the hypotheses.",
+      "cites": [
+        "P3b76f3ee9a96",
+        "P46c165b10982",
+        "Pa03947d27af3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In contrast, RAG‑Token allows the latent document to be re‑sampled at every generation step.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "For each target token the model computes a weighted sum of token‑level probabilities across the retrieved documents, which permits the generator to draw content from multiple sources within a single answer and enables use of a standard beam decoder.",
+      "cites": [
+        "P3b76f3ee9a96",
+        "P46c165b10982",
+        "Pb0ae17ff75fc",
+        "Pa03947d27af3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "This token‑wise marginalisation makes RAG‑Token more flexible in mixing evidence, whereas RAG‑Sequence tends to produce more diverse outputs because each document yields an independent full‑sequence hypothesis.",
+      "cites": [
+        "Pbeba8a496825"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "NOT_A_CLAIM",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

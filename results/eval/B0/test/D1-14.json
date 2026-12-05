@@ -1,0 +1,52 @@
+{
+  "id": "D1-14",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:D1-14:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# Why is vLLM's PagedAttention kernel faster than FasterTransformer's attention kernel?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nvLLM’s PagedAttention kernel is not intrinsically faster at the raw attention operation; it actually incurs 20–26 % higher latency than the highly‑optimized FasterTransformer kernel because it must read a block table, execute extra branches, and handle variable‑length sequences [1]. The speed advantage of vLLM therefore stems from how the kernel is integrated into a broader memory‑management strategy rather than from a lower per‑kernel compute cost.\n\nPagedAttention stores KV cache in non‑contiguous pages and equips the kernel with three fused GPU kernels: a combined reshape‑and‑block‑write step, a fused block‑read‑and‑attention step that assigns a warp to each block and guarantees coalesced memory accesses, and a fused block‑copy operation for copy‑on‑write [2]. These fusions reduce kernel launch overhead and improve memory bandwidth, mitigating the extra cost of block‑table lookups. By reading KV blocks on‑the‑fly according to the block table, the kernel can process variable‑length requests without padding, further improving utilization.\n\nThe real performance gain appears at the system level. Because PagedAttention eliminates KV‑cache fragmentation and enables sharing of pages across requests, vLLM can batch many more requests in a single GPU pass. This fine‑grained scheduling lets vLLM sustain up to 22× higher request rates than FasterTransformer, which lacks such memory‑aware batching [3]. The ability to keep more requests in memory translates into 2–4× higher throughput in end‑to‑end serving, even though the attention kernel itself is slightly slower [1][4][5].\n\nThus, vLLM’s PagedAttention kernel is faster in practice because its design couples a modestly higher‑latency attention operation with memory‑layout optimizations, kernel fusions, and a scheduling scheme that dramatically increases the number of requests processed per batch, outweighing the raw kernel overhead relative to FasterTransformer.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "vLLM’s PagedAttention kernel is not intrinsically faster at the raw attention operation; it actually incurs 20–26 % higher latency than the highly‑optimized FasterTransformer kernel because it must read a block table, execute extra branches, and handle variable‑length sequences [P5d184b5aec2f]. The speed advantage of vLLM therefore stems from how the kernel is integrated into a broader memory‑management strategy rather than from a lower per‑kernel compute cost.\n\nPagedAttention stores KV cache in non‑contiguous pages and equips the kernel with three fused GPU kernels: a combined reshape‑and‑block‑write step, a fused block‑read‑and‑attention step that assigns a warp to each block and guarantees coalesced memory accesses, and a fused block‑copy operation for copy‑on‑write [P20f1b50b0f8b]. These fusions reduce kernel launch overhead and improve memory bandwidth, mitigating the extra cost of block‑table lookups. By reading KV blocks on‑the‑fly according to the block table, the kernel can process variable‑length requests without padding, further improving utilization.\n\nThe real performance gain appears at the system level. Because PagedAttention eliminates KV‑cache fragmentation and enables sharing of pages across requests, vLLM can batch many more requests in a single GPU pass. This fine‑grained scheduling lets vLLM sustain up to 22× higher request rates than FasterTransformer, which lacks such memory‑aware batching [Pe47caeb56227]. The ability to keep more requests in memory translates into 2–4× higher throughput in end‑to‑end serving, even though the attention kernel itself is slightly slower [P5d184b5aec2f][P8c27e92af85b][P7762da668fc9].\n\nThus, vLLM’s PagedAttention kernel is faster in practice because its design couples a modestly higher‑latency attention operation with memory‑layout optimizations, kernel fusions, and a scheduling scheme that dramatically increases the number of requests processed per batch, outweighing the raw kernel overhead relative to FasterTransformer.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:46:54+00:00"
+}

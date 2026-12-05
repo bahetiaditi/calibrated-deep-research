@@ -1,0 +1,110 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:B05:a0",
+  "record_finished_at": "2026-12-05T12:51:15+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba makes the matrices that govern its state‑space dynamics (A, B, C, D) functions of the current token so that each input can shape how information is remembered or forgotten.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By turning the traditionally static parameters of a structured state‑space model (SSM) into context‑dependent functions, the architecture can selectively attend to relevant parts of the past and ignore less useful history, a capability previously only available in transformer self‑attention.",
+      "cites": [
+        "Pc100cabd0c93",
+        "P810add35da09"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This “selection mechanism” therefore transforms the model from a time‑invariant system into a time‑varying one, allowing the state representation to be compressed differently for each token.",
+      "cites": [
+        "Pc100cabd0c93",
+        "Pb98c0a0cf346",
+        "P268d0e13492e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The motivation for this design is to combine the sub‑quadratic computational cost of SSMs with the expressive, token‑wise reasoning of transformers.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Making the state‑space parameters input‑dependent lets Mamba perform context‑dependent reasoning, focusing on salient information and filtering out noise, which yields transformer‑level performance while retaining linear scaling with sequence length.",
+      "cites": [
+        "P8d8ea25ec594",
+        "Pc82a1cede949",
+        "Pea39ebcf9bf0",
+        "Pdac40b76b815"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The upshot is that a smaller state can be used when the token does not need much context, and a larger state can be allocated when richer information is required, improving both efficiency and effectiveness.",
+      "cites": [
+        "P268d0e13492e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Implementing this capability required introducing a selection mechanism that computes gating or hypernetwork‑style transformations of the base parameters for each token.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The authors describe the mechanism as related to gating, hypernetworks, and “fast weights,” and it must be evaluated at every time step.",
+      "cites": [
+        "P8d8ea25ec594"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 8,
+      "sentence": "Because this per‑token computation could jeopardize the linear‑time promise of SSMs, Mamba also incorporates an efficient selective‑scan implementation that accelerates the operation by roughly 40× compared with a naïve approach, preserving sub‑quadratic work complexity.",
+      "cites": [
+        "Pe3b3f39fba3e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Thus, the input‑dependent parameters demanded both a new architectural component (the selection mechanism) and a specialized, fast implementation to keep the model scalable.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

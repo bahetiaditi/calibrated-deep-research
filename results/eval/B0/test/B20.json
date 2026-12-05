@@ -1,0 +1,52 @@
+{
+  "id": "B20",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:B20:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# How do QLoRA's paged optimizers and vLLM's PagedAttention each borrow the idea of memory paging, and what does each one page?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nQLoRA’s “paged optimizers” adopt the operating‑system notion of paging by relying on NVIDIA’s Unified Memory 3, which automatically moves data between GPU memory and host RAM when the GPU would otherwise run out of space. The optimizer states—such as moment‑um buffers, gradient accumulators, and other per‑parameter metadata—are allocated in “paged” memory so that they are evicted to CPU RAM during a memory‑pressure event and brought back to the GPU only when needed for the next update step[1]. This mechanism is highlighted as a key innovation for handling the memory spikes that arise during finetuning, especially for very large models (33 B/65 B parameters) on a single 24/48 GB GPU[2], and the authors note that paging is triggered primarily when processing mini‑batches with long sequence lengths, although detailed performance measurements are not provided[3].\n\nvLLM’s PagedAttention mirrors the same paging concept but applies it to the attention key‑value (KV) cache rather than optimizer metadata. The algorithm partitions the KV cache of each sequence into fixed‑size “pages” or blocks, each holding the key and value vectors for a set number of tokens. These blocks are stored in non‑contiguous physical GPU memory while the logical view remains contiguous, allowing the system to allocate and de‑allocate physical pages on demand—exactly like virtual memory paging in an OS[4][5]. The KV‑cache manager therefore pages the attention keys and values, swapping whole blocks in and out of GPU memory as needed and using a mapping table to translate the virtual cache layout to the scattered physical pages[6]. vLLM further exploits the LLM workload by employing an “all‑or‑nothing” swap‑out policy (evicting an entire request’s KV blocks together) and a recomputation step to recover evicted data, adaptations that go beyond traditional OS paging but retain its core idea of moving pages between fast and slow memory[7]. In sum, QLoRA pages optimizer state, while vLLM pages the attention KV cache.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[2] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[5] PagedAttention - MLOps Dictionary — https://www.hopsworks.ai/dictionary/pagedattention\n[6] Techniques for KV Cache Optimization in Large Language Models — https://www.omrimallis.com/posts/techniques-for-kv-cache-optimization\n[7] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Discussion — 2023-09-12\n",
+  "draft": "QLoRA’s “paged optimizers” adopt the operating‑system notion of paging by relying on NVIDIA’s Unified Memory 3, which automatically moves data between GPU memory and host RAM when the GPU would otherwise run out of space. The optimizer states—such as moment‑um buffers, gradient accumulators, and other per‑parameter metadata—are allocated in “paged” memory so that they are evicted to CPU RAM during a memory‑pressure event and brought back to the GPU only when needed for the next update step[P71eac611fba7]. This mechanism is highlighted as a key innovation for handling the memory spikes that arise during finetuning, especially for very large models (33 B/65 B parameters) on a single 24/48 GB GPU[Pdf032bc79599], and the authors note that paging is triggered primarily when processing mini‑batches with long sequence lengths, although detailed performance measurements are not provided[P35c76980fc42].\n\nvLLM’s PagedAttention mirrors the same paging concept but applies it to the attention key‑value (KV) cache rather than optimizer metadata. The algorithm partitions the KV cache of each sequence into fixed‑size “pages” or blocks, each holding the key and value vectors for a set number of tokens. These blocks are stored in non‑contiguous physical GPU memory while the logical view remains contiguous, allowing the system to allocate and de‑allocate physical pages on demand—exactly like virtual memory paging in an OS[Ped1215b4a970][P547cbbd0fc2a]. The KV‑cache manager therefore pages the attention keys and values, swapping whole blocks in and out of GPU memory as needed and using a mapping table to translate the virtual cache layout to the scattered physical pages[P2fe0adb13812]. vLLM further exploits the LLM workload by employing an “all‑or‑nothing” swap‑out policy (evicting an entire request’s KV blocks together) and a recomputation step to recover evicted data, adaptations that go beyond traditional OS paging but retain its core idea of moving pages between fast and slow memory[Paddfd3b983f3]. In sum, QLoRA pages optimizer state, while vLLM pages the attention KV cache.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 7,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T13:23:18+00:00"
+}

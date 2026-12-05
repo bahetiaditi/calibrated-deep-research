@@ -1,0 +1,52 @@
+{
+  "id": "A04",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B0",
+  "attempt": 0,
+  "thread_id": "B0:test:A04:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": null,
+  "calibrated": false,
+  "decision": {
+    "rule": "static_always_answer",
+    "score": null,
+    "calibrated": false,
+    "rationale": "single-shot baseline: always answers"
+  },
+  "final_report": "# What inference throughput and quality does Mamba report relative to Transformers?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nMamba’s authors claim that the model delivers a dramatic speed advantage at inference time while preserving, and in some cases surpassing, the quality of conventional Transformers. Across several sections of the paper the authors report that a recurrent‑mode Mamba can run at roughly five times the generation throughput of a Transformer of comparable size [1][2][3][4]. The gain stems from the fact that Mamba does not maintain a key‑value cache and therefore can process larger batches; the end‑to‑end benchmark in Figure 8 shows a 4–5× higher throughput for a Mamba‑6.9B model compared with a Transformer that is five times smaller (1.3 B parameters) [4]. Moreover, the selective‑scan operation that underlies Mamba’s recurrence is reported to be 20–40× faster than a standard PyTorch scan and to outpace the best known attention implementation (FlashAttention‑2) beyond sequence lengths of 2 K [4].\n\nIn terms of predictive quality, the authors state that a Mamba‑3B model not only outperforms a same‑size Transformer but also matches the performance of a Transformer twice its size [2]. The introduction further quantifies this claim: Mamba‑3B attains roughly four points higher average accuracy on common‑sense reasoning benchmarks than the Pythia‑3B Transformer and even exceeds the larger Pythia‑7B model [3]. Across modalities, Mamba is described as achieving “state‑of‑the‑art performance” on language, audio, and genomics tasks, with language‑modeling perplexity and downstream evaluations that are on par with, or better than, strong modern Transformer recipes such as LLaMA [5][6]. The paper’s high‑quality narrative emphasizes that the selectivity mechanism yields “Transformer‑like performance” while retaining sub‑quadratic computational complexity [7][8][9].\n\nTaken together, the evidence suggests that Mamba reports an inference throughput advantage of roughly fivefold over similarly sized Transformers, and a quality profile that matches or surpasses Transformers that are up to twice as large, delivering state‑of‑the‑art results on a range of sequence‑modeling benchmarks.\n\n## Verification\n\nNo checkable claims were made.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[2] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Abstract — 2023-12-01\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[5] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[6] What Are State Space Models? | IBM — https://www.ibm.com/think/topics/state-space-model\n[7] Here Comes Mamba: The Selective State Space Model | Towards Data Science — https://towardsdatascience.com/here-comes-mamba-the-selective-state-space-model-435e5d17a451\n[8] [PDF] Theoretical Foundations of Deep Selective State-Space Models — https://proceedings.neurips.cc/paper_files/paper/2024/file/e6231c5f46598cfd09ff1970524e0436-Paper-Conference.pdf\n[9] [PDF] Theoretical Foundations of Deep Selective State-Space Models — https://proceedings.neurips.cc/paper_files/paper/2024/file/e6231c5f46598cfd09ff1970524e0436-Paper-Conference.pdf\n",
+  "draft": "Mamba’s authors claim that the model delivers a dramatic speed advantage at inference time while preserving, and in some cases surpassing, the quality of conventional Transformers. Across several sections of the paper the authors report that a recurrent‑mode Mamba can run at roughly five times the generation throughput of a Transformer of comparable size [Pe5e2d277c52d][P37c05e216866][P702fb650b24e][Pf8286b6624d3]. The gain stems from the fact that Mamba does not maintain a key‑value cache and therefore can process larger batches; the end‑to‑end benchmark in Figure 8 shows a 4–5× higher throughput for a Mamba‑6.9B model compared with a Transformer that is five times smaller (1.3 B parameters) [Pf8286b6624d3]. Moreover, the selective‑scan operation that underlies Mamba’s recurrence is reported to be 20–40× faster than a standard PyTorch scan and to outpace the best known attention implementation (FlashAttention‑2) beyond sequence lengths of 2 K [Pf8286b6624d3].\n\nIn terms of predictive quality, the authors state that a Mamba‑3B model not only outperforms a same‑size Transformer but also matches the performance of a Transformer twice its size [P37c05e216866]. The introduction further quantifies this claim: Mamba‑3B attains roughly four points higher average accuracy on common‑sense reasoning benchmarks than the Pythia‑3B Transformer and even exceeds the larger Pythia‑7B model [P702fb650b24e]. Across modalities, Mamba is described as achieving “state‑of‑the‑art performance” on language, audio, and genomics tasks, with language‑modeling perplexity and downstream evaluations that are on par with, or better than, strong modern Transformer recipes such as LLaMA [Pea39ebcf9bf0][Pdf96c23bfe03]. The paper’s high‑quality narrative emphasizes that the selectivity mechanism yields “Transformer‑like performance” while retaining sub‑quadratic computational complexity [Pe3b3f39fba3e][Pd22ca6e1ba7c][P840079e78e54].\n\nTaken together, the evidence suggests that Mamba reports an inference throughput advantage of roughly fivefold over similarly sized Transformers, and a quality profile that matches or surpasses Transformers that are up to twice as large, delivering state‑of‑the‑art results on a range of sequence‑modeling benchmarks.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 9,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [],
+  "premise_check": {},
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 0,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 0,
+    "allocation": {}
+  },
+  "node_visits": [
+    "retrieve",
+    "synthesize"
+  ],
+  "trace_path": "",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:47:27+00:00"
+}

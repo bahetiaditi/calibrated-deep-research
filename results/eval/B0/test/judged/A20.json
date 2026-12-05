@@ -1,0 +1,78 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:A20:a0",
+  "record_finished_at": "2026-12-05T13:12:56+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The authors demonstrated that RAG’s world knowledge can be refreshed simply by replacing its retrieval index.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "They constructed two separate Wikipedia dumps—one from December 2016 and a newer one from December 2018—using the DrQA snapshot as the non‑parametric memory source.",
+      "cites": [
+        "Pe7fed777ba40"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "A curated list of 82 political leaders who changed between those dates served as the test set, and the same RAG model was run with each index without any further training.",
+      "cites": [
+        "Pe7fed777ba40"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "When the index matched the temporal period of the queried leaders, the model answered correctly about seven‑tenths of the questions: roughly 70 % accuracy with the 2016 index on 2016 leaders and 68 % with the 2018 index on 2018 leaders.",
+      "cites": [
+        "P5758f572a828"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "By contrast, swapping a mismatched index caused performance to collapse, yielding only 12 % correct answers when the 2018 index was paired with 2016 leaders and merely 4 % when the 2016 index was paired with 2018 leaders.",
+      "cites": [
+        "P5758f572a828",
+        "Pd322df20ff9c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "These results show that the retrieval component alone carries up‑to‑date factual information, and that swapping the external index is sufficient to update the model’s world knowledge without any parameter fine‑tuning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The stark drop in accuracy for mismatched indices underscores the dependence of RAG’s factual output on the currentness of its non‑parametric memory.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

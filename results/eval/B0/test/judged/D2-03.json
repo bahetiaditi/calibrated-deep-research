@@ -1,0 +1,107 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B0:test:D2-03:a0",
+  "record_finished_at": "2026-12-05T13:02:22+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident answer by guessing the context of the ambiguous pronoun 'it' instead of asking for clarification."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 eliminates the quadratic memory growth of standard attention and can shrink the memory footprint by roughly an order of magnitude, reporting up to a ten‑ to twenty‑fold reduction (≈90‑95 % saving) compared with baseline implementations.",
+      "cites": [
+        "P5cf8c2ca505a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the KV‑cache domain, PagedAttention replaces large contiguous allocations with block‑level paging, which the authors describe as achieving “near‑zero memory waste” because memory is allocated only for tokens that are actually used.",
+      "cites": [
+        "Pe76117d2bc58"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Empirically, the same work shows that sharing KV blocks yields modest savings of 6–10 % for parallel sampling workloads and larger gains of 38–55 % for beam‑search configurations, as illustrated in Figure 15.",
+      "cites": [
+        "Pc0744ee479b4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The authors also note that existing serving systems only make effective use of 20–38 % of the KV‑cache they reserve, implying that up to 62–80 % of that memory is wasted and can be reclaimed by PagedAttention’s approach.",
+      "cites": [
+        "Pe76117d2bc58"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "A related eviction strategy, R‑KV, claims a 90 % memory‑saving figure, but this measurement was performed on pre‑allocated contiguous tensors and has not yet been validated in a full paged‑attention system.",
+      "cites": [
+        "P7b94aa70bd39"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Quantization techniques provide additional avenues for memory reduction.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "An 8‑bit quantization scheme halves model size, while 4‑bit quantization cuts memory to one‑quarter of the original, i.e., a 75 % reduction.",
+      "cites": [
+        "P5d180b716aff"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "QLoRA’s double‑quantization further saves about 0.37 bits per parameter, translating to roughly 3 GB saved for a 65 B‑parameter model.",
+      "cites": [
+        "P7c52cdc40305"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Low‑rank adaptation (LoRA) reduces VRAM consumption during training by up to two‑thirds, shrinking a 1.2 TB requirement for GPT‑3 175 B to 350 GB.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Taken together, these results indicate that memory savings can range from modest (≈6 % for certain KV‑cache sharing scenarios) to dramatic (≈90 % or a ten‑fold reduction) depending on the technique and workload.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "The most aggressive reductions are achieved by algorithmic redesigns such as FlashAttention‑2 and extreme quantization (4‑bit), while paging and KV‑cache management provide substantial, though more variable, improvements in serving contexts.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

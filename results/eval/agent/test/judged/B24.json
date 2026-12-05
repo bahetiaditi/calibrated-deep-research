@@ -1,0 +1,104 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B24:a0",
+  "record_finished_at": "2026-12-04T17:11:24+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA changes a pretrained model by freezing all original weights and inserting trainable low‑rank matrices into selected linear projections, typically the query and value matrices of the self‑attention layers.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The adaptation is expressed as W = W₀ + BA, where W₀ is the frozen weight, B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r ≪ min(d,k).",
+      "cites": [
+        "P32f4ecc78d46",
+        "P364fd276edbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Only the small matrices A and B are updated during downstream training, reducing the number of trainable parameters by orders of magnitude (e.g., 10 000‑fold for GPT‑3 175B) and cutting GPU memory use by about three times.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because the frozen weights remain unchanged, the pretrained model can be shared across many tasks and the LoRA adapters can be swapped at inference without adding latency; the adapters can even be merged into the original weights for deployment.",
+      "cites": [
+        "P91995c1f3443"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Empirically, LoRA achieves quality comparable to full fine‑tuning on tasks such as RoBERTa, DeBERTa, GPT‑2 and GPT‑3 while requiring far fewer resources, and studies show that applying LoRA only to attention projections (W_q and W_v) yields the best trade‑off between performance and efficiency.",
+      "cites": [
+        "P0efddc1f0a3f",
+        "Pca6c7f9e53dc",
+        "Pf4d9477389ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "RAG modifies a pretrained model’s behavior by coupling the same frozen parametric generator (a seq2seq language model) with a non‑parametric memory that stores external documents in a dense vector index.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "A pre‑trained neural retriever accesses this index (e.g., Wikipedia) and supplies retrieved passages to the generator, either as a single context for the whole output or dynamically per token.",
+      "cites": [
+        "P179f4a6db00a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The combined system is fine‑tuned as a whole, but the generator’s internal weights remain largely unchanged; the retrieved text steers generation toward more specific, factual, and diverse outputs than a generator alone.",
+      "cites": [
+        "P8c34ece2e39c"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 8,
+      "sentence": "The evidence does not establish the detailed component breakdown of Retrieval‑Augmented Generation, nor the exact external knowledge source and retrieval mechanism used, so those aspects remain unresolved【UNRESOLVED】.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

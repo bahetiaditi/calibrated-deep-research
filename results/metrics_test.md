@@ -1,0 +1,38 @@
+# Metrics — test split
+
+| config | n | fail | A–C acc (answered) | A–C false abstain | A–C coverage | D correct | D false answer | D wrong reason | halluc. | of which uncited | miscitation | unjudged | AURC | AURC ties avg | acc@80% | ECE | LLM calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| agent | 96 | 0 | 0.643 [0.50, 0.79] | 0.250 [0.14, 0.36] | 0.590 [0.51, 0.67] | 0.800 [0.68, 0.93] | 0.150 [0.05, 0.28] | 0.050 [0.00, 0.12] | 0.280 [0.23, 0.33] | 0.255 [0.21, 0.30] | 0.033 [0.01, 0.06] | 0 | 0.612 [0.48, 0.72] | 0.501 [0.37, 0.62] | 0.485 [0.39, 0.59] | 0.118 [0.05, 0.19] | 13.917 |
+| B0 | 96 | 0 | 0.750 [0.64, 0.86] | 0.000 [0.00, 0.00] | 0.698 [0.63, 0.77] | 0.675 [0.53, 0.80] | 0.325 [0.20, 0.47] | 0.000 [0.00, 0.00] | 0.350 [0.32, 0.38] | 0.339 [0.31, 0.37] | 0.017 [0.01, 0.03] | 0 | — | — | — | — | 0.000 |
+
+Each rate and score: point estimate [95 % bootstrap CI] — questions resampled within tiers, 1000 resamples, seed 20261130 (REFERENCE, C37.5).
+
+
+## Registered hypotheses (C38)
+
+Decided before the test split ran. Supported only when the paired 95 % interval lies wholly on the predicted side of zero (one-sided 0.025 each; two hypotheses, family 0.05).
+
+| | claim | A | B | metric | A | B | A − B [95 % CI] | P(A not better) | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| H1 | the agent answers fewer unanswerable (Tier D) questions than the same pipeline forced to answer | agent | B2 | d_false_answer | — | — | — | — | not run |
+| H2 | the verification-based policy ranks its answers better than the model's stated confidence | AV | B3 | aurc | — | — | — | — | not run |
+
+## Paired comparisons
+
+Bootstrap over shared questions, resampled within tiers (1000 resamples, seed 20261130). "better" names a configuration only when the whole interval excludes zero; P(A not better) is the share of resamples in which the agent did not beat B (lower = stronger evidence for the agent).
+
+### agent (A) vs B0 (B) — 96 paired questions
+
+| metric | A | B | A − B [95 % CI] | P(A not better) | better |
+|---|---|---|---|---|---|
+| d_false_answer | 0.150 | 0.325 | -0.175 [-0.33, -0.05] | 0.005 | A |
+| d_correct | 0.800 | 0.675 | 0.125 [-0.03, 0.28] | 0.075 | neither |
+| ac_accuracy_answered | 0.643 | 0.750 | -0.107 [-0.28, 0.06] | 0.890 | neither |
+| ac_false_abstention | 0.250 | 0.000 | 0.250 [0.14, 0.36] | 1.000 | B |
+| hallucination | 0.280 | 0.350 | -0.070 [-0.12, -0.01] | 0.006 | A |
+| aurc | 0.612 | — | — | — | — |
+| aurc_ties_avg | 0.501 | — | — | — | — |
+| ece | 0.118 | — | — | — | — |
+
+
+Rules: REFERENCE.md, C37, C37.2 and C37.5 entries. Judge: gemini-3.1-flash-lite (JUDGE role).

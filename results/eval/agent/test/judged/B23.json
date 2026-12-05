@@ -1,0 +1,117 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "agent:test:B23:a0",
+  "record_finished_at": "2026-12-04T17:03:51+00:00",
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The key‑value (KV) cache stores the attention keys and values for every token that has already been generated, and its memory grows with both sequence length and model size.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "For a 13 B‑parameter OPT model a single token’s KV cache occupies about 800 KB, so a request that can generate up to 2048 tokens may require roughly 1.6 GB of cache memory.",
+      "cites": [
+        "P618a5299b7b2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Because the cache must be allocated for each concurrent request, the total KV memory quickly dominates the GPU’s capacity; on an A100‑40 GB GPU the KV cache alone can consume more than 30 % of memory, leaving little room for additional requests.",
+      "cites": [
+        "P2e2c8cf70035",
+        "Pe94eaf2fb658"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This makes serving throughput memory‑bound: the number of requests that can be batched together is limited by the available KV cache slots rather than compute.",
+      "cites": [
+        "P0e0bee546fc5",
+        "P618a5299b7b2",
+        "P5c9f646ffa37"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Inefficient allocation strategies (static pre‑allocation, internal and external fragmentation) further waste space and reduce the feasible batch size.",
+      "cites": [
+        "Pe94eaf2fb658"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Mamba sidesteps this limitation by eliminating the KV cache entirely.",
+      "cites": [],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Its architecture replaces attention with selective state‑space models (SSMs) and does not include attention or MLP blocks, so it does not need to store past keys and values.",
+      "cites": [
+        "P37c05e216866",
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Because inference proceeds by a constant‑time recurrent scan that requires only the current hidden state, memory usage per token remains constant and independent of sequence length.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "This linear‑time, cache‑free computation allows Mamba to use much larger batch sizes and achieve 4–5× higher inference throughput than a comparable Transformer.",
+      "cites": [
+        "Pf8286b6624d3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The evidence does not establish the precise architectural mechanism by which Mamba replaces or eliminates the KV cache used in Transformers.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 10,
+      "sentence": "The specific design details beyond the absence of attention and the use of selective SSMs remain unresolved.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

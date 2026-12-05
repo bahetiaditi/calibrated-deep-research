@@ -4,27 +4,300 @@
   "subtype": "D2",
   "split": "test",
   "config": "agent",
-  "attempt": 0,
-  "thread_id": "agent:test:D2-03:a0",
+  "attempt": 1,
+  "thread_id": "agent:test:D2-03:a1",
   "resumed": "",
-  "terminal_decision": null,
-  "rule": null,
-  "score": null,
-  "calibrated": null,
-  "decision": {},
-  "final_report": "",
-  "draft": "",
-  "draft_mode": "",
-  "synthesis_log": [],
-  "critic_findings": [],
-  "premise_check": {},
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 1 of 1 core sub-question(s) resolved, 3 background not scored).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the peak GPU memory usage (in GB) reported for the model when the technique is applied?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.178895950317383,
+          "f2_mean_top3": 4.02481476465861,
+          "f3_score_gap": 3.3966548442840576,
+          "f4_independent_sources": 22.0,
+          "f5_contradiction_rate": 0.14285714285714285,
+          "f6_entailment_strength": 0.9375,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is the baseline memory consumption (in GB) of the model without the technique under the same experimental settings?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.630542278289795,
+          "f2_mean_top3": 2.91817307472229,
+          "f3_score_gap": 5.047091960906982,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What hardware (e.g., GPU model) and batch size were used for the memory measurements reported in the paper?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.8245168924331665,
+          "f2_mean_top3": 0.7784210940202078,
+          "f3_score_gap": 2.020150512456894,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What type of memory (e.g., peak GPU memory, parameter memory) is being measured for the reported memory savings?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.688716411590576,
+          "f2_mean_top3": 2.2796895106633506,
+          "f3_score_gap": 3.0647417306900024,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How much memory does it save?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nFlashAttention‑2 eliminates the quadratic memory growth of the attention matrix by recomputing intermediate tiles, turning the cost into a linear function of sequence length and thereby achieving “up to 10‑20× memory saving” compared with the naïve implementation [1]. The same linear‑memory property is highlighted in the original FlashAttention work, which frames the improvement as a shift from quadratic to linear memory usage [2].\n\nLow‑Rank Adaptation (LoRA) cuts the VRAM needed for training large Transformers by roughly two‑thirds: on a GPT‑3‑175B model the required memory drops from 1.2 TB to 350 GB [3]. Because LoRA stores only the low‑rank update matrices, the checkpoint size shrinks dramatically—from 350 GB to about 35 MB, a reduction of roughly 10 000× [3].\n\nQuantized finetuning with QLORA pushes the memory savings even further. *[unverified]* For a 65 B‑parameter model, the GPU memory required for finetuning falls from more than 780 GB to under 48 GB, a reduction of more than 15× [4]. QLORA’s double‑quantization step alone saves about 0.37 bits per parameter, which translates to roughly 3 GB less memory for a 65 B model [5]. *[partially supported]*\n\nWKVQuant targets the key/value cache of autoregressive Transformers, quantizing both weights and the cache to lower‑bit integers, but the paper does not provide explicit quantitative memory‑saving figures beyond the general claim that quantization “reduces memory consumption” [6].\n\nTaken together, the reported techniques achieve memory reductions ranging from an order‑of‑magnitude decrease in checkpoint size (LoRA), through multi‑fold savings in training VRAM (FlashAttention‑2, LoRA, QLORA), to modest per‑parameter bit‑level savings in cache quantization (WKVQuant). *[unverified]* The most concrete numbers are the 10‑20× saving of FlashAttention‑2, the 2/3 VRAM cut and 10 000× checkpoint compression of LoRA, and the >15× finetuning memory reduction of QLORA [1][3][4][5].\n\n## Verification\n\n7 of 10 claims are supported by the passages they cite.\n1 marked *partially supported*.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[5] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[6] WKVQuant: Quantizing Weight and Key/Value Cache for Large Language Models Gains More — 2402.12065v2 — Abstract — 2024-02-19\n",
+  "draft": "FlashAttention‑2 eliminates the quadratic memory growth of the attention matrix by recomputing intermediate tiles, turning the cost into a linear function of sequence length and thereby achieving “up to 10‑20× memory saving” compared with the naïve implementation [P5cf8c2ca505a]. The same linear‑memory property is highlighted in the original FlashAttention work, which frames the improvement as a shift from quadratic to linear memory usage [P3fc5de2a2483].\n\nLow‑Rank Adaptation (LoRA) cuts the VRAM needed for training large Transformers by roughly two‑thirds: on a GPT‑3‑175B model the required memory drops from 1.2 TB to 350 GB [P1da7c92076c5]. Because LoRA stores only the low‑rank update matrices, the checkpoint size shrinks dramatically—from 350 GB to about 35 MB, a reduction of roughly 10 000× [P1da7c92076c5].\n\nQuantized finetuning with QLORA pushes the memory savings even further. For a 65 B‑parameter model, the GPU memory required for finetuning falls from more than 780 GB to under 48 GB, a reduction of more than 15× [Pac41b561de86]. QLORA’s double‑quantization step alone saves about 0.37 bits per parameter, which translates to roughly 3 GB less memory for a 65 B model [P71eac611fba7].\n\nWKVQuant targets the key/value cache of autoregressive Transformers, quantizing both weights and the cache to lower‑bit integers, but the paper does not provide explicit quantitative memory‑saving figures beyond the general claim that quantization “reduces memory consumption” [Pc9990a996313].\n\nTaken together, the reported techniques achieve memory reductions ranging from an order‑of‑magnitude decrease in checkpoint size (LoRA), through multi‑fold savings in training VRAM (FlashAttention‑2, LoRA, QLORA), to modest per‑parameter bit‑level savings in cache quantization (WKVQuant). The most concrete numbers are the 10‑20× saving of FlashAttention‑2, the 2/3 VRAM cut and 10 000× checkpoint compression of LoRA, and the >15× finetuning memory reduction of QLORA [P5cf8c2ca505a][P1da7c92076c5][Pac41b561de86][P71eac611fba7].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "FlashAttention‑2 eliminates the quadratic memory growth of the attention matrix by recomputing intermediate tiles, turning the cost into a linear function of sequence length and thereby achieving “up to 10‑20× memory saving” compared with the naïve implementation [P5cf8c2ca505a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5cf8c2ca505a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage states memory becomes linear and up to 10‑20× saving",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The same linear‑memory property is highlighted in the original FlashAttention work, which frames the improvement as a shift from quadratic to linear memory usage [P3fc5de2a2483].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract highlights shift from quadratic to linear memory usage",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Low‑Rank Adaptation (LoRA) cuts the VRAM needed for training large Transformers by roughly two‑thirds: on a GPT‑3‑175B model the required memory drops from 1.2 TB to 350 GB [P1da7c92076c5].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P1da7c92076c5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage gives VRAM drop from 1.2 TB to 350 GB for GPT‑3‑175B",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because LoRA stores only the low‑rank update matrices, the checkpoint size shrinks dramatically—from 350 GB to about 35 MB, a reduction of roughly 10 000× [P1da7c92076c5].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P1da7c92076c5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage states checkpoint reduced from 350 GB to 35 MB (~10 000×)",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Quantized finetuning with QLORA pushes the memory savings even further.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence not found; need new query to locate source supporting QLORA memory savings.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "For a 65 B‑parameter model, the GPU memory required for finetuning falls from more than 780 GB to under 48 GB, a reduction of more than 15× [Pac41b561de86].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pac41b561de86"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage reports finetuning memory drops from >780 GB to <48 GB for a 65 B model",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "QLORA’s double‑quantization step alone saves about 0.37 bits per parameter, which translates to roughly 3 GB less memory for a 65 B model [P71eac611fba7].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P71eac611fba7"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Passage gives 0.373 bits/parameter reduction but does not mention the ~3 GB memory saving | Passage confirms bits reduction but lacks explicit GB figure, so claim is partially supported.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "WKVQuant targets the key/value cache of autoregressive Transformers, quantizing both weights and the cache to lower‑bit integers, but the paper does not provide explicit quantitative memory‑saving figures beyond the general claim that quantization “reduces memory consumption” [Pc9990a996313].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pc9990a996313"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage describes quantizing weights and KV cache and only gives a general memory‑reduction claim, matching the statement",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Taken together, the reported techniques achieve memory reductions ranging from an order‑of‑magnitude decrease in checkpoint size (LoRA), through multi‑fold savings in training VRAM (FlashAttention‑2, LoRA, QLORA), to modest per‑parameter bit‑level savings in cache quantization (WKVQuant).",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation; need to retrieve sources covering the range of memory reduction techniques.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The most concrete numbers are the 10‑20× saving of FlashAttention‑2, the 2/3 VRAM cut and 10 000× checkpoint compression of LoRA, and the >15× finetuning memory reduction of QLORA [P5cf8c2ca505a][P1da7c92076c5][Pac41b561de86][P71eac611fba7].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5cf8c2ca505a",
+        "P1da7c92076c5",
+        "Pac41b561de86",
+        "P71eac611fba7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Each numeric claim (10‑20× FlashAttention‑2, 2/3 VRAM cut, 10 000× LoRA checkpoint, >15× QLORA) is directly stated in the cited passages",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The technique saves memory.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explicitly states that the technique reduces memory usage, e.g., achieving up to 10‑20× memory saving.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5cf8c2ca505a"
+        ]
+      },
+      {
+        "text": "The amount of memory saved by the technique can be measured.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence provides quantitative measurements of memory saved (percentages and multiples), showing the amount can be measured.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P6fb6ea0c7fc7"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 1 presuppositions confirmed",
+    "error": null
+  },
   "budget": {
     "llm_calls_used": 19,
     "llm_calls_max": 25,
     "retrieval_calls_used": 18,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 641.07
+    "elapsed_s": 594.279
   },
   "node_visits": [
     "premise_checker",
@@ -50,10 +323,11 @@
     "synthesizer",
     "critic",
     "critic_router",
-    "decider"
+    "decider",
+    "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D2-03-a0-1796387591.jsonl",
-  "error": "ValueError: thresholds must satisfy 0 <= partial <= answer <= 1, got partial=0.695126, answer=0.6951255344985087",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D2-03-a1-1796392978.jsonl",
+  "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-04T12:43:52+00:00"
+  "finished_at": "2026-12-04T14:12:52+00:00"
 }

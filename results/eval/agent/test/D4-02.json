@@ -4,27 +4,144 @@
   "subtype": "D4",
   "split": "test",
   "config": "agent",
-  "attempt": 0,
-  "thread_id": "agent:test:D4-02:a0",
+  "attempt": 1,
+  "thread_id": "agent:test:D4-02:a1",
   "resumed": "",
-  "terminal_decision": null,
-  "rule": null,
-  "score": null,
-  "calibrated": null,
-  "decision": {},
-  "final_report": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.1959,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.70 (calibrated; 0 of 1 core sub-question(s) resolved). Not established: What is the current number of GitHub stars for the vLLM repository on GitHub?.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What is the current number of GitHub stars for the vLLM repository on GitHub?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the current number of GitHub stars for the vLLM repository on GitHub?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -2.3109445571899414,
+          "f2_mean_top3": -2.890974442164103,
+          "f3_score_gap": 1.4654407501220703,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": null
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.75,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The sources that describe vLLM (the arXiv paper and its discussion of the serving engine) do not report any GitHub star count for the vLLM repository [P42c2849a149a][P38b4a927221a]. Consequently, the current number of stars on the vLLM GitHub repository cannot be determined from the provided evidence.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How many GitHub stars does the vLLM repository have today?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.70 (calibrated; 0 of 1 core sub-question(s) resolved).\n\n**Not established:**\n\n- What is the current number of GitHub stars for the vLLM repository on GitHub?\n",
   "draft": "",
-  "draft_mode": "",
-  "synthesis_log": [],
-  "critic_findings": [],
-  "premise_check": {},
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The sources that describe vLLM (the arXiv paper and its discussion of the serving engine) do not report any GitHub star count for the vLLM repository [P42c2849a149a][P38b4a927221a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P42c2849a149a",
+        "P38b4a927221a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages contain no GitHub star information, directly implying the sources do not report a star count",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, the current number of stars on the vLLM GitHub repository cannot be determined from the provided evidence.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The sub-question is valid; a different query may locate the star count that was missed earlier)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The vLLM repository exists on GitHub",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that vLLM’s source code is publicly available at a GitHub URL, confirming the repository exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0d14e8dae4be"
+        ]
+      },
+      {
+        "text": "The vLLM repository has a star count on GitHub",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "None of the provided passages mention a star count for the vLLM GitHub repository.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
   "budget": {
     "llm_calls_used": 8,
     "llm_calls_max": 25,
     "retrieval_calls_used": 5,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 120.116
+    "elapsed_s": 51.009
   },
   "node_visits": [
     "premise_checker",
@@ -35,10 +152,11 @@
     "synthesizer",
     "critic",
     "critic_router",
-    "decider"
+    "decider",
+    "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D4-02-a0-1796389198.jsonl",
-  "error": "ValueError: thresholds must satisfy 0 <= partial <= answer <= 1, got partial=0.695126, answer=0.6951255344985087",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D4-02-a1-1796393572.jsonl",
+  "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-04T13:01:58+00:00"
+  "finished_at": "2026-12-04T14:13:43+00:00"
 }

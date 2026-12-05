@@ -1,0 +1,369 @@
+{
+  "id": "C14",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:C14:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5405,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5405,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5404726012907098,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.54 is between tau_partial 0.54 and tau_answer 0.70 (calibrated; 1 of 5 core sub-question(s) resolved, 1 background not scored). Not established: Which recent transformer-based language models (published after 2017) still use sinusoidal; Which recent transformer-based language models adopt alternative positional encoding metho; Do the full-text sections (model architecture or implementation details) of the paper desc (+1 more).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Which recent transformer-based language models (published after 2017) still use sinusoidal positional encoding?",
+      "could not establish: Which recent transformer-based language models adopt alternative positional encoding methods such as learned embeddings, rotary (RoPE), ALiBi, or xPos?",
+      "could not establish: Do the full-text sections (model architecture or implementation details) of the paper describing LLaMA mention using sinusoidal positional encoding or an alternative method?",
+      "could not establish: Do the full-text sections (model architecture or implementation details) of the paper describing PaLM mention using sinusoidal positional encoding or an alternative method?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which recent transformer-based language models (published after 2017) still use sinusoidal positional encoding?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.6681383848190308,
+          "f2_mean_top3": 0.12296415865421295,
+          "f3_score_gap": 1.4342546463012695,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "Which recent transformer-based language models adopt alternative positional encoding methods such as learned embeddings, rotary (RoPE), ALiBi, or xPos?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.9122942686080933,
+          "f2_mean_top3": -1.1771801710128784,
+          "f3_score_gap": 1.0271682739257812,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What positional encoding methods have been proposed after the original sinusoidal encoding—specifically learned absolute encodings, relative encodings (e.g., Shaw et al. 2018), rotary (RoPE), and ALiBi—and what reasons did the authors give for introducing each of these alternatives?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.524812698364258,
+          "f2_mean_top3": 2.1624996264775596,
+          "f3_score_gap": 4.303902745246887,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.0
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4.1",
+        "text": "Do the full-text sections (model architecture or implementation details) of the paper describing GPT‑4 mention using sinusoidal positional encoding or an alternative method?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.4271744191646576,
+          "f2_mean_top3": -0.1973507503668467,
+          "f3_score_gap": 2.2629439532756805,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 0.625,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "UNSUPPORTED",
+          "PARTIAL",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 2 supported, entailment 0.62, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq4.2",
+        "text": "Do the full-text sections (model architecture or implementation details) of the paper describing LLaMA mention using sinusoidal positional encoding or an alternative method?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.6558340787887573,
+          "f2_mean_top3": 0.14527730643749237,
+          "f3_score_gap": 4.308762192726135,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": 0.5,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq4.3",
+        "text": "Do the full-text sections (model architecture or implementation details) of the paper describing PaLM mention using sinusoidal positional encoding or an alternative method?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -4.748231410980225,
+          "f2_mean_top3": -6.7788106600443525,
+          "f3_score_gap": 4.072268009185791,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.7590691307323751
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.2,
+      "premise_grounding": 1.0,
+      "p": 0.540473
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.200)"
+    ],
+    "error": null,
+    "withheld_draft": "The original Transformer introduced fixed sinusoidal functions as a “parameter‑free” way to inject absolute or relative order into token embeddings, arguing that the linear relationship between offsets would let the model attend by relative position and even extrapolate to longer sequences [P05e2480e90f2][P612ab0153cf1]. Subsequent work quickly showed that learned positional embeddings achieve essentially the same performance as the sinusoids, and the authors of the original paper themselves reported near‑identical results when swapping the two [P58e7cc6e15d2]. \n\nSince then a variety of alternatives have been proposed and adopted. Rotary position embeddings (RoPE) rotate query and key vectors by frequency‑dependent angles, and have become a standard component of many large language models; analyses of RoPE‑based models show that they do not prevent retrieval‑head formation and can support long‑context recall [P18209444320f]. Energy‑Gated Attention and Morlet wavelet positional encoding replace the fixed sinusoids with learned Gaussian‑windowed wavelets that adapt the joint position‑frequency bias [P363421546dd6]. \n\nMore strikingly, recent experiments demonstrate that explicit positional encodings are not strictly required for causal Transformers to encode order. By training causal models without any positional signals, researchers observed that nearby token embeddings become more similar than distant ones, a pattern that emerges both in randomly initialized and fully trained networks, allowing the model to reconstruct positions from similarity alone [P3c4db852c621]. \n\nTaken together, the evidence indicates that sinusoidal encodings are no longer the sole or even dominant mechanism for representing word order. Modern architectures frequently employ learned embeddings, rotary embeddings, or wavelet‑based encodings, and some can infer order implicitly from the geometry of their hidden states. The sinusoidal scheme remains a viable baseline and is still used in certain settings, but the field has moved beyond it to a diverse set of positional‑bias techniques.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Is the original Transformer's sinusoidal position encoding still the way models represent word order?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.54 (recalibrated)\n\n## What the evidence establishes\n\nThe 2017 Transformer introduced sinusoidal positional encodings to inject order information, describing them as sine and cosine functions of different frequencies and noting that the wavelengths form a geometric progression that should help the model attend by relative positions and extrapolate to longer sequences [1][2]. The authors also experimented with learned positional embeddings and reported nearly identical performance, but chose the sinusoidal version for its extrapolation properties [2][3][4].\n\nSubsequent work shows that sinusoidal encodings are not the only mechanism for representing word order. *[unverified]* One study replaces fixed sinusoidal encodings with learned Morlet wavelet encodings, arguing that wavelet‑based positional information can provide complementary inductive biases to attention [5]. Another line of research demonstrates that causal Transformers can solve tasks requiring positional information even when no explicit positional encodings are supplied, because nearby token embeddings become more similar than distant ones, allowing the model to infer order implicitly [6]. Rotary position embeddings (RoPE), which rotate queries and keys by frequency‑dependent angles, have been examined for their impact on retrieval‑type attention heads, indicating that modern models adopt this alternative positional scheme [7].\n\nTogether, these findings indicate that while sinusoidal encodings were the original method, the field has moved beyond them, employing learned embeddings, wavelet‑based encodings, rotary embeddings, or even relying on emergent similarity patterns to capture order. *[unverified]* The evidence does not support the claim that sinusoidal encodings remain the default or sole way contemporary models represent word order.\n\nWhat could not be established from the available sources is which specific transformer‑based language models published after 2017 continue to use sinusoidal positional encoding, which adopt alternatives such as learned embeddings, RoPE, ALiBi, or xPos, and whether the LLaMA or PaLM papers mention sinusoidal or alternative encodings.\n\n## What could not be established\n\n- Which recent transformer-based language models (published after 2017) still use sinusoidal positional encoding?\n- Which recent transformer-based language models adopt alternative positional encoding methods such as learned embeddings, rotary (RoPE), ALiBi, or xPos?\n- Do the full-text sections (model architecture or implementation details) of the paper describing LLaMA mention using sinusoidal positional encoding or an alternative method?\n- Do the full-text sections (model architecture or implementation details) of the paper describing PaLM mention using sinusoidal positional encoding or an alternative method?\n\n## Verification\n\n5 of 7 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[2] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[3] Attention Is All You Need — 1706.03762v7 — Method — 2017-06-12\n[4] Attention Is All You Need — 1706.03762v7 — Method — 2017-06-12\n[5] Energy-Gated Attention and Wavelet Positional Encoding: Complementary Inductive Biases for Transformer Attention — 2605.26355v1 — Abstract — 2026-05-25\n[6] Position Information Emerges in Causal Transformers Without Positional Encodings via Similarity of Nearby Embeddings — 2501.00073v1 — Abstract — 2024-12-30\n[7] Does RoPE Prevent or Degrade Retrieval Heads? A Mechanistic Analysis Across Model Families — 2606.21249v1 — Abstract — 2026-06-19\n",
+  "draft": "The 2017 Transformer introduced sinusoidal positional encodings to inject order information, describing them as sine and cosine functions of different frequencies and noting that the wavelengths form a geometric progression that should help the model attend by relative positions and extrapolate to longer sequences [P05e2480e90f2][P612ab0153cf1]. The authors also experimented with learned positional embeddings and reported nearly identical performance, but chose the sinusoidal version for its extrapolation properties [P612ab0153cf1][P58e7cc6e15d2][P94e0e9b51c15].\n\nSubsequent work shows that sinusoidal encodings are not the only mechanism for representing word order. One study replaces fixed sinusoidal encodings with learned Morlet wavelet encodings, arguing that wavelet‑based positional information can provide complementary inductive biases to attention [P363421546dd6]. Another line of research demonstrates that causal Transformers can solve tasks requiring positional information even when no explicit positional encodings are supplied, because nearby token embeddings become more similar than distant ones, allowing the model to infer order implicitly [P3c4db852c621]. Rotary position embeddings (RoPE), which rotate queries and keys by frequency‑dependent angles, have been examined for their impact on retrieval‑type attention heads, indicating that modern models adopt this alternative positional scheme [P18209444320f].\n\nTogether, these findings indicate that while sinusoidal encodings were the original method, the field has moved beyond them, employing learned embeddings, wavelet‑based encodings, rotary embeddings, or even relying on emergent similarity patterns to capture order. The evidence does not support the claim that sinusoidal encodings remain the default or sole way contemporary models represent word order. \n\nWhat could not be established from the available sources is which specific transformer‑based language models published after 2017 continue to use sinusoidal positional encoding, which adopt alternatives such as learned embeddings, RoPE, ALiBi, or xPos, and whether the LLaMA or PaLM papers mention sinusoidal or alternative encodings.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The 2017 Transformer introduced sinusoidal positional encodings to inject order information, describing them as sine and cosine functions of different frequencies and noting that the wavelengths form a geometric progression that should help the model attend by relative positions and extrapolate to longer sequences [P05e2480e90f2][P612ab0153cf1].",
+      "sub_question_id": "sq4.1",
+      "cited_passage_ids": [
+        "P05e2480e90f2",
+        "P612ab0153cf1"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passages describe sinusoidal encodings, frequencies and geometric progression as in the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The authors also experimented with learned positional embeddings and reported nearly identical performance, but chose the sinusoidal version for its extrapolation properties [P612ab0153cf1][P58e7cc6e15d2][P94e0e9b51c15].",
+      "sub_question_id": "sq4.1",
+      "cited_passage_ids": [
+        "P612ab0153cf1",
+        "P58e7cc6e15d2",
+        "P94e0e9b51c15"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passages report experiments with learned embeddings, nearly identical performance and choice of sinusoidal for extrapolation",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Subsequent work shows that sinusoidal encodings are not the only mechanism for representing word order.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation found and retrieval budget exhausted; cannot verify claim.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "One study replaces fixed sinusoidal encodings with learned Morlet wavelet encodings, arguing that wavelet‑based positional information can provide complementary inductive biases to attention [P363421546dd6].",
+      "sub_question_id": "sq4.1",
+      "cited_passage_ids": [
+        "P363421546dd6"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage states MoPE replaces sinusoidal with learned Morlet wavelet encodings and offers complementary biases",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Another line of research demonstrates that causal Transformers can solve tasks requiring positional information even when no explicit positional encodings are supplied, because nearby token embeddings become more similar than distant ones, allowing the model to infer order implicitly [P3c4db852c621].",
+      "sub_question_id": "sq4.1",
+      "cited_passage_ids": [
+        "P3c4db852c621"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage shows causal transformers solve positional tasks without explicit encodings via similarity of nearby embeddings",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Rotary position embeddings (RoPE), which rotate queries and keys by frequency‑dependent angles, have been examined for their impact on retrieval‑type attention heads, indicating that modern models adopt this alternative positional scheme [P18209444320f].",
+      "sub_question_id": "sq4.2",
+      "cited_passage_ids": [
+        "P18209444320f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage describes RoPE rotating queries/keys by frequency‑dependent angles and analyzes its effect on retrieval heads",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Together, these findings indicate that while sinusoidal encodings were the original method, the field has moved beyond them, employing learned embeddings, wavelet‑based encodings, rotary embeddings, or even relying on emergent similarity patterns to capture order.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation found and retrieval budget exhausted; cannot verify claim.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model uses sinusoidal positional encoding.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The original Transformer paper explicitly states it uses sine and cosine functions (sinusoidal) for positional encodings.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P612ab0153cf1",
+          "P05e2480e90f2"
+        ]
+      },
+      {
+        "text": "Models represent word order.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The papers explain that Transformers need positional encodings to capture token order, showing models represent word order.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P05e2480e90f2",
+          "P690b0ae1f6c3"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 24,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 350.156
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C14-a0-1796406570.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T17:55:21+00:00"
+}

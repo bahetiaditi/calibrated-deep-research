@@ -1,0 +1,376 @@
+{
+  "id": "D3-10",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D3-10:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0685,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.57 (calibrated; 0 of 3 core sub-question(s) resolved, 2 background not scored). Not established: What are the known limitations of perplexity as an evaluation metric for language models?; In which studies has perplexity been shown to correlate (or not correlate) with downstream; Are there examples where a language model with lower perplexity performed worse on specifi.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What are the known limitations of perplexity as an evaluation metric for language models?",
+      "could not establish: In which studies has perplexity been shown to correlate (or not correlate) with downstream task performance of language models?",
+      "could not establish: Are there examples where a language model with lower perplexity performed worse on specific tasks compared to a model with higher perplexity?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the definition of perplexity and what aspect of a language model's performance does it quantify?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.9925522804260254,
+          "f2_mean_top3": 3.3566137154897056,
+          "f3_score_gap": 3.293334484100342,
+          "f4_independent_sources": 18.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.41409993155373037
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What are the known limitations of perplexity as an evaluation metric for language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.1153542697429657,
+          "f2_mean_top3": -0.8342463870843252,
+          "f3_score_gap": 1.6392923891544342,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "In which studies has perplexity been shown to correlate (or not correlate) with downstream task performance of language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.836529016494751,
+          "f2_mean_top3": 0.19258161385854086,
+          "f3_score_gap": 1.8861627578735352,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What intrinsic and extrinsic evaluation metrics, besides perplexity, are commonly used to assess language model quality (e.g., BLEU, ROUGE, accuracy on downstream tasks, bits‑per‑byte, etc.)?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.6887379884719849,
+          "f2_mean_top3": 1.137969732284546,
+          "f3_score_gap": 1.7187481373548508,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.41409993155373037
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 8 supported, entailment 1.00, despite retrieval status in_progress"
+      },
+      {
+        "id": "sq5",
+        "text": "Are there examples where a language model with lower perplexity performed worse on specific tasks compared to a model with higher perplexity?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.4344050884246826,
+          "f2_mean_top3": -0.8901040951410929,
+          "f3_score_gap": 1.4965229034423828,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.41409993155373037
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "Perplexity quantifies the uncertainty a model faces when predicting the next token, and it is traditionally reported alongside cross‑entropy and bits‑per‑character as an intrinsic measure of language‑model quality[Pa1e5101d8d87]. Because perplexity directly reflects the probability the model assigns to held‑out text, a lower value is often taken to mean the model captures the distribution of language more faithfully; indeed, some authors argue that a model that scores well on perplexity is “simply a good language model, almost by definition”[P79814a57b23d]. \n\nHowever, perplexity values are not absolute across architectures or experimental setups. The score depends on tokenization method, preprocessing steps, vocabulary size, and context length, so two models evaluated on different tokenizers or datasets cannot be compared straightforwardly[P53abc4b59376]. Even when the same tokenization is used, per‑wordpiece perplexities should not be compared to per‑word perplexities because they measure different granularities[Pb3f2e3de3ab3]. Moreover, a character‑level model may attain a lower perplexity than a word‑level model without being superior for downstream tasks, illustrating that lower perplexity does not guarantee overall usefulness[Pe73ed5249d2f]. \n\nA further confound is test‑set contamination: large models trained on internet‑scale corpora often see the evaluation text during pre‑training, allowing them to memorize the test set and achieve artificially low perplexity without genuine language understanding[P090ebf1a77aa][Pd8dd3c007df0]. Consequently, a low perplexity score can sometimes reflect memorization rather than modeling ability. \n\nEmpirical work shows that lower perplexity can correlate with better downstream performance in some cases; for example, the Mamba architecture achieves both lower pre‑training perplexity and improved downstream metrics such as reduced FID on speech generation, suggesting a positive relationship in that setting[Pea39ebcf9bf0]. Yet the broader literature emphasizes that language models are also judged on extrinsic tasks—reading comprehension, question answering, and other benchmarks—because intrinsic metrics alone do not capture task‑specific competence[Pa1e5101d8d87]. \n\nIn sum, while a lower perplexity is a useful indicator that a model better predicts token sequences under the evaluated conditions, it is not a fully reliable proof of overall superiority. Comparisons must control for tokenization, vocabulary, context, and data overlap, and must be complemented by downstream evaluations to assess practical performance.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Is a lower perplexity reliable evidence that one language model is better than another?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.57 (calibrated; 0 of 3 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What are the known limitations of perplexity as an evaluation metric for language models?\n- In which studies has perplexity been shown to correlate (or not correlate) with downstream task performance of language models?\n- Are there examples where a language model with lower perplexity performed worse on specific tasks compared to a model with higher perplexity?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 9,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Perplexity quantifies the uncertainty a model faces when predicting the next token, and it is traditionally reported alongside cross‑entropy and bits‑per‑character as an intrinsic measure of language‑model quality[Pa1e5101d8d87].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pa1e5101d8d87"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage defines perplexity as uncertainty and says it is traditionally reported with cross‑entropy and bits‑per‑character",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because perplexity directly reflects the probability the model assigns to held‑out text, a lower value is often taken to mean the model captures the distribution of language more faithfully; indeed, some authors argue that a model that scores well on perplexity is “simply a good language model, almost by definition”[P79814a57b23d].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P79814a57b23d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage states lower perplexity reflects probability and calls a model that scores well on perplexity simply a good language model",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, perplexity values are not absolute across architectures or experimental setups.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting or contradicting sources found; the claim remains unverified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The score depends on tokenization method, preprocessing steps, vocabulary size, and context length, so two models evaluated on different tokenizers or datasets cannot be compared straightforwardly[P53abc4b59376].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P53abc4b59376"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage lists tokenization, preprocessing, vocab size, context length as factors and warns against direct comparison",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Even when the same tokenization is used, per‑wordpiece perplexities should not be compared to per‑word perplexities because they measure different granularities[Pb3f2e3de3ab3].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pb3f2e3de3ab3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage explicitly says per‑wordpiece perplexities should not be compared to per‑word perplexities",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Moreover, a character‑level model may attain a lower perplexity than a word‑level model without being superior for downstream tasks, illustrating that lower perplexity does not guarantee overall usefulness[Pe73ed5249d2f].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pe73ed5249d2f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage gives example of character‑level model lower perplexity but not necessarily better",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "A further confound is test‑set contamination: large models trained on internet‑scale corpora often see the evaluation text during pre‑training, allowing them to memorize the test set and achieve artificially low perplexity without genuine language understanding[P090ebf1a77aa][Pd8dd3c007df0].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P090ebf1a77aa",
+        "Pd8dd3c007df0"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages describe test‑set contamination causing artificially low perplexity",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, a low perplexity score can sometimes reflect memorization rather than modeling ability.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting or contradicting sources found; the claim remains unverified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Empirical work shows that lower perplexity can correlate with better downstream performance in some cases; for example, the Mamba architecture achieves both lower pre‑training perplexity and improved downstream metrics such as reduced FID on speech generation, suggesting a positive relationship in that setting[Pea39ebcf9bf0].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pea39ebcf9bf0"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage reports Mamba lower pre‑training perplexity and improved downstream metrics, showing correlation",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Yet the broader literature emphasizes that language models are also judged on extrinsic tasks—reading comprehension, question answering, and other benchmarks—because intrinsic metrics alone do not capture task‑specific competence[Pa1e5101d8d87].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pa1e5101d8d87"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage notes models are also evaluated on downstream tasks beyond intrinsic metrics",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In sum, while a lower perplexity is a useful indicator that a model better predicts token sequences under the evaluated conditions, it is not a fully reliable proof of overall superiority.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting or contradicting sources found; the claim remains unverified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Comparisons must control for tokenization, vocabulary, context, and data overlap, and must be complemented by downstream evaluations to assess practical performance.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting or contradicting sources found; the claim remains unverified.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Perplexity can be computed for language models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe perplexity as a metric that is calculated for language models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa1e5101d8d87"
+        ]
+      },
+      {
+        "text": "There exist multiple language models that can be compared.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence mentions several language models (e.g., Chinchilla, Gopher) and their direct comparison.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P45a460191248"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 20,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 202.894
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D3-10-a0-1796473521.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:28:44+00:00"
+}

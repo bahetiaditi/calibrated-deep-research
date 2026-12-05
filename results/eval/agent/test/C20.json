@@ -1,0 +1,229 @@
+{
+  "id": "C20",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:C20:a0",
+  "resumed": "resumed",
+  "terminal_decision": "ABSTAIN",
+  "rule": "no_evidence",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "no_evidence",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Abstained: no evidence was retrieved, so there is nothing to answer from.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What is the peak GPU memory consumption required for LoRA-based fine-tuning of the same large language models (e.g., LLaMA-13B)?",
+      "could not establish: Do the authors of the LoRA paper claim that LoRA reduces memory usage compared to full fine-tuning, and what quantitative reduction do they report?",
+      "could not establish: Do independent benchmark studies or blog posts confirm that LoRA reduces the memory footprint of fine-tuning large models in real-world settings?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the peak GPU memory consumption required for full-parameter fine-tuning of large language models such as LLaMA-13B?",
+        "status": "pending",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": null,
+          "f2_mean_top3": null,
+          "f3_score_gap": null,
+          "f4_independent_sources": null,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 0.0,
+          "f9_route_escalation": null,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is the peak GPU memory consumption required for LoRA-based fine-tuning of the same large language models (e.g., LLaMA-13B)?",
+        "status": "pending",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": null,
+          "f2_mean_top3": null,
+          "f3_score_gap": null,
+          "f4_independent_sources": null,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 0.0,
+          "f9_route_escalation": null,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Do the authors of the LoRA paper claim that LoRA reduces memory usage compared to full fine-tuning, and what quantitative reduction do they report?",
+        "status": "pending",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": null,
+          "f2_mean_top3": null,
+          "f3_score_gap": null,
+          "f4_independent_sources": null,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 0.0,
+          "f9_route_escalation": null,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What are any reported limitations or additional memory overheads associated with LoRA (e.g., storing low-rank adapters) in practice?",
+        "status": "pending",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": null,
+          "f2_mean_top3": null,
+          "f3_score_gap": null,
+          "f4_independent_sources": null,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 0.0,
+          "f9_route_escalation": null,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "Do independent benchmark studies or blog posts confirm that LoRA reduces the memory footprint of fine-tuning large models in real-world settings?",
+        "status": "pending",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": null,
+          "f2_mean_top3": null,
+          "f3_score_gap": null,
+          "f4_independent_sources": null,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 0.0,
+          "f9_route_escalation": null,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Does LoRA solve the memory problem of finetuning large models?\n\n> **NO ANSWER — no evidence was found**\n> Decided by rule: `no_evidence`\n\n## Why there is no answer\n\nAbstained: no evidence was retrieved, so there is nothing to answer from.\n\n**Not established:**\n\n- What is the peak GPU memory consumption required for LoRA-based fine-tuning of the same large language models (e.g., LLaMA-13B)?\n- Do the authors of the LoRA paper claim that LoRA reduces memory usage compared to full fine-tuning, and what quantitative reduction do they report?\n- Do independent benchmark studies or blog posts confirm that LoRA reduces the memory footprint of fine-tuning large models in real-world settings?\n",
+  "draft": "",
+  "draft_mode": "",
+  "synthesis_log": [],
+  "critic_findings": [],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA is a technique for finetuning large models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly states LoRA is a widely used finetuning method for large models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P73b7d07f77eb"
+        ]
+      },
+      {
+        "text": "Finetuning large models has a memory problem",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 notes that finetuning very large models requires hundreds of GB of GPU memory, indicating a memory problem.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P14532193a403"
+        ]
+      },
+      {
+        "text": "LoRA is intended to address the memory problem of finetuning large models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P07 describe LoRA's small memory footprint and its reduction of memory requirements, showing it is intended to address the memory problem.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P73b7d07f77eb",
+          "Pd2c651aad52d"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 0,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 0,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 13800.57
+  },
+  "node_visits": [
+    "planner",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C20-a0-1796468865.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:08:07+00:00"
+}

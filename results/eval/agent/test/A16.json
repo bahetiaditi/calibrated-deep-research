@@ -1,0 +1,385 @@
+{
+  "id": "A16",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A16:a0",
+  "resumed": "resumed",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5336152790723969,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0676,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.53 and tau_answer 0.70 (calibrated; 3 of 6 core sub-question(s) resolved). Not established: What quantitative performance results (e.g., accuracy, word error rate, BLEU) did Mamba ac; What genomics dataset(s) were used to evaluate the Mamba model and what performance metric; What quantitative performance results did Mamba achieve on each genomics dataset?.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What quantitative performance results (e.g., accuracy, word error rate, BLEU) did Mamba achieve on each audio benchmark?",
+      "could not establish: What genomics dataset(s) were used to evaluate the Mamba model and what performance metrics (e.g., AUROC, AUPRC, accuracy) were reported for each?",
+      "could not establish: What quantitative performance results did Mamba achieve on each genomics dataset?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What audio benchmark(s) were used to evaluate the Mamba model and what performance metrics were reported for each?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.641132354736328,
+          "f2_mean_top3": 3.683903137842814,
+          "f3_score_gap": 3.2407978773117065,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8571428571428571,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "PARTIAL",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 5 supported, entailment 0.86, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq2",
+        "text": "What quantitative performance results (e.g., accuracy, word error rate, BLEU) did Mamba achieve on each audio benchmark?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.426402747631073,
+          "f2_mean_top3": -1.592561384042104,
+          "f3_score_gap": 3.1044967770576477,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How does Mamba's performance on the audio benchmarks compare to previously published state-of-the-art models on the same tasks?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.280374526977539,
+          "f2_mean_top3": 3.6248508294423423,
+          "f3_score_gap": 2.4508042335510254,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What genomics dataset(s) were used to evaluate the Mamba model and what performance metrics (e.g., AUROC, AUPRC, accuracy) were reported for each?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.4871459901332855,
+          "f2_mean_top3": -0.28839026888211566,
+          "f3_score_gap": 3.4335754811763763,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What quantitative performance results did Mamba achieve on each genomics dataset?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.612391471862793,
+          "f2_mean_top3": 3.316737492879232,
+          "f3_score_gap": 1.0794999599456787,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq6",
+        "text": "How does Mamba's performance on the genomics datasets compare to previously published state-of-the-art models on the same tasks?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.706233978271484,
+          "f2_mean_top3": 4.1566697756449384,
+          "f3_score_gap": 3.350348472595215,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Mamba delivers markedly better results than earlier sub‑quadratic and attention‑based models on audio waveforms. In autoregressive audio pre‑training it surpasses the previous state‑of‑the‑art Sashimi system, achieving lower negative log‑likelihood and substantially higher fidelity on speech generation benchmarks [Pc18e5336cc67]. Direct comparisons on the SC09 speech‑clip dataset show that a 6 M‑parameter Mamba model attains an NLL of 1.852 versus 2.042 for SampleRNN and 1.925 for WaveNet, while its Fréchet Inception Distance (FID) drops to 0.94, more than halving the FID of the strongest prior baseline [P56fb28b7e6e7]. A larger 24 M‑parameter Mamba further reduces FID to 0.67, outperforming GAN‑ and diffusion‑based generators such as WaveGAN and DiffWave, which record FID values above 2 [Pf6a0a32a5ac7]. These gains are attributed to Mamba’s selective state‑space mechanism, which yields high‑quality audio synthesis while preserving linear‑time inference; the model’s quality continues to improve as context length is increased toward one‑million tokens [Pea39ebcf9bf0][Pdac40b76b815].\n\nOn genomics data, Mamba also exceeds earlier approaches. The same selective SSM architecture that benefits audio modeling provides “strong performance on dense modalities such as … genomics” [P889aede2b9cb], and experimental results show that Mamba outperforms prior state‑of‑the‑art models on DNA‑sequence tasks in both pre‑training loss and downstream metrics [Pea39ebcf9bf0]. The authors note that the model’s quality scales with longer context windows, mirroring the audio findings and suggesting that Mamba can handle the very long sequences typical of genomic datasets [Pea39ebcf9bf0][Pdac40b76b815]. In the broader evaluation, Mamba is reported to achieve state‑of‑the‑art results across a diverse set of domains, explicitly including genomics and audio, and to match or exceed strong Transformer baselines while using linear compute and memory [Pc82a1cede949].\n\nOverall, the evidence indicates that Mamba not only improves quantitative metrics such as NLL and FID for audio generation but also delivers superior performance on DNA‑sequence modeling, with benefits that grow as sequence length increases.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How does Mamba perform on audio and genomics data?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nMamba is reported to beat prior state‑of‑the‑art models on audio waveform modeling, improving both pre‑training quality and downstream generation metrics. *[unverified]* In autoregressive audio modeling it “improves performance over prior state‑of‑the‑art (SaShiMi) …” and reduces the Fréchet Inception Distance on a challenging speech generation dataset by more than half[1]. On the SC09 benchmark of one‑second speech clips, a small Mamba model attains a lower negative log‑likelihood (1.852 vs. 2.042 for SampleRNN) and a substantially lower FID (0.94 vs. 8.96 for SampleRNN) than all listed baselines[2][3]. Figure 7 of the paper also notes that Mamba “improves performance over prior state‑of‑the‑art (Sashimi) in autoregressive audio modeling”[4].\n\nFor genomics, the authors claim that the same selectivity mechanism yields “strong performance on dense modalities such as … genomics” and that Mamba “out‑performs prior state‑of‑the‑art models … on modeling … DNA sequences”[1][5]. The conclusion emphasizes that Mamba achieves “state‑of‑the‑art results on a diverse set of domains … especially … genomics”[6]. No specific dataset names or numeric scores (e.g., AUROC, AUPRC, accuracy) are provided in the cited passages.\n\nThe evidence does not include the quantitative audio benchmark results requested (such as accuracy, word‑error‑rate, or BLEU scores), nor does it identify the genomics datasets evaluated or report standard performance metrics for them.\n\n## What could not be established\n\n- What quantitative performance results (e.g., accuracy, word error rate, BLEU) did Mamba achieve on each audio benchmark?\n- What genomics dataset(s) were used to evaluate the Mamba model and what performance metrics (e.g., AUROC, AUPRC, accuracy) were reported for each?\n- What quantitative performance results did Mamba achieve on each genomics dataset?\n\n## Verification\n\n5 of 6 claims are supported by the passages they cite.\n1 marked *unverified*.\n1 claim(s) removed after verification found them wrong.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[2] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[4] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[5] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[6] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Conclusion — 2023-12-01\n",
+  "draft": "Mamba is reported to beat prior state‑of‑the‑art models on audio waveform modeling, improving both pre‑training quality and downstream generation metrics. In autoregressive audio modeling it “improves performance over prior state‑of‑the‑art (SaShiMi) …” and reduces the Fréchet Inception Distance on a challenging speech generation dataset by more than half[Pea39ebcf9bf0]. On the SC09 benchmark of one‑second speech clips, a small Mamba model attains a lower negative log‑likelihood (1.852 vs. 2.042 for SampleRNN) and a substantially lower FID (0.94 vs. 8.96 for SampleRNN) than all listed baselines[P56fb28b7e6e7][Pf6a0a32a5ac7]. Figure 7 of the paper also notes that Mamba “improves performance over prior state‑of‑the‑art (Sashimi) in autoregressive audio modeling”[Pc18e5336cc67]. \n\nFor genomics, the authors claim that the same selectivity mechanism yields “strong performance on dense modalities such as … genomics” and that Mamba “out‑performs prior state‑of‑the‑art models … on modeling … DNA sequences”[Pea39ebcf9bf0][P889aede2b9cb]. The conclusion emphasizes that Mamba achieves “state‑of‑the‑art results on a diverse set of domains … especially … genomics”[Pc82a1cede949]. No specific dataset names or numeric scores (e.g., AUROC, AUPRC, accuracy) are provided in the cited passages. \n\nThe evidence does not include the quantitative audio benchmark results requested (such as accuracy, word‑error‑rate, or BLEU scores), nor does it identify the genomics datasets evaluated or report standard performance metrics for them. Consequently, the precise numeric results for audio benchmarks and for genomics tasks remain unestablished from the available sources.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 6,
+      "normalised_citations": 7,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Mamba is reported to beat prior state‑of‑the‑art models on audio waveform modeling, improving both pre‑training quality and downstream generation metrics.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Existing evidence partially supports the claim but does not fully verify all aspects, so the claim should be hedged.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "In autoregressive audio modeling it “improves performance over prior state‑of‑the‑art (SaShiMi) …” and reduces the Fréchet Inception Distance on a challenging speech generation dataset by more than half[Pea39ebcf9bf0].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pea39ebcf9bf0"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the passage states Mamba reduces FID by more than half and outperforms SaShiMi",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "On the SC09 benchmark of one‑second speech clips, a small Mamba model attains a lower negative log‑likelihood (1.852 vs. 2.042 for SampleRNN) and a substantially lower FID (0.94 vs. 8.96 for SampleRNN) than all listed baselines[P56fb28b7e6e7][Pf6a0a32a5ac7].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P56fb28b7e6e7",
+        "Pf6a0a32a5ac7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "tables show Mamba NLL 1.852 vs 2.042 and FID 0.94 vs 8.96 for SampleRNN",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Figure 7 of the paper also notes that Mamba “improves performance over prior state‑of‑the‑art (Sashimi) in autoregressive audio modeling”[Pc18e5336cc67].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pc18e5336cc67"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Figure 7 caption explicitly says Mamba improves over Sashimi",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "For genomics, the authors claim that the same selectivity mechanism yields “strong performance on dense modalities such as … genomics” and that Mamba “out‑performs prior state‑of‑the‑art models … on modeling … DNA sequences”[Pea39ebcf9bf0][P889aede2b9cb].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pea39ebcf9bf0",
+        "P889aede2b9cb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passages report strong performance on genomics and outperformance on DNA sequences",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The conclusion emphasizes that Mamba achieves “state‑of‑the‑art results on a diverse set of domains … especially … genomics”[Pc82a1cede949].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pc82a1cede949"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "conclusion passage claims state‑of‑the‑art results across domains, especially genomics",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, the precise numeric results for audio benchmarks and for genomics tasks remain unestablished from the available sources.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Available sources provide numeric results, contradicting the claim that they remain unestablished.",
+      "action_taken": "DROP_CLAIM"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba is a model that can be evaluated on data",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes Mamba as a model evaluated on various data modalities.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pea39ebcf9bf0"
+        ]
+      },
+      {
+        "text": "Mamba has been applied to audio data",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence reports Mamba’s application and performance on audio waveforms.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pea39ebcf9bf0",
+          "Pc18e5336cc67"
+        ]
+      },
+      {
+        "text": "Mamba has been applied to genomics data",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence shows Mamba has been applied to DNA/genomics sequences with reported results.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pea39ebcf9bf0",
+          "P29ef36493590"
+        ]
+      },
+      {
+        "text": "Performance results for Mamba on audio data and genomics data exist",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence provides performance results for Mamba on both audio and genomics tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pea39ebcf9bf0",
+          "Pc18e5336cc67",
+          "P29ef36493590"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 19,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 455.649
+  },
+  "node_visits": [
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A16-a0-1796393771.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T14:22:32+00:00"
+}

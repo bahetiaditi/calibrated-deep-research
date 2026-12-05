@@ -1,0 +1,328 @@
+{
+  "id": "B12",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B12:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6338,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6338,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0614,
+    "rationale": "Partial answer: score 0.63 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 2 of 3 core sub-question(s) resolved). Not established: What practical guidelines or default values are used for setting the scaling factor α for .",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What practical guidelines or default values are used for setting the scaling factor α for LoRA updates in common implementations (e.g., α = 1, α = 2·r, or other heuristics)?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What initialization method is used for the LoRA weight matrices (e.g., random Gaussian, zero initialization, or other) in the original LoRA paper?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.531859397888184,
+          "f2_mean_top3": 1.6921070019404094,
+          "f3_score_gap": 8.168474197387695,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.690280629705681
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How are LoRA updates scaled inside the model (e.g., multiplication by a factor α divided by the rank r) according to the LoRA methodology?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.200674533843994,
+          "f2_mean_top3": 2.018720547358195,
+          "f3_score_gap": 4.501369059085846,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8333333333333334,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What practical guidelines or default values are used for setting the scaling factor α for LoRA updates in common implementations (e.g., α = 1, α = 2·r, or other heuristics)?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.2357639074325562,
+          "f2_mean_top3": -1.5258007049560547,
+          "f3_score_gap": 1.3369814157485962,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.6666666666666666,
+      "premise_grounding": 1.0,
+      "p": 0.63376
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.667)"
+    ],
+    "error": null,
+    "withheld_draft": "LoRA represents a weight update as a low‑rank product ΔW = B A, where A ∈ ℝ^{r×k} and B ∈ ℝ^{d×r}. In practice the update is initialized so that ΔW starts at zero, which is achieved by setting one of the two matrices to zero and the other to a random Gaussian. The default in the PEFT library follows the scheme “B = 0, A ∼ 𝒩(0,σ²)” [P22913263a591][P2a030c1cacf7]. An alternative “A = 0, B ∼ 𝒩(0,σ²)” is also possible, but empirical work shows the former generally yields better performance [P22913263a591].\n\nDuring the forward pass the low‑rank contribution is scaled by a constant α divided by the rank r, i.e. α / r · B A x [P2a030c1cacf7]. This scaling makes the effective learning‑rate of the LoRA branch comparable to that of the base model and reduces the need to retune hyper‑parameters when the rank changes [P2a030c1cacf7]. In most implementations the scaling factor α is not tuned per experiment; instead it is set once when a rank is first tried and then kept fixed [P2a030c1cacf7]. Early LoRA work used α = 16 as a default [Pac8bf56e6177], while later practice often adopts α ≈ 2 r as a rule of thumb [Pac8bf56e6177] or a constant value such as α = 32 in recent large‑scale finetuning studies [Pde14ada873fc]. Thus, the scaling factor is typically chosen heuristically—either proportional to the rank (≈2 r) or as a fixed constant (e.g., 16 or 32)—and then left unchanged across training.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How is a LoRA update initialised and scaled, and how is the scaling factor set in practice?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.63 (recalibrated)\n\n## What the evidence establishes\n\nLoRA updates are typically introduced by freezing the pretrained weight matrix W₀ and adding a low‑rank change ΔW = B A, where A ∈ ℝ^{r×k} and B ∈ ℝ^{d×r} are trainable. *[unverified]* The common initialization sets A to a random Gaussian matrix and B to zero, which makes ΔW zero at the start of training and therefore leaves the model’s output unchanged initially [1][2]. An alternative scheme that swaps the zero and random initializations is also possible, but the default in the PEFT package follows the zero‑for‑B, random‑for‑A choice [1].\n\nDuring the forward pass the contribution of the LoRA branch is scaled by a factor α divided by the rank r, i.e. *[unverified]* (α/r) · B A x, so that the magnitude of the update can be controlled independently of the rank [2]. The original LoRA paper set α to the first rank value tried and did not tune it further, noting that this scaling reduces the need to retune hyper‑parameters when r changes [2].\n\nIn practice implementations adopt different concrete values for α. *[unverified]* One article reports using α = 32 as a standard choice, following conventions from other code bases [3]. Another source mentions that the original experiments used α = 16 and that a common rule of thumb is to choose α ≈ 2 r for language‑model fine‑tuning [4]. However, the evidence does not establish a single, universally accepted default or guideline for setting α across implementations [3][4]. The precise practical recommendation for the scaling factor therefore remains unresolved. *[unverified]*\n\n## What could not be established\n\n- What practical guidelines or default values are used for setting the scaling factor α for LoRA updates in common implementations (e.g., α = 1, α = 2·r, or other heuristics)?\n\n## Verification\n\n7 of 11 claims are supported by the passages they cite.\n4 marked *unverified*.\n\n## Sources\n\n[1] The Impact of Initialization on LoRA Finetuning Dynamics — 2406.08447v1 — Abstract — 2024-06-12\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[3] LoRA Without Regret - Thinking Machines Lab — https://thinkingmachines.ai/blog/lora\n[4] Medium — https://medium.com/@tayyibgondal2003/loralow-rank-adaptation-of-large-language-models-33f9d9d48984\n",
+  "draft": "LoRA updates are typically introduced by freezing the pretrained weight matrix W₀ and adding a low‑rank change ΔW = B A, where A ∈ ℝ^{r×k} and B ∈ ℝ^{d×r} are trainable. The common initialization sets A to a random Gaussian matrix and B to zero, which makes ΔW zero at the start of training and therefore leaves the model’s output unchanged initially [P22913263a591][P2a030c1cacf7]. An alternative scheme that swaps the zero and random initializations is also possible, but the default in the PEFT package follows the zero‑for‑B, random‑for‑A choice [P22913263a591].\n\nDuring the forward pass the contribution of the LoRA branch is scaled by a factor α divided by the rank r, i.e. (α/r) · B A x, so that the magnitude of the update can be controlled independently of the rank [P2a030c1cacf7]. The original LoRA paper set α to the first rank value tried and did not tune it further, noting that this scaling reduces the need to retune hyper‑parameters when r changes [P2a030c1cacf7].\n\nIn practice implementations adopt different concrete values for α. One article reports using α = 32 as a standard choice, following conventions from other code bases [Pde14ada873fc]. Another source mentions that the original experiments used α = 16 and that a common rule of thumb is to choose α ≈ 2 r for language‑model fine‑tuning [Pac8bf56e6177]. However, the evidence does not establish a single, universally accepted default or guideline for setting α across implementations [Pde14ada873fc][Pac8bf56e6177]. The precise practical recommendation for the scaling factor therefore remains unresolved.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "LoRA updates are typically introduced by freezing the pretrained weight matrix W₀ and adding a low‑rank change ΔW = B A, where A ∈ ℝ^{r×k} and B ∈ ℝ^{d×r} are trainable.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (The claim is likely true but no passage was retrieved; a new focused query may find supporting evidence.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The common initialization sets A to a random Gaussian matrix and B to zero, which makes ΔW zero at the start of training and therefore leaves the model’s output unchanged initially [P22913263a591][P2a030c1cacf7].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P22913263a591",
+        "P2a030c1cacf7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited papers state A random, B zero and ΔW zero initially",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "An alternative scheme that swaps the zero and random initializations is also possible, but the default in the PEFT package follows the zero‑for‑B, random‑for‑A choice [P22913263a591].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P22913263a591"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P22913263a591 confirms alternative scheme and default PEFT choice",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "During the forward pass the contribution of the LoRA branch is scaled by a factor α divided by the rank r, i.e.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Multiple distinct queries have already failed, indicating the corpus lacks a verifiable source.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "(α/r) · B A x, so that the magnitude of the update can be controlled independently of the rank [P2a030c1cacf7].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P2a030c1cacf7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P2a030c1cacf7 describes scaling by α/r and independent magnitude control",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The original LoRA paper set α to the first rank value tried and did not tune it further, noting that this scaling reduces the need to retune hyper‑parameters when r changes [P2a030c1cacf7].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P2a030c1cacf7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P2a030c",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In practice implementations adopt different concrete values for α.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Previous queries were vague; a more specific query could locate evidence about varied α values.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "One article reports using α = 32 as a standard choice, following conventions from other code bases [Pde14ada873fc].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pde14ada873fc"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage explicitly states that the article uses α = 32 as a standard practice from other implementations.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Another source mentions that the original experiments used α = 16 and that a common rule of thumb is to choose α ≈ 2 r for language‑model fine‑tuning [Pac8bf56e6177].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pac8bf56e6177"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage notes the original experiments used α = 16 and recommends α ≈ 2 r as a rule of thumb for fine‑tuning.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, the evidence does not establish a single, universally accepted default or guideline for setting α across implementations [Pde14ada873fc][Pac8bf56e6177].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pde14ada873fc",
+        "Pac8bf56e6177"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited sources give specific α values and a rule of thumb but do not present a single universal default, so they do not establish such a guideline.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The precise practical recommendation for the scaling factor therefore remains unresolved.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim asserts lack of consensus, but no sources were found to confirm this state.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA updates are initialized",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that LoRA matrices are initialized (B to zero and A random, or vice‑versa).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P22913263a591"
+        ]
+      },
+      {
+        "text": "LoRA updates are scaled",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 describes a scaling factor α applied to LoRA weight matrices, indicating the updates are scaled.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pde14ada873fc"
+        ]
+      },
+      {
+        "text": "A scaling factor is used for LoRA updates",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 explicitly mentions using a scaling factor α = 32 for LoRA updates.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pde14ada873fc"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 13,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 9,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 728.454
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B12-a0-1796398526.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T15:47:34+00:00"
+}

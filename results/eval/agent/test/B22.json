@@ -1,0 +1,254 @@
+{
+  "id": "B22",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B22:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.60 and tau_answer 0.70 (calibrated; 1 of 2 core sub-question(s) resolved). Not established: In the original Transformer paper (Vaswani et al., 2017), what method or formula do the au.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: In the original Transformer paper (Vaswani et al., 2017), what method or formula do the authors use to estimate the number of floating‑point operations (FLOPs) for the model?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "In the original Transformer paper (Vaswani et al., 2017), what method or formula do the authors use to estimate the number of floating‑point operations (FLOPs) for the model?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.5335208177566528,
+          "f2_mean_top3": 1.2421666781107585,
+          "f3_score_gap": 1.0292102098464966,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.125,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In the FlashAttention-2 paper, what approach, assumptions, or formula do the authors use to compute the FLOPs reported for their implementation?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.906579971313477,
+          "f2_mean_top3": 5.134668191274007,
+          "f3_score_gap": 1.9560065269470215,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.875,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 0.75,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "The FlashAttention‑2 paper states explicitly that its reported FLOP counts are obtained from a closed‑form expression that has been used in Megatron‑LM and many subsequent works. The authors compute the total FLOPs as \n\n\\(6\\;\\text{seq\\_len}\\times\\text{#params}+12\\;\\text{#layers}\\times\\text{hidden\\_dim}\\times\\text{seq\\_len}^{2}\\) \n\nwhere the first term accounts for the matrix‑multiply operations that multiply model weights by inputs, and the second term counts the operations required by the attention mechanism itself [Pee4c6714d0ed]. Although a causal mask would reduce the attention work by roughly one half, the authors deliberately retain the full term for consistency with the literature [Pee4c6714d0ed]. For the backward pass they multiply the forward‑pass count by 2.5, reflecting the two matmuls in the forward pass and five in the backward pass due to recomputation [P15fe4321fb1e][Pee4c6714d0ed]. An additional, more abstract statement notes that the attention computation follows the softmax of the product \\(QK^{\\top}\\) and therefore requires \\(\\mathcal{O}(N^{2}d)\\) FLOPs, where \\(N\\) is the sequence length and \\(d\\) the head dimension [Pcecd6448635a].\n\nIn contrast, the original Transformer paper (“Attention Is All You Need”) does not provide a formula or method for estimating FLOPs in the evidence set. No passage describes a FLOP accounting approach, nor does it reference the Megatron‑LM style calculation used later. Consequently, based on the available sources, the FLOP estimation methodology for the Transformer paper cannot be established [P5161f085f285] (absence of relevant content).",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How do the Transformer and FlashAttention-2 papers estimate the FLOPs they report?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nFlashAttention‑2 estimates FLOPs with an explicit arithmetic formula taken from the Megatron‑LM literature. *[unverified]* The authors state that they compute FLOPs as “6·seqlen·number of params + 12·number of layers·hidden dim·seqlen²” — the first term counting weight‑input multiplications and the second term counting attention operations [1]. Although a causal mask would halve the attention term, the paper deliberately retains the full expression for consistency with prior work [1]. For the forward pass they note that the attention kernel requires O(N² d) FLOPs, where N is the sequence length and d the head dimension [2]. The backward pass FLOPs are obtained by multiplying the forward‑pass count by 2.5, reflecting the extra matrix multiplications needed for gradient computation [3]. These FLOP counts are then used to report training throughput (e.g., up to 225 TFLOPs/s per A100 GPU) and model‑FLOP utilization percentages [4][5].\n\nIn contrast, the original Transformer paper (Vaswani et al., 2017) does not provide a documented method or formula for estimating FLOPs, and the available evidence contains no such description. *[unverified]* Consequently, the evidence does not establish how the Transformer paper estimated FLOPs.\n\n## What could not be established\n\n- In the original Transformer paper (Vaswani et al., 2017), what method or formula do the authors use to estimate the number of floating‑point operations (FLOPs) for the model?\n\n## Verification\n\n5 of 7 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n",
+  "draft": "FlashAttention‑2 estimates FLOPs with an explicit arithmetic formula taken from the Megatron‑LM literature. The authors state that they compute FLOPs as “6·seqlen·number of params + 12·number of layers·hidden dim·seqlen²” — the first term counting weight‑input multiplications and the second term counting attention operations [Pee4c6714d0ed]. Although a causal mask would halve the attention term, the paper deliberately retains the full expression for consistency with prior work [Pee4c6714d0ed]. For the forward pass they note that the attention kernel requires O(N² d) FLOPs, where N is the sequence length and d the head dimension [Pcecd6448635a]. The backward pass FLOPs are obtained by multiplying the forward‑pass count by 2.5, reflecting the extra matrix multiplications needed for gradient computation [P15fe4321fb1e]. These FLOP counts are then used to report training throughput (e.g., up to 225 TFLOPs/s per A100 GPU) and model‑FLOP utilization percentages [P4f463279a6c3][P2f2c3398a8a8].\n\nIn contrast, the original Transformer paper (Vaswani et al., 2017) does not provide a documented method or formula for estimating FLOPs, and the available evidence contains no such description. Consequently, the evidence does not establish how the Transformer paper estimated FLOPs [UNRESOLVED].",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "FlashAttention‑2 estimates FLOPs with an explicit arithmetic formula taken from the Megatron‑LM literature.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Need a source confirming the explicit arithmetic formula used by FlashAttention-2.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors state that they compute FLOPs as “6·seqlen·number of params + 12·number of layers·hidden dim·seqlen²” — the first term counting weight‑input multiplications and the second term counting attention operations [Pee4c6714d0ed].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pee4c6714d0ed"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage explicitly states the same FLOP formula and explains the two terms.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Although a causal mask would halve the attention term, the paper deliberately retains the full expression for consistency with prior work [Pee4c6714d0ed].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pee4c6714d0ed"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage notes the authors keep the full formula without halving for the causal mask, matching the claim.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "For the forward pass they note that the attention kernel requires O(N² d) FLOPs, where N is the sequence length and d the head dimension [Pcecd6448635a].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pcecd6448635a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage reports the attention kernel uses O(N² d) FLOPs, exactly as claimed.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The backward pass FLOPs are obtained by multiplying the forward‑pass count by 2.5, reflecting the extra matrix multiplications needed for gradient computation [P15fe4321fb1e].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P15fe4321fb1e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited text says backward‑pass FLOPs are 2.5× the forward count.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These FLOP counts are then used to report training throughput (e.g., up to 225 TFLOPs/s per A100 GPU) and model‑FLOP utilization percentages [P4f463279a6c3][P2f2c3398a8a8].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P4f463279a6c3",
+        "P2f2c3398a8a8"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both citations report up to 225 TFLOPs/s per A100 GPU and corresponding model‑FLOP utilization percentages.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In contrast, the original Transformer paper (Vaswani et al., 2017) does not provide a documented method or formula for estimating FLOPs, and the available evidence contains no such description.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Multiple retrieval attempts failed to find any evidence about the Transformer paper's FLOPs methodology.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Transformer paper includes an estimate of FLOPs.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No provided passage discusses the original Transformer paper estimating FLOPs.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "The FlashAttention-2 paper includes an estimate of FLOPs.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passage P03 states that FlashAttention-2 calculates FLOPs using a specific formula.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pee4c6714d0ed"
+        ]
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 14,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 7,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 272.464
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B22-a0-1796403093.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T16:56:05+00:00"
+}

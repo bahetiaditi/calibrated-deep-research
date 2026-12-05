@@ -1,0 +1,291 @@
+{
+  "id": "B19",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B19:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5507291180279641,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0505,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.55 and tau_answer 0.70 (calibrated; 2 of 4 core sub-question(s) resolved). Not established: What is the role of value vectors in the Transformer self-attention mechanism?; How are query, key, and value vectors derived from input token representations in the Tran.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What is the role of value vectors in the Transformer self-attention mechanism?",
+      "could not establish: How are query, key, and value vectors derived from input token representations in the Transformer self-attention mechanism?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the role of query vectors in the Transformer self-attention mechanism?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.677793025970459,
+          "f2_mean_top3": 2.400651733080546,
+          "f3_score_gap": 4.344813853502274,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4774127310061602
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In the Transformer self‑attention mechanism, how are attention scores computed using the dot product between query and key vectors?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.4363017082214355,
+          "f2_mean_top3": 4.225802580515544,
+          "f3_score_gap": 0.8919026851654053,
+          "f4_independent_sources": 17.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What is the role of value vectors in the Transformer self-attention mechanism?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.1827030181884766,
+          "f2_mean_top3": 2.5764569838841758,
+          "f3_score_gap": 2.207864999771118,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.15879534565366182
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "How are query, key, and value vectors derived from input token representations in the Transformer self-attention mechanism?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.2360451221466064,
+          "f2_mean_top3": 1.7273334662119548,
+          "f3_score_gap": 2.0025845915079117,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Self‑attention computes a new representation for each token by first turning the token’s hidden state into three vectors – a query, a key and a value – through learned linear projections ( W_q, W_k, W_v ) applied position‑wise [Pfc3b0312cbfc][P4bea7a6d24b0]. In a self‑attention layer the three sets of vectors all originate from the same source: the output of the previous encoder (or decoder) layer, so each token supplies its own query, key and value [Pb39266838dfa][Pfc3b0312cbfc]. \n\nThe query vector acts as a “search” signal: it is compared with every key vector in the sequence to produce a compatibility score. This score is the scaled dot‑product q_i^⊤ k_j divided by √d and then passed through a softmax to obtain attention weights [P45097a7366fe][P8511861ae03e]. The key vectors therefore encode the content against which queries are matched, while the values carry the information that will be aggregated. The final output for position i is the weighted sum of all value vectors, using the attention weights derived from the query–key compatibilities [P45097a7366fe][P8511861ae03e]. \n\nThus, queries determine which positions to attend to, keys provide the criteria for relevance, and values supply the data that is blended into the new representation. In encoder‑decoder attention the same mechanism applies but the queries come from the decoder side while keys and values are taken from the encoder output, illustrating that the source of each vector can be swapped across modules [Pb39266838dfa]. All three projection matrices are learned jointly with the rest of the Transformer, enabling the model to shape queries, keys and values to the task‑specific notion of similarity and information flow.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# What roles do queries, keys and values play in self-attention, and where do they come from?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nSelf‑attention works by turning each token into a query vector and a key vector and then measuring similarity between every query and all keys. *[unverified]* The similarity is computed as a scaled dot‑product, producing an attention score that quantifies how much one position should attend to another [1][2]. These scores are the basis for the information‑flow in the layer: they decide which positions influence the representation of a given token. *[unverified]* The mechanism also involves value vectors that are paired with the keys, but the available evidence does not clarify the precise functional role of the values beyond their inclusion in the key‑value pairs. Consequently, the evidence does not establish what the value vectors actually contribute to the attention output. Likewise, the corpus does not provide a clear description of how the query, key, and value vectors are obtained from the original token embeddings or hidden states; no source is cited that explains the transformation process. The evidence therefore supports the role of queries and keys in computing attention scores, while leaving the specific role of values and the derivation of all three vectors unresolved. *[unverified]*\n\n## What could not be established\n\n- What is the role of value vectors in the Transformer self-attention mechanism?\n- How are query, key, and value vectors derived from input token representations in the Transformer self-attention mechanism?\n\n## Verification\n\n1 of 4 claims are supported by the passages they cite.\n3 marked *unverified*.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n",
+  "draft": "Self‑attention works by turning each token into a query vector and a key vector and then measuring similarity between every query and all keys. The similarity is computed as a scaled dot‑product, producing an attention score that quantifies how much one position should attend to another [P8511861ae03e][P45097a7366fe]. These scores are the basis for the information‑flow in the layer: they decide which positions influence the representation of a given token. The mechanism also involves value vectors that are paired with the keys, but the available evidence does not clarify the precise functional role of the values beyond their inclusion in the key‑value pairs. Consequently, the evidence does not establish what the value vectors actually contribute to the attention output. Likewise, the corpus does not provide a clear description of how the query, key, and value vectors are obtained from the original token embeddings or hidden states; no source is cited that explains the transformation process. The evidence therefore supports the role of queries and keys in computing attention scores, while leaving the specific role of values and the derivation of all three vectors unresolved.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 2,
+      "normalised_citations": 1,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Self‑attention works by turning each token into a query vector and a key vector and then measuring similarity between every query and all keys.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Supported evidence exists for query/key similarity but was not cited, so a new distinct query can retrieve it.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The similarity is computed as a scaled dot‑product, producing an attention score that quantifies how much one position should attend to another [P8511861ae03e][P45097a7366fe].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8511861ae03e",
+        "P45097a7366fe"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages describe scaled dot‑product attention",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These scores are the basis for the information‑flow in the layer: they decide which positions influence the representation of a given token.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Evidence for attention scores governing token influence is available but missing citation, requiring a fresh query.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The evidence therefore supports the role of queries and keys in computing attention scores, while leaving the specific role of values and the derivation of all three vectors unresolved.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (Partial evidence exists for queries/keys and the claim notes unresolved parts, so a distinct query can retrieve the supporting portion.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Self-attention includes queries, keys, and values.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passages explicitly state that self‑attention uses Query, Key, and Value vectors.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P811fcf987000"
+        ]
+      },
+      {
+        "text": "Queries, keys, and values each have a specific role in self-attention.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes distinct roles: queries indicate what a token seeks, keys store each token’s information, and values provide the information to be combined.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P94100f03632d"
+        ]
+      },
+      {
+        "text": "Queries, keys, and values are derived from the input representations.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The sources explain that queries, keys, and values are obtained by linearly projecting the input representations.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5ceed7a00789"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 20,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 18,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 442.278
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B19-a0-1796402081.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T16:42:04+00:00"
+}

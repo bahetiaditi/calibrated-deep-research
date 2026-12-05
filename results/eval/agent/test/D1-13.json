@@ -1,0 +1,97 @@
+{
+  "id": "D1-13",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D1-13:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "premise_refuted",
+    "score": null,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (The original Transformer includes a recurrent layer. — The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.). What the evidence says instead: The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [],
+    "run_features": {
+      "fraction_resolved": null,
+      "premise_grounding": 0.0
+    },
+    "scorer_notes": [
+      "no sub-question to score"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How does the original Transformer's recurrent layer keep track of word order?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *The original Transformer includes a recurrent layer.*\n- *The recurrent layer of the original Transformer keeps track of word order.*\n\n**What the evidence says instead:** The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.\n",
+  "draft": "",
+  "draft_mode": "",
+  "synthesis_log": [],
+  "critic_findings": [],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer includes a recurrent layer.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The paper states the Transformer replaces recurrent layers with attention, dispensing with recurrence entirely.",
+        "correction": "The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.",
+        "cited_passage_ids": [
+          "Pabcec78c3ca1"
+        ]
+      },
+      {
+        "text": "The recurrent layer of the original Transformer keeps track of word order.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "Since the Transformer has no recurrent layer, it cannot use such a layer to track word order.",
+        "correction": "The original Transformer has no recurrent layer; word order is handled via positional embeddings, not recurrence.",
+        "cited_passage_ids": [
+          "Pabcec78c3ca1"
+        ]
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.",
+    "rationale": "false premise: The original Transformer includes a recurrent layer. — The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 2,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 2,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 31.22
+  },
+  "node_visits": [
+    "premise_checker",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D1-13-a0-1796469540.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:19:31+00:00"
+}

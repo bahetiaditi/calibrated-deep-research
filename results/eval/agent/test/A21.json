@@ -1,0 +1,307 @@
+{
+  "id": "A21",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A21:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5507,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5507,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5507291180279641,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.55 is between tau_partial 0.55 and tau_answer 0.70 (calibrated; 1 of 4 core sub-question(s) resolved). Not established: Which specific retriever model (e.g., Dense Passage Retriever) is used in the original Ret; What generator model does Retrieval-Augmented Generation (RAG) employ?; During fine-tuning of RAG, which parameters or sub-modules of the generator are updated?.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Which specific retriever model (e.g., Dense Passage Retriever) is used in the original Retrieval‑Augmented Generation (RAG) architecture as described in the primary literature?",
+      "could not establish: What generator model does Retrieval-Augmented Generation (RAG) employ?",
+      "could not establish: During fine-tuning of RAG, which parameters or sub-modules of the generator are updated?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which specific retriever model (e.g., Dense Passage Retriever) is used in the original Retrieval‑Augmented Generation (RAG) architecture as described in the primary literature?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.673707485198975,
+          "f2_mean_top3": 2.965203285217285,
+          "f3_score_gap": 3.5411840677261353,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What generator model does Retrieval-Augmented Generation (RAG) employ?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.039639949798584,
+          "f2_mean_top3": 0.6822670002778372,
+          "f3_score_gap": 1.0803326517343521,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "During fine-tuning of RAG, which parameters or sub-modules of the retriever are updated?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.3845367431640625,
+          "f2_mean_top3": 3.8053855895996094,
+          "f3_score_gap": 2.513748049736023,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.875,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 4.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "During fine-tuning of RAG, which parameters or sub-modules of the generator are updated?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.5259431600570679,
+          "f2_mean_top3": -0.5897953510284424,
+          "f3_score_gap": 0.4725470542907715,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.25,
+      "premise_grounding": 1.0,
+      "p": 0.550729
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.250)"
+    ],
+    "error": null,
+    "withheld_draft": "RAG couples a dense‑vector retriever with a seq2seq generator. The retriever is the Dense Passage Retriever (DPR), which consists of a BERT‑based query encoder that scores passages in a pre‑built dense index of Wikipedia articles [P941e15179e5b][P376cfa74986a]. The generator is a pre‑trained BART model that consumes the retrieved passage(s) together with the original query to produce the output sequence [P941e15179e5b][P179f4a6db00a]. \n\nDuring fine‑tuning the whole system is trained end‑to‑end, but only a subset of the retriever’s parameters are updated. The document encoder that produces the passage embeddings and the static index are kept fixed, while the query encoder (the BERT component that maps the input query to a dense vector) is fine‑tuned together with the BART generator [P3d4b842e0ace][P0fe66410c5a2]. Thus the parts that change are the query‑encoder weights of DPR and all of BART’s parameters; the passage‑encoder and index remain unchanged. \n\nBoth the retriever and generator can be jointly optimized by marginalising over the retrieved documents, either using a single passage for all tokens (RAG‑Sequence) or a different passage per token (RAG‑Token) [P46c165b10982][P0fe66410c5a2]. In practice, fine‑tuning therefore updates the query‑encoder side of the retriever and the full generator, leaving the non‑parametric memory (the dense Wikipedia index) untouched.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# What retriever and generator does RAG use, and which of their parts are updated during fine-tuning?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.55 (recalibrated)\n\n## What the evidence establishes\n\nRAG combines a pre‑trained neural retriever with a pre‑trained sequence‑to‑sequence generator, training them end‑to‑end so that the retrieved passages become a latent variable for generation [1][2][3]. The retriever is a dense vector index of Wikipedia accessed by a query encoder, while the generator is a transformer‑based seq2seq model that conditions on the input and the retrieved text [2][3]. During fine‑tuning both components are jointly learned: the query encoder of the retriever is updated, the generator’s parameters are updated, and the document encoder (and its index) are kept fixed to avoid costly re‑indexing [4].\n\nThe evidence does not establish which specific retriever model (e.g., Dense Passage Retriever) is used in the original RAG architecture. The evidence does not establish which particular generator model (e.g., BART) is employed in the original RAG description. The evidence does not establish which sub‑modules or parameters of the generator are updated versus frozen during fine‑tuning.\n\n## What could not be established\n\n- Which specific retriever model (e.g., Dense Passage Retriever) is used in the original Retrieval‑Augmented Generation (RAG) architecture as described in the primary literature?\n- What generator model does Retrieval-Augmented Generation (RAG) employ?\n- During fine-tuning of RAG, which parameters or sub-modules of the generator are updated?\n\n## Verification\n\n3 of 3 claims are supported by the passages they cite.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Method — 2020-05-22\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "RAG combines a pre‑trained neural retriever with a pre‑trained sequence‑to‑sequence generator, training them end‑to‑end so that the retrieved passages become a latent variable for generation [P179f4a6db00a][P941e15179e5b][P0fe66410c5a2]. The retriever is a dense vector index of Wikipedia accessed by a query encoder, while the generator is a transformer‑based seq2seq model that conditions on the input and the retrieved text [P941e15179e5b][P0fe66410c5a2]. During fine‑tuning both components are jointly learned: the query encoder of the retriever is updated, the generator’s parameters are updated, and the document encoder (and its index) are kept fixed to avoid costly re‑indexing [P3d4b842e0ace]. \n\nThe evidence does not establish which specific retriever model (e.g., Dense Passage Retriever) is used in the original RAG architecture [unresolved]. The evidence does not establish which particular generator model (e.g., BART) is employed in the original RAG description [unresolved]. The evidence does not establish which sub‑modules or parameters of the generator are updated versus frozen during fine‑tuning [unresolved].",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "RAG combines a pre‑trained neural retriever with a pre‑trained sequence‑to‑sequence generator, training them end‑to‑end so that the retrieved passages become a latent variable for generation [P179f4a6db00a][P941e15179e5b][P0fe66410c5a2].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P179f4a6db00a",
+        "P941e15179e5b",
+        "P0fe66410c5a2"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passages describe RAG as combining a pre‑trained neural retriever with a pre‑trained seq2seq generator and being trained end‑to‑end",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The retriever is a dense vector index of Wikipedia accessed by a query encoder, while the generator is a transformer‑based seq2seq model that conditions on the input and the retrieved text [P941e15179e5b][P0fe66410c5a2].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P941e15179e5b",
+        "P0fe66410c5a2"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passages state the retriever is a dense vector index accessed by a query encoder and the generator is a transformer‑based seq2seq model conditioned on input and retrieved text",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "During fine‑tuning both components are jointly learned: the query encoder of the retriever is updated, the generator’s parameters are updated, and the document encoder (and its index) are kept fixed to avoid costly re‑indexing [P3d4b842e0ace].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P3d4b842e0ace"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage says the query encoder and generator are fine‑tuned while the document encoder and its index are kept fixed",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "RAG uses a retriever component.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P03 states RAG leverages a retriever component.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0fe66410c5a2"
+        ]
+      },
+      {
+        "text": "RAG uses a generator component.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P03 states RAG leverages a generator component.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0fe66410c5a2"
+        ]
+      },
+      {
+        "text": "RAG can be fine-tuned.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P09 notes that RAG models are fine‑tuned on downstream tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P179f4a6db00a"
+        ]
+      },
+      {
+        "text": "During fine-tuning, parts of RAG's retriever and generator are updated.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P12 explains that during fine‑tuning the query encoder (retriever) and the BART generator are updated.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3d4b842e0ace"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 18,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 17,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 474.897
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A21-a0-1796395721.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T14:56:36+00:00"
+}

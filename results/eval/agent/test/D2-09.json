@@ -1,0 +1,200 @@
+{
+  "id": "D2-09",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D2-09:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 1 of 1 core sub-question(s) resolved).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: How many layers does the model have?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "How many layers does the model have?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.7649070024490356,
+          "f2_mean_top3": -0.3263821204503377,
+          "f3_score_gap": 3.7640888690948486,
+          "f4_independent_sources": 16.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 3 supported, entailment 1.00, despite retrieval status abandoned"
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How many layers does the model have?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nThe canonical Transformer introduced by Vaswani et al. is built with six encoder layers and six decoder layers, often described as a “6L‑6L” architecture (i.e., twelve layers in total)[1]. In a separate instructional notebook, the authors construct a small Transformer that contains four layers, each with four attention heads[2]. An empirical comparison of linear and quadratic attention explicitly evaluates two depths: a three‑layer model and a six‑layer model, referring to them as the “3‑layer model” and the “6‑layer linear model” respectively[3][4].\n\nThus, the number of layers varies with the specific model under discussion: the original Transformer‑base uses six layers per component, the tutorial example uses four layers, and the attention‑depth study examines both three‑ and six‑layer configurations. *[unverified]*\n\n## What could not be established\n\n- How many layers does the model have?\n\n## Verification\n\n3 of 4 claims are supported by the passages they cite.\n1 marked *unverified*.\n\n## Sources\n\n[1] [2106.09650] Multi-head or Single-head? An Empirical Comparison for Transformer Training — https://ar5iv.labs.arxiv.org/html/2106.09650\n[2] Tutorial 6: Transformers and Multi-Head Attention — UvA DL Notebooks v1.2 documentation — https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial6/Transformers_and_MHAttention.html\n[3] In-Context Learning in Linear vs. Quadratic Attention Models: An Empirical Study on Regression Tasks — https://arxiv.org/html/2602.17171\n[4] In-Context Learning in Linear vs. Quadratic Attention Models: An Empirical Study on Regression Tasks — https://arxiv.org/html/2602.17171\n",
+  "draft": "The canonical Transformer introduced by Vaswani et al. is built with six encoder layers and six decoder layers, often described as a “6L‑6L” architecture (i.e., twelve layers in total)[P69732df2da6a]. \nIn a separate instructional notebook, the authors construct a small Transformer that contains four layers, each with four attention heads[P29d7e23e4da6]. \nAn empirical comparison of linear and quadratic attention explicitly evaluates two depths: a three‑layer model and a six‑layer model, referring to them as the “3‑layer model” and the “6‑layer linear model” respectively[P33e08d1b19e2][Pc6b953ae6b5f]. \n\nThus, the number of layers varies with the specific model under discussion: the original Transformer‑base uses six layers per component, the tutorial example uses four layers, and the attention‑depth study examines both three‑ and six‑layer configurations.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 1,
+      "normalised_citations": 1,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 4,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The canonical Transformer introduced by Vaswani et al. is built with six encoder layers and six decoder layers, often described as a “6L‑6L” architecture (i.e., twelve layers in total)[P69732df2da6a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P69732df2da6a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage states the original Transformer-base model has 6 encoder and 6 decoder layers, matching the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In a separate instructional notebook, the authors construct a small Transformer that contains four layers, each with four attention heads[P29d7e23e4da6].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P29d7e23e4da6"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited notebook explicitly says it uses 4 layers with 4 attention heads each",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "An empirical comparison of linear and quadratic attention explicitly evaluates two depths: a three‑layer model and a six‑layer model, referring to them as the “3‑layer model” and the “6‑layer linear model” respectively[P33e08d1b19e2][Pc6b953ae6b5f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P33e08d1b19e2",
+        "Pc6b953ae6b5f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages refer to a 3‑layer and a 6‑layer linear model, confirming the evaluation of those depths",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, the number of layers varies with the specific model under discussion: the original Transformer‑base uses six layers per component, the tutorial example uses four layers, and the attention‑depth study examines both three‑ and six‑layer configurations.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim is likely true but prior generic queries missed the specific phrasing needed to locate supporting passages)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The model exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages discuss concrete models (e.g., vLLM, Transformers), confirming that a model exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P37577903d36e"
+        ]
+      },
+      {
+        "text": "The model has layers.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages explicitly state that models are composed of multiple layers (e.g., \"stack of N = 6 identical layers\").",
+        "correction": "",
+        "cited_passage_ids": [
+          "P13141459dbda"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 12,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 5,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 200.66
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D2-09-a0-1796470179.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:32:59+00:00"
+}

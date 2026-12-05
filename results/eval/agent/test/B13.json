@@ -1,0 +1,356 @@
+{
+  "id": "B13",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B13:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 3 background not scored). Not established: How does the S4 formulation express a state space model mathematically (e.g., the A, B, C,; What computational techniques does S4 use (such as HiPPO initialization, diagonalization, .",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: How does the S4 formulation express a state space model mathematically (e.g., the A, B, C, D matrices and the resulting convolution kernel)?",
+      "could not establish: What computational techniques does S4 use (such as HiPPO initialization, diagonalization, and fast convolution) to make the state space model efficiently implementable in a neural network?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "According to the Structured State Space (S4) paper, how do the authors define a state‑space model for sequence modeling and signal processing, including its mathematical form?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.510805606842041,
+          "f2_mean_top3": 4.038130283355713,
+          "f3_score_gap": 4.844510912895203,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.5625,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "UNSUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "UNSUPPORTED",
+          "PARTIAL",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2.1",
+        "text": "What is the Structured State Space (S4) model?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -4.611267566680908,
+          "f2_mean_top3": -5.633713563283284,
+          "f3_score_gap": 2.9110593795776367,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2.2",
+        "text": "What problem does the Structured State Space (S4) model aim to solve in deep learning?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.7950141429901123,
+          "f2_mean_top3": -3.22489603360494,
+          "f3_score_gap": 8.195680856704712,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.8836413415468857
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How does the S4 formulation express a state space model mathematically (e.g., the A, B, C, D matrices and the resulting convolution kernel)?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.4425106048583984,
+          "f2_mean_top3": 1.649152398109436,
+          "f3_score_gap": 2.7217785716056824,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What computational techniques does S4 use (such as HiPPO initialization, diagonalization, and fast convolution) to make the state space model efficiently implementable in a neural network?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.1054535061120987,
+          "f2_mean_top3": -0.3373995174964269,
+          "f3_score_gap": 0.6131932586431503,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "A state space model is a mathematical framework that describes how a system’s internal (latent) state evolves over time in response to inputs, typically using differential or difference equations, and can be viewed as any recurrent process with a hidden state [P3b1f16eb494c][P810add35da09]. In engineering and statistics this formulation underlies Kalman filters, hidden Markov models, linear dynamical systems, dynamic causal modeling, and Markov decision processes, illustrating its broad applicability across control, signal processing, and reinforcement learning [P3b1f16eb494c]. The core idea is that the current state is a function of the previous state and the new input, so the model naturally captures temporal dependencies [Pd9e980fc714b].\n\nStructured state space models (S4) adapt the classic state‑space formulation for deep learning by specifying a continuous‑time linear system with matrices A, B, C and a discretization step Δ, then converting the recurrence into a convolution‑like operation that can be evaluated with linear‑time algorithms [Pd9d54fa5ba92][Pd9e980fc714b]. Because the parameters (Δ, A, B, C) are constant across time, the system is time‑invariant, which permits the use of clever alternate computation paths that avoid materializing the full D·N hidden state and instead rely on a pre‑computed kernel applied to the input sequence [Pd9d54fa5ba92]. This kernel can be expressed as a matrix multiplication or 1‑D convolution, making the S4 layer differentiable and directly implementable as a neural‑network module that participates in back‑propagation [Pd9d54fa5ba92][Pf09ecaa6be0b]. \n\nA hardware‑aware algorithm further exploits the memory hierarchy of modern GPUs to compute the kernel efficiently, achieving O(L) time and memory scaling with sequence length L, which is essential for training long‑sequence models at scale [Pf09ecaa6be0b]. When embedded in architectures such as Mamba, the S4 layer provides context‑dependent reasoning without attention while retaining the ability to learn representations through gradient descent, thereby turning the abstract state‑space recurrence into a practical neural computation [Pc82a1cede949].",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What is a state space model, and how does the S4 formulation turn it into something a neural network can compute?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 3 background not scored).\n\n**Not established:**\n\n- How does the S4 formulation express a state space model mathematically (e.g., the A, B, C, D matrices and the resulting convolution kernel)?\n- What computational techniques does S4 use (such as HiPPO initialization, diagonalization, and fast convolution) to make the state space model efficiently implementable in a neural network?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 0,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "A state space model is a mathematical framework that describes how a system’s internal (latent) state evolves over time in response to inputs, typically using differential or difference equations, and can be viewed as any recurrent process with a hidden state [P3b1f16eb494c][P810add35da09].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P3b1f16eb494c",
+        "P810add35da09"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages define state space models as frameworks describing latent state evolution via differential equations and as any recurrent process with hidden state.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In engineering and statistics this formulation underlies Kalman filters, hidden Markov models, linear dynamical systems, dynamic causal modeling, and Markov decision processes, illustrating its broad applicability across control, signal processing, and reinforcement learning [P3b1f16eb494c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P3b1f16eb494c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P3b1f16eb494c lists Kalman filters, HMMs, LDS, DCM, and MDPs as applications of the formulation.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The core idea is that the current state is a function of the previous state and the new input, so the model naturally captures temporal dependencies [Pd9e980fc714b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pd9e980fc714b"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "The cited passage does not explicitly state that the current state is a function of the previous state and new input. | No evidence found to support the claim and retrieval budget is exhausted, leaving a gap.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Structured state space models (S4) adapt the classic state‑space formulation for deep learning by specifying a continuous‑time linear system with matrices A, B, C and a discretization step Δ, then converting the recurrence into a convolution‑like operation that can be evaluated with linear‑time algorithms [Pd9d54fa5ba92][Pd9e980fc714b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pd9d54fa5ba92",
+        "Pd9e980fc714b"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Pd9d54fa5ba92 confirms the continuous‑time system with matrices Δ, A, B, C, but does not mention converting the recurrence into a convolution‑like operation or linear‑time evaluation. | The source confirms part of the claim but omits the convolution-like operation and linear‑time evaluation, so the evidence is mixed.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Because the parameters (Δ, A, B, C) are constant across time, the system is time‑invariant, which permits the use of clever alternate computation paths that avoid materializing the full D·N hidden state and instead rely on a pre‑computed kernel applied to the input sequence [Pd9d54fa5ba92].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pd9d54fa5ba92"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Pd9d54fa5ba92 notes constant parameters make the system time‑invariant and enable clever alternate computation paths that avoid materializing the full hidden state.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This kernel can be expressed as a matrix multiplication or 1‑D convolution, making the S4 layer differentiable and directly implementable as a neural‑network module that participates in back‑propagation [Pd9d54fa5ba92][Pf09ecaa6be0b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pd9d54fa5ba92",
+        "Pf09ecaa6be0b"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "Neither cited passage describes the kernel as a matrix multiplication or 1‑D convolution nor links it to differentiability and back‑propagation. | The claim lacks any supporting passage and cannot be verified with the available corpus.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "A hardware‑aware algorithm further exploits the memory hierarchy of modern GPUs to compute the kernel efficiently, achieving O(L) time and memory scaling with sequence length L, which is essential for training long‑sequence models at scale [Pf09ecaa6be0b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pf09ecaa6be0b"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Pf09ecaa6be0b mentions a hardware‑aware algorithm exploiting the memory hierarchy, but does not state the O(L) time and memory scaling. | The passage mentions a hardware‑aware algorithm but does not state the O(L) scaling, resulting in mixed evidence.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "When embedded in architectures such as Mamba, the S4 layer provides context‑dependent reasoning without attention while retaining the ability to learn representations through gradient descent, thereby turning the abstract state‑space recurrence into a practical neural computation [Pc82a1cede949].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pc82a1cede949"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Pc82a1cede949 confirms context‑dependent reasoning without attention in Mamba, but does not explicitly mention learning via gradient descent. | The source validates context‑dependent reasoning without attention but does not mention gradient‑descent learning, yielding mixed support.",
+      "action_taken": "HEDGE"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A state space model exists as a defined concept",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages define state space models as a class of models for dynamic systems, establishing the concept exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P810add35da09",
+          "P3b1f16eb494c"
+        ]
+      },
+      {
+        "text": "An S4 formulation exists that is related to state space models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence states that Structured State Space (S4) models are a recent class of sequence models broadly related to classical state space models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pd9d54fa5ba92"
+        ]
+      },
+      {
+        "text": "The S4 formulation can be transformed into a computation that a neural network can perform",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The S4 formulation is described with discrete parameters and is noted to be a standalone sequence transformation that can be incorporated into end‑to‑end neural network architectures.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pcdd4f800bbbe",
+          "P6b178c3d1622"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 20,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 643.559
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B13-a0-1796399254.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T15:58:18+00:00"
+}

@@ -1,0 +1,262 @@
+{
+  "id": "A23",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A23:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5677,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5677,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.57 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 1 of 3 core sub-question(s) resolved). Not established: What F1 score (or other reported metric) did each identified Transformer model achieve on ; How does the Transformer's reported performance on the English Penn Treebank constituency .",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What F1 score (or other reported metric) did each identified Transformer model achieve on the English Penn Treebank test set for constituency parsing?",
+      "could not establish: How does the Transformer's reported performance on the English Penn Treebank constituency parsing benchmark compare to the previous state-of-the-art results in the same papers?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which papers report evaluating a Transformer model on English Penn Treebank constituency parsing?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.839958906173706,
+          "f2_mean_top3": -1.6234920819600422,
+          "f3_score_gap": 5.671489953994751,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 4 supported, entailment 1.00, despite retrieval status abandoned"
+      },
+      {
+        "id": "sq2",
+        "text": "What F1 score (or other reported metric) did each identified Transformer model achieve on the English Penn Treebank test set for constituency parsing?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.4528842270374298,
+          "f2_mean_top3": -0.9542751212914785,
+          "f3_score_gap": 3.530901461839676,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How does the Transformer's reported performance on the English Penn Treebank constituency parsing benchmark compare to the previous state-of-the-art results in the same papers?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.14017653465271,
+          "f2_mean_top3": 0.7653219203154246,
+          "f3_score_gap": 3.985923647880554,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.42857142857142855,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.3333333333333333,
+      "premise_grounding": 1.0,
+      "p": 0.567724
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.333)"
+    ],
+    "error": null,
+    "withheld_draft": "The Transformer was evaluated on the Wall Street Journal (WSJ) portion of the Penn Treebank and achieved an F1 score of 91.3 when trained only on the 40 K WSJ sentences, and 92.7 when trained in a semi‑supervised setting that added roughly 17 M high‑confidence sentences [P2ca4c5cff8e3][Pb8e2a669a0eb]. These results placed the model above most previously reported discriminative parsers—Vinyals & Kaiser (88.3 F1), Petrov et al. (90.4 F1), and Zhu et al. (90.4 F1)—but just shy of the best discriminative system, the Recurrent Neural Network Grammar (91.7 F1) [P2ca4c5cff8e3][Pb8e2a669a0eb]. In the semi‑supervised regime the Transformer also outperformed the BerkeleyParser and other RNN sequence‑to‑sequence models, yet remained below the top generative approaches such as Dyer et al. (93.3 F1) [Pb8e2a669a0eb]. The authors describe the architecture used for these experiments as a four‑layer Transformer with a model dimension of 1024, trained on the WSJ data and, for the larger setting, on additional high‑confidence and BerkeleyParser corpora [P5d1454f64698]. Notably, the model required no task‑specific tuning beyond the standard hyper‑parameters used for machine translation, yet still “generalizes well to English constituency parsing” and performs competitively even with limited training data [P5161f085f285][Pb8e2a669a0eb]. Thus, the Transformer proved capable of achieving near‑state‑of‑the‑art parsing accuracy, surpassing many earlier discriminative parsers while falling short of the very highest scores reported by specialized RNN‑based grammars.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How well did the Transformer do on English constituency parsing?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.57 (recalibrated)\n\n## What the evidence establishes\n\nThe original paper reports that a four‑layer Transformer trained on the Wall Street Journal portion of the Penn Treebank achieved an F1 score of 91.3 on the WSJ‑only test set [1]. When the same architecture was trained in a semi‑supervised setting using additional high‑confidence and BerkeleyParser corpora, its F1 rose to 92.7 [2]. These results are described as “surprisingly well” because the model outperformed all previously reported discriminative parsers except the Recurrent Neural Network Grammar [2], and it also beat the BerkeleyParser despite being trained only on the 40 K WSJ sentences [2].\n\nThe evidence therefore shows that the Transformer attained high‑accuracy constituency parsing, reaching above 91 F1 in the standard WSJ setting and surpassing most earlier discriminative models. *[unverified]* However, the sources do not provide a complete list of every Transformer variant evaluated, nor do they give a systematic comparison of these scores to the full set of prior state‑of‑the‑art results across all papers. Consequently, the exact margin by which the Transformer exceeded or fell short of every earlier benchmark cannot be established from the available evidence. The evidence also lacks detailed per‑model F1 numbers beyond the four‑layer case, so a comprehensive performance table for all identified Transformer models is unavailable.\n\n## What could not be established\n\n- What F1 score (or other reported metric) did each identified Transformer model achieve on the English Penn Treebank test set for constituency parsing?\n- How does the Transformer's reported performance on the English Penn Treebank constituency parsing benchmark compare to the previous state-of-the-art results in the same papers?\n\n## Verification\n\n3 of 4 claims are supported by the passages they cite.\n1 marked *unverified*.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[2] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n",
+  "draft": "The original paper reports that a four‑layer Transformer trained on the Wall Street Journal portion of the Penn Treebank achieved an F1 score of 91.3 on the WSJ‑only test set [P2ca4c5cff8e3]. When the same architecture was trained in a semi‑supervised setting using additional high‑confidence and BerkeleyParser corpora, its F1 rose to 92.7 [Pb8e2a669a0eb]. These results are described as “surprisingly well” because the model outperformed all previously reported discriminative parsers except the Recurrent Neural Network Grammar [Pb8e2a669a0eb], and it also beat the BerkeleyParser despite being trained only on the 40 K WSJ sentences [Pb8e2a669a0eb].\n\nThe evidence therefore shows that the Transformer attained high‑accuracy constituency parsing, reaching above 91 F1 in the standard WSJ setting and surpassing most earlier discriminative models. However, the sources do not provide a complete list of every Transformer variant evaluated, nor do they give a systematic comparison of these scores to the full set of prior state‑of‑the‑art results across all papers. Consequently, the exact margin by which the Transformer exceeded or fell short of every earlier benchmark cannot be established from the available evidence. The evidence also lacks detailed per‑model F1 numbers beyond the four‑layer case, so a comprehensive performance table for all identified Transformer models is unavailable.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The original paper reports that a four‑layer Transformer trained on the Wall Street Journal portion of the Penn Treebank achieved an F1 score of 91.3 on the WSJ‑only test set [P2ca4c5cff8e3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P2ca4c5cff8e3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage P2ca4c5cff8e3 lists Transformer (4 layers) WSJ‑only F1 = 91.3",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "When the same architecture was trained in a semi‑supervised setting using additional high‑confidence and BerkeleyParser corpora, its F1 rose to 92.7 [Pb8e2a669a0eb].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pb8e2a669a0eb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage Pb8e2a669a0eb lists Transformer (4 layers) semi‑supervised F1 = 92.7",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These results are described as “surprisingly well” because the model outperformed all previously reported discriminative parsers except the Recurrent Neural Network Grammar [Pb8e2a669a0eb], and it also beat the BerkeleyParser despite being trained only on the 40 K WSJ sentences [Pb8e2a669a0eb].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pb8e2a669a0eb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage Pb8e2a669a0eb says the model performs \"surprisingly well\", beats all discriminative parsers except RNNG and outperforms BerkeleyParser",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The evidence therefore shows that the Transformer attained high‑accuracy constituency parsing, reaching above 91 F1 in the standard WSJ setting and surpassing most earlier discriminative models.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (A more specific query targeting known self-attentive Transformer parsing papers should retrieve the >91 F1 result.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Transformer architecture exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages explicitly describe the Transformer as a defined architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P10a5846e0d1c"
+        ]
+      },
+      {
+        "text": "The Transformer architecture has been applied to English constituency parsing.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages state that the Transformer was applied to English constituency parsing.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5161f085f285",
+          "P5d1454f64698"
+        ]
+      },
+      {
+        "text": "The performance of the Transformer on English constituency parsing has been measured.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Results tables report F1 scores for the Transformer on English constituency parsing, indicating performance measurement.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P2ca4c5cff8e3"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 14,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 11,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 386.868
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A23-a0-1796396939.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T15:15:26+00:00"
+}

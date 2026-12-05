@@ -1,0 +1,222 @@
+{
+  "id": "D4-12",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D4-12:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.1959,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.70 (calibrated; 0 of 1 core sub-question(s) resolved, 2 background not scored). Not established: What is the reported KILT benchmark score (e.g., KILT accuracy) for the Retrieval-Augmente.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What is the reported KILT benchmark score (e.g., KILT accuracy) for the Retrieval-Augmented Generation (RAG) model?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the reported KILT benchmark score (e.g., KILT accuracy) for the Retrieval-Augmented Generation (RAG) model?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.3792259693145752,
+          "f2_mean_top3": -0.6776409149169922,
+          "f3_score_gap": 0.9240005016326904,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18275154004106775
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is the KILT benchmark and what evaluation metric does it use for models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.1882802248001099,
+          "f2_mean_top3": -1.587047537167867,
+          "f3_score_gap": 0.8811236619949341,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.41409993155373037
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Which variants of the RAG model (e.g., RAG-Token, RAG-Sequence) are evaluated on the KILT benchmark?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.9627057313919067,
+          "f2_mean_top3": 0.4087694485982259,
+          "f3_score_gap": 1.8990262746810913,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18275154004106775
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.6666666666666666,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The available evidence describes Retrieval‑Augmented Generation (RAG) and its performance on several open‑domain question‑answering tasks, but it never reports a result on the KILT benchmark. The cited passages discuss RAG’s state‑of‑the‑art results on tasks such as NQ, TQA, and other QA datasets, and they provide detailed accuracy figures for those tasks, yet none mention KILT or give a corresponding score [P8c34ece2e39c][P179f4a6db00a][P5758f572a828]. Consequently, the score that RAG achieves on the KILT benchmark cannot be determined from the provided sources.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What score does RAG achieve on the KILT benchmark?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.70 (calibrated; 0 of 1 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What is the reported KILT benchmark score (e.g., KILT accuracy) for the Retrieval-Augmented Generation (RAG) model?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The available evidence describes Retrieval‑Augmented Generation (RAG) and its performance on several open‑domain question‑answering tasks, but it never reports a result on the KILT benchmark.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Multiple varied retrieval attempts failed to find any source confirming or denying the claim, indicating the corpus lacks the needed evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The cited passages discuss RAG’s state‑of‑the‑art results on tasks such as NQ, TQA, and other QA datasets, and they provide detailed accuracy figures for those tasks, yet none mention KILT or give a corresponding score [P8c34ece2e39c][P179f4a6db00a][P5758f572a828].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8c34ece2e39c",
+        "P179f4a6db00a",
+        "P5758f572a828"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passages discuss NQ, TQA etc. and give accuracy figures, and none mention KILT",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "RAG exists as a model or system",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 describes Retrieval Augmented Generation (RAG) as a system that adds retrieval to LLMs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P22d32c40be05"
+        ]
+      },
+      {
+        "text": "The KILT benchmark exists",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "None of the provided passages mention the KILT benchmark.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "RAG has been evaluated on the KILT benchmark and achieved a score",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage reports RAG being evaluated on the KILT benchmark or provides a score.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 11,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 11,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 121.046
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D4-12-a0-1796472979.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:18:20+00:00"
+}

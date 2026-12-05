@@ -1,0 +1,338 @@
+{
+  "id": "C17",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:C17:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6338,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6338,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0614,
+    "rationale": "Partial answer: score 0.63 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 2 of 3 core sub-question(s) resolved, 2 background not scored). Not established: What is the typical proportion of compute spent on training versus inference for large lan.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What is the typical proportion of compute spent on training versus inference for large language models?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the typical proportion of compute spent on training versus inference for large language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.282151699066162,
+          "f2_mean_top3": 2.5958760182062783,
+          "f3_score_gap": 2.0073227882385254,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.23076923076923078,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.605407255304586
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "According to scaling law studies, how does additional training compute affect model performance compared to additional inference compute for large language models?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.987858772277832,
+          "f2_mean_top3": 1.5486437578996022,
+          "f3_score_gap": 6.159633040428162,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.6779603011635866
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What empirical results from scaling‑law studies (e.g., Chinchilla, PaLM, Gopher) compare the performance impact of increasing model size or inference compute versus increasing training compute (more data or more training steps) for large language models?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.199440956115723,
+          "f2_mean_top3": 3.4257431825002036,
+          "f3_score_gap": 2.509834885597229,
+          "f4_independent_sources": 16.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.75,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "PARTIAL",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What are the reported energy consumption and monetary cost differences between training and inference for large language models?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.688668727874756,
+          "f2_mean_top3": 1.4547498722871144,
+          "f3_score_gap": 4.6493847370147705,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.14285714285714285,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What recommendations do AI research communities and industry practitioners give regarding the optimal allocation of compute budget between training and inference for large language models?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.42899227142334,
+          "f2_mean_top3": 3.3591904640197754,
+          "f3_score_gap": 1.8280442953109741,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.6666666666666666,
+      "premise_grounding": 1.0,
+      "p": 0.63376
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.667)"
+    ],
+    "error": null,
+    "withheld_draft": "Evidence from recent scaling‑law analyses shows that the optimal split of a compute budget depends on the expected inference workload. Beyond Chinchilla‑Optimal explicitly incorporates inference cost and finds that when a model is expected to serve on the order of a billion requests, the compute‑optimal strategy is to train a smaller model for longer rather than a larger one for fewer tokens [Pe44e9ae00164]. In this regime the total FLOPs required can be reduced by up to 28 % while still meeting quality targets, indicating that allocating a larger share of the budget to inference (or to the inference‑driven portion of the workload) yields overall savings. \n\nThe same conclusion is reinforced by the original compute‑optimal training work, which showed that training a model that is “under‑parameterized” relative to the Chinchilla prescription reduces both training and downstream inference costs [P1826d72a8cac][Pb11df698114d][Pbcc634befd2e][Pf21da1904113]. Because inference cost is amortized over many downstream uses, a smaller, better‑trained model lowers the per‑query compute expense. \n\nEmpirical studies of serving systems further highlight that inference is a dominant compute consumer. Analyses of large‑scale LLM serving reveal that end‑to‑end inference is compute‑bound for typical workloads, and existing engines fail to exploit the available compute efficiently [P745bcbd70d11]. Quantisation research demonstrates that reducing inference precision (e.g., W4A8KV4, block‑wise 6‑bit, or weight/KV cache quantisation) can cut memory and arithmetic demand, directly lowering the inference compute share [Pfcadfb3ef9bd][P71434571a92d][Pc9990a996313]. \n\nIn the reinforcement‑learning context, scaling laws identify inference compute as the primary driver of total cost, and allocating more compute to sampling completions during RL training improves performance [P199b305d7dc8]. This again points to a scenario where boosting inference‑related compute is beneficial. \n\nTaken together, the evidence suggests that when a model is expected to handle substantial inference demand, a larger portion of the overall compute budget should be reserved for inference (or for training a smaller model that reduces inference cost). Conversely, for modest inference workloads, the traditional emphasis on training compute remains justified, as the marginal gains from shifting budget to inference are limited. The optimal balance therefore hinges on the scale of expected inference usage.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Should more of a model's compute budget go to inference rather than to training?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.63 (recalibrated)\n\n## What the evidence establishes\n\nThe evidence shows that allocating a larger share of a model’s compute budget to inference can be advantageous when inference demand is high. *[unverified]* Beyond‑Chinchilla scaling laws explicitly incorporate inference cost and find that for roughly one‑billion requests a developer should train a smaller model for longer rather than a larger Chinchilla‑optimal one, thereby shifting compute from pre‑training to serving [1][2]. The same analysis quantifies the benefit: a 30 B‑parameter target quality model with massive inference traffic can reduce total FLOPs by about 28 % by training a 13.6 B model and using the saved compute for inference [2]. Independent work on test‑time compute also reports that “letting models think” – i.e., spending more inference compute – yields measurable performance gains, suggesting that inference compute is a productive lever [3]. In the reinforcement‑learning context, scaling laws identify inference‑time compute (sampling multiple completions) as a key factor for improvement, and they recommend allocating more compute to this stage [4].\n\nTraining‑compute‑optimal studies note that inference cost constitutes a substantial portion of a model’s overall compute budget, and that smaller, better‑trained models lower inference expense while preserving performance [5][6][7]. Together, these findings imply that when a deployment expects heavy inference workloads, a strategy that reduces training size and reallocates saved compute to inference can improve overall efficiency and model quality. *[unverified]*\n\nHowever, the corpus does not provide data on the typical proportion of compute spent on training versus inference for large language models, so that question remains unresolved.\n\n## What could not be established\n\n- What is the typical proportion of compute spent on training versus inference for large language models?\n\n## Verification\n\n5 of 7 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws — 2401.00448v3 — Abstract — 2023-12-31\n[2] Beyond Chinchilla-Optimal:Accounting for Inference in Language Model Scaling Laws — https://arxiv.org/html/2401.00448v3\n[3] Scaling LLM Test Time Compute - Jonas Vetterle Personal Page & Blog — https://www.jonvet.com/blog/llm-test-time-compute\n[4] RL Scaling Laws for LLMs - by Cameron R. Wolfe, Ph.D. — https://cameronrwolfe.substack.com/p/rl-scaling-laws\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n[6] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[7] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n",
+  "draft": "The evidence shows that allocating a larger share of a model’s compute budget to inference can be advantageous when inference demand is high. Beyond‑Chinchilla scaling laws explicitly incorporate inference cost and find that for roughly one‑billion requests a developer should train a smaller model for longer rather than a larger Chinchilla‑optimal one, thereby shifting compute from pre‑training to serving [Pe44e9ae00164][Pfcb5e50ce286]. The same analysis quantifies the benefit: a 30 B‑parameter target quality model with massive inference traffic can reduce total FLOPs by about 28 % by training a 13.6 B model and using the saved compute for inference [Pfcb5e50ce286]. Independent work on test‑time compute also reports that “letting models think” – i.e., spending more inference compute – yields measurable performance gains, suggesting that inference compute is a productive lever [P2e6119b6ea03]. In the reinforcement‑learning context, scaling laws identify inference‑time compute (sampling multiple completions) as a key factor for improvement, and they recommend allocating more compute to this stage [P199b305d7dc8]. \n\nTraining‑compute‑optimal studies note that inference cost constitutes a substantial portion of a model’s overall compute budget, and that smaller, better‑trained models lower inference expense while preserving performance [P1826d72a8cac][Pb11df698114d][Pbcc634befd2e]. Together, these findings imply that when a deployment expects heavy inference workloads, a strategy that reduces training size and reallocates saved compute to inference can improve overall efficiency and model quality. \n\nHowever, the corpus does not provide data on the typical proportion of compute spent on training versus inference for large language models, so that question remains unresolved [UNRESOLVED].",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 10,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 8,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 7,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The evidence shows that allocating a larger share of a model’s compute budget to inference can be advantageous when inference demand is high.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting evidence was found and the corpus provides no relevant passages to verify the claim",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Beyond‑Chinchilla scaling laws explicitly incorporate inference cost and find that for roughly one‑billion requests a developer should train a smaller model for longer rather than a larger Chinchilla‑optimal one, thereby shifting compute from pre‑training to serving [Pe44e9ae00164][Pfcb5e50ce286].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pe44e9ae00164",
+        "Pfcb5e50ce286"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited abstracts explicitly say developers should train smaller, longer models for ~1B requests",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The same analysis quantifies the benefit: a 30 B‑parameter target quality model with massive inference traffic can reduce total FLOPs by about 28 % by training a 13.6 B model and using the saved compute for inference [Pfcb5e50ce286].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pfcb5e50ce286"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage quantifies a 28% FLOP reduction by training a 13.6B model for a 30B target",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Independent work on test‑time compute also reports that “letting models think” – i.e., spending more inference compute – yields measurable performance gains, suggesting that inference compute is a productive lever [P2e6119b6ea03].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P2e6119b6ea03"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited blog states that \"letting models think\" (more inference compute) yields better performance",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In the reinforcement‑learning context, scaling laws identify inference‑time compute (sampling multiple completions) as a key factor for improvement, and they recommend allocating more compute to this stage [P199b305d7dc8].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P199b305d7dc8"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited RL scaling‑law article recommends allocating more compute to inference‑time sampling",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Training‑compute‑optimal studies note that inference cost constitutes a substantial portion of a model’s overall compute budget, and that smaller, better‑trained models lower inference expense while preserving performance [P1826d72a8cac][Pb11df698114d][Pbcc634befd2e].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P1826d72a8cac",
+        "Pb11df698114d",
+        "Pbcc634befd2e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited training‑optimal papers note inference cost is substantial and smaller, well‑trained models lower inference expense while keeping performance",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Together, these findings imply that when a deployment expects heavy inference workloads, a strategy that reduces training size and reallocates saved compute to inference can improve overall efficiency and model quality.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim lacks citations and no sources were retrieved to confirm or refute it",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A model has a compute budget that can be allocated to inference and training.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence discusses a compute budget used for training and notes that inference also consumes compute, implying the budget can be allocated between the two.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pbcc634befd2e",
+          "P7fcdda2701ac"
+        ]
+      },
+      {
+        "text": "Inference and training both consume compute resources.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages explicitly state that both training (pre‑training) and inference require substantial compute resources.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb11df698114d",
+          "Pbcc634befd2e"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 18,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 15,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 323.561
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C17-a0-1796407488.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T18:10:12+00:00"
+}

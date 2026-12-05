@@ -1,0 +1,328 @@
+{
+  "id": "C12",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:C12:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.60 and tau_answer 0.70 (calibrated; 1 of 2 core sub-question(s) resolved, 3 background not scored). Not established: What limitations or failure cases have been reported for retrieval-augmented models in pre.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What limitations or failure cases have been reported for retrieval-augmented models in preventing hallucination?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What quantitative studies have measured the reduction in hallucination rates when using retrieval‑augmented language models compared to standard language models, and what results (e.g., percentage decrease) were reported?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.712209701538086,
+          "f2_mean_top3": 0.5260990858078003,
+          "f3_score_gap": 5.685658812522888,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 0.8333333333333334,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": "resolved by verification: 2 supported, entailment 0.83, despite retrieval status abandoned"
+      },
+      {
+        "id": "sq2",
+        "text": "How is hallucination defined and measured in language model research?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.4628199338912964,
+          "f2_mean_top3": -2.344384034474691,
+          "f3_score_gap": 3.5625845193862915,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What retrieval-augmented generation methods have been proposed in recent literature?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.3788462281227112,
+          "f2_mean_top3": -0.7003896037737528,
+          "f3_score_gap": 1.7830886244773865,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What evaluation metrics and datasets are commonly used to assess hallucination in language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.7510273456573486,
+          "f2_mean_top3": 0.013935407002766928,
+          "f3_score_gap": 7.401865243911743,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What limitations or failure cases have been reported for retrieval-augmented models in preventing hallucination?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.0707831382751465,
+          "f2_mean_top3": -0.3766600042581558,
+          "f3_score_gap": 4.28022575378418,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Adding a retrieval component by itself does not prevent large language models from producing hallucinated answers. Although retrieval‑augmented generation (RAG) is intended to ground outputs in external documents, empirical work shows that both standard RAG pipelines and enhanced variants still default to answering even when the retrieved information is insufficient, leading to overconfident or factually incorrect responses[Pa8b576a9da4c]. The same study proposes a supervised‑finetuning framework (PassiveQA) that explicitly teaches the model to ask for clarification or abstain when the retrieved evidence does not cover the query, indicating that plain retrieval is insufficient for hallucination control[Pa8b576a9da4c]. \n\nOther recent efforts target hallucination mitigation more broadly (e.g., the THaMES toolkit) but do not attribute their improvements to retrieval alone, instead relying on a suite of detection, evaluation, and mitigation strategies that are orthogonal to simple RAG integration[P99a924bf14d3]. Consequently, the current evidence suggests that merely adding a retrieval step does not stop hallucination; additional mechanisms—such as epistemic‑aware training, clarification prompts, or dedicated mitigation pipelines—are required to reduce the phenomenon.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Does adding retrieval stop a model from hallucinating?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nEvidence shows that adding retrieval does not eliminate hallucination. *[unverified]* PassiveQA’s analysis of standard and enhanced retrieval‑augmented generation (RAG) systems finds they “do not reliably exhibit… epistemic awareness, defaulting to answer generation even when information is insufficient,” which directly leads to overconfident or hallucinated responses[1]. The broader RAG literature also notes that while retrieval‑augmented models combine parametric and non‑parametric memory, “their ability to access and precisely manipulate knowledge is still limited” and “providing provenance… remain open research problems”[2]. Neither source reports that retrieval guarantees factual grounding; instead they highlight persistent gaps in knowledge access and provenance that can produce incorrect output. *[unverified]*\n\nNo cited work demonstrates that retrieval alone stops hallucination, nor does any passage provide systematic evidence that RAG consistently reduces hallucination rates across tasks. *[unverified]* The available studies focus on other aspects—such as query resolution strategies, metadata‑aware retrieval, or toolkits for hallucination detection—but do not present empirical results showing retrieval eliminates hallucination. *[unverified]*\n\nThe question of what specific limitations or failure cases have been reported for retrieval‑augmented models in preventing hallucination could not be established from the provided evidence. The corpus contains no detailed analysis of such failure modes, leaving that aspect unresolved. Consequently, the current evidence does not support the claim that adding retrieval stops a model from hallucinating, and the literature does not yet clarify the precise boundaries of retrieval‑augmented hallucination mitigation.\n\n## What could not be established\n\n- What limitations or failure cases have been reported for retrieval-augmented models in preventing hallucination?\n\n## Verification\n\n2 of 6 claims are supported by the passages they cite.\n4 marked *unverified*.\n\n## Sources\n\n[1] PassiveQA: A Three-Action Framework for Epistemically Calibrated Question Answering via Supervised Finetuning — 2604.04565v1 — Abstract — 2026-04-06\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n",
+  "draft": "Evidence shows that adding retrieval does not eliminate hallucination. PassiveQA’s analysis of standard and enhanced retrieval‑augmented generation (RAG) systems finds they “do not reliably exhibit… epistemic awareness, defaulting to answer generation even when information is insufficient,” which directly leads to overconfident or hallucinated responses[Pa8b576a9da4c]. The broader RAG literature also notes that while retrieval‑augmented models combine parametric and non‑parametric memory, “their ability to access and precisely manipulate knowledge is still limited” and “providing provenance… remain open research problems”[P8c34ece2e39c]. Neither source reports that retrieval guarantees factual grounding; instead they highlight persistent gaps in knowledge access and provenance that can produce incorrect output.\n\nNo cited work demonstrates that retrieval alone stops hallucination, nor does any passage provide systematic evidence that RAG consistently reduces hallucination rates across tasks. The available studies focus on other aspects—such as query resolution strategies, metadata‑aware retrieval, or toolkits for hallucination detection—but do not present empirical results showing retrieval eliminates hallucination.\n\nThe question of what specific limitations or failure cases have been reported for retrieval‑augmented models in preventing hallucination could not be established from the provided evidence. The corpus contains no detailed analysis of such failure modes, leaving that aspect unresolved. Consequently, the current evidence does not support the claim that adding retrieval stops a model from hallucinating, and the literature does not yet clarify the precise boundaries of retrieval‑augmented hallucination mitigation.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 3,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 3,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 2,
+      "normalised_citations": 2,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 7,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Evidence shows that adding retrieval does not eliminate hallucination.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no supporting evidence found despite attempts, indicating a gap",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "PassiveQA’s analysis of standard and enhanced retrieval‑augmented generation (RAG) systems finds they “do not reliably exhibit… epistemic awareness, defaulting to answer generation even when information is insufficient,” which directly leads to overconfident or hallucinated responses[Pa8b576a9da4c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pa8b576a9da4c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage states RAG systems lack epistemic awareness and produce overconfident/hallucinated responses",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The broader RAG literature also notes that while retrieval‑augmented models combine parametric and non‑parametric memory, “their ability to access and precisely manipulate knowledge is still limited” and “providing provenance… remain open research problems”[P8c34ece2e39c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8c34ece2e39c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage notes limited knowledge access and open provenance problems",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Neither source reports that retrieval guarantees factual grounding; instead they highlight persistent gaps in knowledge access and provenance that can produce incorrect output.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no supporting evidence found despite attempts, indicating a gap",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "No cited work demonstrates that retrieval alone stops hallucination, nor does any passage provide systematic evidence that RAG consistently reduces hallucination rates across tasks.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no supporting evidence found despite attempts, indicating a gap",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The available studies focus on other aspects—such as query resolution strategies, metadata‑aware retrieval, or toolkits for hallucination detection—but do not present empirical results showing retrieval eliminates hallucination.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no supporting evidence found despite attempts, indicating a gap",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The model can hallucinate",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence states that large language models can generate factually incorrect content, i.e., hallucinate.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P99a924bf14d3",
+          "Pb353a5407096"
+        ]
+      },
+      {
+        "text": "Retrieval can be added to the model",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence describes retrieval-augmented generation (RAG) as adding a retrieval step to language models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P99a924bf14d3",
+          "Pb353a5407096",
+          "P22d32c40be05"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 17,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 267.865
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C12-a0-1796405957.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T17:43:45+00:00"
+}

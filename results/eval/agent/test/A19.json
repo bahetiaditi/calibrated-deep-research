@@ -1,0 +1,98 @@
+{
+  "id": "A19",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A19:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "premise_refuted",
+    "score": null,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (The QLoRA authors used GPT-4 to judge chatbot responses instead of human raters. — They used both human and GPT-4 evaluations to judge chatbot responses.). What the evidence says instead: They used both human and GPT-4 evaluations to judge chatbot responses.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [],
+    "run_features": {
+      "fraction_resolved": null,
+      "premise_grounding": 0.5
+    },
+    "scorer_notes": [
+      "no sub-question to score"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What did the QLoRA authors find when they used GPT-4 to judge chatbot responses instead of human raters?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *The QLoRA authors used GPT-4 to judge chatbot responses instead of human raters.*\n\n**What the evidence says instead:** They used both human and GPT-4 evaluations to judge chatbot responses.\n",
+  "draft": "",
+  "draft_mode": "",
+  "synthesis_log": [],
+  "critic_findings": [],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The QLoRA authors used GPT-4 to judge chatbot responses instead of human raters.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The authors used both human and GPT-4 evaluations, not GPT-4 alone.",
+        "correction": "They used both human and GPT-4 evaluations to judge chatbot responses.",
+        "cited_passage_ids": [
+          "P58d6821b15e8"
+        ]
+      },
+      {
+        "text": "The QLoRA authors reported findings from using GPT-4 to judge chatbot responses.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper reports analysis and findings based on GPT-4 evaluations of chatbot responses.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58d6821b15e8",
+          "P3ad9deba2816"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "They used both human and GPT-4 evaluations to judge chatbot responses.",
+    "rationale": "false premise: The QLoRA authors used GPT-4 to judge chatbot responses instead of human raters. — They used both human and GPT-4 evaluations to judge chatbot responses.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 2,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 2,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 72.177
+  },
+  "node_visits": [
+    "premise_checker",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A19-a0-1796395116.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T14:39:49+00:00"
+}

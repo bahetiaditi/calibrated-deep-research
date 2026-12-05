@@ -1,0 +1,348 @@
+{
+  "id": "D1-11",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D1-11:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0685,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.57 (calibrated; 0 of 3 core sub-question(s) resolved, 2 background not scored). Not established: What issues arise when RAG is trained without supervision on which documents to retrieve (; How does providing supervision on the retrieved documents (e.g., using gold or annotated p; What empirical results from RAG research demonstrate that supervised retrieval leads to be.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What issues arise when RAG is trained without supervision on which documents to retrieve (e.g., noisy or irrelevant retrieved passages, gradient propagation problems)?",
+      "could not establish: How does providing supervision on the retrieved documents (e.g., using gold or annotated passages) affect the learning dynamics of the retriever and the overall RAG performance?",
+      "could not establish: What empirical results from RAG research demonstrate that supervised retrieval leads to better generation accuracy or downstream task performance compared to unsupervised retrieval?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the architecture of the Retrieval‑Augmented Generation (RAG) model, specifically describing its retrieval component (e.g., dense passage retriever) and its generation component (e.g., BART or T5)?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.280223369598389,
+          "f2_mean_top3": 1.9006105959415436,
+          "f3_score_gap": 4.509997099637985,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18275154004106775
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How is the RAG model trained end-to-end, and how does the retrieval component interact with the generator during training?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.039455413818359,
+          "f2_mean_top3": 5.021595637003581,
+          "f3_score_gap": 3.0783238410949707,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.9,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18275154004106775
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What issues arise when RAG is trained without supervision on which documents to retrieve (e.g., noisy or irrelevant retrieved passages, gradient propagation problems)?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.302075743675232,
+          "f2_mean_top3": -1.5815882682800293,
+          "f3_score_gap": 1.5071393251419067,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18275154004106775
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "How does providing supervision on the retrieved documents (e.g., using gold or annotated passages) affect the learning dynamics of the retriever and the overall RAG performance?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.6096645593643188,
+          "f2_mean_top3": 0.8023892790079117,
+          "f3_score_gap": 1.8361705839633942,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18275154004106775
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What empirical results from RAG research demonstrate that supervised retrieval leads to better generation accuracy or downstream task performance compared to unsupervised retrieval?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.0112409591674805,
+          "f2_mean_top3": 0.42956265807151794,
+          "f3_score_gap": 3.2153267860412598,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18275154004106775
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "RAG models treat the retrieved passage as a latent variable and learn to marginalize over a top‑K set of documents while back‑propagating only the loss on the final generated text [P0fe66410c5a2][P376cfa74986a]. Because the retriever receives gradients solely through the generator’s end‑to‑end objective, it is not directly told which document(s) are truly relevant for a given query [P3d4b842e0ace]. This indirect signal is often weak: the generator can compensate for a suboptimal passage by drawing on its parametric knowledge, so the retriever may settle on documents that are merely “good enough” for the loss rather than the most factually appropriate ones. Consequently, RAG systems can produce overconfident or hallucinated answers when the retrieved evidence is insufficient or misleading [Pa8b576a9da4c]. Without explicit supervision, the model also lacks a mechanism to recognize when the retrieved set fails to contain the needed information, leading it to answer anyway instead of asking for clarification or abstaining [Pa8b576a9da4c]. Supervision that marks the correct documents (or provides relevance feedback) supplies a clear training signal that aligns the retriever’s embeddings with the true evidence, reducing the mismatch between retrieved content and the generator’s needs and thereby improving factual grounding and epistemic awareness [P99a924bf14d3][Pa8b576a9da4c]. In sum, while RAG can be trained end‑to‑end without direct document‑level labels, supervision on which passages to retrieve is needed to steer the retriever toward truly relevant evidence, mitigate hallucinations, and enable the system to know when it should not answer.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does RAG need supervision on which documents to retrieve when it is trained?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.57 (calibrated; 0 of 3 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What issues arise when RAG is trained without supervision on which documents to retrieve (e.g., noisy or irrelevant retrieved passages, gradient propagation problems)?\n- How does providing supervision on the retrieved documents (e.g., using gold or annotated passages) affect the learning dynamics of the retriever and the overall RAG performance?\n- What empirical results from RAG research demonstrate that supervised retrieval leads to better generation accuracy or downstream task performance compared to unsupervised retrieval?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "RAG models treat the retrieved passage as a latent variable and learn to marginalize over a top‑K set of documents while back‑propagating only the loss on the final generated text [P0fe66410c5a2][P376cfa74986a].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0fe66410c5a2",
+        "P376cfa74986a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages explicitly state that RAG treats the retrieved passage as a latent variable and marginalizes over a top‑K set",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the retriever receives gradients solely through the generator’s end‑to‑end objective, it is not directly told which document(s) are truly relevant for a given query [P3d4b842e0ace].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P3d4b842e0ace"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage notes training without direct supervision, meaning the retriever only receives gradients via the generator objective",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This indirect signal is often weak: the generator can compensate for a suboptimal passage by drawing on its parametric knowledge, so the retriever may settle on documents that are merely “good enough” for the loss rather than the most factually appropriate ones.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (claim likely true but no citation found, need a better query)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, RAG systems can produce overconfident or hallucinated answers when the retrieved evidence is insufficient or misleading [Pa8b576a9da4c].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pa8b576a9da4c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The abstract reports that RAG systems can produce overconfident or hallucinated answers when evidence is insufficient",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Without explicit supervision, the model also lacks a mechanism to recognize when the retrieved set fails to contain the needed information, leading it to answer anyway instead of asking for clarification or abstaining [Pa8b576a9da4c].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pa8b576a9da4c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The abstract states that without explicit supervision the model answers even when retrieved set lacks needed information",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Supervision that marks the correct documents (or provides relevance feedback) supplies a clear training signal that aligns the retriever’s embeddings with the true evidence, reducing the mismatch between retrieved content and the generator’s needs and thereby improving factual grounding and epistemic awareness [P99a924bf14d3][Pa8b576a9da4c].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P99a924bf14d3",
+        "Pa8b576a9da4c"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Pa8b576a9da4c supports that supervision improves epistemic awareness, but P99a924bf14d3 does not substantiate claims about aligning retriever embeddings or reducing mismatch | partial evidence supports part of the claim while other parts lack support",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "In sum, while RAG can be trained end‑to‑end without direct document‑level labels, supervision on which passages to retrieve is needed to steer the retriever toward truly relevant evidence, mitigate hallucinations, and enable the system to know when it should not answer.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (claim plausible but unsupported, requires new retrieval attempt)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "RAG retrieves documents",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explicitly states that RAG retrieves a set of relevant documents.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P479abd294eb9"
+        ]
+      },
+      {
+        "text": "RAG is trained",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes training the retriever and generator end‑to‑end, indicating RAG is trained.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0fe66410c5a2"
+        ]
+      },
+      {
+        "text": "RAG requires supervision on which documents to retrieve during training",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence notes that RAG’s retriever is initialized with DPR, which uses retrieval supervision, implying supervision is required during training.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf506f9f806ea"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 19,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 18,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 426.678
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D1-11-a0-1796469113.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:19:00+00:00"
+}

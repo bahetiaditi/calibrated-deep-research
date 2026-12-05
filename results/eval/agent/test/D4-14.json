@@ -1,0 +1,329 @@
+{
+  "id": "D4-14",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D4-14:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5677,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5677,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.57 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 1 of 3 core sub-question(s) resolved, 4 background not scored). Not established: What latency and/or throughput numbers does the SGLang paper or official report claim for ; Does the SGLang paper or report explicitly state a speedup factor (e.g., X% faster or Y× s.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What latency and/or throughput numbers does the SGLang paper or official report claim for serving large language models?",
+      "could not establish: Does the SGLang paper or report explicitly state a speedup factor (e.g., X% faster or Y× speedup) over vLLM for serving LLMs?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What latency and/or throughput numbers does the SGLang paper or official report claim for serving large language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.9320825338363647,
+          "f2_mean_top3": -0.4897295633951823,
+          "f3_score_gap": 4.357377886772156,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What latency and/or throughput numbers does the vLLM paper or official report claim for serving large language models?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.156489372253418,
+          "f2_mean_top3": 1.5923530260721843,
+          "f3_score_gap": 7.674602270126343,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.677618069815195
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What benchmark workload (model size, request pattern, hardware configuration) is used in the SGLang evaluation when reporting its serving performance?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.8969340324401855,
+          "f2_mean_top3": -1.8774970372517903,
+          "f3_score_gap": 2.225593090057373,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4.1",
+        "text": "According to the vLLM paper, which model(s) were benchmarked for the serving performance evaluation?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.5680124759674072,
+          "f2_mean_top3": -1.8618204196294148,
+          "f3_score_gap": 3.1260693073272705,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.714236824093087
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4.2",
+        "text": "According to the vLLM paper, what request pattern (batch size, prompt length, generation length, arrival rate) was used in the serving performance benchmark?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -2.326449155807495,
+          "f2_mean_top3": -3.9912520249684653,
+          "f3_score_gap": 4.000282049179077,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.714236824093087
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4.3",
+        "text": "According to the vLLM paper, what hardware configuration (GPU type, number of GPUs, CPU, memory) was employed for the reported serving performance measurements?",
+        "status": "pending",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": null,
+          "f2_mean_top3": null,
+          "f3_score_gap": null,
+          "f4_independent_sources": null,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 0.0,
+          "f9_route_escalation": null,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "Does the SGLang paper or report explicitly state a speedup factor (e.g., X% faster or Y× speedup) over vLLM for serving LLMs?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.37812063097953796,
+          "f2_mean_top3": -0.902245948712031,
+          "f3_score_gap": 1.0600984394550323,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.3333333333333333,
+      "premise_grounding": 0.6666666666666666,
+      "p": 0.567724
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.333)"
+    ],
+    "error": null,
+    "withheld_draft": "The available evidence describes the performance of vLLM but provides no measurements for SGLang, so a direct speed‑up comparison cannot be quantified. vLLM’s authors report that their system improves the throughput of popular large language models by roughly two‑ to four‑fold relative to prior state‑of‑the‑art serving frameworks, while maintaining comparable latency [P0e0bee546fc5][P0d14e8dae4be]. Because none of the cited passages contain any benchmark or claim about SGLang’s serving speed, the magnitude of any advantage SGLang might have over vLLM remains unspecified in the current literature. Consequently, the question of “how much faster is SGLang than vLLM at serving LLMs?” cannot be answered with the provided evidence.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How much faster is SGLang than vLLM at serving LLMs?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.57 (recalibrated)\n\n## What the evidence establishes\n\nThe only quantitative serving data in the supplied sources concern vLLM, which is reported to increase the throughput of popular large language models by roughly two‑ to four‑fold compared with earlier state‑of‑the‑art systems while keeping latency comparable [1]. No passage in the evidence set mentions SGLang, its latency or throughput measurements, or any direct comparison between SGLang and vLLM. Consequently, the corpus does not provide any numeric estimate of how much faster SGLang is than vLLM, nor does it contain an explicit speedup factor (e.g., “X % faster” or “Y× speedup”) for SGLang relative to vLLM. The evidence therefore does not establish any answer to the question of SGLang’s relative speed. The gaps are precisely those listed as unresolved: the lack of SGLang latency/throughput numbers and the absence of a stated speedup over vLLM.\n\n## What could not be established\n\n- What latency and/or throughput numbers does the SGLang paper or official report claim for serving large language models?\n- Does the SGLang paper or report explicitly state a speedup factor (e.g., X% faster or Y× speedup) over vLLM for serving LLMs?\n\n## Verification\n\n1 of 1 claims are supported by the passages they cite.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n",
+  "draft": "The only quantitative serving data in the supplied sources concern vLLM, which is reported to increase the throughput of popular large language models by roughly two‑ to four‑fold compared with earlier state‑of‑the‑art systems while keeping latency comparable [P0e0bee546fc5]. No passage in the evidence set mentions SGLang, its latency or throughput measurements, or any direct comparison between SGLang and vLLM. Consequently, the corpus does not provide any numeric estimate of how much faster SGLang is than vLLM, nor does it contain an explicit speedup factor (e.g., “X % faster” or “Y× speedup”) for SGLang relative to vLLM. The evidence therefore does not establish any answer to the question of SGLang’s relative speed. The gaps are precisely those listed as unresolved: the lack of SGLang latency/throughput numbers and the absence of a stated speedup over vLLM.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 1,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The only quantitative serving data in the supplied sources concern vLLM, which is reported to increase the throughput of popular large language models by roughly two‑ to four‑fold compared with earlier state‑of‑the‑art systems while keeping latency comparable [P0e0bee546fc5].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0e0bee546fc5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P0e0bee546fc5 states vLLM improves throughput 2-4× with comparable latency",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "SGLang serves large language models",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage mentions SGLang serving large language models.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "vLLM serves large language models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 states that vLLM is an LLM serving system.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0e0bee546fc5"
+        ]
+      },
+      {
+        "text": "SGLang is faster than vLLM at serving large language models",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides information about SGLang's speed compared to vLLM.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 21,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 211.572
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D4-14-a0-1796473190.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:23:22+00:00"
+}

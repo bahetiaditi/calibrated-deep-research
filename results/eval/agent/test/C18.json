@@ -1,0 +1,330 @@
+{
+  "id": "C18",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 1,
+  "thread_id": "agent:test:C18:a1",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored). Not established: What are the theoretical memory (in bytes) and compute (in FLOPs) complexities of standard; What empirical evidence reports that the quadratic cost of attention limits the maximum fe.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What sequence lengths are commonly used in state-of-the-art language models such as GPT‑4, LLaMA, and BERT?",
+      "could not establish: What are the theoretical memory (in bytes) and compute (in FLOPs) complexities of standard self‑attention as functions of sequence length N and model dimension d, and how do these scale on typical…",
+      "could not establish: What empirical evidence reports that the quadratic cost of attention limits the maximum feasible sequence length in real applications?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What sequence lengths are commonly used in state-of-the-art language models such as GPT‑4, LLaMA, and BERT?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.5129927396774292,
+          "f2_mean_top3": 1.4862213134765625,
+          "f3_score_gap": 0.4156606197357178,
+          "f4_independent_sources": 16.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.9285714285714286,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 4.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 6 supported, entailment 0.93, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq2",
+        "text": "What are the theoretical memory (in bytes) and compute (in FLOPs) complexities of standard self‑attention as functions of sequence length N and model dimension d, and how do these scale on typical GPU hardware such as an NVIDIA A100?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.674668788909912,
+          "f2_mean_top3": 2.2241442998250327,
+          "f3_score_gap": 1.255996823310852,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What empirical evidence reports that the quadratic cost of attention limits the maximum feasible sequence length in real applications?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.0031301528215408325,
+          "f2_mean_top3": -1.012089396516482,
+          "f3_score_gap": 2.195611521601677,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What practical methods (e.g., FlashAttention, Longformer, Performer) have been adopted to mitigate the quadratic cost, and how do they impact performance on long sequences?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.608545303344727,
+          "f2_mean_top3": 4.269745031992595,
+          "f3_score_gap": 1.9541444778442383,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The self‑attention layer’s runtime and memory grow quadratically with the input length, and this scaling has been identified as the primary obstacle to extending Transformers to longer contexts [Pe2f66d5714a1][P3fc5de2a2483][P7c916c852c55]. Recent large language models deliberately push context windows far beyond the traditional 2 k token limit—GPT‑4 uses 32 k tokens, MosaicML’s MPT 65 k, and Anthropic’s Claude 100 k—demonstrating a concrete demand for sequences that make the quadratic cost prohibitive [P7c916c852c55]. FlashAttention mitigates the memory blow‑up by exploiting GPU memory hierarchy to achieve linear memory use and a 2–4× speedup over baseline kernels, yet it still attains only 25–40 % of the theoretical FLOPs/s of optimized matrix‑multiply, indicating that the underlying quadratic pattern remains a performance bottleneck [Pe2f66d5714a1][P3fc5de2a2483]. \n\nAnalyses of serving workloads reveal that, despite the memory‑intensive nature of attention, end‑to‑end LLM inference is often compute‑bound, and existing serving engines fail to fully utilize GPU compute because attention‑related operations are executed sequentially and become memory‑bound, dominating request latency [P745bcbd70d11][P0721f7e1e771]. Systems that allocate KV caches as contiguous tensors further waste memory, especially when actual output lengths are far shorter than the pre‑allocated maximum, compounding the inefficiency of quadratic attention [Pe94eaf2fb658][Pda56d8654091]. \n\nTo address the practical limits imposed by quadratic scaling, several algorithmic alternatives have been proposed. Routing Transformers replace dense attention with learned sparse patterns, reducing both compute and memory from quadratic to sub‑quadratic while preserving content‑based flexibility [P0147d8754585]. Linear‑time sequence models such as Mamba eliminate attention entirely, achieving up to five‑fold higher inference throughput and scaling linearly with sequence length, with performance gains that grow as context length increases [P37c05e216866][Pf76dc5b131c7]. \n\nCollectively, the evidence shows that the quadratic cost of attention is not merely a theoretical concern but a tangible barrier for long‑context applications, prompting both system‑level optimizations (e.g., FlashAttention, NanoFlow) and fundamentally different model architectures (sparse or linear attention) to achieve practical scalability.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Is attention's quadratic cost in sequence length a practical problem?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What sequence lengths are commonly used in state-of-the-art language models such as GPT‑4, LLaMA, and BERT?\n- What are the theoretical memory (in bytes) and compute (in FLOPs) complexities of standard self‑attention as functions of sequence length N and model dimension d, and how do these scale on typical….\n- What empirical evidence reports that the quadratic cost of attention limits the maximum feasible sequence length in real applications?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 11,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 10,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The self‑attention layer’s runtime and memory grow quadratically with the input length, and this scaling has been identified as the primary obstacle to extending Transformers to longer contexts [Pe2f66d5714a1][P3fc5de2a2483][P7c916c852c55].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483",
+        "P7c916c852c55"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited abstracts state that attention runtime and memory grow quadratically and identify it as the main bottleneck, matching the",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Recent large language models deliberately push context windows far beyond the traditional 2 k token limit—GPT‑4 uses 32 k tokens, MosaicML’s MPT 65 k, and Anthropic’s Claude 100 k—demonstrating a concrete demand for sequences that make the quadratic cost prohibitive [P7c916c852c55].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P7c916c852c55"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage lists the same models with those context lengths and states a need for long context",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "FlashAttention mitigates the memory blow‑up by exploiting GPU memory hierarchy to achieve linear memory use and a 2–4× speedup over baseline kernels, yet it still attains only 25–40 % of the theoretical FLOPs/s of optimized matrix‑multiply, indicating that the underlying quadratic pattern remains a performance bottleneck [Pe2f66d5714a1][P3fc5de2a2483].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Passage confirms linear memory, 2–4× speedup and 25–40% FLOPs but does not state that the quadratic pattern remains the bottleneck | Evidence confirms linear memory use, speedup, and FLOPs range but does not substantiate the claim that the quadratic pattern remains the bottleneck.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Analyses of serving workloads reveal that, despite the memory‑intensive nature of attention, end‑to‑end LLM inference is often compute‑bound, and existing serving engines fail to fully utilize GPU compute because attention‑related operations are executed sequentially and become memory‑bound, dominating request latency [P745bcbd70d11][P0721f7e1e771].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P745bcbd70d11",
+        "P0721f7e1e771"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both passages report compute‑bound end‑to‑end serving and sequential attention ops causing memory",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Systems that allocate KV caches as contiguous tensors further waste memory, especially when actual output lengths are far shorter than the pre‑allocated maximum, compounding the inefficiency of quadratic attention [Pe94eaf2fb658][Pda56d8654091].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe94eaf2fb658",
+        "Pda56d8654091"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages describe contiguous KV cache allocation and static over‑provisioning, directly showing memory waste when outputs are shorter",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "To address the practical limits imposed by quadratic scaling, several algorithmic alternatives have been proposed.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A suitable query may retrieve sources describing alternatives like Longformer, Performer, or other algorithmic approaches.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Routing Transformers replace dense attention with learned sparse patterns, reducing both compute and memory from quadratic to sub‑quadratic while preserving content‑based flexibility [P0147d8754585].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0147d8754585"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited abstract states that Routing Transformers learn sparse patterns, reduce quadratic compute/memory to sub‑quadratic, and retain content‑based flexibility",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Linear‑time sequence models such as Mamba eliminate attention entirely, achieving up to five‑fold higher inference throughput and scaling linearly with sequence length, with performance gains that grow as context length increases [P37c05e216866][Pf76dc5b131c7].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P37c05e216866",
+        "Pf76dc5b131c7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both Mamba passages note elimination of attention, 5× higher throughput, linear scaling, and increasing gains with longer context",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Collectively, the evidence shows that the quadratic cost of attention is not merely a theoretical concern but a tangible barrier for long‑context applications, prompting both system‑level optimizations (e.g., FlashAttention, NanoFlow) and fundamentally different model architectures (sparse or linear attention) to achieve practical scalability.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A targeted query can find studies showing the practical impact of quadratic attention cost on long-context tasks.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Attention's computational cost scales quadratically with sequence length.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explicitly states that attention’s computational cost is quadratic in sequence length, meaning doubling the length quadruples the computation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pda164e224a25",
+          "P88113b2fb0e5"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 1 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 20,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 483.863
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C18-a1-1796468144.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:03:50+00:00"
+}

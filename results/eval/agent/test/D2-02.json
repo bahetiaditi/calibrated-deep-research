@@ -4,27 +4,244 @@
   "subtype": "D2",
   "split": "test",
   "config": "agent",
-  "attempt": 0,
-  "thread_id": "agent:test:D2-02:a0",
+  "attempt": 1,
+  "thread_id": "agent:test:D2-02:a1",
   "resumed": "",
-  "terminal_decision": null,
-  "rule": null,
-  "score": null,
-  "calibrated": null,
-  "decision": {},
-  "final_report": "",
-  "draft": "",
-  "draft_mode": "",
-  "synthesis_log": [],
-  "critic_findings": [],
-  "premise_check": {},
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 1 of 1 core sub-question(s) resolved, 2 background not scored).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What low‑rank dimension (r) values were used in the experiments reported in the original LoRA (Low‑Rank Adaptation) paper?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 7.191530704498291,
+          "f2_mean_top3": 3.784838318824768,
+          "f3_score_gap": 6.199412703514099,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8571428571428571,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What LoRA rank (r) values have been reported in recent peer‑reviewed papers for transformer models with 7 billion to 13 billion parameters?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.7586134672164917,
+          "f2_mean_top3": 1.4356109698613484,
+          "f3_score_gap": 1.5375139862298965,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What practical guidelines or recommendations do experts give for selecting a LoRA rank based on model size, dataset, or desired trade‑off between performance and parameter efficiency?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.461437702178955,
+          "f2_mean_top3": 2.450725277264913,
+          "f3_score_gap": 4.8924674689769745,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What rank should I use?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nLow‑Rank Adaptation works even when the rank r is set to the smallest possible values; the original LoRA paper showed that a rank of one or two can already capture most of the needed update, because the change in weights during adaptation resides on a low‑intrinsic‑dimension subspace[1]. Empirical tables on GPT‑3‑scale models confirm that ranks as low as r = 1 already achieve competitive validation accuracy on WikiSQL and MultiNLI, and increasing r to 8 or 64 yields only marginal gains[2]. A follow‑up study on GPT‑2 Medium found the “optimal” rank to lie between 4 and 16 depending on the evaluation metric, suggesting that a modest rank is sufficient for medium‑sized models, while the precise relationship between model size and the best rank remains open[3].\n\nPractitioners therefore often adopt a “sweet‑spot” rank of 8, which the original authors reported as a default that works well across many downstream tasks[4]. *[partially supported]* This choice balances the negligible performance loss of very low ranks with the modest memory increase of larger adapters. *[unverified]* For simpler tasks or datasets that are close to the pre‑training distribution, even smaller ranks (4–12) are reported to be enough, and raising the rank further has little effect on performance[4].\n\nWhen the target task is substantially different from the pre‑training data—e.g., adapting to a new language or a highly specialized domain—larger ranks (32, 64, or even 128) may be beneficial, as they allow the adapter to explore a richer subspace; however, empirical evidence shows that the performance gains are not guaranteed and must be weighed against the extra memory and compute cost[5]. *[partially supported]*\n\nIn summary, start with a rank of 8 for most applications; if the task is very simple, try 4–6 to save resources, and if the task is complex or the model is extremely large, experiment with higher ranks (32–64) while monitoring the trade‑off between accuracy and resource usage. *[unverified]* All recommendations are grounded in the observed behavior of LoRA across multiple model sizes and benchmarks[6][7][5].\n\n## Verification\n\n5 of 9 claims are supported by the passages they cite.\n2 marked *partially supported*.\n2 marked *unverified*.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[4] Medium — https://medium.com/@tayyibgondal2003/loralow-rank-adaptation-of-large-language-models-33f9d9d48984\n[5] Primers • Parameter Efficient Fine-Tuning — https://aman.ai/primers/ai/parameter-efficient-fine-tuning\n[6] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[7] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "Low‑Rank Adaptation works even when the rank r is set to the smallest possible values; the original LoRA paper showed that a rank of one or two can already capture most of the needed update, because the change in weights during adaptation resides on a low‑intrinsic‑dimension subspace[P32f4ecc78d46]. Empirical tables on GPT‑3‑scale models confirm that ranks as low as r = 1 already achieve competitive validation accuracy on WikiSQL and MultiNLI, and increasing r to 8 or 64 yields only marginal gains[Pe6bea725c65e]. A follow‑up study on GPT‑2 Medium found the “optimal” rank to lie between 4 and 16 depending on the evaluation metric, suggesting that a modest rank is sufficient for medium‑sized models, while the precise relationship between model size and the best rank remains open[Pbe36896368f3]. \n\nPractitioners therefore often adopt a “sweet‑spot” rank of 8, which the original authors reported as a default that works well across many downstream tasks[Pac8bf56e6177]. This choice balances the negligible performance loss of very low ranks with the modest memory increase of larger adapters. For simpler tasks or datasets that are close to the pre‑training distribution, even smaller ranks (4–12) are reported to be enough, and raising the rank further has little effect on performance[Pac8bf56e6177]. \n\nWhen the target task is substantially different from the pre‑training data—e.g., adapting to a new language or a highly specialized domain—larger ranks (32, 64, or even 128) may be beneficial, as they allow the adapter to explore a richer subspace; however, empirical evidence shows that the performance gains are not guaranteed and must be weighed against the extra memory and compute cost[Pbc40081009ff]. \n\nIn summary, start with a rank of 8 for most applications; if the task is very simple, try 4–6 to save resources, and if the task is complex or the model is extremely large, experiment with higher ranks (32–64) while monitoring the trade‑off between accuracy and resource usage. All recommendations are grounded in the observed behavior of LoRA across multiple model sizes and benchmarks[Pdca21de86c45][Pfeb8ba994139][Pbc40081009ff].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 9,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Low‑Rank Adaptation works even when the rank r is set to the smallest possible values; the original LoRA paper showed that a rank of one or two can already capture most of the needed update, because the change in weights during adaptation resides on a low‑intrinsic‑dimension subspace[P32f4ecc78d46].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P32f4ecc78d46"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage states rank 1 or 2 suffices for LoRA",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Empirical tables on GPT‑3‑scale models confirm that ranks as low as r = 1 already achieve competitive validation accuracy on WikiSQL and MultiNLI, and increasing r to 8 or 64 yields only marginal gains[Pe6bea725c65e].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe6bea725c65e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Table shows rank 1 gives competitive accuracy and higher ranks give only small improvements",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "A follow‑up study on GPT‑2 Medium found the “optimal” rank to lie between 4 and 16 depending on the evaluation metric, suggesting that a modest rank is sufficient for medium‑sized models, while the precise relationship between model size and the best rank remains open[Pbe36896368f3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pbe36896368f3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage reports optimal rank 4‑16 for GPT‑2 Medium and notes relationship to model size is open",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Practitioners therefore often adopt a “sweet‑spot” rank of 8, which the original authors reported as a default that works well across many downstream tasks[Pac8bf56e6177].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pac8bf56e6177"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Passage confirms authors used r=8 as a sweet spot but does not show that practitioners often adopt it | REVISE_PLAN unavailable (The sub-question only covers LoRA paper rank values, but the claim adds practitioner adoption which the sub-question cannot verify.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "This choice balances the negligible performance loss of very low ranks with the modest memory increase of larger adapters.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation or sub-question exists, so the claim cannot be verified and represents a gap in the corpus.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "For simpler tasks or datasets that are close to the pre‑training distribution, even smaller ranks (4–12) are reported to be enough, and raising the rank further has little effect on performance[Pac8bf56e6177].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pac8bf56e6177"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage says 4–12 ranks suffice for simple tasks and larger ranks have little effect",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "When the target task is substantially different from the pre‑training data—e.g., adapting to a new language or a highly specialized domain—larger ranks (32, 64, or even 128) may be beneficial, as they allow the adapter to explore a richer subspace; however, empirical evidence shows that the performance gains are not guaranteed and must be weighed against the extra memory and compute cost[Pbc40081009ff].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pbc40081009ff"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage supports using larger ranks for divergent tasks but does not claim performance gains are not guaranteed | REVISE_PLAN unavailable (The sub-question does not address the performance claim about larger ranks, making it impossible to verify the statement.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In summary, start with a rank of 8 for most applications; if the task is very simple, try 4–6 to save resources, and if the task is complex or the model is extremely large, experiment with higher ranks (32–64) while monitoring the trade‑off between accuracy and resource usage.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Without any supporting source or sub-question, the claim remains unsupported and is an information gap.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "All recommendations are grounded in the observed behavior of LoRA across multiple model sizes and benchmarks[Pdca21de86c45][Pfeb8ba994139][Pbc40081009ff].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pdca21de86c45",
+        "Pfeb8ba994139",
+        "Pbc40081009ff"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited papers report empirical LoRA behavior across tasks, model sizes, and benchmarks that underlie the recommendations",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "no checkable presuppositions",
+    "error": null
+  },
   "budget": {
     "llm_calls_used": 13,
     "llm_calls_max": 25,
     "retrieval_calls_used": 10,
     "retrieval_calls_max": 20,
     "allocation": {},
-    "elapsed_s": 737.157
+    "elapsed_s": 262.474
   },
   "node_visits": [
     "premise_checker",
@@ -44,10 +261,11 @@
     "synthesizer",
     "critic",
     "critic_router",
-    "decider"
+    "decider",
+    "finalizer"
   ],
-  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D2-02-a0-1796386854.jsonl",
-  "error": "ValueError: thresholds must satisfy 0 <= partial <= answer <= 1, got partial=0.695126, answer=0.6951255344985087",
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D2-02-a1-1796392716.jsonl",
+  "error": null,
   "infra_failures": [],
-  "finished_at": "2026-12-04T12:33:11+00:00"
+  "finished_at": "2026-12-04T14:02:58+00:00"
 }

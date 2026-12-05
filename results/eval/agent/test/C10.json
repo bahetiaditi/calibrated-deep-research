@@ -1,0 +1,342 @@
+{
+  "id": "C10",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:C10:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 3 background not scored). Not established: Do any published studies report that a model with a fixed-size recurrent state achieves ex; What limitations or failure modes have been observed for fixed-size recurrent state models.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Do any published studies report that a model with a fixed-size recurrent state achieves exact recall on long-context benchmark tasks?",
+      "could not establish: What limitations or failure modes have been observed for fixed-size recurrent state models when handling long-context exact recall tasks?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is meant by a \"fixed-size recurrent state\" in neural language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.34191060066223145,
+          "f2_mean_top3": -0.9118049244085947,
+          "f3_score_gap": 1.700859546661377,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8333333333333334,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": "resolved by verification: 2 supported, entailment 0.83, despite retrieval status abandoned"
+      },
+      {
+        "id": "sq2",
+        "text": "Which benchmark tasks are designed to test exact recall of information from long contexts?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.150717854499817,
+          "f2_mean_top3": -2.1546077330907187,
+          "f3_score_gap": 1.822886347770691,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Do any published studies report that a model with a fixed-size recurrent state achieves exact recall on long-context benchmark tasks?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -2.9185903072357178,
+          "f2_mean_top3": -3.6180190245310464,
+          "f3_score_gap": 1.4138967990875244,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What limitations or failure modes have been observed for fixed-size recurrent state models when handling long-context exact recall tasks?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.6644448041915894,
+          "f2_mean_top3": -1.7399215698242188,
+          "f3_score_gap": 2.6101795434951782,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What architectural modifications or auxiliary mechanisms (e.g., external memory, attention tricks) have been proposed to improve exact recall in fixed-size recurrent state models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.4232339859008789,
+          "f2_mean_top3": -1.6262346506118774,
+          "f3_score_gap": 2.67934250831604,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "Recurrent models that keep a single, fixed‑size hidden vector can process sequences far longer than traditional n‑gram or attention‑based systems. Early work showed that a plain recurrent neural network (RNN) language model already outperformed a strong Kneser‑Ney 5‑gram baseline on the One Billion Word benchmark, achieving a large reduction in perplexity despite the model’s constant‑size state [P6a7935d937a3]. More recent architectures replace the generic RNN recurrence with a structured state‑space that is updated in a strictly sequential, “recurrent” mode. The Mamba family of models implements such selective state spaces, discarding attention, MLP blocks, and even convolutions, yet still scales linearly with sequence length and attains state‑of‑the‑art results on language modeling tasks that involve sequences up to a million tokens long [P812492db5982][P37c05e216866]. These results demonstrate that a fixed‑size recurrent state can retain enough information to support high‑quality language modeling on very long contexts.\n\nHowever, the evidence does not directly address whether the hidden state can store and retrieve *exact* token‑level details from distant positions. The reported improvements are measured in perplexity and downstream benchmark scores, which reflect statistical prediction quality rather than deterministic recall of specific items. The binary‑neuron self‑wiring model shows that long‑term memory can be encoded in connectivity patterns, but it does not rely on a fixed‑size recurrent vector and therefore does not speak to the present question [P49bdda093222]. Likewise, analyses of retrieval heads and rotary position embeddings focus on attention‑based copying mechanisms, not on recurrent state recall [P18209444320f].\n\nIn sum, fixed‑size recurrent architectures such as standard RNNs and the newer selective state‑space models can handle extremely long inputs and achieve strong predictive performance, indicating that they preserve useful information across long spans. Yet the current literature provides no direct evidence that these models can retrieve *exact* token‑level facts from distant context solely via their bounded hidden state. Demonstrating precise recall would require tasks that explicitly test memory fidelity, which are absent from the cited studies. Consequently, while recurrent states are capable of processing long contexts, whether they can guarantee exact recall remains an open empirical question.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Can a model with a fixed-size recurrent state handle tasks that need exact recall from a long context?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 3 background not scored).\n\n**Not established:**\n\n- Do any published studies report that a model with a fixed-size recurrent state achieves exact recall on long-context benchmark tasks?\n- What limitations or failure modes have been observed for fixed-size recurrent state models when handling long-context exact recall tasks?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 9,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Recurrent models that keep a single, fixed‑size hidden vector can process sequences far longer than traditional n‑gram or attention‑based systems.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no retrieval attempted yet, need evidence for claim)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Early work showed that a plain recurrent neural network (RNN) language model already outperformed a strong Kneser‑Ney 5‑gram baseline on the One Billion Word benchmark, achieving a large reduction in perplexity despite the model’s constant‑size state [P6a7935d937a3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P6a7935d937a3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Abstract states a recurrent neural network outperformed the Kneser‑Ney 5‑gram baseline on the benchmark.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "More recent architectures replace the generic RNN recurrence with a structured state‑space that is updated in a strictly sequential, “recurrent” mode.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no retrieval attempted yet, need evidence for claim)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The Mamba family of models implements such selective state spaces, discarding attention, MLP blocks, and even convolutions, yet still scales linearly with sequence length and attains state‑of‑the‑art results on language modeling tasks that involve sequences up to a million tokens long [P812492db5982][P37c05e216866].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P812492db5982",
+        "P37c05e216866"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both abstracts describe Mamba discarding attention/MLP, linear scaling, and achieving state‑of‑the‑art results on million‑token sequences.",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These results demonstrate that a fixed‑size recurrent state can retain enough information to support high‑quality language modeling on very long contexts.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no retrieval attempted yet, need evidence for claim)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The reported improvements are measured in perplexity and downstream benchmark scores, which reflect statistical prediction quality rather than deterministic recall of specific items.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no retrieval attempted yet, need evidence for claim)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The binary‑neuron self‑wiring model shows that long‑term memory can be encoded in connectivity patterns, but it does not rely on a fixed‑size recurrent vector and therefore does not speak to the present question [P49bdda093222].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P49bdda093222"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage confirms long‑term memory encoding but does not address reliance on a fixed‑size recurrent vector | partial evidence supports memory encoding but not the claim about fixed-size vector reliance",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Likewise, analyses of retrieval heads and rotary position embeddings focus on attention‑based copying mechanisms, not on recurrent state recall [P18209444320f].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P18209444320f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage discusses retrieval heads and RoPE as attention‑based copying, not recurrent recall",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In sum, fixed‑size recurrent architectures such as standard RNNs and the newer selective state‑space models can handle extremely long inputs and achieve strong predictive performance, indicating that they preserve useful information across long spans.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no retrieval attempted yet, need evidence for claim)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, while recurrent states are capable of processing long contexts, whether they can guarantee exact recall remains an open empirical question.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no retrieval attempted yet, need evidence for claim)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A model with a fixed-size recurrent state exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P02 states the model’s hidden state has a fixed dimension D N per input, indicating a fixed-size recurrent state.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3b1f16eb494c"
+        ]
+      },
+      {
+        "text": "There are tasks that require exact recall from a long context.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P08 describes the induction heads task, evaluated on sequences up to length 1,048,576, requiring associative recall from a long context.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P1a5446241ea4"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 16,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 447.129
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C10-a0-1796405316.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T17:36:03+00:00"
+}

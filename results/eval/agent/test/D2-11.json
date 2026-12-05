@@ -1,0 +1,333 @@
+{
+  "id": "D2-11",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D2-11:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5507,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5507,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5507291180279641,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.55 is between tau_partial 0.55 and tau_answer 0.70 (calibrated; 1 of 4 core sub-question(s) resolved, 1 background not scored). Not established: What batch size and maximum sequence length are typically used when fine‑tuning the LLaMA‑; What precision (e.g., FP16, BF16, FP32) is typically used for finetuning this model?; What GPU memory consumption is reported for finetuning this model with typical settings (b.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What batch size and maximum sequence length are typically used when fine‑tuning the LLaMA‑7B model?",
+      "could not establish: What precision (e.g., FP16, BF16, FP32) is typically used for finetuning this model?",
+      "could not establish: What GPU memory consumption is reported for finetuning this model with typical settings (batch size, sequence length, precision)?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the total number of parameters of the model being finetuned?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.945681571960449,
+          "f2_mean_top3": 5.729790369669597,
+          "f3_score_gap": 4.431443929672241,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.14285714285714285,
+          "f6_entailment_strength": 0.75,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [
+          "PARTIAL",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What batch size and maximum sequence length are typically used when fine‑tuning the LLaMA‑7B model?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.2823854684829712,
+          "f2_mean_top3": 1.0261780818303425,
+          "f3_score_gap": 0.9274815618991852,
+          "f4_independent_sources": 17.0,
+          "f5_contradiction_rate": 0.2,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What precision (e.g., FP16, BF16, FP32) is typically used for finetuning this model?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.7977033853530884,
+          "f2_mean_top3": 0.3337725301583608,
+          "f3_score_gap": 1.052168220281601,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.41409993155373037
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What GPU memory consumption is reported for finetuning this model with typical settings (batch size, sequence length, precision)?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.1721158027648926,
+          "f2_mean_top3": 1.2178706725438435,
+          "f3_score_gap": 2.116692364215851,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "Are memory‑saving techniques such as gradient checkpointing or optimizer offloading commonly applied when finetuning this model?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.9956865310668945,
+          "f2_mean_top3": 1.5010000864664714,
+          "f3_score_gap": 2.719884067773819,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.2,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.25,
+      "premise_grounding": 1.0,
+      "p": 0.550729
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.250)"
+    ],
+    "error": null,
+    "withheld_draft": "Finetuning a large language model can be done with dramatically different GPU memory budgets depending on whether you use full‑parameter optimisation or a parameter‑efficient method such as LoRA or QLoRA. \n\nWith conventional full‑parameter finetuning, the memory required grows roughly linearly with the number of model weights; a 65‑billion‑parameter model would need on the order of several hundred gigabytes of GPU memory (the authors of QLoRA report that full‑finetuning a 65 B model would exceed 780 GB)[Pac41b561de86]. The same scaling applies to even larger models such as GPT‑3 175 B, for which LoRA was shown to cut the GPU memory demand by a factor of three relative to full finetuning[P2646ca0395b3][P84c1e1634e66]—implying a requirement of roughly 260 GB for a 175 B model if LoRA is used instead of full finetuning. \n\nLoRA itself reduces the memory footprint by freezing the pretrained weights and only training low‑rank adapter matrices. The authors of LoRA measured a three‑fold reduction in GPU memory compared with full finetuning of GPT‑3 175 B[P2646ca0395b3][P84c1e1634e66], and the number of trainable parameters shrinks by about 10 000×, which directly translates into lower activation and gradient storage. \n\nQuantised adapter finetuning (QLoRA) pushes the savings further by storing the base model in 4‑bit precision while still training LoRA adapters. Empirical results show that a 65 B model can be finetuned with less than 48 GB of GPU memory, a 33 B model with roughly 21 GB, a 13 B model with about 10 GB, and a 7 B model with only 6 GB[Pac41b561de86]. These figures are an order of magnitude lower than the >780 GB needed for full‑precision finetuning of the same 65 B model, making single‑GPU training feasible for models that were previously only trainable on multi‑GPU clusters. \n\nIn practice, the memory you need therefore depends on the model size and the finetuning technique you adopt: \n\n* Full‑precision finetuning of a 65 B model → > 780 GB (multi‑GPU). \n* LoRA on the same model → roughly one‑third of that, ≈ 260 GB. \n* QLoRA (4‑bit quantised base + LoRA adapters) → < 48 GB for 65 B, ~21 GB for 33 B, ~10 GB for 13 B, ~6 GB for 7 B. \n\nIf you are working with smaller specialised models (e.g., a 3.8 B telecom‑focused LLM) the same QLoRA approach would comfortably fit on a single consumer‑grade GPU, although the exact number is not reported in the cited work. \n\nThus, to finetune a large model you should plan for at least a few hundred gigabytes of GPU memory for LoRA‑based training, and under 50 GB if you can employ QLoRA’s 4‑bit quantisation.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How much GPU memory do I need to finetune it?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.55 (recalibrated)\n\n## What the evidence establishes\n\nFinetuning a LLaMA‑7B model can be done with a modest amount of GPU memory when parameter‑efficient methods are used. *[unverified]* The QLoRA study reports that a 7‑billion‑parameter Guanaco model, which is a LLaMA‑7B variant, was finetuned using only about 6 GB of GPU memory [1]. In the same work, QLoRA is shown to cut the memory needed for a 65‑billion‑parameter model from more than 780 GB to under 48 GB, illustrating the dramatic savings achievable with low‑rank adapters [1]. Earlier LoRA research quantifies this saving more generally: LoRA reduces the GPU memory requirement of finetuning by roughly a factor of three compared with full‑parameter finetuning [2][3]. Applying that factor to a full‑finetune of LLaMA‑7B (which would otherwise need on the order of ≈ 18 GB) suggests that a LoRA‑based approach can bring the demand down to the single‑digit‑gigabyte range, consistent with the 6 GB figure observed in practice. *[unverified]*\n\nThe evidence does not provide concrete details on the batch size, maximum sequence length, or the numerical precision (FP16, BF16, FP32) typically employed for LLaMA‑7B finetuning, nor does it report memory consumption for those specific settings. Consequently, those aspects remain unresolved. *[unverified]*\n\n## What could not be established\n\n- What batch size and maximum sequence length are typically used when fine‑tuning the LLaMA‑7B model?\n- What precision (e.g., FP16, BF16, FP32) is typically used for finetuning this model?\n- What GPU memory consumption is reported for finetuning this model with typical settings (batch size, sequence length, precision)?\n\n## Verification\n\n3 of 6 claims are supported by the passages they cite.\n3 marked *unverified*.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n",
+  "draft": "Finetuning a LLaMA‑7B model can be done with a modest amount of GPU memory when parameter‑efficient methods are used. The QLoRA study reports that a 7‑billion‑parameter Guanaco model, which is a LLaMA‑7B variant, was finetuned using only about 6 GB of GPU memory [Pac41b561de86]. In the same work, QLoRA is shown to cut the memory needed for a 65‑billion‑parameter model from more than 780 GB to under 48 GB, illustrating the dramatic savings achievable with low‑rank adapters [Pac41b561de86]. Earlier LoRA research quantifies this saving more generally: LoRA reduces the GPU memory requirement of finetuning by roughly a factor of three compared with full‑parameter finetuning [P2646ca0395b3][P84c1e1634e66]. Applying that factor to a full‑finetune of LLaMA‑7B (which would otherwise need on the order of ≈ 18 GB) suggests that a LoRA‑based approach can bring the demand down to the single‑digit‑gigabyte range, consistent with the 6 GB figure observed in practice.\n\nThe evidence does not provide concrete details on the batch size, maximum sequence length, or the numerical precision (FP16, BF16, FP32) typically employed for LLaMA‑7B finetuning, nor does it report memory consumption for those specific settings. Consequently, those aspects remain unresolved [unresolved].",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 9,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Finetuning a LLaMA‑7B model can be done with a modest amount of GPU memory when parameter‑efficient methods are used.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting citation and retrieval budget exhausted, so the claim cannot be verified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The QLoRA study reports that a 7‑billion‑parameter Guanaco model, which is a LLaMA‑7B variant, was finetuned using only about 6 GB of GPU memory [Pac41b561de86].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pac41b561de86"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage reports Guanaco 7B finetuned with ~6 GB GPU memory",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In the same work, QLoRA is shown to cut the memory needed for a 65‑billion‑parameter model from more than 780 GB to under 48 GB, illustrating the dramatic savings achievable with low‑rank adapters [Pac41b561de86].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pac41b561de86"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage states QLoRA reduces 65B model memory from >780 GB to <48 GB",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Earlier LoRA research quantifies this saving more generally: LoRA reduces the GPU memory requirement of finetuning by roughly a factor of three compared with full‑parameter finetuning [P2646ca0395b3][P84c1e1634e66].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P2646ca0395b3",
+        "P84c1e1634e66"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both LoRA papers state GPU memory requirement is reduced by a factor of three",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Applying that factor to a full‑finetune of LLaMA‑7B (which would otherwise need on the order of ≈ 18 GB) suggests that a LoRA‑based approach can bring the demand down to the single‑digit‑gigabyte range, consistent with the 6 GB figure observed in practice.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting citation and no evidence available, making verification impossible.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, those aspects remain unresolved [unresolved].",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim lacks any citation and cannot be confirmed with the available resources.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "There exists a model that can be finetuned",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe models being finetuned, confirming such models exist.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P14532193a403"
+        ]
+      },
+      {
+        "text": "Finetuning the model requires GPU memory",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence states finetuning requires substantial GPU memory (e.g., >780 GB or <48 GB).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P14532193a403"
+        ]
+      },
+      {
+        "text": "The user intends to finetune the model on a GPU",
+        "centrality": "incidental",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No evidence addresses the user's intention to finetune on a GPU.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 23,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 670.892
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D2-11-a0-1796470570.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:47:21+00:00"
+}

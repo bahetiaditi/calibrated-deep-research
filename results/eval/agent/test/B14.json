@@ -1,0 +1,339 @@
+{
+  "id": "B14",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B14:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored). Not established: What is the mathematical definition of the timestep Δ in the Mamba architecture?; How does the timestep Δ modulate the hidden state update in Mamba (e.g., via element‑wise .",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What is the mathematical definition of the timestep Δ in the Mamba architecture?",
+      "could not establish: How does the timestep Δ modulate the hidden state update in Mamba (e.g., via element‑wise multiplication, addition, or scaling)?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the mathematical definition of the timestep Δ in the Mamba architecture?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.0247840881347656,
+          "f2_mean_top3": 0.5421838760375977,
+          "f3_score_gap": 4.591880798339844,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How does the timestep Δ modulate the hidden state update in Mamba (e.g., via element‑wise multiplication, addition, or scaling)?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -3.933816432952881,
+          "f2_mean_top3": -4.020455996195476,
+          "f3_score_gap": 0.4550919532775879,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "In what way does the behavior of Δ resemble the gating mechanisms of traditional recurrent networks such as LSTM forget gates or GRU update gates?",
+        "status": "abandoned",
+        "included": false,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.31377461552619934,
+          "f2_mean_top3": -0.3124103546142578,
+          "f3_score_gap": 2.580082446336746,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": "merged into sq5"
+      },
+      {
+        "id": "sq4",
+        "text": "What ablation studies or experimental results in the Mamba paper demonstrate that removing or altering Δ degrades performance, indicating its role as a gate?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.7864018678665161,
+          "f2_mean_top3": -0.6192258993784586,
+          "f3_score_gap": 4.422147631645203,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What is the intuition behind using a learned timestep Δ as a gate in the context of state‑space models underlying Mamba?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.0452194213867188,
+          "f2_mean_top3": 0.03368340929349264,
+          "f3_score_gap": 4.56230354309082,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 0.8,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": "resolved by verification: 3 supported, entailment 0.80, despite retrieval status insufficient"
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "Mamba processes a sequence by repeatedly applying a structured state‑space update that is discretized with a timestep Δ, and this Δ functions as a data‑dependent gate that decides how much of the previous hidden state to retain versus how much to overwrite with the current token xₜ. In the continuous formulation the state dynamics are governed by a differential equation; discretizing it with Δ yields the recurrence hₜ₊₁ = exp(ΔA) hₜ + … where the magnitude of Δ directly scales the contribution of the new input xₜ to the next state [P00c8c8aedd6e]. When Δ is large, exp(ΔA) becomes small, effectively resetting hₜ and allowing the model to focus on xₜ; when Δ is tiny, exp(ΔA)≈I, so the previous state persists and the current input is largely ignored. This behavior mirrors the opening and closing of a gate in classic recurrent networks such as the update gate gₜ in GRUs or LSTMs, which modulate the blend of old and new information [P00c8c8aedd6e]. \n\nThe authors explicitly relate the selection mechanism that makes A, B, C, D functions of the input to concepts of gating, hypernetworks, and data‑dependence, noting that Δ alone provides sufficient selectivity to induce gating in the state‑space parameters [P8d8ea25ec594]. Further theoretical work identifies the gating mechanism as the pivotal architectural choice that endows selective state‑space models with expressive power, confirming that Δ’s role as a gate is central to Mamba’s performance [Pd22ca6e1ba7c]. Because Mamba’s architecture is fully recurrent—its computation proceeds by scanning the sequence rather than using attention—it relies on this Δ‑driven gating to achieve context‑dependent reasoning while maintaining linear time complexity [P62481081f5ff]. Thus, Δ acts as a continuous, input‑conditioned gate that determines whether the model forgets its past state or incorporates the current token, directly analogous to the gating operations in traditional recurrent networks.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How does Mamba's timestep Δ act like a gate in a recurrent network?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What is the mathematical definition of the timestep Δ in the Mamba architecture?\n- How does the timestep Δ modulate the hidden state update in Mamba (e.g., via element‑wise multiplication, addition, or scaling)?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 5,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Mamba processes a sequence by repeatedly applying a structured state‑space update that is discretized with a timestep Δ, and this Δ functions as a data‑dependent gate that decides how much of the previous hidden state to retain versus how much to overwrite with the current token xₜ.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Evidence likely exists but was not retrieved yet)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In the continuous formulation the state dynamics are governed by a differential equation; discretizing it with Δ yields the recurrence hₜ₊₁ = exp(ΔA) hₜ + … where the magnitude of Δ directly scales the contribution of the new input xₜ to the next state [P00c8c8aedd6e].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "P00c8c8aedd6e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passage describes Δ discretization, exp(ΔA) formulation and that Δ magnitude scales new‑input contribution",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "When Δ is large, exp(ΔA) becomes small, effectively resetting hₜ and allowing the model to focus on xₜ; when Δ is tiny, exp(ΔA)≈I, so the previous state persists and the current input is largely ignored.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need sources describing Δ magnitude impact on state dynamics)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "This behavior mirrors the opening and closing of a gate in classic recurrent networks such as the update gate gₜ in GRUs or LSTMs, which modulate the blend of old and new information [P00c8c8aedd6e].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "P00c8c8aedd6e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage explicitly relates Δ behavior to RNN gates such as the update gate in GRUs/LSTMs",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The authors explicitly relate the selection mechanism that makes A, B, C, D functions of the input to concepts of gating, hypernetworks, and data‑dependence, noting that Δ alone provides sufficient selectivity to induce gating in the state‑space parameters [P8d8ea25ec594].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "P8d8ea25ec594"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Passage links the selection mechanism to gating, hypernetworks, and data‑dependence but does not state that Δ alone provides sufficient selectivity | Evidence links Δ to gating but does not confirm it alone provides sufficient selectivity",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Further theoretical work identifies the gating mechanism as the pivotal architectural choice that endows selective state‑space models with expressive power, confirming that Δ’s role as a gate is central to Mamba’s performance [Pd22ca6e1ba7c].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "Pd22ca6e1ba7c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Theoretical work identifies the gating mechanism as the crucial architectural choice, implying Δ’s gate role is central",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because Mamba’s architecture is fully recurrent—its computation proceeds by scanning the sequence rather than using attention—it relies on this Δ‑driven gating to achieve context‑dependent reasoning while maintaining linear time complexity [P62481081f5ff].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "P62481081f5ff"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Passage confirms Mamba is fully recurrent and linear‑time but does not explicitly claim reliance on Δ‑driven gating for context‑dependent reasoning | Passage confirms recurrence and linear time but not explicit reliance on Δ‑driven gating for reasoning",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Thus, Δ acts as a continuous, input‑conditioned gate that determines whether the model forgets its past state or incorporates the current token, directly analogous to the gating operations in traditional recurrent networks.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation yet; a targeted query may find supporting text)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba includes a timestep Δ.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passage P03 explicitly describes a timestep Δ used in Mamba's formulation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P00c8c8aedd6e"
+        ]
+      },
+      {
+        "text": "Mamba's timestep Δ functions as a gate in a recurrent network.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P03 states that Δ generalizes RNN gates, acting like a gate that controls state updates.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P00c8c8aedd6e"
+        ]
+      },
+      {
+        "text": "Mamba is a recurrent network.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 describes Mamba as a recurrent model, confirming it is a recurrent network.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe5e2d277c52d"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 17,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 17,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 717.837
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B14-a0-1796399898.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T16:10:15+00:00"
+}

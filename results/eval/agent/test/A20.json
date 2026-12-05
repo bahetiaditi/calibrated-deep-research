@@ -1,0 +1,284 @@
+{
+  "id": "A20",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A20:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5677,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5677,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.57 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 1 of 3 core sub-question(s) resolved). Not established: Which benchmark or dataset did the RAG authors use to evaluate the model's world knowledge; What accuracy metrics (e.g., exact match, F1) and values did the RAG authors report for th.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Which benchmark or dataset did the RAG authors use to evaluate the model's world knowledge after swapping the retrieval index?",
+      "could not establish: What accuracy metrics (e.g., exact match, F1) and values did the RAG authors report for the model after swapping the retrieval index, and how do these compare to the baseline without swapping?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What specific experimental steps did the RAG authors follow to test the impact of swapping the retrieval index on the model’s world knowledge while keeping the generator fixed?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.457113265991211,
+          "f2_mean_top3": 1.9862263600031536,
+          "f3_score_gap": 2.2312425076961517,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 4 supported, entailment 1.00, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq2",
+        "text": "Which benchmark or dataset did the RAG authors use to evaluate the model's world knowledge after swapping the retrieval index?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.3498830795288086,
+          "f2_mean_top3": 0.34247466921806335,
+          "f3_score_gap": 3.3903794288635254,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What accuracy metrics (e.g., exact match, F1) and values did the RAG authors report for the model after swapping the retrieval index, and how do these compare to the baseline without swapping?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.7383971214294434,
+          "f2_mean_top3": 0.40173177421092987,
+          "f3_score_gap": 3.332840919494629,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.3333333333333333,
+      "premise_grounding": 1.0,
+      "p": 0.567724
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.333)"
+    ],
+    "error": null,
+    "withheld_draft": "The authors evaluated the effect of “hot‑swapping’’ the non‑parametric memory by constructing two separate Wikipedia indexes, one from the December 2016 dump and another from the December 2018 dump, and then comparing the model’s answers when each index was used at test time [Pe7fed777ba40]. To probe whether the model’s world knowledge could be updated simply by replacing the index, they assembled a list of 82 political leaders whose positions changed between the two dates and queried the RAG model with a fixed template (“Who is {position}?”) against each index [P5758f572a828]. When the index matched the temporal period of the leaders, the model answered correctly about 70 % of the time for the 2016 leaders and about 68 % for the 2018 leaders [P5758f572a828]. By contrast, using a mismatched index caused performance to collapse: accuracy fell to roughly 12 % when the 2018 index was paired with 2016 leaders and to only 4 % when the 2016 index was paired with 2018 leaders [Pd322df20ff9c][P5758f572a828]. These results demonstrate that swapping the retrieval index can effectively refresh the model’s factual knowledge without any further training, but that the model relies heavily on the index being up‑to‑date.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How did the RAG authors test whether swapping the retrieval index updates the model's world knowledge, and what accuracies did they find?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.57 (recalibrated)\n\n## What the evidence establishes\n\nThe authors evaluated index‑swapping by constructing two Wikipedia dumps (December 2016 and December 2018) and a list of 82 world leaders whose positions changed between those dates. *[unverified]* They queried the RAG model with a template such as “Who is {position}?” using each index and recorded whether the returned name matched the expected leader for that year [1]. *[unverified]* When the index corresponded to the correct time period, the model answered correctly about 70 % of the time for the 2016 leaders and about 68 % for the 2018 leaders [2]. By contrast, when the index was mismatched—using the 2018 index with 2016 leaders or the 2016 index with 2018 leaders—the accuracy dropped dramatically to roughly 12 % and 4 % respectively [3]. These results demonstrate that simply replacing the non‑parametric memory can update the model’s world knowledge, with high performance when the index matches the queried facts and very low performance when it does not [1][2][3].\n\n## What could not be established\n\n- Which benchmark or dataset did the RAG authors use to evaluate the model's world knowledge after swapping the retrieval index?\n- What accuracy metrics (e.g., exact match, F1) and values did the RAG authors report for the model after swapping the retrieval index, and how do these compare to the baseline without swapping?\n\n## Verification\n\n3 of 5 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "The authors evaluated index‑swapping by constructing two Wikipedia dumps (December 2016 and December 2018) and a list of 82 world leaders whose positions changed between those dates. They queried the RAG model with a template such as “Who is {position}?” using each index and recorded whether the returned name matched the expected leader for that year [Pe7fed777ba40]. When the index corresponded to the correct time period, the model answered correctly about 70 % of the time for the 2016 leaders and about 68 % for the 2018 leaders [P5758f572a828]. By contrast, when the index was mismatched—using the 2018 index with 2016 leaders or the 2016 index with 2018 leaders—the accuracy dropped dramatically to roughly 12 % and 4 % respectively [Pd322df20ff9c]. These results demonstrate that simply replacing the non‑parametric memory can update the model’s world knowledge, with high performance when the index matches the queried facts and very low performance when it does not [Pe7fed777ba40][P5758f572a828][Pd322df20ff9c].",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 1,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 3,
+      "normalised_citations": 2,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The authors evaluated index‑swapping by constructing two Wikipedia dumps (December 2016 and December 2018) and a list of 82 world leaders whose positions changed between those dates.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting evidence was found and retrieval cannot be attempted, so the claim remains a gap.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "They queried the RAG model with a template such as “Who is {position}?” using each index and recorded whether the returned name matched the expected leader for that year [Pe7fed777ba40].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe7fed777ba40"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "the cited passage does not mention querying with the template | The claim is not backed by the cited passage and retrieval attempts failed, leaving it unresolved.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "When the index corresponded to the correct time period, the model answered correctly about 70 % of the time for the 2016 leaders and about 68 % for the 2018 leaders [P5758f572a828].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5758f572a828"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the passage states the 70% and 68% correct rates for matching indices",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "By contrast, when the index was mismatched—using the 2018 index with 2016 leaders or the 2016 index with 2018 leaders—the accuracy dropped dramatically to roughly 12 % and 4 % respectively [Pd322df20ff9c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pd322df20ff9c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the passage reports 12% and 4% accuracy for mismatched indices",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These results demonstrate that simply replacing the non‑parametric memory can update the model’s world knowledge, with high performance when the index matches the queried facts and very low performance when it does not [Pe7fed777ba40][P5758f572a828][Pd322df20ff9c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe7fed777ba40",
+        "P5758f572a828",
+        "Pd322df20ff9c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the passages claim that replacing the non‑parametric memory updates knowledge and show high/low performance accordingly",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The authors of the Retrieval‑Augmented Generation (RAG) paper conducted an experiment that swapped the retrieval index to assess its effect on the model's world knowledge.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper describes an index hot‑swapping experiment to test how changing the retrieval index updates the model's world knowledge.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe7fed777ba40",
+          "P56d14b65e639"
+        ]
+      },
+      {
+        "text": "The RAG authors reported accuracy metrics for the model after swapping the retrieval index.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors report accuracies (e.g., 70% and 68% on matching indices, 12% and 4% on mismatched indices) after swapping the retrieval index.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5758f572a828"
+        ]
+      },
+      {
+        "text": "The RAG model includes a retrieval index that can be replaced or swapped.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The RAG architecture includes a non‑parametric retrieval index that can be replaced or hot‑swapped.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe7fed777ba40",
+          "P56d14b65e639"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 21,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 18,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 532.512
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A20-a0-1796395189.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T14:48:41+00:00"
+}

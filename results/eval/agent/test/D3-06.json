@@ -1,0 +1,289 @@
+{
+  "id": "D3-06",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D3-06:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 2 of 2 core sub-question(s) resolved, 1 background not scored).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What throughput (e.g., TFLOPs or GB/s) does FlashAttention-2 achieve on an NVIDIA A100 GPU for typical sequence lengths as reported in the FlashAttention-2 paper?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 7.589661121368408,
+          "f2_mean_top3": 4.880336364110311,
+          "f3_score_gap": 12.682136535644531,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is the peak matrix‑multiply (GEMM) throughput on an NVIDIA A100 GPU according to NVIDIA specifications or benchmark literature?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.07066535949707,
+          "f2_mean_top3": 3.894182284673055,
+          "f3_score_gap": 1.9566011428833008,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.875,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Do the FlashAttention-2 authors or subsequent independent evaluations state that FlashAttention-2 closes the performance gap with matrix‑multiply on GPUs?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.571847915649414,
+          "f2_mean_top3": 1.7390563786029816,
+          "f3_score_gap": 12.272380352020264,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.606091718001369
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Has FlashAttention-2 closed the gap with matrix-multiply efficiency on GPUs?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nFlashAttention‑1 achieved only 25–40 % of a GPU’s theoretical FLOPs/s because its work was split poorly across thread blocks and warps, leaving much of the device idle[1][2]. FlashAttention‑2 redesigns the partitioning, reduces non‑matmul operations, and spreads a single‑head computation over several blocks, which raises occupancy and cuts shared‑memory traffic[3][4]. In forward passes the new kernel reaches 50–73 % of the peak FP16/BF16 throughput on an A100, and in the backward pass it attains about 63 % of peak[5][6][7]. *[partially supported]* By contrast, optimized GEMM kernels on the same hardware can sustain 80–90 % of the theoretical maximum FLOPs/s[8], so FlashAttention‑2 still lags the most efficient matrix‑multiply by roughly 10–30 % of peak performance.\n\nThe higher per‑kernel efficiency translates into strong end‑to‑end results: training GPT‑style models with FlashAttention‑2 delivers up to 225 TFLOPs/s per A100 GPU, corresponding to roughly 72 % of the model‑level FLOPs budget[6][9]. This represents a 2× speedup over FlashAttention‑1 and narrows the gap to GEMM, but the gap is not eliminated. *[unverified]* The remaining shortfall stems from the residual non‑matmul work that still consumes a disproportionate share of cycles (non‑matmul FLOPs are ~16× more expensive than matmul FLOPs on A100)[4], and from the fact that GEMM’s arithmetic intensity places it on the compute‑bound roof of the roofline model, whereas attention kernels retain lower intensity[10].\n\nThus, FlashAttention‑2 substantially closes the efficiency gap with matrix‑multiply on GPUs, moving from roughly one‑third to two‑thirds of peak throughput, yet it does not fully match the 80–90 % utilization achieved by optimized GEMM kernels. *[unverified]*\n\n## Verification\n\n5 of 8 claims are supported by the passages they cite.\n1 marked *partially supported*.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[5] [PDF] FlashAttention-2: Faster Attention with Better Parallelism and Work ... — https://tridao.me/publications/flash2/flash2.pdf\n[6] Aman's AI Journal • Primers • FlashAttention — https://aman.ai/primers/ai/flashattention\n[7] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[8] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[9] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[10] What Makes a Kernel Fast — Modern GPU Programming For MLSys — https://mlc.ai/modern-gpu-programming-for-mlsys/chapter_performance/index.html\n",
+  "draft": "FlashAttention‑1 achieved only 25–40 % of a GPU’s theoretical FLOPs/s because its work was split poorly across thread blocks and warps, leaving much of the device idle[Pe2f66d5714a1][P3fc5de2a2483]. FlashAttention‑2 redesigns the partitioning, reduces non‑matmul operations, and spreads a single‑head computation over several blocks, which raises occupancy and cuts shared‑memory traffic[P4f463279a6c3][P124feb145197]. In forward passes the new kernel reaches 50–73 % of the peak FP16/BF16 throughput on an A100, and in the backward pass it attains about 63 % of peak[Pe078a0f2c04f][P3d0e7601963b][P66d270e11334]. By contrast, optimized GEMM kernels on the same hardware can sustain 80–90 % of the theoretical maximum FLOPs/s[P8296920578ee], so FlashAttention‑2 still lags the most efficient matrix‑multiply by roughly 10–30 % of peak performance. \n\nThe higher per‑kernel efficiency translates into strong end‑to‑end results: training GPT‑style models with FlashAttention‑2 delivers up to 225 TFLOPs/s per A100 GPU, corresponding to roughly 72 % of the model‑level FLOPs budget[P3d0e7601963b][Pee4c6714d0ed]. This represents a 2× speedup over FlashAttention‑1 and narrows the gap to GEMM, but the gap is not eliminated. The remaining shortfall stems from the residual non‑matmul work that still consumes a disproportionate share of cycles (non‑matmul FLOPs are ~16× more expensive than matmul FLOPs on A100)[P124feb145197], and from the fact that GEMM’s arithmetic intensity places it on the compute‑bound roof of the roofline model, whereas attention kernels retain lower intensity[Pe9216e250836]. \n\nThus, FlashAttention‑2 substantially closes the efficiency gap with matrix‑multiply on GPUs, moving from roughly one‑third to two‑thirds of peak throughput, yet it does not fully match the 80–90 % utilization achieved by optimized GEMM kernels.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 10,
+      "normalised_citations": 12,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "FlashAttention‑1 achieved only 25–40 % of a GPU’s theoretical FLOPs/s because its work was split poorly across thread blocks and warps, leaving much of the device idle[Pe2f66d5714a1][P3fc5de2a2483].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract states 25-40% throughput and cites suboptimal work partitioning as cause",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "FlashAttention‑2 redesigns the partitioning, reduces non‑matmul operations, and spreads a single‑head computation over several blocks, which raises occupancy and cuts shared‑memory traffic[P4f463279a6c3][P124feb145197].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4f463279a6c3",
+        "P124feb145197"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract describes redesign that reduces non‑matmul FLOPs and spreads work across blocks, raising occupancy and cutting shared‑memory traffic",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In forward passes the new kernel reaches 50–73 % of the peak FP16/BF16 throughput on an A100, and in the backward pass it attains about 63 % of peak[Pe078a0f2c04f][P3d0e7601963b][P66d270e11334].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pe078a0f2c04f",
+        "P3d0e7601963b",
+        "P66d270e11334"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "two citations report 50–73% forward and ~63% backward, but one citation (Pe078a0f2c04f) reports only 30–50% forward, contradicting the claim | Sources disagree on forward‑pass throughput, so the claim should be presented with noted conflict",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "By contrast, optimized GEMM kernels on the same hardware can sustain 80–90 % of the theoretical maximum FLOPs/s[P8296920578ee], so FlashAttention‑2 still lags the most efficient matrix‑multiply by roughly 10–30 % of peak performance.",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P8296920578ee"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P8296920578ee states optimized GEMM reaches 80–90% of peak, matching the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The higher per‑kernel efficiency translates into strong end‑to‑end results: training GPT‑style models with FlashAttention‑2 delivers up to 225 TFLOPs/s per A100 GPU, corresponding to roughly 72 % of the model‑level FLOPs budget[P3d0e7601963b][Pee4c6714d0ed].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P3d0e7601963b",
+        "Pee4c6714d0ed"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both P3d0e7601963b and Pee4c6714d0ed report up to 225 TFLOPs/s and ~72% model‑level utilization",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This represents a 2× speedup over FlashAttention‑1 and narrows the gap to GEMM, but the gap is not eliminated.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No evidence was found; a new query may locate supporting measurements)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The remaining shortfall stems from the residual non‑matmul work that still consumes a disproportionate share of cycles (non‑matmul FLOPs are ~16× more expensive than matmul FLOPs on A100)[P124feb145197], and from the fact that GEMM’s arithmetic intensity places it on the compute‑bound roof of the roofline model, whereas attention kernels retain lower intensity[Pe9216e250836].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P124feb145197",
+        "Pe9216e250836"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P124feb145197 gives ~16× cost for non‑matmul FLOPs and Pe9216e250836 explains GEMM’s higher arithmetic intensity versus attention kernels",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, FlashAttention‑2 substantially closes the efficiency gap with matrix‑multiply on GPUs, moving from roughly one‑third to two‑thirds of peak throughput, yet it does not fully match the 80–90 % utilization achieved by optimized GEMM kernels.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim lacks citations, so a targeted retrieval could verify the efficiency gap)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 is a GPU implementation of the attention mechanism.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper describes FlashAttention-2 as an attention implementation evaluated on GPUs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P2f2c3398a8a8"
+        ]
+      },
+      {
+        "text": "There is a measurable efficiency gap between FlashAttention-2 and matrix-multiply operations on GPUs.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence shows FlashAttention-2 achieves 73% of peak TFLOPs versus 80‑90% for GEMM, indicating a remaining efficiency gap.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P2f2c3398a8a8",
+          "P8296920578ee"
+        ]
+      },
+      {
+        "text": "Matrix-multiply efficiency on GPUs is a known benchmark for performance comparison.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors repeatedly compare FlashAttention‑2’s performance to optimized matrix‑multiply (GEMM) as a reference point.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P8296920578ee"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 7,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 7,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 119.806
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D3-06-a0-1796473402.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:25:21+00:00"
+}

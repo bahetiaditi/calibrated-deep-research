@@ -1,0 +1,346 @@
+{
+  "id": "A17",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A17:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5507291180279641,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0505,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.55 and tau_answer 0.70 (calibrated; 2 of 4 core sub-question(s) resolved, 1 background not scored). Not established: What performance (accuracy or loss) do the baseline Transformer models achieve on the indu; How does Mamba's performance on the induction heads task change when evaluated on sequence.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What performance (accuracy or loss) do the baseline Transformer models achieve on the induction heads task at the training sequence length reported in the Mamba paper, and how does that compare to…",
+      "could not establish: How does Mamba's performance on the induction heads task change when evaluated on sequences longer than its training length?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What accuracy (or loss) does Mamba achieve on the induction heads task when evaluated at its training sequence length?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.210175037384033,
+          "f2_mean_top3": 4.377560615539551,
+          "f3_score_gap": 4.224713444709778,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.9166666666666666,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What performance (accuracy or loss) do the baseline Transformer models achieve on the induction heads task at the training sequence length reported in the Mamba paper, and how does that compare to Mamba's performance?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.7811920642852783,
+          "f2_mean_top3": 2.879574775695801,
+          "f3_score_gap": 1.6992592811584473,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What is the maximum sequence length that Mamba was trained on (its training length)?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.652714252471924,
+          "f2_mean_top3": 1.7214738925298054,
+          "f3_score_gap": 2.337473154067993,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.2857142857142857,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "How does Mamba's performance on the induction heads task change when evaluated on sequences longer than its training length?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.527149677276611,
+          "f2_mean_top3": 3.7012522220611572,
+          "f3_score_gap": 2.10528302192688,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "Up to what absolute sequence length or factor beyond its training length does Mamba retain performance above baseline on the induction heads task?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.827603816986084,
+          "f2_mean_top3": 3.3155811627705893,
+          "f3_score_gap": 2.5414137840270996,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Mamba solves the induction‑heads synthetic benchmark with perfect accuracy, matching the task’s requirement to retrieve a memorised token and copy it in the appropriate context [Pc7572f75267b][P889aede2b9cb]. The key to this performance is its selective state‑space (SSM) layer, which can remember the relevant token while discarding intervening information, a capability that standard attention heads lack [Pc7572f75267b]. \n\nThe model is trained on sequences of length 256, but its learned mechanism extrapolates far beyond this horizon. During evaluation the authors test lengths ranging from 64 up to 1 048 576 tokens, i.e. up to one‑million‑token contexts [P1a5446241ea4]. Mamba maintains perfect task performance at the longest length, demonstrating flawless generalisation to sequences that are roughly 4 000 × longer than those seen during training (1 048 576 ÷ 256 ≈ 4096) [Pc7572f75267b][P1a5446241ea4]. By contrast, competing approaches fail to exceed a 2× increase over their training context [Pc7572f75267b]. \n\nThese results indicate that Mamba’s linear‑time architecture not only solves the induction‑heads task but also scales its solution indefinitely, preserving accuracy even when the context length is increased by orders of magnitude [P889aede2b9cb][Pc7572f75267b]. The evidence therefore shows that Mamba’s selective SSM layer provides both perfect task solving and extraordinary extrapolation capability, far surpassing the generalisation limits of prior methods.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How does Mamba perform on the induction heads task, and how far does it generalise beyond its training length?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nMamba solves the induction‑heads synthetic benchmark with perfect accuracy. *[unverified]* In the experiments the selective state‑space layer of Mamba is reported to “solve the task perfectly because of its ability to selectively remember the relevant token while ignoring everything else in between”[1]. The same paper notes that Mamba “not only solves them easily but can extrapolate solutions indefinitely” for the induction‑heads task, confirming that the model’s solution is not limited to the training context[2]. *[partially supported]*\n\nGeneralisation was evaluated by training a 2‑layer model on sequences of length 256 and testing on a wide span of lengths from 64 up to 1 048 576 tokens (≈1 M)[3]. Across this range Mamba “generalizes perfectly to million‑length sequences, or 4000× longer than it saw during training”[1], indicating that its performance does not degrade even when the test sequence is orders of magnitude longer than the training sequence.\n\nThus, the evidence establishes that Mamba attains flawless performance on the induction‑heads task at its training length and maintains that performance for sequences up to one million tokens, a factor of four thousand beyond the length seen during training. *[unverified]* No data are provided about how performance behaves for lengths exceeding one million tokens, so any claim about further extrapolation would be unsupported.\n\n## What could not be established\n\n- What performance (accuracy or loss) do the baseline Transformer models achieve on the induction heads task at the training sequence length reported in the Mamba paper, and how does that compare to….\n- How does Mamba's performance on the induction heads task change when evaluated on sequences longer than its training length?\n\n## Verification\n\n3 of 6 claims are supported by the passages they cite.\n1 marked *partially supported*.\n2 marked *unverified*.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n[2] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n",
+  "draft": "Mamba solves the induction‑heads synthetic benchmark with perfect accuracy. In the experiments the selective state‑space layer of Mamba is reported to “solve the task perfectly because of its ability to selectively remember the relevant token while ignoring everything else in between”[Pc7572f75267b]. The same paper notes that Mamba “not only solves them easily but can extrapolate solutions indefinitely” for the induction‑heads task, confirming that the model’s solution is not limited to the training context[P889aede2b9cb]. \n\nGeneralisation was evaluated by training a 2‑layer model on sequences of length 256 and testing on a wide span of lengths from 64 up to 1 048 576 tokens (≈1 M)[P1a5446241ea4]. Across this range Mamba “generalizes perfectly to million‑length sequences, or 4000× longer than it saw during training”[Pc7572f75267b], indicating that its performance does not degrade even when the test sequence is orders of magnitude longer than the training sequence. \n\nThus, the evidence establishes that Mamba attains flawless performance on the induction‑heads task at its training length and maintains that performance for sequences up to one million tokens, a factor of four thousand beyond the length seen during training. No data are provided about how performance behaves for lengths exceeding one million tokens, so any claim about further extrapolation would be unsupported.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 3,
+      "normalised_citations": 4,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Mamba solves the induction‑heads synthetic benchmark with perfect accuracy.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No supporting citation exists and the corpus provides no evidence, indicating a gap.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In the experiments the selective state‑space layer of Mamba is reported to “solve the task perfectly because of its ability to selectively remember the relevant token while ignoring everything else in between”[Pc7572f75267b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pc7572f75267b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage contains the exact quoted statement",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The same paper notes that Mamba “not only solves them easily but can extrapolate solutions indefinitely” for the induction‑heads task, confirming that the model’s solution is not limited to the training context[P889aede2b9cb].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P889aede2b9cb"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage supports claim but is marked contradicted by other sources, which the claim ignores | Evidence is mixed: one source supports the claim while others contradict it, so the claim should be presented with noted disagreement.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Generalisation was evaluated by training a 2‑layer model on sequences of length 256 and testing on a wide span of lengths from 64 up to 1 048 576 tokens (≈1 M)[P1a5446241ea4].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P1a5446241ea4"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage describes the training length and test range exactly",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Across this range Mamba “generalizes perfectly to million‑length sequences, or 4000× longer than it saw during training”[Pc7572f75267b], indicating that its performance does not degrade even when the test sequence is orders of magnitude longer than the training sequence.",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pc7572f75267b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage includes the quoted claim about perfect generalization to million‑length sequences",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, the evidence establishes that Mamba attains flawless performance on the induction‑heads task at its training length and maintains that performance for sequences up to one million tokens, a factor of four thousand beyond the length seen during training.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim lacks any citation and cannot be verified, representing an information gap.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba exists as a model",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages describe Mamba as a model architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pea39ebcf9bf0"
+        ]
+      },
+      {
+        "text": "The induction heads task exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages explicitly discuss the Induction Heads task as an existing benchmark.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P530a2c17df69"
+        ]
+      },
+      {
+        "text": "Mamba has been evaluated on the induction heads task",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence shows Mamba was trained and evaluated on the induction heads task, achieving perfect performance.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc7572f75267b"
+        ]
+      },
+      {
+        "text": "Mamba has a defined training length",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper states Mamba was trained with a specific context length (e.g., 2048 tokens).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P311a2d3fa8d8"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 21,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 557.789
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A17-a0-1796394152.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T14:31:49+00:00"
+}

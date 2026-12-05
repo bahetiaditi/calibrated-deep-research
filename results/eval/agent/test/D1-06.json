@@ -1,0 +1,109 @@
+{
+  "id": "D1-06",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D1-06:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "premise_refuted",
+    "score": null,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (Chinchilla performed worse than Gopher on most evaluation tasks. — Chinchilla outperforms Gopher on most evaluation tasks.). What the evidence says instead: Chinchilla outperforms Gopher on most evaluation tasks.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [],
+    "run_features": {
+      "fraction_resolved": null,
+      "premise_grounding": 0.0
+    },
+    "scorer_notes": [
+      "no sub-question to score"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why did Chinchilla perform worse than Gopher on most evaluation tasks?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *Chinchilla performed worse than Gopher on most evaluation tasks.*\n\n**What the evidence says instead:** Chinchilla outperforms Gopher on most evaluation tasks.\n",
+  "draft": "",
+  "draft_mode": "",
+  "synthesis_log": [],
+  "critic_findings": [],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Chinchilla performed worse than Gopher on most evaluation tasks.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence shows Chinchilla outperforms Gopher on the majority of tasks, not worse.",
+        "correction": "Chinchilla outperforms Gopher on most evaluation tasks.",
+        "cited_passage_ids": [
+          "P745a673ca4f3",
+          "P41e656b454db"
+        ]
+      },
+      {
+        "text": "Both Chinchilla and Gopher have been evaluated on a set of evaluation tasks.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper reports evaluating both Chinchilla and Gopher on a common set of evaluation tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pfc00ce89fa85"
+        ]
+      },
+      {
+        "text": "There exist evaluation tasks on which performance can be compared between Chinchilla and Gopher.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages compare Chinchilla and Gopher performance on the same evaluation tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P98aaeb9f3f91",
+          "P41e656b454db"
+        ]
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "Chinchilla outperforms Gopher on most evaluation tasks.",
+    "rationale": "false premise: Chinchilla performed worse than Gopher on most evaluation tasks. — Chinchilla outperforms Gopher on most evaluation tasks.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 2,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 3,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 33.171
+  },
+  "node_visits": [
+    "premise_checker",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D1-06-a0-1796468887.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:08:41+00:00"
+}

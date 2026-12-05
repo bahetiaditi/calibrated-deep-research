@@ -1,0 +1,324 @@
+{
+  "id": "D3-09",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D3-09:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored). Not established: Which research papers propose or evaluate specific block sizes for GPU attention kernels?; According to experimental results in those papers, what block size achieves the highest th.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Which research papers propose or evaluate specific block sizes for GPU attention kernels?",
+      "could not establish: According to experimental results in those papers, what block size achieves the highest throughput for attention computation on an NVIDIA A100 GPU?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which research papers propose or evaluate specific block sizes for GPU attention kernels?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.6814541816711426,
+          "f2_mean_top3": 2.3414981365203857,
+          "f3_score_gap": 1.5412955284118652,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "According to experimental results in those papers, what block size achieves the highest throughput for attention computation on an NVIDIA A100 GPU?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.801413059234619,
+          "f2_mean_top3": 4.776809215545654,
+          "f3_score_gap": 2.14369535446167,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How does GPU architecture (e.g., shared memory size, number of CUDA cores, compute capability) influence the optimal block size for attention kernels?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.303521156311035,
+          "f2_mean_top3": 3.4381320476531982,
+          "f3_score_gap": 4.118143081665039,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What performance trade‑offs (such as occupancy, memory bandwidth usage, and latency) arise when using larger versus smaller block sizes in GPU attention implementations?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.801380157470703,
+          "f2_mean_top3": 2.0500659545262656,
+          "f3_score_gap": 3.2488187551498413,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The evidence shows that the optimal block size for attention kernels is not a single fixed value but depends on the kernel design, the head dimension, and the workload characteristics. \n\nFlashAttention‑2 explicitly tunes block sizes to balance shared‑memory traffic against register pressure. The authors state that they “typically choose blocks of size {64, 128} × {64, 128}, depending on the head dimension d and the device shared memory size” and that larger blocks can cause register spilling or exceed shared‑memory capacity, which slows the kernel dramatically[P64bb8d4aba6f]. This suggests that for FlashAttention‑2 the best practical choices are 64 or 128 elements per dimension, with the exact pair selected per head size.\n\nPagedAttention kernels, which operate on fixed‑size KV blocks, exhibit a different trade‑off. Experiments on the ShareGPT and Alpaca traces show that block sizes from 16 to 128 tokens give the highest end‑to‑end throughput on the A100, but larger blocks hurt performance when sequences are shorter than the block size. The authors conclude that “block size 16 is large enough to efficiently utilize the GPU and small enough to avoid significant internal fragmentation in most workloads”[P183e4086480d]. Moreover, the latency measurements in the PagedAttention paper (Fig. 18a) indicate a modest 20–26 % increase in attention‑kernel latency relative to FasterTransformer, but the overall system speedup still favors the block‑wise approach[P5d184b5aec2f].\n\nTogether these findings imply a practical guideline: for attention implementations that partition work across thread blocks (e.g., FlashAttention‑2), use 64‑ or 128‑element blocks tuned to the head dimension; for KV‑cache‑oriented kernels such as PagedAttention, a block size of 16 tokens offers a safe default that balances GPU occupancy and memory fragmentation, while still allowing larger blocks (up to 128) when the sequence length is sufficiently long. \n\nWhat remains missing is a direct, head‑to‑head benchmark of all block‑size choices on the same model and hardware (e.g., A100) that would identify a universally optimal size. The current literature only provides per‑kernel recommendations and workload‑specific observations, so the “best” block size must be chosen in the context of the specific attention kernel and target workload.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What is the best block size for attention computation on a GPU?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- Which research papers propose or evaluate specific block sizes for GPU attention kernels?\n- According to experimental results in those papers, what block size achieves the highest throughput for attention computation on an NVIDIA A100 GPU?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 3,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 9,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The evidence shows that the optimal block size for attention kernels is not a single fixed value but depends on the kernel design, the head dimension, and the workload characteristics.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (General claim likely supported by literature but no citation yet, new query may retrieve relevant sources)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "FlashAttention‑2 explicitly tunes block sizes to balance shared‑memory traffic against register pressure.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Specific claim about FlashAttention-2 should be verifiable in its paper or blog)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors state that they “typically choose blocks of size {64, 128} × {64, 128}, depending on the head dimension d and the device shared memory size” and that larger blocks can cause register spilling or exceed shared‑memory capacity, which slows the kernel dramatically[P64bb8d4aba6f].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P64bb8d4aba6f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage explicitly states the block size choices and the slowdown from register spilling",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This suggests that for FlashAttention‑2 the best practical choices are 64 or 128 elements per dimension, with the exact pair selected per head size.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Exact block size recommendation for FlashAttention-2 may appear in performance tables)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "PagedAttention kernels, which operate on fixed‑size KV blocks, exhibit a different trade‑off.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (PagedAttention paper likely discusses its KV block size trade‑offs)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Experiments on the ShareGPT and Alpaca traces show that block sizes from 16 to 128 tokens give the highest end‑to‑end throughput on the A100, but larger blocks hurt performance when sequences are shorter than the block size.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Specific experimental numbers on ShareGPT/Alpaca traces are not found in the corpus",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors conclude that “block size 16 is large enough to efficiently utilize the GPU and small enough to avoid significant internal fragmentation in most workloads”[P183e4086480d].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P183e4086480d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage contains the quoted conclusion about block size 16",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Moreover, the latency measurements in the PagedAttention paper (Fig. 18a) indicate a modest 20–26 % increase in attention‑kernel latency relative to FasterTransformer, but the overall system speedup still favors the block‑wise approach[P5d184b5aec2f].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P5d184b5aec2f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage reports a 20–26% latency increase as claimed",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Together these findings imply a practical guideline: for attention implementations that partition work across thread blocks (e.g., FlashAttention‑2), use 64‑ or 128‑element blocks tuned to the head dimension; for KV‑cache‑oriented kernels such as PagedAttention, a block size of 16 tokens offers a safe default that balances GPU occupancy and memory fragmentation, while still allowing larger blocks (up to 128) when the sequence length is sufficiently long.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Guideline synthesizes multiple claims without direct source, and retrieval attempts are unlikely to yield a single citation",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The current literature only provides per‑kernel recommendations and workload‑specific observations, so the “best” block size must be chosen in the context of the specific attention kernel and target workload.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Broad statement about literature lacking universal recommendation cannot be directly verified",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Block size is a parameter used in attention computation.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 defines a block size B and shows it is used to partition keys, values, and compute attention in blocks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P23065029b09e"
+        ]
+      },
+      {
+        "text": "Attention computation can be performed on a GPU.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P07 describes FlashAttention running on GPUs and achieving speedups, confirming attention can be computed on a GPU.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1"
+        ]
+      },
+      {
+        "text": "There exists an optimal (best) block size for attention computation on a GPU.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 reports that block size choice strongly impacts performance and identifies size 16 as a generally optimal choice for GPU utilization.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P183e4086480d"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 15,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 188.715
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D3-09-a0-1796471897.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:01:26+00:00"
+}

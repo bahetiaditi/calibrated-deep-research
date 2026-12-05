@@ -1,0 +1,270 @@
+{
+  "id": "D2-06",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D2-06:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored). Not established: What hardware is used as the baseline for speed comparison with the H100 GPU?; What is the reported speedup (or percentage faster) of the system on an H100 GPU compared .",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What hardware is used as the baseline for speed comparison with the H100 GPU?",
+      "could not establish: What is the reported speedup (or percentage faster) of the system on an H100 GPU compared to the baseline hardware?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the name of the system or method whose performance is being evaluated on an H100 GPU?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.3580693006515503,
+          "f2_mean_top3": -1.4606125354766846,
+          "f3_score_gap": 1.0052210092544556,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What hardware is used as the baseline for speed comparison with the H100 GPU?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.9101290702819824,
+          "f2_mean_top3": 2.770319143931071,
+          "f3_score_gap": 1.315255045890808,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What metric (e.g., throughput, latency, training time per epoch) is used to report the performance of the system on the H100?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.5663392543792725,
+          "f2_mean_top3": -2.379655917485555,
+          "f3_score_gap": 1.9774487018585205,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.23076923076923078,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What is the reported speedup (or percentage faster) of the system on an H100 GPU compared to the baseline hardware?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.12086820602417,
+          "f2_mean_top3": 1.9826093514760335,
+          "f3_score_gap": 1.876137614250183,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.75,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.75,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The papers that discuss the attention implementation give quantitative results only for NVIDIA A100 GPUs. FlashAttention‑2 is reported to achieve roughly a two‑fold speedup over the original FlashAttention implementation, reaching 50–73 % of the theoretical peak FLOP/s on an A100 and delivering up to 225 TFLOP/s per A100 GPU (72 % model FLOP utilization) when training GPT‑style models[P4f463279a6c3]. An earlier description of FlashAttention notes a generic 2–4× runtime speedup versus optimized baselines, but it does not specify the hardware on which that gain was measured[P3fc5de2a2483]. None of the supplied excerpts mention the H100 accelerator, nor provide a direct comparison between H100 and any baseline system. Consequently, the factor by which the system would be faster on an H100 cannot be derived from the available evidence. The absence of H100 performance data represents a gap that would need to be filled by additional measurements or reports that explicitly benchmark the same workload on an H100 GPU.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How much faster is it on an H100?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What hardware is used as the baseline for speed comparison with the H100 GPU?\n- What is the reported speedup (or percentage faster) of the system on an H100 GPU compared to the baseline hardware?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 2,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The papers that discuss the attention implementation give quantitative results only for NVIDIA A100 GPUs.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no citation found; a new query may locate papers reporting only A100 results)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "FlashAttention‑2 is reported to achieve roughly a two‑fold speedup over the original FlashAttention implementation, reaching 50–73 % of the theoretical peak FLOP/s on an A100 and delivering up to 225 TFLOP/s per A100 GPU (72 % model FLOP utilization) when training GPT‑style models[P4f463279a6c3].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P4f463279a6c3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage explicitly states 2× speedup, 50-73% FLOPs and 225 TFLOPs on A100",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "An earlier description of FlashAttention notes a generic 2–4× runtime speedup versus optimized baselines, but it does not specify the hardware on which that gain was measured[P3fc5de2a2483].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage notes 2‑4× speedup and does not specify hardware",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "None of the supplied excerpts mention the H100 accelerator, nor provide a direct comparison between H100 and any baseline system.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no citation; a different query could find sources mentioning H100 and a baseline comparison)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, the factor by which the system would be faster on an H100 cannot be derived from the available evidence.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no citation; a fresh query might locate statements that the factor cannot be derived)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The referenced system can be executed on an H100 GPU.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 reports running the implementation on H100 GPUs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P513c4bf954be"
+        ]
+      },
+      {
+        "text": "The referenced system runs faster on an H100 GPU than on a baseline platform.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage explicitly states that the system runs faster on H100 than on a baseline platform.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 185.804
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D2-06-a0-1796469592.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:22:58+00:00"
+}

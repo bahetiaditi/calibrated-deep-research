@@ -1,0 +1,286 @@
+{
+  "id": "B25",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B25:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.60 and tau_answer 0.70 (calibrated; 1 of 2 core sub-question(s) resolved, 1 background not scored). Not established: What conclusion does the QLoRA paper or documentation state about whether to favor more pa.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What conclusion does the QLoRA paper or documentation state about whether to favor more parameters under a fixed compute budget?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What conclusion does the Chinchilla paper draw about whether to favor more parameters under a fixed compute budget?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.4335551261901855,
+          "f2_mean_top3": 3.369550108909607,
+          "f3_score_gap": 4.443918704986572,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.75,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What conclusion does the QLoRA paper or documentation state about whether to favor more parameters under a fixed compute budget?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.008770227432251,
+          "f2_mean_top3": -0.13910345236460367,
+          "f3_score_gap": 2.0479891300201416,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How is a \"fixed compute budget\" defined in the context of language model scaling studies such as Chinchilla and QLoRA?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.957599639892578,
+          "f2_mean_top3": 4.658176422119141,
+          "f3_score_gap": 2.023827314376831,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Chinchilla’s compute‑optimal scaling laws argue that, for a fixed FLOP budget, the best performance is achieved by a model that is substantially smaller than the largest models trained with the same compute, provided it is trained on proportionally more data. Empirically, a 70 B‑parameter Chinchilla model trained on 1.4 T tokens outperforms the 280 B‑parameter Gopher model that used the same compute, and its inference and memory footprints are also lower [Pbcc634befd2e][Pb11df698114d][P15345e8fa52c]. The three predictive approaches in the original study all converge on the principle that model size and token count should increase in roughly equal proportion as compute grows, and they even note a concave trend at very high budgets that may over‑estimate optimal size [Pec68fe117f66]. Thus, Chinchilla’s conclusion is that, under a fixed compute budget, one should not favour adding more parameters at the expense of training data; instead, a balanced or data‑heavy regime yields higher quality.\n\nQLoRA addresses a different budget constraint—memory during fine‑tuning—by freezing a 4‑bit‑quantized pretrained model and updating only a small low‑rank adapter. This reduces the memory required for back‑propagation by 5–10 × while preserving accuracy within about 1 % of full‑precision LoRA [Pb1c036d89a96][Pa65b4ee08ffd]. Because the base model’s parameters remain frozen, the effective number of trainable parameters is tiny, allowing practitioners to fine‑tune very large models (e.g., 33 B on a 24 GB GPU, 65 B on a 46 GB GPU) without exceeding the memory budget [Pb1c036d89a96]. In this regime, the fixed budget does not force a reduction in total model parameters; instead, the budget is satisfied by quantizing and freezing the bulk of the model while only a few parameters are learned.\n\nComparing the two, Chinchilla advises allocating a fixed compute budget toward a smaller model and more data, implying that more parameters are not beneficial when training from scratch. QLoRA, by contrast, shows that when the budget is dominated by memory rather than raw compute, one can retain a very large parameter count by quantizing and freezing the model, training only a modest set of adapters. The two conclusions are therefore not contradictory but apply to different resource constraints: compute‑optimal scaling discourages oversized models for a given FLOP budget, whereas parameter‑efficient fine‑tuning demonstrates that a fixed memory budget can be met without sacrificing model size, provided the parameters are frozen and quantized.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# For a fixed budget, should you favour more parameters? Compare what Chinchilla and QLoRA conclude.\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nChinchilla’s analysis of compute‑optimal scaling shows that, for a fixed FLOP budget, the best performance is achieved by using a smaller model and training on more data rather than by increasing the number of parameters. *[unverified]* The original study trained a 70‑billion‑parameter model (Chinchilla) with the same compute as a 280‑billion‑parameter model (Gopher) and found it uniformly superior, demonstrating that “a smaller model trained on more data will perform better” under equal compute [1][2][3]. Their formal optimization (minimizing loss subject to a FLOP constraint) predicts that model size and token count should grow roughly in lockstep, implying that “as compute budget increases, model size and the amount of training data should be increased in approximately equal proportions” and that “the optimal model should be substantially smaller” than naïve scaling would suggest [4][5][6][7]. Thus Chinchilla advises against favoring more parameters when the budget is fixed. *[unverified]*\n\nThe QLoRA documentation describes a technique that reduces the memory required for fine‑tuning by quantizing a pretrained model to 4‑bit and adding low‑rank adapters, enabling very large models (e.g., 33 B or 65 B parameters) to be fine‑tuned on a single GPU [8]. Consequently, the evidence does not establish what QLoRA concludes regarding whether to favor more parameters under a fixed compute budget. The specific stance of QLoRA on this scaling question remains unaddressed in the available sources.\n\n## What could not be established\n\n- What conclusion does the QLoRA paper or documentation state about whether to favor more parameters under a fixed compute budget?\n\n## Verification\n\n3 of 5 claims are supported by the passages they cite.\n2 marked *unverified*.\n1 claim(s) removed after verification found them wrong.\n\n## Sources\n\n[1] Training Compute-Optimal Large Language Models — 2203.15556v1 — Front Matter — 2022-03-29\n[2] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[3] Training Compute-Optimal Large Language Models — 2203.15556v1 — Discussion — 2022-03-29\n[4] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[5] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[6] Training Compute-Optimal Large Language Models — 2203.15556v1 — Method — 2022-03-29\n[7] Training Compute-Optimal Large Language Models — 2203.15556v1 — 2022-03-29\n[8] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n",
+  "draft": "Chinchilla’s analysis of compute‑optimal scaling shows that, for a fixed FLOP budget, the best performance is achieved by using a smaller model and training on more data rather than by increasing the number of parameters. The original study trained a 70‑billion‑parameter model (Chinchilla) with the same compute as a 280‑billion‑parameter model (Gopher) and found it uniformly superior, demonstrating that “a smaller model trained on more data will perform better” under equal compute [Pbcc634befd2e][Pb11df698114d][P15345e8fa52c]. Their formal optimization (minimizing loss subject to a FLOP constraint) predicts that model size and token count should grow roughly in lockstep, implying that “as compute budget increases, model size and the amount of training data should be increased in approximately equal proportions” and that “the optimal model should be substantially smaller” than naïve scaling would suggest [Pca94d488b211][Pacf243238c07][P634af4a26248][Pec68fe117f66]. Thus Chinchilla advises against favoring more parameters when the budget is fixed.\n\nThe QLoRA documentation describes a technique that reduces the memory required for fine‑tuning by quantizing a pretrained model to 4‑bit and adding low‑rank adapters, enabling very large models (e.g., 33 B or 65 B parameters) to be fine‑tuned on a single GPU [Pb1c036d89a96]. However, it does not make any claim about the trade‑off between parameter count and compute budget for pre‑training or overall model performance. Consequently, the evidence does not establish what QLoRA concludes regarding whether to favor more parameters under a fixed compute budget. The specific stance of QLoRA on this scaling question remains unaddressed in the available sources.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 7,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Chinchilla’s analysis of compute‑optimal scaling shows that, for a fixed FLOP budget, the best performance is achieved by using a smaller model and training on more data rather than by increasing the number of parameters.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim lacks a citation and cannot be verified despite existing sub‑question evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The original study trained a 70‑billion‑parameter model (Chinchilla) with the same compute as a 280‑billion‑parameter model (Gopher) and found it uniformly superior, demonstrating that “a smaller model trained on more data will perform better” under equal compute [Pbcc634befd2e][Pb11df698114d][P15345e8fa52c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pbcc634befd2e",
+        "Pb11df698114d",
+        "P15345e8fa52c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passages report Chinchilla (70B) outperforms Gopher (280B) with equal compute",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Their formal optimization (minimizing loss subject to a FLOP constraint) predicts that model size and token count should grow roughly in lockstep, implying that “as compute budget increases, model size and the amount of training data should be increased in approximately equal proportions” and that “the optimal model should be substantially smaller” than naïve scaling would suggest [Pca94d488b211][Pacf243238c07][P634af4a26248][Pec68fe117f66].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pca94d488b211",
+        "Pacf243238c07",
+        "P634af4a26248",
+        "Pec68fe117f66"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passages describe formal optimization predicting equal scaling of model size and tokens and a smaller optimal model",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus Chinchilla advises against favoring more parameters when the budget is fixed.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim lacks a citation and cannot be verified despite existing sub‑question evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The QLoRA documentation describes a technique that reduces the memory required for fine‑tuning by quantizing a pretrained model to 4‑bit and adding low‑rank adapters, enabling very large models (e.g., 33 B or 65 B parameters) to be fine‑tuned on a single GPU [Pb1c036d89a96].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pb1c036d89a96"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "QLoRA documentation passage describes the 4‑bit quantization technique and enabling large models on a single GPU",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, it does not make any claim about the trade‑off between parameter count and compute budget for pre‑training or overall model performance.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Evidence shows Chinchilla does discuss the parameter‑compute trade‑off, contradicting the claim.",
+      "action_taken": "DROP_CLAIM"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Chinchilla provides a conclusion about whether to favor more parameters under a fixed budget",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Chinchilla explicitly discusses the trade‑off between model size and training tokens for a fixed FLOPs budget and concludes that model size and token count should be scaled equally.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pacf243238c07",
+          "Pbcc634befd2e"
+        ]
+      },
+      {
+        "text": "QLoRA provides a conclusion about whether to favor more parameters under a fixed budget",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "QLoRA states that, given a fixed finetuning and inference resource budget, it is beneficial to increase the number of parameters in the base model while reducing precision.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe3395c306886"
+        ]
+      },
+      {
+        "text": "The conclusions of Chinchilla and QLoRA can be compared regarding the trade-off between parameters and budget",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Both Chinchilla and QLoRA provide conclusions about how to allocate parameters under a fixed compute/resource budget, allowing their conclusions to be compared.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pacf243238c07",
+          "Pbcc634befd2e",
+          "Pe3395c306886"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 15,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 12,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 335.339
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B25-a0-1796404284.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T17:17:00+00:00"
+}

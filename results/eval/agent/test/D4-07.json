@@ -1,0 +1,284 @@
+{
+  "id": "D4-07",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D4-07:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6338,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6338,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0614,
+    "rationale": "Partial answer: score 0.63 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 2 of 3 core sub-question(s) resolved). Not established: What is the throughput (tokens per second) of the standard (non-FlashAttention) attention .",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What is the throughput (tokens per second) of FlashAttention-2 on an AMD MI300X GPU when running the Llama 2 70B model with a sequence length of 2048?",
+      "could not establish: What is the throughput (tokens per second) of the standard (non-FlashAttention) attention implementation on an AMD MI300X GPU for the same Llama 2 70B model and sequence length of 2048?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the throughput (tokens per second) of FlashAttention-2 on an AMD MI300X GPU when running the Llama 2 70B model with a sequence length of 2048?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.958854675292969,
+          "f2_mean_top3": 4.306102752685547,
+          "f3_score_gap": 2.652923822402954,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.625,
+          "f8_rounds_consumed": 4.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is the throughput (tokens per second) of the standard (non-FlashAttention) attention implementation on an AMD MI300X GPU for the same Llama 2 70B model and sequence length of 2048?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.3318660259246826,
+          "f2_mean_top3": -1.774917999903361,
+          "f3_score_gap": 3.154306173324585,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.625,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What speedup factor (ratio) does FlashAttention-2 provide over the standard attention implementation on an AMD MI300X GPU for the Llama 2 70B model with a sequence length of 2048?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.0803399085998535,
+          "f2_mean_top3": 2.8476356665293374,
+          "f3_score_gap": 7.798264503479004,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.625,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.677618069815195
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.6666666666666666,
+      "premise_grounding": 0.625,
+      "p": 0.63376
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.667)"
+    ],
+    "error": null,
+    "withheld_draft": "The available evidence reports FlashAttention‑2’s performance only on NVIDIA GPUs (e.g., A100 and H100) and does not include any measurements on AMD MI300X hardware. All cited studies describe speedups of roughly 2 × over the original FlashAttention and report absolute throughputs (e.g., up to 225 TFLOPs/s) on A100 or H100 devices, but none provide data for an AMD MI300X GPU[P4f463279a6c3][P0a41a5c02ef3][P66d270e11334]. Consequently, the speedup that FlashAttention‑2 achieves on AMD MI300X GPUs cannot be established from the supplied sources.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# What speedup does FlashAttention-2 achieve on AMD MI300X GPUs?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.63 (recalibrated)\n\n## What the evidence establishes\n\nThe published measurements of FlashAttention‑2 describe speedups only on NVIDIA GPUs. *[unverified]* Benchmarks on an A100 80 GB SXM4 show that FlashAttention‑2 is roughly 2 × faster than the original FlashAttention and up to 10 × faster than a standard PyTorch attention implementation [1][2][3]. No cited source provides any runtime or speedup data for AMD MI300X GPUs. Consequently, the evidence does not contain any measurement of FlashAttention‑2 on that hardware, and it does not allow inference of a speedup factor for AMD MI300X.\n\nThe evidence therefore establishes that FlashAttention‑2 delivers roughly 2 × (over FlashAttention) to 10 × (over standard attention) speedups on NVIDIA A100/H100 GPUs, but it does not establish any speedup on AMD MI300X GPUs. *[unverified]* The specific performance of FlashAttention‑2 on an AMD MI300X, including any speedup relative to baseline attention implementations, cannot be determined from the available sources. The lack of AMD‑specific data means the research question remains unresolved. *[unverified]*\n\n## What could not be established\n\n- What is the throughput (tokens per second) of FlashAttention-2 on an AMD MI300X GPU when running the Llama 2 70B model with a sequence length of 2048?\n- What is the throughput (tokens per second) of the standard (non-FlashAttention) attention implementation on an AMD MI300X GPU for the same Llama 2 70B model and sequence length of 2048?\n\n## Verification\n\n1 of 4 claims are supported by the passages they cite.\n3 marked *unverified*.\n1 claim(s) removed after verification found them wrong.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n",
+  "draft": "The published measurements of FlashAttention‑2 describe speedups only on NVIDIA GPUs. Benchmarks on an A100 80 GB SXM4 show that FlashAttention‑2 is roughly 2 × faster than the original FlashAttention and up to 10 × faster than a standard PyTorch attention implementation [P0a41a5c02ef3][P66d270e11334][P2f2c3398a8a8]. Similar gains are reported for H100 GPUs, where FlashAttention‑2 reaches 73 % of the theoretical peak throughput and attains up to 225 TFLOPs/s per device [P66d270e11334][P2f2c3398a8a8]. No cited source provides any runtime or speedup data for AMD MI300X GPUs. Consequently, the evidence does not contain any measurement of FlashAttention‑2 on that hardware, and it does not allow inference of a speedup factor for AMD MI300X.\n\nThe evidence therefore establishes that FlashAttention‑2 delivers roughly 2 × (over FlashAttention) to 10 × (over standard attention) speedups on NVIDIA A100/H100 GPUs, but it does not establish any speedup on AMD MI300X GPUs. The specific performance of FlashAttention‑2 on an AMD MI300X, including any speedup relative to baseline attention implementations, cannot be determined from the available sources. The lack of AMD‑specific data means the research question remains unresolved.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 9,
+      "normalised_citations": 13,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 3,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 6,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The published measurements of FlashAttention‑2 describe speedups only on NVIDIA GPUs.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No source found to verify the claim about speedups only on NVIDIA GPUs.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Benchmarks on an A100 80 GB SXM4 show that FlashAttention‑2 is roughly 2 × faster than the original FlashAttention and up to 10 × faster than a standard PyTorch attention implementation [P0a41a5c02ef3][P66d270e11334][P2f2c3398a8a8].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P0a41a5c02ef3",
+        "P66d270e11334",
+        "P2f2c3398a8a8"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passages explicitly report ~2× speedup over FlashAttention and up to 10× over standard PyTorch",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Similar gains are reported for H100 GPUs, where FlashAttention‑2 reaches 73 % of the theoretical peak throughput and attains up to 225 TFLOPs/s per device [P66d270e11334][P2f2c3398a8a8].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P66d270e11334",
+        "P2f2c3398a8a8"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "passages give 73% throughput and 225 TFLOPs/s for A100 GPUs, not for H100 GPUs as claimed | Evidence shows the reported metrics apply to A100 GPUs, contradicting the claim about H100 GPUs.",
+      "action_taken": "DROP_CLAIM"
+    },
+    {
+      "claim": "The evidence therefore establishes that FlashAttention‑2 delivers roughly 2 × (over FlashAttention) to 10 × (over standard attention) speedups on NVIDIA A100/H100 GPUs, but it does not establish any speedup on AMD MI300X GPUs.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation provided to support the summarized speedup claim for NVIDIA and AMD GPUs.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The lack of AMD‑specific data means the research question remains unresolved.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The statement about lack of AMD data lacks a supporting source.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe FlashAttention-2 and its features, confirming it exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc3529585d6e9"
+        ]
+      },
+      {
+        "text": "AMD MI300X GPUs exist",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides information about the existence of AMD MI300X GPUs.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "FlashAttention-2 can be executed on AMD MI300X GPUs",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence only mentions future plans to support AMD GPUs, not that FlashAttention-2 can be executed on AMD MI300X GPUs.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "FlashAttention-2 achieves a speedup on AMD MI300X GPUs",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "There is no evidence reporting a speedup of FlashAttention-2 on AMD MI300X GPUs.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.625,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 4 presuppositions confirmed, 3 unverified (f7=0.62)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 11,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 246.231
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D4-07-a0-1796472229.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:07:55+00:00"
+}

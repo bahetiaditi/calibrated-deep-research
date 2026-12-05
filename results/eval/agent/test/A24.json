@@ -1,0 +1,295 @@
+{
+  "id": "A24",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A24:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 2 of 2 core sub-question(s) resolved, 1 background not scored).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What criteria does vLLM use to select which inference requests to preempt when the GPU KV cache runs out of memory?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.100671291351318,
+          "f2_mean_top3": 4.5095640818278,
+          "f3_score_gap": 5.317651152610779,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What mechanism does vLLM employ to bring preempted requests back into GPU memory and resume their processing after they have been evicted from the KV cache?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.477381706237793,
+          "f2_mean_top3": 5.038501977920532,
+          "f3_score_gap": 4.384610652923584,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What is the KV cache in vLLM and how is it stored on the GPU?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.884115695953369,
+          "f2_mean_top3": 4.7470329602559405,
+          "f3_score_gap": 2.9915212392807007,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.6512662559890485
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# When vLLM runs out of GPU memory for the KV cache, which requests does it preempt, and how does it bring them back?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nvLLM adopts a strict first‑come‑first‑serve (FCFS) policy for all incoming generations, so when the GPU’s physical blocks for the KV cache are exhausted it evicts the most recently arrived sequences while preserving the earliest ones [1]. The eviction is performed at the block level: the selected logical KV blocks are transferred out of GPU memory and copied into a CPU‑side block allocator that manages the swapped‑out pages [2]. This swap space never exceeds the total number of GPU blocks, guaranteeing that the amount of RAM used on the host is bounded by the GPU‑allocated KV cache size [2].\n\nAfter a preempted sequence is ready to resume—typically when earlier requests finish and free their GPU blocks—vLLM moves the stored blocks back from CPU RAM to the GPU and continues decoding the sequence [2]. While the blocks are on the CPU, the system pauses acceptance of new requests until all preempted sequences have been restored, ensuring that no further GPU memory is needed for those requests [2].\n\nIn addition to direct swapping, vLLM can choose to recompute the KV cache of a preempted request rather than swapping it back. *[unverified]* When a sequence is rescheduled, the system can regenerate its KV states from the original prompt concatenated with any already produced tokens, which often incurs lower latency than a full swap‑in, especially when CPU‑GPU bandwidth is limited [3]. Thus, vLLM’s preemption strategy targets the newest requests, swaps their KV blocks to CPU memory, and either swaps them back or recomputes them when the request is scheduled again. *[unverified]*\n\n## Verification\n\n6 of 8 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "vLLM adopts a strict first‑come‑first‑serve (FCFS) policy for all incoming generations, so when the GPU’s physical blocks for the KV cache are exhausted it evicts the most recently arrived sequences while preserving the earliest ones [P112ef966852e]. The eviction is performed at the block level: the selected logical KV blocks are transferred out of GPU memory and copied into a CPU‑side block allocator that manages the swapped‑out pages [P4a26433e85a9]. This swap space never exceeds the total number of GPU blocks, guaranteeing that the amount of RAM used on the host is bounded by the GPU‑allocated KV cache size [P4a26433e85a9]. \n\nAfter a preempted sequence is ready to resume—typically when earlier requests finish and free their GPU blocks—vLLM moves the stored blocks back from CPU RAM to the GPU and continues decoding the sequence [P4a26433e85a9]. While the blocks are on the CPU, the system pauses acceptance of new requests until all preempted sequences have been restored, ensuring that no further GPU memory is needed for those requests [P4a26433e85a9]. \n\nIn addition to direct swapping, vLLM can choose to recompute the KV cache of a preempted request rather than swapping it back. When a sequence is rescheduled, the system can regenerate its KV states from the original prompt concatenated with any already produced tokens, which often incurs lower latency than a full swap‑in, especially when CPU‑GPU bandwidth is limited [Pfc8e41d6b8fa]. Thus, vLLM’s preemption strategy targets the newest requests, swaps their KV blocks to CPU memory, and either swaps them back or recomputes them when the request is scheduled again.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "vLLM adopts a strict first‑come‑first‑serve (FCFS) policy for all incoming generations, so when the GPU’s physical blocks for the KV cache are exhausted it evicts the most recently arrived sequences while preserving the earliest ones [P112ef966852e].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P112ef966852e"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage states vLLM uses FCFS and evicts latest requests while preserving earliest",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The eviction is performed at the block level: the selected logical KV blocks are transferred out of GPU memory and copied into a CPU‑side block allocator that manages the swapped‑out pages [P4a26433e85a9].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4a26433e85a9"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage describes evicted KV blocks being copied to CPU memory and managed by a CPU block allocator",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This swap space never exceeds the total number of GPU blocks, guaranteeing that the amount of RAM used on the host is bounded by the GPU‑allocated KV cache size [P4a26433e85a9].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4a26433e85a9"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage notes swapped blocks never exceed total GPU blocks, bounding CPU RAM usage",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "After a preempted sequence is ready to resume—typically when earlier requests finish and free their GPU blocks—vLLM moves the stored blocks back from CPU RAM to the GPU and continues decoding the sequence [P4a26433e85a9].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4a26433e85a9"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage says evicted blocks are brought back to GPU to resume decoding",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "While the blocks are on the CPU, the system pauses acceptance of new requests until all preempted sequences have been restored, ensuring that no further GPU memory is needed for those requests [P4a26433e85a9].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4a26433e85a9"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage indicates vLLM pauses new requests until preempted sequences are restored",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In addition to direct swapping, vLLM can choose to recompute the KV cache of a preempted request rather than swapping it back.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (no citation found; a new targeted query may retrieve supporting evidence)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "When a sequence is rescheduled, the system can regenerate its KV states from the original prompt concatenated with any already produced tokens, which often incurs lower latency than a full swap‑in, especially when CPU‑GPU bandwidth is limited [Pfc8e41d6b8fa].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pfc8e41d6b8fa"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage explains recomputation from prompt concatenation and lower latency, especially when bandwidth is limited",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, vLLM’s preemption strategy targets the newest requests, swaps their KV blocks to CPU memory, and either swaps them back or recomputes them when the request is scheduled again.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (claim lacks citation; a specific query could locate verification)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "vLLM uses GPU memory for a KV cache",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that the KV cache manager manages physical KV cache memory on the GPU workers.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P38b4a927221a"
+        ]
+      },
+      {
+        "text": "vLLM can run out of GPU memory for the KV cache",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 notes that vLLM can run out of the GPU’s physical blocks to store the newly generated KV cache.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P112ef966852e"
+        ]
+      },
+      {
+        "text": "vLLM preempts requests when the KV cache runs out of GPU memory",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 describes that when vLLM exhausts free physical blocks, it evicts (preempts) sequences and transfers their KV cache to CPU memory.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4a26433e85a9"
+        ]
+      },
+      {
+        "text": "vLLM can bring preempted requests back",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 explains that after a preempted sequence’s blocks are evicted, they are later brought back to continue processing.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4a26433e85a9"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 11,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 12,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 276.298
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A24-a0-1796397326.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T15:20:02+00:00"
+}

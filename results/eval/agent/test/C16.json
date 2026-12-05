@@ -1,0 +1,379 @@
+{
+  "id": "C16",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:C16:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5507291180279641,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0515,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.55 (calibrated; 0 of 4 core sub-question(s) resolved, 1 background not scored). Not established: How does increasing batch size affect inference throughput for large language models accor; What scaling behavior (e.g., linear, sub-linear, saturating) of inference throughput with ; What hardware constraints (such as GPU memory limits or compute saturation) cause inferenc (+1 more).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: How does increasing batch size affect inference throughput for large language models according to published research?",
+      "could not establish: What scaling behavior (e.g., linear, sub-linear, saturating) of inference throughput with batch size is reported for transformer-based LLMs on GPUs?",
+      "could not establish: What hardware constraints (such as GPU memory limits or compute saturation) cause inference throughput to stop improving when batch size is increased for LLMs?",
+      "could not establish: Are there documented cases where increasing batch size does not increase or even reduces inference throughput for large language models?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "In the context of large language model inference, how is throughput defined (e.g., tokens per second, queries per second, or other metric)?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.5105894804000854,
+          "f2_mean_top3": -0.025313615798950195,
+          "f3_score_gap": 1.53048837184906,
+          "f4_independent_sources": 17.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How does increasing batch size affect inference throughput for large language models according to published research?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.1311167478561401,
+          "f2_mean_top3": 0.7057314018408457,
+          "f3_score_gap": 1.9890105724334717,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What scaling behavior (e.g., linear, sub-linear, saturating) of inference throughput with batch size is reported for transformer-based LLMs on GPUs?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.7432667016983032,
+          "f2_mean_top3": 0.0828414112329483,
+          "f3_score_gap": 1.6722420454025269,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What hardware constraints (such as GPU memory limits or compute saturation) cause inference throughput to stop improving when batch size is increased for LLMs?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.144933223724365,
+          "f2_mean_top3": 2.887504736582438,
+          "f3_score_gap": 4.146765872836113,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.4,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [
+          "PARTIAL",
+          "PARTIAL",
+          "SUPPORTED",
+          "UNSUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "note": "retrieval sufficient but entailment 0.40 < 0.5"
+      },
+      {
+        "id": "sq5",
+        "text": "Are there documented cases where increasing batch size does not increase or even reduces inference throughput for large language models?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.6363916397094727,
+          "f2_mean_top3": 0.2142265240351359,
+          "f3_score_gap": 3.9292104244232178,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "Larger batches can raise inference throughput, but the gain is not unbounded. Batching lets many requests share the static model weights, which amortizes weight‑loading costs and raises the arithmetic intensity of matrix‑multiplication kernels, so throughput initially climbs as more requests are processed in parallel [Pd06c63d25ae0]. However, the attention kernels that dominate the decoding step do not benefit from larger batches: their arithmetic intensity stays nearly constant, so they quickly become limited by DRAM bandwidth. Empirical measurements show that as batch size grows, attention kernels hit the memory‑bandwidth ceiling and the overall throughput plateaus [Pd06c63d25ae0][P4a42c9989c1c][P0b0d9196fd6b].\n\nMemory consumption of the key‑value (KV) cache further restricts batch scaling. The KV cache must store a separate set of key and value matrices for each token of every request, and its size grows with both sequence length and batch count. When the cache is allocated contiguously, it can consume a large fraction of GPU memory (≈30 % in a 13 B‑parameter model) and become the dominant factor that caps the maximum batch size [Pd0f37970fd88][P1952bdcac3b8]. Inefficient KV management therefore limits how many requests can be batched before the GPU runs out of memory, curtailing any throughput gains [Pb835d2fe17a5]. Techniques such as paged attention and block‑level memory management (e.g., vLLM) reduce KV fragmentation and waste, yielding 2–4× higher throughput, especially for longer sequences, but even these systems still encounter the memory‑bandwidth ceiling of attention kernels at large batch sizes [P13e5ccd0a1b7][Pf6ec79eabadd].\n\nConsequently, increasing batch size improves LLM inference throughput only up to the point where memory‑bandwidth saturation of attention and KV‑cache memory limits are reached. Beyond that point, larger batches do not yield further speedup and may even degrade performance due to increased padding and memory pressure. The relationship is therefore monotonic only within a bounded regime, not universally.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Will a larger batch always increase LLM inference throughput?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.55 (calibrated; 0 of 4 core sub-question(s) resolved, 1 background not scored).\n\n**Not established:**\n\n- How does increasing batch size affect inference throughput for large language models according to published research?\n- What scaling behavior (e.g., linear, sub-linear, saturating) of inference throughput with batch size is reported for transformer-based LLMs on GPUs?\n- What hardware constraints (such as GPU memory limits or compute saturation) cause inference throughput to stop improving when batch size is increased for LLMs?\n- Are there documented cases where increasing batch size does not increase or even reduces inference throughput for large language models?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 7,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Larger batches can raise inference throughput, but the gain is not unbounded.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (likely evidence exists but was not retrieved yet)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Batching lets many requests share the static model weights, which amortizes weight‑loading costs and raises the arithmetic intensity of matrix‑multiplication kernels, so throughput initially climbs as more requests are processed in parallel [Pd06c63d25ae0].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pd06c63d25ae0"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage supports increased arithmetic intensity but does not mention amortizing weight‑loading costs | partial support for arithmetic intensity but not weight‑loading amortization",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "However, the attention kernels that dominate the decoding step do not benefit from larger batches: their arithmetic intensity stays nearly constant, so they quickly become limited by DRAM bandwidth.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no citation and no retrieval possible",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Empirical measurements show that as batch size grows, attention kernels hit the memory‑bandwidth ceiling and the overall throughput plateaus [Pd06c63d25ae0][P4a42c9989c1c][P0b0d9196fd6b].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pd06c63d25ae0",
+        "P4a42c9989c1c",
+        "P0b0d9196fd6b"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "first two citations show bandwidth ceiling and plateau, third does not address batch‑size dependence | evidence shows bandwidth ceiling and plateau but not full batch‑size dependence",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Memory consumption of the key‑value (KV) cache further restricts batch scaling.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | claim lacks any supporting citation",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The KV cache must store a separate set of key and value matrices for each token of every request, and its size grows with both sequence length and batch count.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | claim lacks any supporting citation",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "When the cache is allocated contiguously, it can consume a large fraction of GPU memory (≈30 % in a 13 B‑parameter model) and become the dominant factor that caps the maximum batch size [Pd0f37970fd88][P1952bdcac3b8].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pd0f37970fd88",
+        "P1952bdcac3b8"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both citations together confirm contiguous allocation consumes ~30% memory and caps batch size",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Inefficient KV management therefore limits how many requests can be batched before the GPU runs out of memory, curtailing any throughput gains [Pb835d2fe17a5].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "Pb835d2fe17a5"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "cited passage does not discuss KV management limiting batch size | cited passage does not address KV management limiting batch size",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Techniques such as paged attention and block‑level memory management (e.g., vLLM) reduce KV fragmentation and waste, yielding 2–4× higher throughput, especially for longer sequences, but even these systems still encounter the memory‑bandwidth ceiling of attention kernels at large batch sizes [P13e5ccd0a1b7][Pf6ec79eabadd].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P13e5ccd0a1b7",
+        "Pf6ec79eabadd"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no supporting citation provided",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, increasing batch size improves LLM inference throughput only up to the point where memory‑bandwidth saturation of attention and KV‑cache memory limits are reached.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no citation to verify the bounded‑throughput claim",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Beyond that point, larger batches do not yield further speedup and may even degrade performance due to increased padding and memory pressure.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no citation to verify degradation claim",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The relationship is therefore monotonic only within a bounded regime, not universally.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no citation to verify monotonicity claim",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LLM inference throughput is a measurable performance metric.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that throughput has emerged as a key metric for LLM serving performance, confirming it is a measurable performance metric.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P745bcbd70d11"
+        ]
+      },
+      {
+        "text": "Batch size can be varied for LLM inference.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 discusses batching multiple requests and varying batch size to improve compute utilization, showing batch size can be varied for LLM inference.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb835d2fe17a5"
+        ]
+      },
+      {
+        "text": "Larger batch size can affect LLM inference throughput.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 notes that larger batch sizes can overwhelm overhead and improve throughput, indicating batch size affects LLM inference throughput.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb835d2fe17a5"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 19,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 19,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 329.556
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-C16-a0-1796407159.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T18:04:48+00:00"
+}

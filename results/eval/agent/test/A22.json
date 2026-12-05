@@ -1,0 +1,304 @@
+{
+  "id": "A22",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A22:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5507291180279641,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0515,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.55 (calibrated; 0 of 4 core sub-question(s) resolved). Not established: What justification do the authors of the original Transformer paper give for scaling the a; Why do the authors scale the query‑key dot product by 1/√d_k, and how does this scaling ke; Why is it important to keep the magnitude of the dot products moderate before applying the (+1 more).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What justification do the authors of the original Transformer paper give for scaling the attention dot products by 1/sqrt(d_k)?",
+      "could not establish: Why do the authors scale the query‑key dot product by 1/√d_k, and how does this scaling keep the variance of the dot‑product values roughly constant (around 1)?",
+      "could not establish: Why is it important to keep the magnitude of the dot products moderate before applying the softmax function in attention?",
+      "could not establish: What is the relationship between the key dimension d_k and the expected magnitude of the dot product of random query and key vectors?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What justification do the authors of the original Transformer paper give for scaling the attention dot products by 1/sqrt(d_k)?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.24610641598701477,
+          "f2_mean_top3": -0.49287018179893494,
+          "f3_score_gap": 2.2606250941753387,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "Why do the authors scale the query‑key dot product by 1/√d_k, and how does this scaling keep the variance of the dot‑product values roughly constant (around 1)?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.462634563446045,
+          "f2_mean_top3": 3.128324826558431,
+          "f3_score_gap": 1.9592713117599487,
+          "f4_independent_sources": 20.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.5,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.0
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL",
+          "PARTIAL",
+          "UNSUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Why is it important to keep the magnitude of the dot products moderate before applying the softmax function in attention?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.6696770191192627,
+          "f2_mean_top3": 1.1309207578500111,
+          "f3_score_gap": 1.5992366969585419,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What is the relationship between the key dimension d_k and the expected magnitude of the dot product of random query and key vectors?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.4635744094848633,
+          "f2_mean_top3": 0.18729706605275473,
+          "f3_score_gap": 2.958280920982361,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.0
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The dot‑product between a query and a key is the sum of d_k pairwise products. If the components of q and k are independent with mean 0 and variance 1, the dot‑product has mean 0 and variance d_k ([P8585da03484b]), so its magnitude grows like √d_k. When these unscaled values are fed to the softmax, the large magnitudes push the exponentials into regions where the softmax outputs are near 0 or 1, which makes the gradients of the softmax extremely small and hampers learning ([P87cfc1fb869b]). By dividing the dot‑product by √d_k the variance of the scaled scores is normalized to 1, keeping the softmax in a regime with well‑behaved gradients and preventing saturation ([P87cfc1fb869b]). This scaling therefore stabilizes training while preserving the computational efficiency of dot‑product attention, which otherwise would require the more expensive additive compatibility function to avoid the same problem ([P87cfc1fb869b]). The Transformer therefore adopts “scaled dot‑product attention” (computing softmax(QKᵀ / √d_k) V) to ensure that the distribution of attention logits remains balanced across different model sizes and head dimensions ([Pe64f071476ee]).",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does the Transformer scale its attention dot products by 1/sqrt(d_k)?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.55 (calibrated; 0 of 4 core sub-question(s) resolved).\n\n**Not established:**\n\n- What justification do the authors of the original Transformer paper give for scaling the attention dot products by 1/sqrt(d_k)?\n- Why do the authors scale the query‑key dot product by 1/√d_k, and how does this scaling keep the variance of the dot‑product values roughly constant (around 1)?\n- Why is it important to keep the magnitude of the dot products moderate before applying the softmax function in attention?\n- What is the relationship between the key dimension d_k and the expected magnitude of the dot product of random query and key vectors?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The dot‑product between a query and a key is the sum of d_k pairwise products.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (the claim is a basic fact likely documented but lacks a citation)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "If the components of q and k are independent with mean 0 and variance 1, the dot‑product has mean 0 and variance d_k ([P8585da03484b]), so its magnitude grows like √d_k.",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P8585da03484b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited passage explicitly states the dot‑product has mean 0 and variance d_k",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "When these unscaled values are fed to the softmax, the large magnitudes push the exponentials into regions where the softmax outputs are near 0 or 1, which makes the gradients of the softmax extremely small and hampers learning ([P87cfc1fb869b]).",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P87cfc1fb869b"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage notes large magnitudes give extremely small gradients but does not mention softmax outputs near 0/1 or learning impact | evidence confirms large magnitudes give small gradients but does not mention softmax outputs near 0/1 or learning impact",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "By dividing the dot‑product by √d_k the variance of the scaled scores is normalized to 1, keeping the softmax in a regime with well‑behaved gradients and preventing saturation ([P87cfc1fb869b]).",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P87cfc1fb869b"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage mentions scaling by 1/√d_k but does not claim variance normalizes to 1 or that it prevents saturation | sources note scaling by 1/√d_k but do not assert variance normalizes to 1 or prevents saturation",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "This scaling therefore stabilizes training while preserving the computational efficiency of dot‑product attention, which otherwise would require the more expensive additive compatibility function to avoid the same problem ([P87cfc1fb869b]).",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P87cfc1fb869b"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "passage does not assert that without scaling dot‑product attention would need the additive function to avoid the problem | no source found linking scaling to a need for additive compatibility functions",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The Transformer therefore adopts “scaled dot‑product attention” (computing softmax(QKᵀ / √d_k) V) to ensure that the distribution of attention logits remains balanced across different model sizes and head dimensions ([Pe64f071476ee]).",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pe64f071476ee"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passage defines scaled dot‑product attention but does not state it is to keep logits balanced across model sizes | the definition of scaled dot‑product attention is given, but balancing logits across model sizes is not stated",
+      "action_taken": "HEDGE"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Transformer uses dot-product attention",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper describes using dot‑product (multiplicative) attention as the attention mechanism.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe64f071476ee"
+        ]
+      },
+      {
+        "text": "The Transformer scales its attention dot products by 1/sqrt(d_k)",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors state that the dot products are divided by √d_k (i.e., scaled by 1/√d_k).",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe64f071476ee"
+        ]
+      },
+      {
+        "text": "The attention dot products in the Transformer involve a key dimension denoted d_k",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The attention formulation specifies queries and keys of dimension d_k.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe64f071476ee"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 18,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 19,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 743.198
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A22-a0-1796396196.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T15:08:59+00:00"
+}

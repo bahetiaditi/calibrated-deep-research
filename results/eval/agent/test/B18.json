@@ -1,0 +1,330 @@
+{
+  "id": "B18",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B18:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5507291180279641,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 4 of 4 core sub-question(s) resolved, 1 background not scored).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "In the original Transformer model (Vaswani et al., 2017), what are the exact equations and dimensions for computing the query (Q), key (K), and value (V) matrices from the input, how are these matrices split into h separate heads, and how are the heads concatenated and linearly projected to produce the final attention output?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.362701416015625,
+          "f2_mean_top3": 3.819324016571045,
+          "f3_score_gap": 2.7399266958236694,
+          "f4_independent_sources": 16.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is multi-query attention (MQA) and how does it modify the key and value projections compared to standard multi-head attention?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.3491387367248535,
+          "f2_mean_top3": 4.139595667521159,
+          "f3_score_gap": 1.9930410385131836,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What is grouped-query attention (GQA) and how does it differ from both standard multi-head attention and multi-query attention in terms of query grouping and key/value sharing?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.136777400970459,
+          "f2_mean_top3": 3.498451511065165,
+          "f3_score_gap": 6.555767774581909,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "Which attention variants (standard multi-head, multi-query, and grouped-query) are supported by FlashAttention-2, and how does FlashAttention-2 implement each variant?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.740220546722412,
+          "f2_mean_top3": 3.3624594608942666,
+          "f3_score_gap": 8.096024513244629,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What are the reported benefits (e.g., memory efficiency, inference speed) of using multi-query and grouped-query attention instead of standard multi-head attention, according to the FlashAttention-2 paper or related documentation?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.045080184936523,
+          "f2_mean_top3": 4.365034182866414,
+          "f3_score_gap": 1.8198535442352295,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.8333333333333334,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 0.8333333333333334,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How does the original Transformer's multi-head attention relate to the multi-query and grouped-query variants that FlashAttention-2 supports?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nThe Transformer introduced multi‑head attention (MHA) as a set of parallel attention layers in which each head receives its own learned linear projections of queries, keys and values, computes a scaled‑dot‑product attention, and then the head outputs are concatenated and linearly projected back to the model dimension [1][2]. In the original architecture eight such heads are used, and the encoder and decoder stacks are built around this MHA module [3][1]. The purpose of having distinct Q, K, V projections per head is to let the model attend to different representation subspaces simultaneously [2].\n\nGrouped‑query attention (GQA) modifies this design by sharing the key and value projections across multiple heads while keeping separate query projections. *[unverified]* This sharing reduces the memory required to store distinct K and V matrices for every head, yet empirical results show that GQA retains quality comparable to full MHA [4]. Multi‑query attention follows the same principle of sharing K and V across all heads, but the provided evidence does not describe its exact formulation, so its precise relationship to the original MHA cannot be detailed from the current sources [—].\n\nFlashAttention‑2 implements the core attention kernel—computing S = QKᵀ, applying a row‑wise softmax, and multiplying by V—using a highly parallel and memory‑efficient algorithm [5].\n\n## Verification\n\n5 of 6 claims are supported by the passages they cite.\n1 marked *unverified*.\n1 claim(s) removed after verification found them wrong.\n\n## Sources\n\n[1] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[2] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[3] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[4] Multi-Head Attention in Transformers — https://outcomeschool.com/blog/multi-head-attention-in-transformers\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n",
+  "draft": "The Transformer introduced multi‑head attention (MHA) as a set of parallel attention layers in which each head receives its own learned linear projections of queries, keys and values, computes a scaled‑dot‑product attention, and then the head outputs are concatenated and linearly projected back to the model dimension [Pb6eeca1bdcd7][P8585da03484b]. In the original architecture eight such heads are used, and the encoder and decoder stacks are built around this MHA module [P13141459dbda][Pb6eeca1bdcd7]. The purpose of having distinct Q, K, V projections per head is to let the model attend to different representation subspaces simultaneously [P8585da03484b].\n\nGrouped‑query attention (GQA) modifies this design by sharing the key and value projections across multiple heads while keeping separate query projections. This sharing reduces the memory required to store distinct K and V matrices for every head, yet empirical results show that GQA retains quality comparable to full MHA [P435755508a2a]. Multi‑query attention follows the same principle of sharing K and V across all heads, but the provided evidence does not describe its exact formulation, so its precise relationship to the original MHA cannot be detailed from the current sources [—].\n\nFlashAttention‑2 implements the core attention kernel—computing S = QKᵀ, applying a row‑wise softmax, and multiplying by V—using a highly parallel and memory‑efficient algorithm [P6fbcad49ae11]. Because both GQA and multi‑query attention preserve the same mathematical steps (Q",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The Transformer introduced multi‑head attention (MHA) as a set of parallel attention layers in which each head receives its own learned linear projections of queries, keys and values, computes a scaled‑dot‑product attention, and then the head outputs are concatenated and linearly projected back to the model dimension [Pb6eeca1bdcd7][P8585da03484b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pb6eeca1bdcd7",
+        "P8585da03484b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages describe MHA with separate Q,K,V projections per head, scaled‑dot‑product attention, concatenation and final projection",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In the original architecture eight such heads are used, and the encoder and decoder stacks are built around this MHA module [P13141459dbda][Pb6eeca1bdcd7].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P13141459dbda",
+        "Pb6eeca1bdcd7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Pb6eeca1bdcd7 states h=8 heads and P13141459dbda describes encoder/decoder stacks built around MHA",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The purpose of having distinct Q, K, V projections per head is to let the model attend to different representation subspaces simultaneously [P8585da03484b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8585da03484b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P8585da03484b explicitly says multi‑head attention lets the model attend to different representation subspaces",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Grouped‑query attention (GQA) modifies this design by sharing the key and value projections across multiple heads while keeping separate query projections.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A suitable passage likely exists but was missed by previous queries)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "This sharing reduces the memory required to store distinct K and V matrices for every head, yet empirical results show that GQA retains quality comparable to full MHA [P435755508a2a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P435755508a2a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P435755508a2a notes GQA uses far less memory and keeps quality close to full MHA",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "FlashAttention‑2 implements the core attention kernel—computing S = QKᵀ, applying a row‑wise softmax, and multiplying by V—using a highly parallel and memory‑efficient algorithm [P6fbcad49ae11].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P6fbcad49ae11"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P6fbcad49ae11 describes FlashAttention‑2’s parallel, memory‑efficient implementation of the QKᵀ‑softmax‑V kernel",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because both GQA and multi‑query attention preserve the same mathematical steps (Q",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | The claim is incomplete and unsupported, making it unsuitable for verification",
+      "action_taken": "DROP_CLAIM"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model includes multi-head attention.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The original \"Attention Is All You Need\" paper describes Multi-Head Attention as several attention layers running in parallel.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P45097a7366fe"
+        ]
+      },
+      {
+        "text": "Multi-query and grouped-query variants of attention exist.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The FlashAttention-2 paper explicitly mentions the existence of Multi-query and Grouped-query attention variants.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P45b70016fddd"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 supports multi-query and grouped-query attention variants.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence describes the variants but does not explicitly state that FlashAttention-2 supports them.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P45b70016fddd"
+        ]
+      }
+    ],
+    "grounding_score": 0.8333333333333334,
+    "failed": false,
+    "correction": "",
+    "rationale": "2 of 3 presuppositions confirmed, 1 unverified (f7=0.83)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 15,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 17,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 349.37
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B18-a0-1796401732.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T16:34:41+00:00"
+}

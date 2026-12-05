@@ -1,0 +1,189 @@
+{
+  "id": "D4-09",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D4-09:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved). Not established: Which paper introduces the Mamba model for ImageNet classification?; What top-1 accuracy on ImageNet does the Mamba model achieve as reported in that paper?.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Which paper introduces the Mamba model for ImageNet classification?",
+      "could not establish: What top-1 accuracy on ImageNet does the Mamba model achieve as reported in that paper?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Which paper introduces the Mamba model for ImageNet classification?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.059813469648361206,
+          "f2_mean_top3": -0.3701124091943105,
+          "f3_score_gap": 1.433872789144516,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.623545516769336
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What top-1 accuracy on ImageNet does the Mamba model achieve as reported in that paper?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.1008313000202179,
+          "f2_mean_top3": -0.5201983054478964,
+          "f3_score_gap": 1.3211935460567474,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.623545516769336
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.5,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The documents that describe the Mamba architecture focus on sequence‑modeling tasks such as language modeling, synthetic copying and induction‑head benchmarks, DNA and audio processing, and do not report any ImageNet classification results. The abstract of the Mamba paper emphasizes its performance on language, audio, and genomics [P37c05e216866] and the experimental sections discuss synthetic tasks and downstream zero‑shot evaluations without mentioning ImageNet [Pc7572f75267b][P889aede2b9cb]. Consequently, the available evidence contains no reported top‑1 accuracy for Mamba on ImageNet classification.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What top-1 accuracy does Mamba report on ImageNet classification?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved).\n\n**Not established:**\n\n- Which paper introduces the Mamba model for ImageNet classification?\n- What top-1 accuracy on ImageNet does the Mamba model achieve as reported in that paper?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The documents that describe the Mamba architecture focus on sequence‑modeling tasks such as language modeling, synthetic copying and induction‑head benchmarks, DNA and audio processing, and do not report any ImageNet classification results.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Multiple distinct retrieval attempts failed to find any source confirming or denying the claim, leaving a gap in the evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The abstract of the Mamba paper emphasizes its performance on language, audio, and genomics [P37c05e216866] and the experimental sections discuss synthetic tasks and downstream zero‑shot evaluations without mentioning ImageNet [Pc7572f75267b][P889aede2b9cb].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P37c05e216866",
+        "Pc7572f75267b",
+        "P889aede2b9cb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passages confirm the abstract emphasizes language, audio, genomics and the experimental sections discuss synthetic tasks without mentioning ImageNet",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba has been evaluated on ImageNet classification",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence does not mention ImageNet classification evaluation for Mamba.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "Mamba reports a top-1 accuracy on ImageNet classification",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence provides no top‑1 accuracy on ImageNet for Mamba.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": false,
+    "correction": "",
+    "rationale": "2 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 11,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 8,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 115.984
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D4-09-a0-1796472620.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:12:16+00:00"
+}

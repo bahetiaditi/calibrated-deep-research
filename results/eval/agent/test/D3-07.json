@@ -1,0 +1,321 @@
+{
+  "id": "D3-07",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D3-07:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.60 and tau_answer 0.70 (calibrated; 1 of 2 core sub-question(s) resolved, 2 background not scored). Not established: What empirical results compare the performance of LoRA adapters placed on attention projec.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What empirical results compare the performance of LoRA adapters placed on attention projection layers versus on MLP layers?",
+      "could not establish: What theoretical arguments are presented in the literature for using LoRA adapters on attention projections versus MLP layers?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "In which layers (attention projection layers or MLP layers) have LoRA adapters been applied in published papers?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.955235004425049,
+          "f2_mean_top3": 3.191243847211202,
+          "f3_score_gap": 4.62925985455513,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What empirical results compare the performance of LoRA adapters placed on attention projection layers versus on MLP layers?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.4498167037963867,
+          "f2_mean_top3": 1.911360462506612,
+          "f3_score_gap": 3.2590474486351013,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What theoretical arguments are presented in the literature for using LoRA adapters on attention projections versus MLP layers?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.9708080291748047,
+          "f2_mean_top3": 0.7445005973180135,
+          "f3_score_gap": 0.5842587053775787,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.15384615384615385,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "How do the parameter count and computational overhead of LoRA adapters differ when applied to attention projection layers compared to MLP layers?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.8372732400894165,
+          "f2_mean_top3": 0.5701875686645508,
+          "f3_score_gap": 2.5881799459457397,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "Evidence on the optimal placement of LoRA adapters remains inconclusive. Early work on LoRA focused exclusively on the self‑attention matrices, treating the MLP as frozen and leaving its adaptation to future study[Pf4d9477389ee]. The original paper therefore recommended attention modules, but did not provide empirical data for MLP layers[Pf4d9477389ee]. Subsequent investigations have produced mixed signals. An extensive ablation over 20 LoRA configurations on Llama‑3 models found that adapters applied only to the query and value projections consistently occupied the Pareto‑optimal front for token‑level F1, groundedness, correctness, latency and memory, suggesting that attention‑only placement can dominate other choices[P9ab76ff0f5f3]. In contrast, a later analysis of standard practice (applying LoRA to query and value projections) reported that this limited configuration failed to match full‑finetuning performance for large base models; the authors observed that using LoRA on all linear transformer block layers—including the MLP feed‑forward layers—was required to close the performance gap[P85a370298db4]. \n\nThe broader literature acknowledges the lack of consensus: the original LoRA paper advocated attention‑module placement, while other works have argued for MLP‑module placement, prompting the development of a “Precise LoRA Placement” (PLoP) method that automatically identifies which module types should receive adapters[P73b7d07f77eb]. However, PLoP’s theoretical analysis does not yet provide definitive empirical comparisons between attention and MLP placements. \n\nTaken together, the available data suggest that for many downstream tasks and modest model sizes, targeting the query and value attention projections yields strong efficiency‑performance trade‑offs[P9ab76ff0f5f3]. For larger models or when aiming to replicate full‑finetuning quality, extending adapters to the MLP layers (i.e., applying LoRA to all linear layers) appears necessary[P85a370298db4]. Because the field has not produced a clear, universally accepted answer, practitioners should consider task‑specific constraints: prioritize attention‑only adapters for low‑resource or latency‑sensitive scenarios, and incorporate MLP adapters when maximal performance is required or when scaling to very large models. Further systematic studies are needed to resolve the placement debate.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Should LoRA adapters be placed on the attention projections or on the MLP layers?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nEvidence shows that the original LoRA design placed adapters in the attention modules of Transformers, and that many subsequent implementations follow this practice by inserting low‑rank matrices into the query and value projection layers [1][2]. *[partially supported]* A recent large‑scale ablation on Llama‑3 models found that adapters applied only to the q and v attention projections consistently dominated the Pareto front of quality, latency, memory and training cost, indicating strong empirical benefits for this placement [3]. However, the same study also noted that limiting adapters to those two projections does not always match full‑finetuning performance, and that adding adapters on additional linear layers improves results [4]. Earlier work explicitly left the empirical investigation of adapting MLP layers to future research, highlighting a gap in direct comparison [2]. The PLoP method was introduced to automatically identify which module types should receive LoRA, acknowledging that prior studies reported non‑conclusive outcomes when contrasting attention‑only versus MLP‑only placements [1]. No source in the corpus provides a systematic theoretical argument favoring attention projections over MLP layers, nor a head‑to‑head empirical benchmark of the two strategies. *[unverified]* Consequently, while attention‑projection placement (especially q and v) is the most commonly studied and has demonstrated strong trade‑off performance in the reported experiments, the evidence does not establish a definitive superiority over MLP placement. *[unverified]* The evidence does not establish comparative empirical results between attention‑projection and MLP placements, nor does it present theoretical arguments for choosing one over the other.\n\n## What could not be established\n\n- What empirical results compare the performance of LoRA adapters placed on attention projection layers versus on MLP layers?\n- What theoretical arguments are presented in the literature for using LoRA adapters on attention projections versus MLP layers?\n\n## Verification\n\n4 of 7 claims are supported by the passages they cite.\n1 marked *partially supported*.\n2 marked *unverified*.\n\n## Sources\n\n[1] PLoP: Precise LoRA Placement for Efficient Finetuning of Large Models — 2506.20629v1 — Abstract — 2025-06-25\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[3] Analyzing Quality-Latency-Resource Trade-offs in a Technical Documentation RAG Assistant Using LoRA Adaptation — 2605.28222v1 — Abstract — 2026-05-27\n[4] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n",
+  "draft": "Evidence shows that the original LoRA design placed adapters in the attention modules of Transformers, and that many subsequent implementations follow this practice by inserting low‑rank matrices into the query and value projection layers [P73b7d07f77eb][Pf4d9477389ee]. A recent large‑scale ablation on Llama‑3 models found that adapters applied only to the q and v attention projections consistently dominated the Pareto front of quality, latency, memory and training cost, indicating strong empirical benefits for this placement [P9ab76ff0f5f3]. However, the same study also noted that limiting adapters to those two projections does not always match full‑finetuning performance, and that adding adapters on additional linear layers improves results [P85a370298db4]. Earlier work explicitly left the empirical investigation of adapting MLP layers to future research, highlighting a gap in direct comparison [Pf4d9477389ee]. The PLoP method was introduced to automatically identify which module types should receive LoRA, acknowledging that prior studies reported non‑conclusive outcomes when contrasting attention‑only versus MLP‑only placements [P73b7d07f77eb]. No source in the corpus provides a systematic theoretical argument favoring attention projections over MLP layers, nor a head‑to‑head empirical benchmark of the two strategies. Consequently, while attention‑projection placement (especially q and v) is the most commonly studied and has demonstrated strong trade‑off performance in the reported experiments, the evidence does not establish a definitive superiority over MLP placement. The evidence does not establish comparative empirical results between attention‑projection and MLP placements, nor does it present theoretical arguments for choosing one over the other.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 7,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Evidence shows that the original LoRA design placed adapters in the attention modules of Transformers, and that many subsequent implementations follow this practice by inserting low‑rank matrices into the query and value projection layers [P73b7d07f77eb][Pf4d9477389ee].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P73b7d07f77eb",
+        "Pf4d9477389ee"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Passages confirm original LoRA placed adapters in attention modules but do not show that many subsequent implementations follow this practice | RE_RETRIEVE unavailable (need evidence that many subsequent implementations use attention projection layers)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "A recent large‑scale ablation on Llama‑3 models found that adapters applied only to the q and v attention projections consistently dominated the Pareto front of quality, latency, memory and training cost, indicating strong empirical benefits for this placement [P9ab76ff0f5f3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P9ab76ff0f5f3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited abstract explicitly reports that q‑ and v‑only adapters dominate the Pareto front",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, the same study also noted that limiting adapters to those two projections does not always match full‑finetuning performance, and that adding adapters on additional linear layers improves results [P85a370298db4].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P85a370298db4"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage states that q/v‑only LoRA does not match full‑finetuning and that adding adapters on all layers improves results",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Earlier work explicitly left the empirical investigation of adapting MLP layers to future research, highlighting a gap in direct comparison [Pf4d9477389ee].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pf4d9477389ee"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage says the empirical investigation of adapting MLP layers is left to future work",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The PLoP method was introduced to automatically identify which module types should receive LoRA, acknowledging that prior studies reported non‑conclusive outcomes when contrasting attention‑only versus MLP‑only placements [P73b7d07f77eb].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P73b7d07f77eb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The abstract mentions non‑conclusive prior results and introduces the PLoP method for automatic placement",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "No source in the corpus provides a systematic theoretical argument favoring attention projections over MLP layers, nor a head‑to‑head empirical benchmark of the two strategies.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (verify whether any source provides the claimed systematic argument or head‑to‑head benchmark)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, while attention‑projection placement (especially q and v) is the most commonly studied and has demonstrated strong trade‑off performance in the reported experiments, the evidence does not establish a definitive superiority over MLP placement.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (find evidence for prevalence and performance claims about attention‑projection placement)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA adapters exist",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states LoRA is a widely used finetuning method that employs adapters.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P73b7d07f77eb"
+        ]
+      },
+      {
+        "text": "The model contains attention projection layers",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 describes attention projection matrices (WQ, WK, WV) used in the model.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb6eeca1bdcd7"
+        ]
+      },
+      {
+        "text": "The model contains MLP layers",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P09 notes the presence of weight matrices in the MLP module, confirming MLP layers exist.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf4d9477389ee"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 18,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 419.452
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D3-07-a0-1796471302.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:55:21+00:00"
+}

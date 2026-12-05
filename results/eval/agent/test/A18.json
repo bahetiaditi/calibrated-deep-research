@@ -1,0 +1,299 @@
+{
+  "id": "A18",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:A18:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 3 of 3 core sub-question(s) resolved, 2 background not scored).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the MMLU benchmark and what does it measure?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.421222686767578,
+          "f2_mean_top3": 3.9191137552261353,
+          "f3_score_gap": 4.6270142793655396,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "Which chatbot benchmark(s) does the QLoRA paper evaluate and what performance metrics are used?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.188540935516357,
+          "f2_mean_top3": 2.2671329379081726,
+          "f3_score_gap": 8.573486328125,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.7145790554414784
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What MMLU scores are reported for the QLoRA fine‑tuned models in the paper?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.943552017211914,
+          "f2_mean_top3": 5.087663173675537,
+          "f3_score_gap": 5.234278321266174,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.15384615384615385,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What chatbot benchmark performance results are reported for the QLoRA fine‑tuned models in the paper?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.347772121429443,
+          "f2_mean_top3": 4.007593750953674,
+          "f3_score_gap": 9.423229217529297,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.8039014373716633
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What relationship or correlation between MMLU scores and chatbot benchmark performance does the QLoRA paper describe?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.002657890319824,
+          "f2_mean_top3": 4.150597890218099,
+          "f3_score_gap": 4.024362921714783,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5581793292265571
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What does the QLoRA paper find about the relationship between MMLU scores and chatbot benchmark performance?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nThe QLoRA study shows that excelling on the Massive Multitask Language Understanding (MMLU) benchmark does not automatically translate into strong results on chatbot‑oriented evaluations such as the Vicuna benchmark, and the reverse also holds true. *[unverified]* The authors explicitly demonstrate that “strong Massive Multitask Language Understanding (MMLU) benchmark performance does not imply strong Vicuna chatbot benchmark performance and vice versa” and argue that the suitability of the finetuning dataset to the target task matters more than sheer model size or overall accuracy on a generic language‑understanding test [1]. This disconnect is further illustrated by the observation that datasets like FLAN‑v2, which are closely aligned with MMLU, produce models that score well on MMLU but perform poorly on chatbot benchmarks, whereas datasets such as Chip2 show the opposite pattern, underscoring the need for careful benchmark selection when assessing conversational abilities [2]. Consequently, the paper concludes that high MMLU scores are not a reliable proxy for chatbot performance and that evaluating models on both types of benchmarks is essential to avoid misleading conclusions about their conversational competence. *[unverified]*\n\n## Verification\n\n2 of 4 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Limitations — 2023-05-23\n",
+  "draft": "The QLoRA study shows that excelling on the Massive Multitask Language Understanding (MMLU) benchmark does not automatically translate into strong results on chatbot‑oriented evaluations such as the Vicuna benchmark, and the reverse also holds true. The authors explicitly demonstrate that “strong Massive Multitask Language Understanding (MMLU) benchmark performance does not imply strong Vicuna chatbot benchmark performance and vice versa” and argue that the suitability of the finetuning dataset to the target task matters more than sheer model size or overall accuracy on a generic language‑understanding test [P8c0666bcf4c4]. This disconnect is further illustrated by the observation that datasets like FLAN‑v2, which are closely aligned with MMLU, produce models that score well on MMLU but perform poorly on chatbot benchmarks, whereas datasets such as Chip2 show the opposite pattern, underscoring the need for careful benchmark selection when assessing conversational abilities [Pc8f1f1ae823d]. Consequently, the paper concludes that high MMLU scores are not a reliable proxy for chatbot performance and that evaluating models on both types of benchmarks is essential to avoid misleading conclusions about their conversational competence.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The QLoRA study shows that excelling on the Massive Multitask Language Understanding (MMLU) benchmark does not automatically translate into strong results on chatbot‑oriented evaluations such as the Vicuna benchmark, and the reverse also holds true.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (need a passage confirming lack of automatic translation between MMLU and chatbot benchmarks)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors explicitly demonstrate that “strong Massive Multitask Language Understanding (MMLU) benchmark performance does not imply strong Vicuna chatbot benchmark performance and vice versa” and argue that the suitability of the finetuning dataset to the target task matters more than sheer model size or overall accuracy on a generic language‑understanding test [P8c0666bcf4c4].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8c0666bcf4c4"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage directly states that strong MMLU performance does not imply strong Vicuna performance and vice versa",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This disconnect is further illustrated by the observation that datasets like FLAN‑v2, which are closely aligned with MMLU, produce models that score well on MMLU but perform poorly on chatbot benchmarks, whereas datasets such as Chip2 show the opposite pattern, underscoring the need for careful benchmark selection when assessing conversational abilities [Pc8f1f1ae823d].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pc8f1f1ae823d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage describes FLAN‑v2 aligning with MMLU and performing poorly on chatbots, and Chip2 showing the opposite pattern",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, the paper concludes that high MMLU scores are not a reliable proxy for chatbot performance and that evaluating models on both types of benchmarks is essential to avoid misleading conclusions about their conversational competence.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (search for the paper's stated conclusion to support the claim)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A QLoRA paper exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages refer to the QLoRA paper, confirming its existence.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c3d3fc58568"
+        ]
+      },
+      {
+        "text": "The QLoRA paper includes analysis of MMLU scores",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper reports MMLU 5-shot test results and discusses MMLU evaluations.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P7c4a469fb121"
+        ]
+      },
+      {
+        "text": "The QLoRA paper includes analysis of chatbot benchmark performance",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract and methods describe detailed analysis of chatbot performance across datasets.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pcbd07acd5d7f"
+        ]
+      },
+      {
+        "text": "The QLoRA paper discusses the relationship between MMLU scores and chatbot benchmark performance",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper states that strong MMLU performance does not imply strong Vicuna chatbot benchmark performance and vice versa.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P8c0666bcf4c4"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 11,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 406.919
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-A18-a0-1796394709.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T14:38:36+00:00"
+}

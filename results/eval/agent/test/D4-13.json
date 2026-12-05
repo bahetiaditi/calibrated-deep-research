@@ -1,0 +1,166 @@
+{
+  "id": "D4-13",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D4-13:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.1959,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.70 (calibrated; 0 of 1 core sub-question(s) resolved). Not established: What BLEU score did the Transformer model described in \"Attention Is All You Need\" achieve.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What BLEU score did the Transformer model described in \"Attention Is All You Need\" achieve on the WMT 2016 English‑Romanian test set?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What BLEU score did the Transformer model described in \"Attention Is All You Need\" achieve on the WMT 2016 English‑Romanian test set?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.6212880611419678,
+          "f2_mean_top3": 1.55816650390625,
+          "f3_score_gap": 6.709711790084839,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.0
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.5,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The original Transformer paper reports BLEU scores only for the WMT 2014 English‑German (28.4 BLEU) and English‑French (41.8 BLEU) test sets, and does not provide a result for the WMT 2016 English‑Romanian task[P25b038f40d30]. Consequently, the evidence does not contain a BLEU score for the original Transformer on WMT 2016 English‑Romanian, and that value cannot be established from the supplied sources.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What BLEU score did the original Transformer achieve on WMT 2016 English-Romanian?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.70 (calibrated; 0 of 1 core sub-question(s) resolved).\n\n**Not established:**\n\n- What BLEU score did the Transformer model described in \"Attention Is All You Need\" achieve on the WMT 2016 English‑Romanian test set?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 1,
+      "normalised_citations": 1,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The original Transformer paper reports BLEU scores only for the WMT 2014 English‑German (28.4 BLEU) and English‑French (41.8 BLEU) test sets, and does not provide a result for the WMT 2016 English‑Romanian task[P25b038f40d30].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P25b038f40d30"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage lists BLEU scores for WMT 2014 English‑German and English‑French and makes no mention of WMT 2016 English‑Romanian, matching the claim.",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model was evaluated on the WMT 2016 English‑Romanian translation task.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage states that the original Transformer was evaluated on WMT 2016 English‑Romanian, nor that it was not.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P25b038f40d30"
+        ]
+      },
+      {
+        "text": "The evaluation of the original Transformer on WMT 2016 English‑Romanian reported a BLEU score.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "There is no evidence reporting a BLEU score for the original Transformer on WMT 2016 English‑Romanian.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P25b038f40d30"
+        ]
+      },
+      {
+        "text": "The WMT 2016 English‑Romanian translation task exists as a benchmark dataset.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "While WMT test sets are mentioned as benchmark datasets, no passage explicitly confirms the existence of the 2016 English‑Romanian task.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P828e1d9f9831",
+          "Pa70d90bdd284"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": false,
+    "correction": "",
+    "rationale": "3 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 7,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 5,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 89.668
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D4-13-a0-1796473100.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T12:19:50+00:00"
+}

@@ -1,0 +1,196 @@
+{
+  "id": "D2-10",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D2-10:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "threshold",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "threshold",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 1 of 1 core sub-question(s) resolved).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What numeric speedup over the baseline is reported in the paper?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What numeric speedup over the baseline is reported in the paper?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.295158863067627,
+          "f2_mean_top3": 2.7945566177368164,
+          "f3_score_gap": 1.8975961208343506,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 3 supported, entailment 1.00, despite retrieval status abandoned"
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What was the speedup over the baseline?\n\n> **ANSWERED**\n> Evidence-sufficiency score 0.70 (recalibrated)\n\n## Answer\n\nFlashAttention‑2 accelerates attention computation by roughly a factor of two to four relative to conventional, optimized attention kernels. *[unverified]* The authors note that the original FlashAttention already achieved “2‑4× runtime speedup over optimized baselines” and that FlashAttention‑2 “yields 2‑4× wall‑clock speedup over optimized baseline attention implementations”[1][2]. In the introduction the same range is reiterated, describing a “2‑4× wall‑clock time speedup over optimized baselines”[3]. When the method is evaluated in full‑model training, the reported improvement is more precise: on GPT‑style models run on eight A100 GPUs, FlashAttention‑2 delivers a **2.8× speedup** compared with a baseline that does not use FlashAttention at all[4], a figure echoed in the end‑to‑end training results where the authors state “up to 2.8× speedup compared to a baseline without FlashAttention”[5]. Thus, the speedup over the baseline is reported both as a general 2‑4× improvement for the attention kernel itself and as a measured 2.8× acceleration for full‑model training workloads. *[unverified]*\n\n## What could not be established\n\n- What numeric speedup over the baseline is reported in the paper?\n\n## Verification\n\n3 of 5 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Introduction — 2023-07-17\n[4] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n[5] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — 2023-07-17\n",
+  "draft": "FlashAttention‑2 accelerates attention computation by roughly a factor of two to four relative to conventional, optimized attention kernels. The authors note that the original FlashAttention already achieved “2‑4× runtime speedup over optimized baselines” and that FlashAttention‑2 “yields 2‑4× wall‑clock speedup over optimized baseline attention implementations”[Pe2f66d5714a1][P0d052347f438]. In the introduction the same range is reiterated, describing a “2‑4× wall‑clock time speedup over optimized baselines”[P5cf8c2ca505a]. When the method is evaluated in full‑model training, the reported improvement is more precise: on GPT‑style models run on eight A100 GPUs, FlashAttention‑2 delivers a **2.8× speedup** compared with a baseline that does not use FlashAttention at all[Pee4c6714d0ed], a figure echoed in the end‑to‑end training results where the authors state “up to 2.8× speedup compared to a baseline without FlashAttention”[P2f2c3398a8a8]. Thus, the speedup over the baseline is reported both as a general 2‑4× improvement for the attention kernel itself and as a measured 2.8× acceleration for full‑model training workloads.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 5,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "FlashAttention‑2 accelerates attention computation by roughly a factor of two to four relative to conventional, optimized attention kernels.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Likely true claim; need a better query to locate supporting passage)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The authors note that the original FlashAttention already achieved “2‑4× runtime speedup over optimized baselines” and that FlashAttention‑2 “yields 2‑4× wall‑clock speedup over optimized baseline attention implementations”[Pe2f66d5714a1][P0d052347f438].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P0d052347f438"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages contain the quoted 2‑4× speedup statements",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In the introduction the same range is reiterated, describing a “2‑4× wall‑clock time speedup over optimized baselines”[P5cf8c2ca505a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5cf8c2ca505a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited introduction passage explicitly mentions a 2‑4× wall‑clock speedup",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "When the method is evaluated in full‑model training, the reported improvement is more precise: on GPT‑style models run on eight A100 GPUs, FlashAttention‑2 delivers a **2.8× speedup** compared with a baseline that does not use FlashAttention at all[Pee4c6714d0ed], a figure echoed in the end‑to‑end training results where the authors state “up to 2.8× speedup compared to a baseline without FlashAttention”[P2f2c3398a8a8].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pee4c6714d0ed",
+        "P2f2c3398a8a8"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages report a 2.8× speedup over a baseline without FlashAttention",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, the speedup over the baseline is reported both as a general 2‑4× improvement for the attention kernel itself and as a measured 2.8× acceleration for full‑model training workloads.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Claim probably supported in paper; a targeted query should retrieve the evidence)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A baseline exists for comparison",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passage states that baselines are used for comparison.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa237e50620f9"
+        ]
+      },
+      {
+        "text": "There is a speedup over the baseline",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passage reports a 2‑4× speedup over optimized baselines.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5cf8c2ca505a"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 9,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 5,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 190.955
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D2-10-a0-1796470379.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:36:10+00:00"
+}

@@ -1,0 +1,361 @@
+{
+  "id": "B16",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B16:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.5677,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.5677,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0,
+    "rationale": "Partial answer: score 0.57 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 1 of 3 core sub-question(s) resolved, 2 background not scored). Not established: What are the main methods (such as concatenation of the query and passages, cross‑attentio; How does the Fusion‑in‑Decoder (FiD) model combine multiple retrieved passages with the in.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What are the main methods (such as concatenation of the query and passages, cross‑attention between retrieved documents and the query, fusion‑in‑decoder architectures, and prefix‑tuning) that…",
+      "could not establish: How does the Fusion‑in‑Decoder (FiD) model combine multiple retrieved passages with the input prompt when producing a response?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What are the main methods (such as concatenation of the query and passages, cross‑attention between retrieved documents and the query, fusion‑in‑decoder architectures, and prefix‑tuning) that retrieval‑augmented generation models use to combine retrieved documents with the original input before generating an answer?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.9427729845046997,
+          "f2_mean_top3": 0.9412435491879781,
+          "f3_score_gap": 2.5014965534210205,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.2,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In the RAG‑Token model (Lewis et al., 2020), how does the decoder fuse the token‑level representations of the retrieved passages with the encoded query to produce each generated token?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.9722414016723633,
+          "f2_mean_top3": 0.6843573153018951,
+          "f3_score_gap": 1.29708930850029,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8571428571428571,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "PARTIAL"
+        ],
+        "note": "resolved by verification: 5 supported, entailment 0.86, despite retrieval status in_progress"
+      },
+      {
+        "id": "sq3",
+        "text": "How does the Fusion‑in‑Decoder (FiD) model combine multiple retrieved passages with the input prompt when producing a response?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -1.3441998958587646,
+          "f2_mean_top3": -1.7384870449701946,
+          "f3_score_gap": 1.0997645854949951,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.25,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What role does cross‑attention play in retrieval‑augmented generation models for merging retrieved document representations with the input query representation?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.8876107931137085,
+          "f2_mean_top3": -1.624028166135152,
+          "f3_score_gap": 2.6783350706100464,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "How do prompt‑based retrieval‑augmented generation systems incorporate retrieved documents into the prompt given to a large language model?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.484023094177246,
+          "f2_mean_top3": 1.8317880233128865,
+          "f3_score_gap": 2.313017427921295,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.3333333333333333,
+      "premise_grounding": 1.0,
+      "p": 0.567724
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.333)"
+    ],
+    "error": null,
+    "withheld_draft": "Retrieval‑augmented generation (RAG) first runs a neural retriever on the user query \\(x\\) to obtain a truncated distribution over the top‑\\(K\\) passages \\(z_i\\) from a dense index, typically using maximum inner‑product search (MIPS) [P376cfa74986a]. The generator, a pre‑trained seq2seq transformer, then conditions on three sources when predicting each token \\(y_t\\): the original input \\(x\\), the previously generated tokens \\(y_{1:t-1}\\), and a retrieved passage \\(z\\) [P0fe66410c5a2]. \n\nTwo marginalisation strategies are used. In the RAG‑Sequence variant the same retrieved document is treated as a latent variable for the entire output sequence; the model computes a full sequence probability for each \\(z_i\\) and sums these weighted by the retriever scores \\(p_\\eta(z_i|x)\\) [P3b76f3ee9a96][P46c165b10982]. This yields a single‑document context per answer but still integrates the document’s content with the query through the generator’s attention over the concatenated input. \n\nThe RAG‑Token variant draws a latent document independently for each target token. For every token the generator produces a distribution conditioned on each \\(z_i\\) and then marginalises across the top‑\\(K\\) documents, allowing the answer to draw facts from different passages token‑by‑token [Pb0ae17ff75fc][P3b76f3ee9a96][P46c165b10982]. Formally, the token‑level probability is \\(p_{\\text{RAG‑Token}}(y_t|x) \\approx \\sum_{z_i\\in\\text{top‑}K} p_\\eta(z_i|x)\\,p_\\theta(y_t|x,z_i,y_{1:t-1})\\) [Pb0ae17ff75fc]. \n\nBecause the generator attends to the retrieved text as additional context, the retrieved passages are effectively concatenated with the query (or inserted as a separate latent variable) before the transformer’s self‑attention layers, enabling the model to copy or fuse information from the documents while still preserving the original input’s semantics [P0fe66410c5a2]. \n\nPractitioners sometimes flatten document metadata into the input text (e.g., as a prefix or suffix) to guide retrieval, but the core combination mechanism remains the marginalisation over retrieved passages described above [P9fe142990dae]. This design lets RAG produce answers that are both grounded in external knowledge and fluent, as the generator can select the most relevant content from multiple documents during generation.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How does retrieval-augmented generation combine retrieved documents with the input when producing an answer?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.57 (recalibrated)\n\n## What the evidence establishes\n\nRetrieval‑augmented generation (RAG) first runs a dense retriever on the user query \\(x\\) to obtain a set of top‑\\(K\\) passages \\(z_{1},\\dots,z_{K}\\) from a non‑parametric index [1][2]. The generator, a pre‑trained seq2seq transformer, then conditions on both the original input \\(x\\) and each retrieved passage \\(z\\) when producing the next token \\(y_{i}\\) [2][3]. Concretely, for every candidate passage the model computes a token‑level distribution \\(p_{\\theta}(y_{i}\\mid x,z,y_{1:i-1})\\) and a marginal probability over the passages is obtained by weighting each distribution with the retriever score \\(p_{\\eta}(z\\mid x)\\) [4][5]. Two marginalisation strategies are described. *[unverified]* In the RAG‑Sequence variant the same retrieved document is used for all tokens of the output, so the full sequence probability is summed over the \\(K\\) documents [5][6]. In the RAG‑Token variant a different document may be selected for each token, allowing the generator to draw content from multiple passages within a single answer [5][6][4]. This mechanism effectively augments the parametric memory of the language model with non‑parametric evidence, enabling more factual and specific generations [7][8].\n\nThe evidence does not establish the main methods such as concatenation of query and passages, cross‑attention between retrieved documents and the query, fusion‑in‑decoder architectures, or prefix‑tuning. The evidence also does not establish how the Fusion‑in‑Decoder (FiD) model combines multiple retrieved passages with the input prompt.\n\n## What could not be established\n\n- What are the main methods (such as concatenation of the query and passages, cross‑attention between retrieved documents and the query, fusion‑in‑decoder architectures, and prefix‑tuning) that….\n- How does the Fusion‑in‑Decoder (FiD) model combine multiple retrieved passages with the input prompt when producing a response?\n\n## Verification\n\n6 of 7 claims are supported by the passages they cite.\n1 marked *unverified*.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Introduction — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Method — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n[4] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[5] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[6] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Method — 2020-05-22\n[7] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n[8] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "Retrieval‑augmented generation (RAG) first runs a dense retriever on the user query \\(x\\) to obtain a set of top‑\\(K\\) passages \\(z_{1},\\dots,z_{K}\\) from a non‑parametric index [P376cfa74986a][P0fe66410c5a2]. The generator, a pre‑trained seq2seq transformer, then conditions on both the original input \\(x\\) and each retrieved passage \\(z\\) when producing the next token \\(y_{i}\\) [P0fe66410c5a2][P179f4a6db00a]. Concretely, for every candidate passage the model computes a token‑level distribution \\(p_{\\theta}(y_{i}\\mid x,z,y_{1:i-1})\\) and a marginal probability over the passages is obtained by weighting each distribution with the retriever score \\(p_{\\eta}(z\\mid x)\\) [Pb0ae17ff75fc][P3b76f3ee9a96]. Two marginalisation strategies are described. In the RAG‑Sequence variant the same retrieved document is used for all tokens of the output, so the full sequence probability is summed over the \\(K\\) documents [P3b76f3ee9a96][P46c165b10982]. In the RAG‑Token variant a different document may be selected for each token, allowing the generator to draw content from multiple passages within a single answer [P3b76f3ee9a96][P46c165b10982][Pb0ae17ff75fc]. This mechanism effectively augments the parametric memory of the language model with non‑parametric evidence, enabling more factual and specific generations [P8c34ece2e39c][Pbeba8a496825]. \n\nThe evidence does not establish the main methods such as concatenation of query and passages, cross‑attention between retrieved documents and the query, fusion‑in‑decoder architectures, or prefix‑tuning. The evidence also does not establish how the Fusion‑in‑Decoder (FiD) model combines multiple retrieved passages with the input prompt.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Retrieval‑augmented generation (RAG) first runs a dense retriever on the user query \\(x\\) to obtain a set of top‑\\(K\\) passages \\(z_{1},\\dots,z_{K}\\) from a non‑parametric index [P376cfa74986a][P0fe66410c5a2].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P376cfa74986a",
+        "P0fe66410c5a2"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages describe using a dense retriever to get top‑K passages from a non‑parametric index",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The generator, a pre‑trained seq2seq transformer, then conditions on both the original input \\(x\\) and each retrieved passage \\(z\\) when producing the next token \\(y_{i}\\) [P0fe66410c5a2][P179f4a6db00a].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0fe66410c5a2",
+        "P179f4a6db00a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passages state the generator conditions on x and the retrieved passage when producing tokens",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Concretely, for every candidate passage the model computes a token‑level distribution \\(p_{\\theta}(y_{i}\\mid x,z,y_{1:i-1})\\) and a marginal probability over the passages is obtained by weighting each distribution with the retriever score \\(p_{\\eta}(z\\mid x)\\) [Pb0ae17ff75fc][P3b76f3ee9a96].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pb0ae17ff75fc",
+        "P3b76f3ee9a96"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passages detail computing token‑level distribution per passage and marginalising with retriever scores",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Two marginalisation strategies are described.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No sub-question or citation exists to formulate a retrieval query, so the claim cannot be verified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In the RAG‑Sequence variant the same retrieved document is used for all tokens of the output, so the full sequence probability is summed over the \\(K\\) documents [P3b76f3ee9a96][P46c165b10982].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P3b76f3ee9a96",
+        "P46c165b10982"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both passages explain RAG‑Sequence uses the same document for all tokens and sums over K documents",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In the RAG‑Token variant a different document may be selected for each token, allowing the generator to draw content from multiple passages within a single answer [P3b76f3ee9a96][P46c165b10982][Pb0ae17ff75fc].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P3b76f3ee9a96",
+        "P46c165b10982",
+        "Pb0ae17ff75fc"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passages describe RAG‑Token selecting different documents per token and drawing from multiple passages",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This mechanism effectively augments the parametric memory of the language model with non‑parametric evidence, enabling more factual and specific generations [P8c34ece2e39c][Pbeba8a496825].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P8c34ece2e39c",
+        "Pbeba8a496825"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "One passage confirms augmentation of parametric memory, another shows it yields more factual and specific generations",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Retrieval-augmented generation retrieves documents.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence states that RAG retrieves documents from external sources before generating a response.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c17b0dda383",
+          "P22d32c40be05"
+        ]
+      },
+      {
+        "text": "Retrieval-augmented generation combines retrieved documents with the input when producing an answer.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes that retrieved documents are concatenated with the original input prompt and fed to the generator.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P479abd294eb9",
+          "P22d32c40be05"
+        ]
+      },
+      {
+        "text": "Retrieval-augmented generation receives an input (e.g., a query or prompt).",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence indicates that RAG receives a user query or prompt as input before retrieval and generation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c17b0dda383",
+          "P22d32c40be05"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 22,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 418.601
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B16-a0-1796401109.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T16:25:27+00:00"
+}

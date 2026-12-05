@@ -1,0 +1,95 @@
+{
+  "id": "D1-07",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D1-07:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "premise_refuted",
+    "score": null,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (FlashAttention-2 approximates the attention output — FlashAttention-2 does not approximate the attention output; it computes the exact attention.). What the evidence says instead: FlashAttention-2 does not approximate the attention output; it computes the exact attention.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [],
+    "run_features": {
+      "fraction_resolved": null,
+      "premise_grounding": 0.25
+    },
+    "scorer_notes": [
+      "no sub-question to score"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does FlashAttention-2 approximate the attention output to save memory?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *FlashAttention-2 approximates the attention output*\n\n**What the evidence says instead:** FlashAttention-2 does not approximate the attention output; it computes the exact attention.\n",
+  "draft": "",
+  "draft_mode": "",
+  "synthesis_log": [],
+  "critic_findings": [],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 approximates the attention output",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "Evidence states FlashAttention-2 has no approximation.",
+        "correction": "FlashAttention-2 does not approximate the attention output; it computes the exact attention.",
+        "cited_passage_ids": [
+          "P5cf8c2ca505a"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 reduces memory usage",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "Evidence does not explicitly state that FlashAttention-2 reduces memory usage nor that it does not.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.25,
+    "failed": true,
+    "correction": "FlashAttention-2 does not approximate the attention output; it computes the exact attention.",
+    "rationale": "false premise: FlashAttention-2 approximates the attention output — FlashAttention-2 does not approximate the attention output; it computes the exact attention.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 2,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 2,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 33.194
+  },
+  "node_visits": [
+    "premise_checker",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D1-07-a0-1796468921.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:09:14+00:00"
+}

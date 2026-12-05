@@ -1,0 +1,307 @@
+{
+  "id": "B17",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B17:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.102,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored). Not established: What mechanism does the original Transformer (Vaswani et al., 2017) use to prevent its dec; What algorithmic changes does FlashAttention-2 introduce to leverage the causal mask for f.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What mechanism does the original Transformer (Vaswani et al., 2017) use to prevent its decoder from attending to future positions?",
+      "could not establish: What algorithmic changes does FlashAttention-2 introduce to leverage the causal mask for faster attention computation?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What mechanism does the original Transformer (Vaswani et al., 2017) use to prevent its decoder from attending to future positions?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.2513556480407715,
+          "f2_mean_top3": 0.021952887376149494,
+          "f3_score_gap": 4.618141174316406,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4774127310061602
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What is the form of the causal mask (e.g., a lower‑triangular matrix) used in the decoder self‑attention of the original Transformer, and how is it added to the attention logits before the softmax to prevent attending to future positions?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.253066062927246,
+          "f2_mean_top3": 3.3718427817026773,
+          "f3_score_gap": 3.9825220108032227,
+          "f4_independent_sources": 17.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What algorithmic changes does FlashAttention-2 introduce to leverage the causal mask for faster attention computation?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.697528600692749,
+          "f2_mean_top3": 2.217559536298116,
+          "f3_score_gap": 1.770544409751892,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What performance gains (e.g., speedup, memory reduction) does FlashAttention-2 report when using the causal mask compared to standard attention implementations?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 7.274521350860596,
+          "f2_mean_top3": 6.422348817189534,
+          "f3_score_gap": 3.421704053878784,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5770020533880904
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "The decoder of the original Transformer prevents a token from seeing any later token by adding a causal mask to the raw attention scores before the soft‑max is applied. The mask inserts a very large negative value (effectively \\(-\\infty\\)) for every pair \\((i,j)\\) with \\(j>i\\), so that the soft‑max probability for those future positions becomes zero and the query can only attend to itself and earlier keys[P94100f03632d]. \n\nFlashAttention‑2 builds on this property by treating the attention matrix as a collection of square blocks and recognizing that many blocks are entirely masked out. For any block whose column indices are all larger than its row indices—i.e., the block lies strictly above the main diagonal—every entry would be set to \\(-\\infty\\) by the causal mask, so the entire block can be omitted from computation[P66cf7cd37428]. Because the algorithm already processes attention in blocks, this omission reduces both arithmetic work and memory traffic, yielding roughly a 1.7–1.8× speedup over an unmasked implementation[P66cf7cd37428]. \n\nMoreover, FlashAttention‑2 further simplifies masking by noting that, assuming square blocks, each row of blocks needs the causal mask applied to at most one block (the block that straddles the diagonal); all other blocks are either fully allowed or fully masked[Pcecd6448635a]. This reduction in per‑row masking work, together with the block‑wise skip, allows FlashAttention‑2 to achieve the reported 2–4× runtime improvement over optimized baselines while still computing the exact softmax‑weighted sum without approximation[Pe2f66d5714a1][P3fc5de2a2483]. The combination of block‑level pruning and minimal mask application is the key mechanism by which FlashAttention‑2 exploits the causal mask for speed.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How does the original Transformer stop its decoder from attending to future positions, and how does FlashAttention-2 exploit that causal mask for speed?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- What mechanism does the original Transformer (Vaswani et al., 2017) use to prevent its decoder from attending to future positions?\n- What algorithmic changes does FlashAttention-2 introduce to leverage the causal mask for faster attention computation?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 6,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The decoder of the original Transformer prevents a token from seeing any later token by adding a causal mask to the raw attention scores before the soft‑max is applied.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A more specific query targeting the exact phrasing should locate the mechanism description.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The mask inserts a very large negative value (effectively \\(-\\infty\\)) for every pair \\((i,j)\\) with \\(j>i\\), so that the soft‑max probability for those future positions becomes zero and the query can only attend to itself and earlier keys[P94100f03632d].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P94100f03632d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited DigitalOcean passage states that the mask assigns extremely large negative values to future positions, making their softmax probability zero",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "FlashAttention‑2 builds on this property by treating the attention matrix as a collection of square blocks and recognizing that many blocks are entirely masked out.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Including \"square blocks\" and \"masked out\" targets the claimed block‑wise treatment.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "For any block whose column indices are all larger than its row indices—i.e., the block lies strictly above the main diagonal—every entry would be set to \\(-\\infty\\) by the causal mask, so the entire block can be omitted from computation[P66cf7cd37428].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P66cf7cd37428"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The FlashAttention‑2 paper explicitly says blocks above the diagonal can be skipped because causal masking sets those entries to -∞",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the algorithm already processes attention in blocks, this omission reduces both arithmetic work and memory traffic, yielding roughly a 1.7–1.8× speedup over an unmasked implementation[P66cf7cd37428].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P66cf7cd37428"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The same paper reports a 1.7–1.8× speedup from skipping those masked blocks",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Moreover, FlashAttention‑2 further simplifies masking by noting that, assuming square blocks, each row of blocks needs the causal mask applied to at most one block (the block that straddles the diagonal); all other blocks are either fully allowed or fully masked[Pcecd6448635a].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pcecd6448635a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage notes that each row needs the causal mask applied to only one block when using square blocks",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This reduction in per‑row masking work, together with the block‑wise skip, allows FlashAttention‑2 to achieve the reported 2–4× runtime improvement over optimized baselines while still computing the exact softmax‑weighted sum without approximation[Pe2f66d5714a1][P3fc5de2a2483].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both abstracts claim a 2–4× runtime improvement over optimized baselines with exact softmax computation",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The combination of block‑level pruning and minimal mask application is the key mechanism by which FlashAttention‑2 exploits the causal mask for speed.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Querying both technical terms should retrieve evidence for the combined mechanism claim.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer uses a causal mask to prevent its decoder from attending to future positions.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly states that the decoder self‑attention is masked to prevent positions from attending to subsequent (future) positions.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P959a4658de9b"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 exploits the causal mask used in the original Transformer to achieve speed improvements.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 explains that FlashAttention‑2 skips computation of blocks that are masked by the causal mask, using the mask to reduce work and gain speed.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P66cf7cd37428"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 16,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 204.854
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B17-a0-1796401527.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T16:28:52+00:00"
+}

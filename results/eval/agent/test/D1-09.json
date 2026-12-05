@@ -1,0 +1,118 @@
+{
+  "id": "D1-09",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:D1-09:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "premise_refuted",
+    "score": null,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Abstained: the question rests on a premise the evidence contradicts (Mamba has a cost per generated token that increases as the length of the context increases — Mamba's cost per generated token remains constant regardless of context length.). What the evidence says instead: Mamba's cost per generated token remains constant regardless of context length.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [],
+    "sub_questions": [],
+    "run_features": {
+      "fraction_resolved": null,
+      "premise_grounding": 0.5
+    },
+    "scorer_notes": [
+      "no sub-question to score"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does Mamba's cost per generated token grow with the length of the context?\n\n> **NO ANSWER — the question rests on a premise the evidence contradicts**\n> Decided by rule: `premise_refuted`\n\n## Why there is no answer\n\nThe question assumes something the evidence contradicts:\n\n- *Mamba has a cost per generated token that increases as the length of the context increases*\n\n**What the evidence says instead:** Mamba's cost per generated token remains constant regardless of context length.\n",
+  "draft": "",
+  "draft_mode": "",
+  "synthesis_log": [],
+  "critic_findings": [],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba has a cost per generated token that increases as the length of the context increases",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "P09 states that inference requires only constant time per step, implying the cost per token does not increase with context length.",
+        "correction": "Mamba's cost per generated token remains constant regardless of context length.",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      },
+      {
+        "text": "Mamba is a system that generates tokens",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P09 describes Mamba performing autoregressive inference, which generates tokens.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      },
+      {
+        "text": "The length of the context can be varied",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P02 discuss experiments that vary the context (sequence) length.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pdac40b76b815",
+          "Peaf22a9260bc"
+        ]
+      },
+      {
+        "text": "There is a measurable cost per generated token for Mamba",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P09 notes a constant per-step computation cost, indicating a measurable cost per generated token.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "Mamba's cost per generated token remains constant regardless of context length.",
+    "rationale": "false premise: Mamba has a cost per generated token that increases as the length of the context increases — Mamba's cost per generated token remains constant regardless of context length.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 2,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 4,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 40.215
+  },
+  "node_visits": [
+    "premise_checker",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-D1-09-a0-1796468986.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T11:10:26+00:00"
+}

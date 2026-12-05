@@ -1,0 +1,371 @@
+{
+  "id": "B15",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B15:a0",
+  "resumed": "",
+  "terminal_decision": "ABSTAIN",
+  "rule": "threshold",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ABSTAIN",
+    "rule": "threshold",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0685,
+    "rationale": "Abstained: score 0.50 < tau_partial 0.57 (calibrated; 0 of 3 core sub-question(s) resolved, 2 background not scored). Not established: Why does updating factual knowledge in a parametric-only language model require retraining; How do retrieval‑augmented language models incorporate external knowledge at inference tim; What components (e.g., index, retriever, fusion module) enable a retrieval‑augmented langu.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: Why does updating factual knowledge in a parametric-only language model require retraining or fine‑tuning of the model parameters?",
+      "could not establish: How do retrieval‑augmented language models incorporate external knowledge at inference time using a separate retrieval component?",
+      "could not establish: What components (e.g., index, retriever, fusion module) enable a retrieval‑augmented language model to answer queries with up‑to‑date facts without updating its parameters?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "In what way are factual statements encoded in the weights of a parametric-only language model (e.g., via distributed representations, specific neurons, or attention patterns)?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.6835144758224487,
+          "f2_mean_top3": 0.7406424780686697,
+          "f3_score_gap": 2.4039595127105713,
+          "f4_independent_sources": 19.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 0.6875,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "PARTIAL",
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "note": "resolved by verification: 4 supported, entailment 0.69, despite retrieval status abandoned"
+      },
+      {
+        "id": "sq2",
+        "text": "Why does updating factual knowledge in a parametric-only language model require retraining or fine‑tuning of the model parameters?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.6850690841674805,
+          "f2_mean_top3": 0.4748703142007192,
+          "f3_score_gap": 4.411885857582092,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4144421629021219
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How do retrieval‑augmented language models incorporate external knowledge at inference time using a separate retrieval component?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.5489072799682617,
+          "f2_mean_top3": -1.350027362505595,
+          "f3_score_gap": 2.3229408264160156,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What components (e.g., index, retriever, fusion module) enable a retrieval‑augmented language model to answer queries with up‑to‑date facts without updating its parameters?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.5283586978912354,
+          "f2_mean_top3": -0.9068280458450317,
+          "f3_score_gap": 1.4635220766067505,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What are the trade‑offs between parametric‑only and retrieval‑augmented language models regarding knowledge freshness, latency, and scalability?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.2630862891674042,
+          "f2_mean_top3": -0.6526305675506592,
+          "f3_score_gap": 1.411885291337967,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "Large language models that rely solely on their internal parameters encode factual knowledge directly in the weights of the network, so any change to that knowledge requires adjusting those weights through additional training [P8c34ece2e39c]. Because the stored facts are distributed across millions or billions of parameters, the only way to incorporate new information is to perform fine‑tuning or full retraining, which updates the relevant weight sub‑spaces [P8c34ece2e39c]. This makes “updating world knowledge” an open research problem for purely parametric systems, as the model cannot simply ingest a new fact without altering its parameter matrix [P8c34ece2e39c].\n\nRetrieval‑augmented generation (RAG) models address this limitation by pairing a pre‑trained seq2seq generator with an explicit, non‑parametric memory that indexes external documents such as Wikipedia [P179f4a6db00a]. The non‑parametric component is a dense vector index accessed by a neural retriever, and it can be refreshed or expanded with newly added passages without modifying the generator’s parameters [P179f4a6db00a]. Consequently, when a new fact appears in the indexed corpus, the retriever can surface it at inference time, allowing the model to produce up‑to‑date, grounded answers without any further weight updates [P179f4a6db00a].\n\nEmpirically, RAG systems generate language that is more specific, diverse, and factually accurate than a comparable parametric‑only seq2seq baseline, demonstrating that external memory can supply current knowledge more effectively than static parameters [P179f4a6db00a]. In sum, parametric‑only models must be retrained because their knowledge is baked into immutable weights, whereas retrieval‑augmented models can remain unchanged and still learn new facts simply by updating the external index they query [P8c34ece2e39c][P179f4a6db00a].",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why must a parametric-only language model be retrained to learn new facts, while a retrieval-augmented one need not be?\n\n> **NO ANSWER — the evidence does not support one**\n> Evidence-sufficiency score 0.50 (recalibrated)\n\n## Why there is no answer\n\nAbstained: score 0.50 < tau_partial 0.57 (calibrated; 0 of 3 core sub-question(s) resolved, 2 background not scored).\n\n**Not established:**\n\n- Why does updating factual knowledge in a parametric-only language model require retraining or fine‑tuning of the model parameters?\n- How do retrieval‑augmented language models incorporate external knowledge at inference time using a separate retrieval component?\n- What components (e.g., index, retriever, fusion module) enable a retrieval‑augmented language model to answer queries with up‑to‑date facts without updating its parameters?\n",
+  "draft": "",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 0,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 2,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 0,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Large language models that rely solely on their internal parameters encode factual knowledge directly in the weights of the network, so any change to that knowledge requires adjusting those weights through additional training [P8c34ece2e39c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8c34ece2e39c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract says models store factual knowledge in parameters and updating knowledge is an open problem, implying weight changes are needed",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the stored facts are distributed across millions or billions of parameters, the only way to incorporate new information is to perform fine‑tuning or full retraining, which updates the relevant weight sub‑spaces [P8c34ece2e39c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8c34ece2e39c"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "abstract mentions fine‑tuning but does not claim it is the only way to add new information | Claim overstates exclusivity; evidence only mentions fine‑tuning but not that it is the only way to add new information.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "This makes “updating world knowledge” an open research problem for purely parametric systems, as the model cannot simply ingest a new fact without altering its parameter matrix [P8c34ece2e39c].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8c34ece2e39c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract explicitly calls updating world knowledge an open research problem for parametric systems",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Retrieval‑augmented generation (RAG) models address this limitation by pairing a pre‑trained seq2seq generator with an explicit, non‑parametric memory that indexes external documents such as Wikipedia [P179f4a6db00a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P179f4a6db00a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract describes RAG as pairing a seq2seq model with a dense Wikipedia index accessed by a retriever",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The non‑parametric component is a dense vector index accessed by a neural retriever, and it can be refreshed or expanded with newly added passages without modifying the generator’s parameters [P179f4a6db00a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P179f4a6db00a"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "abstract confirms dense vector index accessed by retriever but does not state it can be refreshed without changing generator parameters | Evidence confirms a dense vector index accessed by a retriever but does not support the claim that it can be refreshed without modifying the generator's parameters.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Consequently, when a new fact appears in the indexed corpus, the retriever can surface it at inference time, allowing the model to produce up‑to‑date, grounded answers without any further weight updates [P179f4a6db00a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P179f4a6db00a"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "abstract reports RAG improves factuality but does not explicitly say new facts can be retrieved at inference without weight updates | Evidence reports factuality gains from RAG but does not explicitly state that new facts can be retrieved at inference without any weight updates.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Empirically, RAG systems generate language that is more specific, diverse, and factually accurate than a comparable parametric‑only seq2seq baseline, demonstrating that external memory can supply current knowledge more effectively than static parameters [P179f4a6db00a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P179f4a6db00a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract reports RAG generates more specific, diverse, factual language than parametric‑only baseline",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In sum, parametric‑only models must be retrained because their knowledge is baked into immutable weights, whereas retrieval‑augmented models can remain unchanged and still learn new facts simply by updating the external index they query [P8c34ece2e39c][P179f4a6db00a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P8c34ece2e39c",
+        "P179f4a6db00a"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "Previous queries were too narrow; a broader query may locate passages supporting the claim about updating the external index instead of retraining. | retry: retrieval‑augmented language model update external index without retraining generator new facts",
+      "action_taken": "RE_RETRIEVE"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Parametric-only language models exist.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes parametric-only seq2seq baselines and models that operate without external memory.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P179f4a6db00a"
+        ]
+      },
+      {
+        "text": "Parametric-only language models must be retrained to learn new facts.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence states that adding new parametric knowledge requires fine‑tuning, implying retraining is necessary for parametric‑only models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf0e05c90edf7"
+        ]
+      },
+      {
+        "text": "Retrieval-augmented language models exist.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence introduces Retrieval‑Augmented Generation models that combine parametric and non‑parametric memory.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P179f4a6db00a"
+        ]
+      },
+      {
+        "text": "Retrieval-augmented language models need not be retrained to learn new facts.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explains that RAG can update knowledge via retrieval without retraining the underlying model.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P479abd294eb9"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 19,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 493.122
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B15-a0-1796400615.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T16:18:29+00:00"
+}

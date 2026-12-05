@@ -1,0 +1,389 @@
+{
+  "id": "B23",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B23:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6338,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6338,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0614,
+    "rationale": "Partial answer: score 0.63 is between tau_partial 0.57 and tau_answer 0.70 (calibrated; 2 of 3 core sub-question(s) resolved, 1 background not scored). Not established: What architectural design does Mamba use that replaces or eliminates the KV cache used in .",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What architectural design does Mamba use that replaces or eliminates the KV cache used in Transformers?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the role of the key-value (KV) cache during Transformer inference?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.09936405718326569,
+          "f2_mean_top3": -0.3737901399532954,
+          "f3_score_gap": 1.6911946386098862,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How does the size of the KV cache scale with the number of concurrent inference requests in a Transformer model?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.374883651733398,
+          "f2_mean_top3": 3.903883457183838,
+          "f3_score_gap": 2.8213266134262085,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.75,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Why does the KV cache impose a limit on the number of requests a Transformer can serve simultaneously?",
+        "status": "abandoned",
+        "included": false,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.5952976942062378,
+          "f2_mean_top3": 1.1002134283383687,
+          "f3_score_gap": 1.7872199267148972,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5965092402464065
+        },
+        "verdicts": [],
+        "note": "merged into sq2"
+      },
+      {
+        "id": "sq4",
+        "text": "What architectural design does Mamba use that replaces or eliminates the KV cache used in Transformers?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.13351044058799744,
+          "f2_mean_top3": -0.46866482496261597,
+          "f3_score_gap": 1.7288961112499237,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What state‑space model mechanism does Mamba use to maintain long‑range context without a key‑value cache, and how does this mechanism allow it to handle many concurrent inference requests efficiently?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.4614145755767822,
+          "f2_mean_top3": 2.4134558836619058,
+          "f3_score_gap": 1.1111500263214111,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.2,
+          "f6_entailment_strength": 0.8333333333333334,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6238877481177276
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 2 supported, entailment 0.83, despite retrieval status insufficient"
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.6666666666666666,
+      "premise_grounding": 1.0,
+      "p": 0.63376
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.667)"
+    ],
+    "error": null,
+    "withheld_draft": "The key‑value (KV) cache is the dominant memory consumer when serving a Transformer because it must retain the key and value tensors for every token that has already been generated. For a 13 B‑parameter model each token requires roughly 800 KB of KV storage, so a request that can generate up to 2 048 tokens needs about 1.6 GB of cache memory [P618a5299b7b2]. Since the cache occupies more than 30 % of GPU memory in typical deployments [P2e2c8cf70035], the total number of requests that can be batched together is bounded by the fixed capacity of the GPU’s memory [P618a5299b7b2][P0e0bee546fc5]. Existing serving systems exacerbate the problem by allocating a contiguous block of memory for each request based on its maximum possible length, which creates reserved slots for future tokens and both internal and external fragmentation [Pe94eaf2fb658]. The combination of large per‑request cache footprints and inefficient allocation therefore makes the serving pipeline memory‑bound, limiting the batch size and overall throughput [P618a5299b7b2][P5c9f646ffa37][Pf6ec79eabadd].\n\nMamba sidesteps this limitation by eliminating the attention mechanism and its associated KV cache altogether. Its architecture relies on selective state‑space models (SSMs) that are scanned recurrently; during autoregressive inference only a constant‑size hidden state is updated, so no cache of past keys or values is needed [P889aede2b9cb]. Because the memory required per token grows linearly with the hidden dimension rather than quadratically with sequence length, Mamba’s per‑request memory footprint is far smaller than that of a Transformer [P37c05e216866]. This reduction allows the model to use much larger batch sizes, as the inference throughput of Mamba is 4–5× higher than a comparable Transformer precisely because it can avoid the KV cache bottleneck [Pf8286b6624d3]. In summary, the KV cache limits how many requests a Transformer can serve by consuming a large, often fragmented portion of GPU memory, while Mamba avoids that limit by replacing attention with a cache‑free SSM scan that scales linearly and requires only constant‑time per step.",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# Why does the KV cache limit how many requests a Transformer can serve at once, and how does Mamba avoid that limit?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.63 (recalibrated)\n\n## What the evidence establishes\n\nThe key‑value (KV) cache stores the attention keys and values for every token that has already been generated, and its memory grows with both sequence length and model size. *[unverified]* For a 13 B‑parameter OPT model a single token’s KV cache occupies about 800 KB, so a request that can generate up to 2048 tokens may require roughly 1.6 GB of cache memory [1]. Because the cache must be allocated for each concurrent request, the total KV memory quickly dominates the GPU’s capacity; on an A100‑40 GB GPU the KV cache alone can consume more than 30 % of memory, leaving little room for additional requests [2][3]. *[partially supported]* This makes serving throughput memory‑bound: the number of requests that can be batched together is limited by the available KV cache slots rather than compute [4][1][5]. *[partially supported]* Inefficient allocation strategies (static pre‑allocation, internal and external fragmentation) further waste space and reduce the feasible batch size [3].\n\nMamba sidesteps this limitation by eliminating the KV cache entirely. *[unverified]* Its architecture replaces attention with selective state‑space models (SSMs) and does not include attention or MLP blocks, so it does not need to store past keys and values [6][7]. Because inference proceeds by a constant‑time recurrent scan that requires only the current hidden state, memory usage per token remains constant and independent of sequence length [7]. This linear‑time, cache‑free computation allows Mamba to use much larger batch sizes and achieve 4–5× higher inference throughput than a comparable Transformer [8].\n\nThe evidence does not establish the precise architectural mechanism by which Mamba replaces or eliminates the KV cache used in Transformers. The specific design details beyond the absence of attention and the use of selective SSMs remain unresolved. *[unverified]*\n\n## What could not be established\n\n- What architectural design does Mamba use that replaces or eliminates the KV cache used in Transformers?\n\n## Verification\n\n5 of 10 claims are supported by the passages they cite.\n2 marked *partially supported*.\n3 marked *unverified*.\n\n## Sources\n\n[1] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Abstract — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Method — 2023-09-12\n[6] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Abstract — 2023-12-01\n[7] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[8] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — 2023-12-01\n",
+  "draft": "The key‑value (KV) cache stores the attention keys and values for every token that has already been generated, and its memory grows with both sequence length and model size. For a 13 B‑parameter OPT model a single token’s KV cache occupies about 800 KB, so a request that can generate up to 2048 tokens may require roughly 1.6 GB of cache memory [P618a5299b7b2]. Because the cache must be allocated for each concurrent request, the total KV memory quickly dominates the GPU’s capacity; on an A100‑40 GB GPU the KV cache alone can consume more than 30 % of memory, leaving little room for additional requests [P2e2c8cf70035][Pe94eaf2fb658]. This makes serving throughput memory‑bound: the number of requests that can be batched together is limited by the available KV cache slots rather than compute [P0e0bee546fc5][P618a5299b7b2][P5c9f646ffa37]. Inefficient allocation strategies (static pre‑allocation, internal and external fragmentation) further waste space and reduce the feasible batch size [Pe94eaf2fb658].\n\nMamba sidesteps this limitation by eliminating the KV cache entirely. Its architecture replaces attention with selective state‑space models (SSMs) and does not include attention or MLP blocks, so it does not need to store past keys and values [P37c05e216866][P889aede2b9cb]. Because inference proceeds by a constant‑time recurrent scan that requires only the current hidden state, memory usage per token remains constant and independent of sequence length [P889aede2b9cb]. This linear‑time, cache‑free computation allows Mamba to use much larger batch sizes and achieve 4–5× higher inference throughput than a comparable Transformer [Pf8286b6624d3].\n\nThe evidence does not establish the precise architectural mechanism by which Mamba replaces or eliminates the KV cache used in Transformers. The specific design details beyond the absence of attention and the use of selective SSMs remain unresolved.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 9,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 8,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The key‑value (KV) cache stores the attention keys and values for every token that has already been generated, and its memory grows with both sequence length and model size.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable (likely true but no citation yet)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "For a 13 B‑parameter OPT model a single token’s KV cache occupies about 800 KB, so a request that can generate up to 2048 tokens may require roughly 1.6 GB of cache memory [P618a5299b7b2].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P618a5299b7b2"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage explicitly gives 800 KB per token and 1.6 GB for 2048 tokens",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the cache must be allocated for each concurrent request, the total KV memory quickly dominates the GPU’s capacity; on an A100‑40 GB GPU the KV cache alone can consume more than 30 % of memory, leaving little room for additional requests [P2e2c8cf70035][Pe94eaf2fb658].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P2e2c8cf70035",
+        "Pe94eaf2fb658"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "passages give ~30% overall and do not specify >30% on A100‑40 GB GPU | evidence supports ~30% overall memory use but not GPU‑specific claim",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "This makes serving throughput memory‑bound: the number of requests that can be batched together is limited by the available KV cache slots rather than compute [P0e0bee546fc5][P618a5299b7b2][P5c9f646ffa37].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0e0bee546fc5",
+        "P618a5299b7b2",
+        "P5c9f646ffa37"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "two citations support memory‑bound nature, third does not address the claim | partial evidence shows memory‑bound throughput, but not fully proven",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Inefficient allocation strategies (static pre‑allocation, internal and external fragmentation) further waste space and reduce the feasible batch size [Pe94eaf2fb658].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pe94eaf2fb658"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "passage describes static pre‑allocation and internal/external fragmentation causing waste",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Mamba sidesteps this limitation by eliminating the KV cache entirely.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | no citation and no retrieval budget left",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Its architecture replaces attention with selective state‑space models (SSMs) and does not include attention or MLP blocks, so it does not need to store past keys and values [P37c05e216866][P889aede2b9cb].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "P37c05e216866",
+        "P889aede2b9cb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both passages state Mamba lacks attention/MLP and does not store past keys/values",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because inference proceeds by a constant‑time recurrent scan that requires only the current hidden state, memory usage per token remains constant and independent of sequence length [P889aede2b9cb].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "P889aede2b9cb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This linear‑time, cache‑free computation allows Mamba to use much larger batch sizes and achieve 4–5× higher inference throughput than a comparable Transformer [Pf8286b6624d3].",
+      "sub_question_id": "sq5",
+      "cited_passage_ids": [
+        "Pf8286b6624d3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage explicitly states Mamba achieves 4-5× higher inference throughput due to cache‑free computation",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The specific design details beyond the absence of attention and the use of selective SSMs remain unresolved.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | claim about unresolved design details lacks supporting source",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Transformers use a KV cache",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 explains that Transformers cache key and value vectors during generation, known as KV cache.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P362ce3972682"
+        ]
+      },
+      {
+        "text": "The KV cache limits the number of requests a Transformer can serve at once",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P08 states that the number of requests that can be batched is constrained by GPU memory, especially the KV cache size.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P618a5299b7b2"
+        ]
+      },
+      {
+        "text": "Mamba is a model that can serve requests",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P13 reports that Mamba achieves higher inference throughput, indicating it can be used to serve requests.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf8286b6624d3"
+        ]
+      },
+      {
+        "text": "Mamba avoids the limit imposed by the KV cache",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P13 notes that Mamba avoids the KV cache, allowing much higher batch sizes and bypassing the KV‑cache limit.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf8286b6624d3"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 22,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 19,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 465.646
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B23-a0-1796403365.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T17:03:51+00:00"
+}

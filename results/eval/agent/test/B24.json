@@ -1,0 +1,346 @@
+{
+  "id": "B24",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "config": "agent",
+  "attempt": 0,
+  "thread_id": "agent:test:B24:a0",
+  "resumed": "",
+  "terminal_decision": "PARTIAL",
+  "rule": "threshold",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "PARTIAL",
+    "rule": "threshold",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.5507291180279641,
+      "source": "C33 calibration split"
+    },
+    "margin": 0.0505,
+    "rationale": "Partial answer: score 0.60 is between tau_partial 0.55 and tau_answer 0.70 (calibrated; 2 of 4 core sub-question(s) resolved). Not established: What are the main components of Retrieval‑Augmented Generation (RAG) and how does the docu; What external knowledge source and retrieval mechanism does RAG use, and how is the retrie.",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": null,
+    "notes": [],
+    "epistemic": true,
+    "adaptive": true,
+    "gaps": [
+      "could not establish: What are the main components of Retrieval‑Augmented Generation (RAG) and how does the document retriever interact with the generator to incorporate external knowledge into a pretrained language model…",
+      "could not establish: What external knowledge source and retrieval mechanism does RAG use, and how is the retrieved information combined with the pretrained model during inference?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What is the Low-Rank Adaptation (LoRA) method and which low-rank matrices are trained while keeping the original pretrained model weights frozen?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.058960914611816,
+          "f2_mean_top3": 5.643503665924072,
+          "f3_score_gap": 3.380354404449463,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.690280629705681
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What are the main components of Retrieval‑Augmented Generation (RAG) and how does the document retriever interact with the generator to incorporate external knowledge into a pretrained language model without updating its original weights?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.805920362472534,
+          "f2_mean_top3": 3.016861359278361,
+          "f3_score_gap": 2.6619778871536255,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.13333333333333333,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Which components of a pretrained model are typically frozen when applying LoRA, and what new trainable parameters are introduced?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.765263557434082,
+          "f2_mean_top3": 3.9759577910105386,
+          "f3_score_gap": 2.7231757640838623,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31690622861054074
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What external knowledge source and retrieval mechanism does RAG use, and how is the retrieved information combined with the pretrained model during inference?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.835052967071533,
+          "f2_mean_top3": 1.57952880859375,
+          "f3_score_gap": 3.0420763194561005,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.15384615384615385,
+          "f6_entailment_strength": 0.375,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18309377138945926
+        },
+        "verdicts": [
+          "PARTIAL",
+          "UNSUPPORTED",
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 1.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "LoRA changes a pretrained model by keeping the original weight matrices fixed and adding a pair of low‑rank matrices to each targeted layer, so that the effective weight becomes W + BA where r ≪ min(d,k) [P32f4ecc78d46][P364fd276edbd]. Because only the small matrices A and B are updated, the number of trainable parameters can drop by four orders of magnitude compared with full fine‑tuning, and GPU memory use falls by a factor of three [P84c1e1634e66][P2646ca0395b3]. The low‑rank update captures the intrinsic dimension of the weight change, allowing a tiny adapter to steer the model toward a new task while preserving the bulk of the pretrained knowledge [P32f4ecc78d46][P364fd276edbd]. LoRA modules can be attached to selected weight groups—most commonly the query and value projections in the attention block—so that task‑specific behavior is introduced by altering only those attention pathways [Pca6c7f9e53dc][Pf4d9477389ee][P9c4ed0ca50cc]. Multiple adapters can coexist with a shared frozen backbone, enabling rapid task switching by swapping the A and B matrices without re‑loading a full fine‑tuned model [P91995c1f3443]. At inference the adapters are merged into the frozen weights, incurring no extra latency [P91995c1f3443].\n\nRAG alters a pretrained model’s behavior through a non‑parametric memory rather than by changing its internal parameters. A RAG system pairs a pre‑trained seq2seq generator with a dense vector index of external documents (e.g., Wikipedia) that is queried by a pre‑trained neural retriever; the retrieved passages are fed into the generator as additional context [P8c34ece2e39c][P179f4a6db00a]. Because the generator’s weights remain frozen, the model’s output is steered by the retrieved text rather than by weight updates, allowing the system to incorporate up‑to‑date factual information without re‑training the parametric component [P8c34ece2e39c]. The conditioning can be static across the whole output or dynamic per token, and experiments show that RAG produces more specific, diverse, and factual language than a comparable parametric‑only baseline [P179f4a6db00a]. This architecture also provides provenance for generated answers, addressing the need for explainable and updatable knowledge without modifying the underlying model parameters [P8c34ece2e39c].",
+    "withheld_draft_mode": "answer",
+    "partial_rewrite": "requested"
+  },
+  "final_report": "# How do LoRA and RAG each change a pretrained model's behaviour without retraining all of its weights?\n\n> **PARTIAL ANSWER — some parts of the question could not be established**\n> Evidence-sufficiency score 0.60 (recalibrated)\n\n## What the evidence establishes\n\nLoRA changes a pretrained model by freezing all original weights and inserting trainable low‑rank matrices into selected linear projections, typically the query and value matrices of the self‑attention layers[1][2]. *[partially supported]* The adaptation is expressed as W = W₀ + BA, where W₀ is the frozen weight, B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r ≪ min(d,k)[3][4]. Only the small matrices A and B are updated during downstream training, reducing the number of trainable parameters by orders of magnitude (e.g., 10 000‑fold for GPT‑3 175B) and cutting GPU memory use by about three times[1][2]. Because the frozen weights remain unchanged, the pretrained model can be shared across many tasks and the LoRA adapters can be swapped at inference without adding latency; the adapters can even be merged into the original weights for deployment[5]. Empirically, LoRA achieves quality comparable to full fine‑tuning on tasks such as RoBERTa, DeBERTa, GPT‑2 and GPT‑3 while requiring far fewer resources[6], and studies show that applying LoRA only to attention projections (W_q and W_v) yields the best trade‑off between performance and efficiency[7][8]. *[partially supported]*\n\nRAG modifies a pretrained model’s behavior by coupling the same frozen parametric generator (a seq2seq language model) with a non‑parametric memory that stores external documents in a dense vector index. *[unverified]* A pre‑trained neural retriever accesses this index (e.g., Wikipedia) and supplies retrieved passages to the generator, either as a single context for the whole output or dynamically per token[9]. The combined system is fine‑tuned as a whole, but the generator’s internal weights remain largely unchanged; the retrieved text steers generation toward more specific, factual, and diverse outputs than a generator alone[10]. *[partially supported]*\n\nThe evidence does not establish the detailed component breakdown of Retrieval‑Augmented Generation, nor the exact external knowledge source and retrieval mechanism used, so those aspects remain unresolved【UNRESOLVED】.\n\n## What could not be established\n\n- What are the main components of Retrieval‑Augmented Generation (RAG) and how does the document retriever interact with the generator to incorporate external knowledge into a pretrained language model….\n- What external knowledge source and retrieval mechanism does RAG use, and how is the retrieved information combined with the pretrained model during inference?\n\n## Verification\n\n4 of 8 claims are supported by the passages they cite.\n3 marked *partially supported*.\n1 marked *unverified*.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[5] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[6] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[7] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Method — 2021-06-17\n[8] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[9] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n[10] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — Abstract — 2020-05-22\n",
+  "draft": "LoRA changes a pretrained model by freezing all original weights and inserting trainable low‑rank matrices into selected linear projections, typically the query and value matrices of the self‑attention layers[P84c1e1634e66][P2646ca0395b3]. The adaptation is expressed as W = W₀ + BA, where W₀ is the frozen weight, B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r ≪ min(d,k)[P32f4ecc78d46][P364fd276edbd]. Only the small matrices A and B are updated during downstream training, reducing the number of trainable parameters by orders of magnitude (e.g., 10 000‑fold for GPT‑3 175B) and cutting GPU memory use by about three times[P84c1e1634e66][P2646ca0395b3]. Because the frozen weights remain unchanged, the pretrained model can be shared across many tasks and the LoRA adapters can be swapped at inference without adding latency; the adapters can even be merged into the original weights for deployment[P91995c1f3443]. Empirically, LoRA achieves quality comparable to full fine‑tuning on tasks such as RoBERTa, DeBERTa, GPT‑2 and GPT‑3 while requiring far fewer resources[P0efddc1f0a3f], and studies show that applying LoRA only to attention projections (W_q and W_v) yields the best trade‑off between performance and efficiency[Pca6c7f9e53dc][Pf4d9477389ee].\n\nRAG modifies a pretrained model’s behavior by coupling the same frozen parametric generator (a seq2seq language model) with a non‑parametric memory that stores external documents in a dense vector index. A pre‑trained neural retriever accesses this index (e.g., Wikipedia) and supplies retrieved passages to the generator, either as a single context for the whole output or dynamically per token[P179f4a6db00a]. The combined system is fine‑tuned as a whole, but the generator’s internal weights remain largely unchanged; the retrieved text steers generation toward more specific, factual, and diverse outputs than a generator alone[P8c34ece2e39c]. \n\nThe evidence does not establish the detailed component breakdown of Retrieval‑Augmented Generation, nor the exact external knowledge source and retrieval mechanism used, so those aspects remain unresolved【UNRESOLVED】.",
+  "draft_mode": "partial",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 10,
+      "normalised_citations": 16,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 10,
+      "normalised_citations": 16,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    },
+    {
+      "mode": "partial",
+      "passages_cited": 10,
+      "normalised_citations": 12,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "LoRA changes a pretrained model by freezing all original weights and inserting trainable low‑rank matrices into selected linear projections, typically the query and value matrices of the self‑attention layers[P84c1e1634e66][P2646ca0395b3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "citations confirm freezing and low‑rank insertion but do not specify query/value matrices as typical locations | RE_RETRIEVE unavailable (Evidence likely exists but was missed due to the original query not targeting specific query/value matrices)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The adaptation is expressed as W = W₀ + BA, where W₀ is the frozen weight, B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r ≪ min(d,k)[P32f4ecc78d46][P364fd276edbd].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P32f4ecc78d46",
+        "P364fd276edbd"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages give the W = W₀ + BA formulation with rank constraints",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Only the small matrices A and B are updated during downstream training, reducing the number of trainable parameters by orders of magnitude (e.g., 10 000‑fold for GPT‑3 175B) and cutting GPU memory use by about three times[P84c1e1634e66][P2646ca0395b3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstracts state 10 000‑fold parameter reduction and 3× memory reduction from updating only A and B",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the frozen weights remain unchanged, the pretrained model can be shared across many tasks and the LoRA adapters can be swapped at inference without adding latency; the adapters can even be merged into the original weights for deployment[P91995c1f3443].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P91995c1f3443"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "paper describes sharing frozen model, swapping adapters without latency and merging them for deployment",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Empirically, LoRA achieves quality comparable to full fine‑tuning on tasks such as RoBERTa, DeBERTa, GPT‑2 and GPT‑3 while requiring far fewer resources[P0efddc1f0a3f], and studies show that applying LoRA only to attention projections (W_q and W_v) yields the best trade‑off between performance and efficiency[Pca6c7f9e53dc][Pf4d9477389ee].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P0efddc1f0a3f",
+        "Pca6c7f9e53dc",
+        "Pf4d9477389ee"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "first clause on comparable quality is supported; citations do not claim that using only W_q and W_v yields the best trade‑off | RE_RETRIEVE unavailable (A more focused query may retrieve sources that discuss the optimal trade‑off of using only W_q and W_v)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "RAG modifies a pretrained model’s behavior by coupling the same frozen parametric generator (a seq2seq language model) with a non‑parametric memory that stores external documents in a dense vector index.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No sub‑question or prior retrieval attempts exist and the corpus lacks supporting evidence",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "A pre‑trained neural retriever accesses this index (e.g., Wikipedia) and supplies retrieved passages to the generator, either as a single context for the whole output or dynamically per token[P179f4a6db00a].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P179f4a6db00a"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract matches the claim about a neural retriever accessing a Wikipedia index and providing passages per token or globally",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The combined system is fine‑tuned as a whole, but the generator’s internal weights remain largely unchanged; the retrieved text steers generation toward more specific, factual, and diverse outputs than a generator alone[P8c34ece2e39c].",
+      "sub_question_id": "sq4",
+      "cited_passage_ids": [
+        "P8c34ece2e39c"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "citation shows improved specificity/diversity but does not state generator weights stay largely unchanged | RE_RETRIEVE unavailable (Targeted query could find evidence about the generator weights staying largely unchanged)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA can change a pretrained model's behavior without retraining all of its weights.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "LoRA freezes the pretrained model weights and trains low‑rank adapter matrices, allowing the model's behavior to be altered without updating all weights.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P32f4ecc78d46"
+        ]
+      },
+      {
+        "text": "RAG can change a pretrained model's behavior without retraining all of its weights.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "RAG augments a frozen pretrained model with a retrieval component, enabling behavior changes via updated external knowledge without retraining the model's parameters.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P11faeeeb7976"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 20,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 16,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 453.676
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/traces/agent-test-B24-a0-1796403831.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-04T17:11:24+00:00"
+}

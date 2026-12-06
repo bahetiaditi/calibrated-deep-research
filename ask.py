@@ -11,7 +11,7 @@ This runs the configuration that was evaluated on the held-out test split:
 
 It needs DEEPINFRA_API_KEY in .env, and the local index built once with
 `python -m scripts.corpus_snapshot restore`. A question costs about 14 LLM
-calls and takes one to three minutes.
+calls and takes about three minutes on a laptop.
 
 Runs are written under data/asks/ (gitignored): the checkpoints, the LLM cache
 and one JSONL trace per question. To see what a run did, step by step:

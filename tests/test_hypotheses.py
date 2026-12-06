@@ -13,7 +13,7 @@ from analysis import score
 from analysis.calibrate import LOO_AUROC_NOTE, auroc
 from src.eval import metrics as M
 from src.sufficiency import recalibration as R
-from tests.test_c37_5 import graded
+from tests.test_bootstrap import graded
 
 
 def d_set(n, answered):

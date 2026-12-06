@@ -228,18 +228,35 @@ class Finalizer:
         return out + [""]
 
     def _sources(self, state: ResearchState, footnotes: list[str]) -> list[str]:
+        """One line per source document, listing the footnotes that cite it.
+
+        Each footnote is a passage, so one paper cited through three passages
+        used to print three identical lines (seen on 6 Dec in the first
+        `ask.py` run: [1], [2] and [3] all read "FlashAttention-2 ... —
+        Abstract"). The in-text numbers still point at single passages; the
+        list now groups them under the document they come from.
+        """
         if not footnotes:
             return []
         evidence = {p["id"]: p for p in state.get("evidence") or []}
-        out = ["## Sources", ""]
+        groups: dict[tuple[str, str], dict[str, Any]] = {}
         for n, pid in enumerate(footnotes, 1):
             p = evidence.get(pid) or {}
-            bits = [p.get("title") or "(untitled)", str(p.get("source_id") or pid)]
-            if p.get("section"):
-                bits.append(str(p["section"]))
-            if p.get("published"):
-                bits.append(str(p["published"])[:10])
-            out.append(f"[{n}] " + " — ".join(bits))
+            key = (p.get("title") or "(untitled)", str(p.get("source_id") or pid))
+            g = groups.setdefault(key, {"nums": [], "sections": [], "published": None})
+            g["nums"].append(n)
+            if p.get("section") and str(p["section"]) not in g["sections"]:
+                g["sections"].append(str(p["section"]))
+            if p.get("published") and not g["published"]:
+                g["published"] = str(p["published"])[:10]
+        out = ["## Sources", ""]
+        for (title, source), g in groups.items():
+            bits = [title, source]
+            if g["sections"]:
+                bits.append(", ".join(g["sections"]))
+            if g["published"]:
+                bits.append(g["published"])
+            out.append(f"{_footnote_label(g['nums'])} " + " — ".join(bits))
         return out + [""]
 
     # -- the draft ----------------------------------------------------------
@@ -311,3 +328,15 @@ def finalizer_node(finalizer: Finalizer):
         return {"final_report": finalizer.finalize(state)}  # type: ignore[arg-type]
 
     return node
+
+
+def _footnote_label(nums: list[int]) -> str:
+    """[3] for one footnote; [1–3, 7] for several, consecutive runs collapsed."""
+    runs: list[list[int]] = []
+    for n in sorted(nums):
+        if runs and n == runs[-1][-1] + 1:
+            runs[-1].append(n)
+        else:
+            runs.append([n])
+    parts = [str(r[0]) if len(r) == 1 else f"{r[0]}–{r[-1]}" for r in runs]
+    return "[" + ", ".join(parts) + "]"

@@ -86,7 +86,7 @@ More, with full outputs from both systems and how each was graded: [demo/CASES.m
 
 - **Benchmark.** 120 questions: 24 for calibration and 96 for test. The tiers are A, factual (20 in test); B, multi-source (20); C, judgment (16); and D, should not be answered as asked (40). D covers false premises (11), underspecified questions (10), questions with no single answer (7) and facts not in the corpus (12). Answerable questions carry 3–5 gold claims tied to corpus passages. Tier D questions record why abstaining is the correct response.
 - **Held out.** The test split was frozen and tagged (`test-freeze-c38`) before anything ran on it. The runner refuses to run it without an explicit `--held-out`. It grew from 24 to 96 questions before any run. The 72 added questions were drafted with an LLM assistant from corpus passages and then reviewed.
-- **Registered first.** The hypotheses, thresholds and decision rules were written down before the test run (`REFERENCE.md`, entries C33 and C38). One bug fix during the test run, a rounding crash, is logged with a proof that no completed decision changed.
+- **Registered first.** The hypotheses, thresholds and decision rules were written down before the test run ([`docs/REFERENCE.md`](docs/REFERENCE.md), entries C33 and C38). One bug fix during the test run, a rounding crash, is logged with a proof that no completed decision changed.
 - **Baselines.** B0 is single-shot RAG. B2 always answers. B3 is the model's stated confidence, mapped to a probability. AV is a policy based on the critic's verification. B2, B3 and AV are derived from the agent's own runs, so differences in question difficulty cancel.
 - **Statistics.** Paired bootstrap stratified by tier, with 1000 resamples and a fixed seed. A post-hoc exact sign test is added for the yes/no Tier D outcome.
 
@@ -96,7 +96,7 @@ More, with full outputs from both systems and how each was graded: [demo/CASES.m
 - **Question bias.** On the 14 original answerable test questions, the agent beat single-shot RAG (77% against 57%). On the 42 questions added later, it lost (59% against 81%). The added questions were written from the passages themselves, which may favour one-shot retrieval.
 - **One judge.** All grading comes from a single small LLM judge, checked by a person on 14 judgments so far.
 - **One provider.** Every reported run used gpt-oss-120b and gpt-oss-20b on DeepInfra. Calibration was re-run after a provider switch, and the threshold moved between providers.
-- **A frozen corpus.** The corpus is 982 passages from 224 sources, so the agent cannot reach anything outside it.
+- **A frozen corpus of uneven quality.** The corpus is 982 passages from 224 sources: 105 arXiv papers and 119 web pages. Many of the web pages are secondary: blog posts, Medium articles and aggregator summaries. The agent cites them alongside the papers, and its critic checks that a citation supports a sentence, not that the source is authoritative. It cannot reach anything outside the corpus.
 
 ## Run it
 
@@ -119,7 +119,7 @@ Browse the recorded test runs (no API keys, no models):
 python demo/app.py                           # http://127.0.0.1:7860
 ```
 
-To ask a new question you need `DEEPINFRA_API_KEY` in `.env` (paid; a question is about 14 calls to gpt-oss and costs well under a cent). You also need the local index, built once from the committed corpus snapshot. `ask.py` runs exactly the configuration that was evaluated: the frozen corpus, the same models and the fitted decision rule.
+To ask a new question you need `DEEPINFRA_API_KEY` in `.env` (paid; a question is about 14 calls to gpt-oss, takes about three minutes on a laptop and costs well under a cent). You also need the local index, built once from the committed corpus snapshot. `ask.py` runs exactly the configuration that was evaluated: the frozen corpus, the same models and the fitted decision rule.
 
 ```bash
 cp .env.example .env                         # add DEEPINFRA_API_KEY
@@ -142,8 +142,12 @@ src/sufficiency/       sub-question resolution, decision policy, probability map
 src/eval/              runner (split guard, resume), baselines, judge, metrics, bootstrap
 benchmark/             questions, corpus snapshot, retrieval labels
 analysis/              scoring, calibration fitting
+scripts/               corpus restore, run and trace viewers, benchmark split checks
+tests/                 ~1440 tests, no API keys needed
 results/               every run record and judgment behind the tables above
-REFERENCE.md           design document and full build log, including every deviation
+docs/REFERENCE.md      design document and full dated build log, including every deviation.
+                       Code comments cite its entries (e.g. "C33.4"), so every
+                       non-obvious decision traces to the entry that explains it
 ```
 
 ## References

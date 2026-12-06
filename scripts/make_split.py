@@ -90,7 +90,7 @@ def main() -> int:
         print("Split already frozen "
               f"({data['split_frozen']['date']}, hash {data['split_frozen']['hash'][:12]}…).")
         print("Re-freezing after results exist invalidates the held-out claim. "
-              "If you mean it: --refreeze, and record why in REFERENCE.md.")
+              "If you mean it: --refreeze, and record why in docs/REFERENCE.md.")
         return 1
 
     split = assign(data["questions"])

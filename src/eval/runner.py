@@ -333,7 +333,7 @@ class EvalRunner:
         refused to resume on a fresh clone. Accepted only when the hash is the
         only difference, the old hash is a recorded earlier freeze, and no
         question in this split was added by a later batch (C38.1 adds to test
-        only; tests/test_c38_1.py checks the original 48 split unchanged).
+        only; tests/test_test_split_additions.py checks the original 48 split unchanged).
         """
         if {k for k in now if existing.get(k) != now[k]} != {"split_hash"}:
             return False

@@ -21,7 +21,8 @@ run:
 #      "no longer available to new users". Appearing in models.list() does
 #      not mean callable either — 2.5-flash is listed with a 1M context
 #      window and still 404s. Only a real generateContent call settles it.
-#      scripts/probe_gemini.py is that check; re-run it if models change.
+#      A one-off probe made that check (scripts/probe_gemini.py, removed in
+#      the cleanup; restore it from git history if the models change).
 #
 #  (b) A 200 response does not mean usable. gemini-3.7-flash and 3.8-flash
 #      returned success with EMPTY text, having spent the whole output
@@ -295,7 +296,7 @@ retrieval:
     # C28.5. Passages scanned per sub-question, by its own rerank scores. 8
     # leaves room for 15 CROSS-source pairs after same-source pairs drop out.
     scan_top_k: 8
-    # C28.7, chosen from scripts/probe_contradiction.py on real passages.
+    # C28.7, chosen by a one-off probe on real passages (in git history).
     # Both directions must clear the threshold: every one-directional hit
     # the probe found was an artifact. A passage that "contradicts" at least
     # hub_fraction of its partners (and at least hub_min_hits of them) is a

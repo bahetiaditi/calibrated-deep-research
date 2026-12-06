@@ -120,7 +120,7 @@ def test_dotenv_is_gitignored():
     assert ".env" in (ROOT / ".gitignore").read_text().splitlines()
 
 
-# Models verified by scripts/probe_gemini.py to REJECT the thinking_budget
+# Models verified by a one-off probe (C2; removed, in git history) to REJECT the thinking_budget
 # parameter with 400 "Thinking budget is not supported".
 NO_THINKING_BUDGET = ("gemma-",)
 

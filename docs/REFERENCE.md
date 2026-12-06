@@ -4505,7 +4505,7 @@ changing `MAX_PASSAGE_CHARS` handling and re-running calibration.
 **For C33 (#14):** A03 is the sharpest evidence yet that run-level
 sufficiency must see verification — 0/8 verified and ANSWERED at 1.00.
 
-Tests: `tests/test_c37_1.py` (17). Mutation checks: reverting the locator in
+Tests: `tests/test_dagger_citations.py` (17). Mutation checks: reverting the locator in
 the group pattern fails 7 tests, including the A03 effect test (the critic
 sees passages); replacing the `synthesis_log` reducer with replacement
 semantics fails the two-synthesis graph test; removing the re-run bypass or
@@ -4558,7 +4558,7 @@ exist); each is recorded here and each has a test that fails without it.
    the cache off; nothing read it. The judge is `llm.roles.judge` and uses
    the prompt cache (safe: no system prompt equals a judge prompt).
 
-Tests: `tests/test_c37_2.py` (13). Mutation checks, each failing ≥1 test:
+Tests: `tests/test_grading_corrections.py` (13). Mutation checks, each failing ≥1 test:
 missing → UNSUPPORTED default; reinstating the 900 cut; removing the re-ask;
 accepting stale judgments; ignoring the record tie; not excluding unjudged
 A–C questions.
@@ -4660,7 +4660,7 @@ entry says is committed was being ignored).
 Live check: `scripts/smoke_c37_3.py` — one critic call on the A05 and A06
 claims against their real passages; both were UNSUPPORTED before.
 
-Tests: `tests/test_c37_3.py` (8), plus one in `test_c37_1.py` for resumable
+Tests: `tests/test_passage_rendering.py` (8), plus one in `test_dagger_citations.py` for resumable
 re-run batches. Mutation checks, each failing ≥1 test: skipping the
 same-reason check; critic header without the title; critic window back to 800; premise header
 without the title; premise fitting back to a fixed 60 per header.
@@ -4731,7 +4731,7 @@ decides whether any other record joins it.
 (C37.2's note "→ C37.4") move to **C37.5**: this defect had to come first,
 because it changes system behaviour and calibration runs continue daily.
 
-Tests: `tests/test_c37_4.py` (6). Mutation checks, each failing ≥1 test:
+Tests: `tests/test_critic_truncation.py` (6). Mutation checks, each failing ≥1 test:
 no re-ask; unbounded re-ask depth; re-asking the whole batch instead of the
 missing sentences; dropping the "no verdict" marker on uncited sentences.
 
@@ -4785,7 +4785,7 @@ pinned model nearly spent. With C37.4.1 starting late is safe (the degraded
 run is a failure and re-runs), only wasteful; recorded as a habit instead —
 run after 05:30 IST.
 
-Tests: `tests/test_c37_4_1.py` (8), end to end with the real provider (an
+Tests: `tests/test_degraded_runs.py` (8), end to end with the real provider (an
 exhausted chain inside a node → trace → RunResult → record → failure,
 quota stop, re-run on a1). Mutation checks, each failing ≥1 test: provider
 note removed; `_is_failure` ignoring `infra_failures`; `_is_quota` ignoring
@@ -4859,7 +4859,7 @@ nothing had been repaired.
 characters: B09 only. The fix is a no-op on every other completed run, so
 only B09 re-runs.
 
-Tests: `tests/test_c37_1_1.py` (9), on B09's sentences verbatim. Mutation
+Tests: `tests/test_invisible_characters.py` (9), on B09's sentences verbatim. Mutation
 checks: removing the strip fails 8; stripping only U+200B (the character
 seen) fails 5.
 
@@ -4896,7 +4896,7 @@ ambiguity instead of guessing at it.
 (the log's warning pairs). `probe_critic_verdicts` now also flags any record
 whose local trace has a `critic_missing_verdicts` note.
 
-Tests: `tests/test_c37_4_2.py` (5), with a fake model that numbers by
+Tests: `tests/test_critic_batch_numbering.py` (5), with a fake model that numbers by
 position as gpt-oss does. Mutation checks: rendering sentence indices again
 fails 3 (with C37.4's suite); rendering positions but reading answers as
 sentence indices fails 6; allowing an identical re-ask fails 1.
@@ -4981,7 +4981,7 @@ code: four if B0 answers all ten falsely (−0.40 [−0.70, −0.10]; three give
 −0.30 [−0.60, 0.00]), three if B0 answers six (−0.30 [−0.60, −0.10]). A
 smaller difference is reported as directional, with its interval.
 
-Tests: `tests/test_c37_5.py` (10). Mutation checks: unstratified resampling
+Tests: `tests/test_bootstrap.py` (10). Mutation checks: unstratified resampling
 fails 1 (tier counts); resampling the two sides independently fails 1
 (identical configurations must differ by exactly zero in every resample);
 ignoring the metric's direction fails 1; no resampling at all fails 4.
@@ -5030,7 +5030,7 @@ same for Groq). An earlier draft of this entry claimed the SDK retried
 silently; the mutation check (turning SDK retries on changed nothing)
 showed otherwise, and the SDK source confirmed it.
 
-Tests: `tests/test_c34_1.py` (6), `tests/test_c37_6.py` (4) — the timeout
+Tests: `tests/test_b2_live_runs.py` (6), `tests/test_request_timeout.py` (4) — the timeout
 tested against a local server that accepts connections and never answers,
 in a deadline thread so a missing timeout fails instead of hanging the
 suite. Mutation checks: live runs back in the derived directory fails 3; no
@@ -5126,7 +5126,7 @@ Smoke-run on the real 24 calibration records with placeholder labels
 (pipeline check only — numbers meaningless): 21 in the sample, the three
 D1 refuted-premise items excluded by name, report rendered.
 
-Tests: `tests/test_c33.py` (20). Mutation checks, each failing ≥1 test: τ
+Tests: `tests/test_recalibration.py` (20). Mutation checks, each failing ≥1 test: τ
 the highest qualifying threshold; risk ties to less coverage (the first
 version of that test had no tie and passed the mutation — rewritten);
 τ_partial = τ_answer (PARTIAL lost); τ_partial uncapped; leave-one-out
@@ -5232,7 +5232,7 @@ questions, all correct (coverage 0.238), abstains on all ten Tier D. In
 sample by construction; 0 of 5 is consistent with a true error rate near
 45 %.
 
-Tests: `tests/test_c33_1.py` (10). Mutation checks, each failing ≥1 test:
+Tests: `tests/test_derived_abstentions.py` (10). Mutation checks, each failing ≥1 test:
 derived abstentions graded on the draft; tie-averaged AURC replaced by the
 pessimistic one; AV's threshold counting gate-closed questions; AV without
 the x = 0 gate; AV's score not piecewise; AV derived without a policy.
@@ -5304,7 +5304,7 @@ Live check: `scripts/smoke_c33_2.py` — pins and budgets, a JSON-mode
 judgment call (answer only, no reasoning in the content), a mechanical
 call, and whether a 64-token cap counts reasoning.
 
-Tests: `tests/test_c33_2.py` (17), with a local HTTP server standing in for
+Tests: `tests/test_deepinfra_backend.py` (17), with a local HTTP server standing in for
 DeepInfra. Mutation checks, each failing ≥1 test: cache keyed by model name;
 ledger keyed by model name; budget derived from TPM; no reasoning effort
 sent; reasoning leaked into the content; `retry_kind` ignored; no note on a
@@ -5353,7 +5353,7 @@ What the first pass showed:
    judgment — the fit above should have been refused. `--allow-incomplete`
    shows a partial report and writes nothing.
 
-Tests: `tests/test_c33_3.py` (7). Mutation checks: no waiting fails 2;
+Tests: `tests/test_judge_outage.py` (7). Mutation checks: no waiting fails 2;
 crashing on an unavailable judge fails 1; no completeness guard fails 2;
 `--allow-incomplete` writing fails 1 (the first version tested only the
 function and passed this mutation — a CLI test was added).
@@ -5400,7 +5400,7 @@ This changes the system that ran in the first pass of run 2, so that pass is
 archived (`deepinfra-run2-pass1`) and calibration is re-run in full on
 DeepInfra.
 
-Tests: `tests/test_c33_4.py` (12). Mutation checks: no rejection fails 6;
+Tests: `tests/test_json_mode_rejection.py` (12). Mutation checks: no rejection fails 6;
 rejecting when JSON was not enforced fails 4; classifying as a plain retry
 on the same request (`retry`) fails 6; serving every cached entry fails 1;
 dropping cached non-JSON entries also when JSON was not requested fails 1.
@@ -5435,7 +5435,7 @@ is graded as a failure whatever the judge says, and during the outage C07
 cost minutes of waits for nothing. `metrics.is_failure` is now the single
 rule that both grading and the scorer use.
 
-Tests: `tests/test_c33_5.py` (17). Mutation checks: no recovery note fails
+Tests: `tests/test_critic_split_recovery.py` (17). Mutation checks: no recovery note fails
 2; a recovery note after any error fails 1; cancelling quota/stop-batch
 notes fails 2; cancelling across nodes fails 1; judging failures fails 1.
 
@@ -5538,7 +5538,7 @@ results are read.
 was missing from ORDER, so AV was derived but never scored — the 3 Dec run
 printed "AV derived: 24" and no AV row) and prints the "Registered
 hypotheses" section before the comparisons. `analysis.calibrate` footnotes
-LOO AUROC. Tests: `tests/test_c38.py` (7). Mutation checks: counting
+LOO AUROC. Tests: `tests/test_hypotheses.py` (7). Mutation checks: counting
 "neither" as support fails 2; counting B better as support fails 1; H2
 against the agent instead of AV fails 1.
 
@@ -5638,7 +5638,7 @@ split is re-frozen; the old freeze (hash 7082666…) is kept in
 `split_frozen.history`. This re-freeze is legitimate only because no
 configuration has run on the test split.
 
-Tests: `tests/test_c38_1.py` (9); `tests/test_questions.py` counts updated.
+Tests: `tests/test_test_split_additions.py` (9); `tests/test_questions.py` counts updated.
 Mutation checks:
 - counting a manifest as a run fails 1;
 - dropping the has-run refusal fails 1;
@@ -5675,7 +5675,7 @@ affected.
 
 Why the records completed before the fix stand: with two or more core
 sub-questions, the old and new code reach the same decision for every
-(n_core, resolved) pair. `tests/test_c38_2.py` checks all n_core from 2 to 8
+(n_core, resolved) pair. `tests/test_scorer_threshold.py` checks all n_core from 2 to 8
 under run 2's map and under a map that rounds up. The old code decided
 nothing for n_core = 1; it crashed. Decisions are therefore unchanged
 wherever one existed. The registered rule (τ at x ≥ 1.0; PARTIAL when a
@@ -5684,7 +5684,7 @@ implement it exactly. The six failed questions are re-run as ordinary
 failures (C37 protocol); the hand-stopped question resumes from its
 checkpoint.
 
-Tests: `tests/test_c38_2.py` (7). Mutation checks: the old rounding fails 4;
+Tests: `tests/test_scorer_threshold.py` (7). Mutation checks: the old rounding fails 4;
 rounding the score alone fails 4.
 
 **2026-12-06 — C38 results: the test split (96 questions), by the
@@ -5798,7 +5798,7 @@ test.
    (agent vs B2) and for agent vs B0. It was added after the results, so
    it is post hoc. It changes no registered verdict.
 
-Tests: `tests/test_c39.py`.
+Tests: `tests/test_review_corrections.py`.
 
 **2026-12-06 — README rewritten, results first (review step 2).** The old
 README was written before any implementation. It said "No results are
@@ -5852,3 +5852,32 @@ entry.
   before anything had loaded .env (`get_config` does not; `has_env` and
   `require_env` do), so a key kept in .env was reported missing. It now uses
   `has_env`. Regression test: `test_key_in_dotenv_is_found`.
+
+**2026-12-06 — Repository cleanup (review step 4).**
+- Removed 32 one-off scripts. They were used once during the build and are
+  kept in git history only: `probe_*` (7), `smoke_c*` (23),
+  `list_gemini_models`, and `retrieval_scripts.py`, a stale copy of
+  `retrieval_labels.py` that nothing imported. The log entries above that
+  name them still describe what they found.
+- Renamed the 24 test files named after log entries so their names say what
+  they test, for example `test_c33_4.py` → `test_json_mode_rejection.py` and
+  `test_c39.py` → `test_review_corrections.py`. The references to them in
+  this log were rewritten to the new names. Each file's docstring still
+  opens with its log code.
+- This document and HANDOFF.md moved from the repository root into `docs/`.
+  The name is unchanged, so "REFERENCE, C33" in code comments and in the
+  generated results files still resolves.
+- The C-codes in code comments were kept on purpose. Each one points to the
+  entry here that explains a non-obvious decision, so they are a
+  traceability feature, not clutter. The README says so.
+- Sources list: one line per document, with its footnotes collapsed into
+  ranges ("[1–3, 7–9] FlashAttention-2 … — Abstract, Discussion"). It used to
+  print one line per passage, so the first `ask.py` run listed the same
+  paper three times in a row. The in-text numbers are unchanged. Recorded
+  runs in results/ keep the old format, because they are what was measured.
+  Tests in `tests/test_finalizer.py`.
+- README: the corpus limitation now gives its composition (105 arXiv papers
+  and 119 web pages, many of them secondary) and says that the critic checks
+  support, not authority. The stated time per question is now about three
+  minutes: the first live `ask.py` run took 186 s and 11 LLM calls.
+- Empty placeholder directories removed: writeup/, benchmark/case_studies/.

@@ -12,7 +12,7 @@ import pytest
 import analysis.score as S
 from analysis.calibrate import calibrate
 from src.llm.rate_limit import QuotaExhausted
-from tests.test_c33 import SPEC, build
+from tests.test_recalibration import SPEC, build
 
 
 def test_the_judge_is_waited_for_and_then_answers(monkeypatch):

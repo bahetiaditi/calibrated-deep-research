@@ -93,6 +93,24 @@ def test_footnotes_are_numbered_in_order_and_sources_match():
     assert "vLLM" not in sources          # cited only by the dropped claim
 
 
+def test_passages_of_one_document_share_one_sources_line():
+    """Three passages of one paper used to print three identical lines."""
+    s = state()
+    same = {"source_id": "2307.08691", "title": "FlashAttention-2"}
+    s["evidence"][0].update(same, section="Abstract")
+    s["evidence"][1].update(same, section="Discussion")
+    _, sources = report(s).split("## Sources")
+    lines = [l for l in sources.splitlines() if l.startswith("[")]
+    assert lines == ["[1–2] FlashAttention-2 — 2307.08691 — Abstract, Discussion — 2023-07-17"]
+
+
+def test_footnote_labels_collapse_runs():
+    from src.nodes.finalizer import _footnote_label
+    assert _footnote_label([3]) == "[3]"
+    assert _footnote_label([1, 2, 3, 7, 9, 8]) == "[1–3, 7–9]"
+    assert _footnote_label([2, 5]) == "[2, 5]"
+
+
 def test_no_internal_ids_reach_the_reader():
     assert not re.search(r"P[0-9a-f]{12}", report(state()))
 

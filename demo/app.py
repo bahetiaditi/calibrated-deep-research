@@ -138,7 +138,7 @@ def live_status() -> tuple[bool, str]:
     except Exception as exc:   # NotReady, or a config problem worth showing
         return False, f"Live questions are off here: {exc}"
     return True, ("Live. Each question makes about 14 calls to gpt-oss on DeepInfra and "
-                  "takes one to three minutes.")
+                  "takes about three minutes.")
 
 
 def run_live(question: str) -> str:

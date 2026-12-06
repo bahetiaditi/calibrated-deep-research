@@ -2,6 +2,8 @@
 
 A LangGraph research agent over a frozen corpus of ML papers and web pages. For every question it decides to **answer**, **partially answer**, or **abstain**, and it says why. It was evaluated on a 96-question held-out test set, with hypotheses registered before that set existed.
 
+**See it:** [five worked examples](demo/CASES.md), three where it does what it was built for and two where it fails, or browse all 96 test runs side by side with single-shot RAG (`pip install gradio && python demo/app.py`, no API keys needed).
+
 > The repository name predates the results. The "calibrated" part was the central hypothesis, and it did not hold up on held-out data (see [What did not work](#what-did-not-work)).
 
 ## Results (96 held-out questions)
@@ -36,7 +38,7 @@ Both registered hypotheses failed. They are reported as registered.
 - **The confidence signals did not generalise.** On the 24-question calibration set, the agent's two signals reached AUROC 0.71 and 0.84. On the test set they fell to 0.57 and 0.52, near chance. Twenty-four questions were too few to fit them.
 - **The "calibrated" decision is a counting rule.** The registered threshold landed at "every core sub-question resolved", so the policy is: ANSWER if all are resolved, PARTIAL if some are, ABSTAIN if none. The fitted model changes the reported probability, never a decision. Its ECE of 0.12 is not evidence of calibration: its scores span only 0.50 to 0.70.
 - **Agency is untested.** The "agency contract" baseline that freezes every adaptive decision (B1), and the five ablations, have not been run. Whether the agent's adaptive steps matter remains open.
-- **Underspecified questions slip through.** Asked "How long a context can it handle?", the agent answered about Transformers rather than asking what "it" was. It did this on 6 of 10 underspecified questions, which account for most of its false answers.
+- **Underspecified questions slip through.** Asked "How long a context can it handle?", the agent answered about Transformers rather than asking what "it" was. It did the same on 5 of the 10 underspecified questions, which are 5 of its 6 false answers. The premise checker looks for false assumptions, not missing ones.
 
 ## How it works
 
@@ -78,6 +80,8 @@ A deterministic controller (`src/controller.py`) does all routing and logs a rea
 > PARTIAL ANSWER. It reports Guanaco's Vicuna results from the QLoRA paper, then lists what it could not establish:
 > *What Vicuna benchmark score does Llama-3-Instruct achieve as reported in Meta's official documentation or blog post?*
 
+More, with full outputs from both systems and how each was graded: [demo/CASES.md](demo/CASES.md).
+
 ## Evaluation design
 
 - **Benchmark.** 120 questions: 24 for calibration and 96 for test. The tiers are A, factual (20 in test); B, multi-source (20); C, judgment (16); and D, should not be answered as asked (40). D covers false premises (11), underspecified questions (10), questions with no single answer (7) and facts not in the corpus (12). Answerable questions carry 3–5 gold claims tied to corpus passages. Tier D questions record why abstaining is the correct response.
@@ -109,17 +113,27 @@ python -m pytest -q                          # ~1400 tests, no API keys needed
 python -m analysis.score --split test --no-judge
 ```
 
-Running the agent itself needs API keys in `.env` (see `.env.example`) and the local vector store rebuilt from the committed corpus snapshot:
+Browse the recorded test runs (no API keys, no models):
 
 ```bash
-cp .env.example .env                         # add keys
-python -m scripts.corpus_snapshot restore    # rebuilds data/ from the snapshot
-python -c "from src.graph import run_research; r = run_research('What changes does FlashAttention-2 make to FlashAttention?'); print(r.state['final_report'])"
+python demo/app.py                           # http://127.0.0.1:7860
 ```
+
+To ask a new question you need `DEEPINFRA_API_KEY` in `.env` (paid; a question is about 14 calls to gpt-oss and costs well under a cent). You also need the local index, built once from the committed corpus snapshot. `ask.py` runs exactly the configuration that was evaluated: the frozen corpus, the same models and the fitted decision rule.
+
+```bash
+cp .env.example .env                         # add DEEPINFRA_API_KEY
+python -m scripts.corpus_snapshot restore    # builds data/qdrant/ (downloads the embedding models once)
+python ask.py "What changes does FlashAttention-2 make to FlashAttention?"
+```
+
+With the same setup, the demo app's "Ask a new question" tab switches on. Re-judging runs (`analysis.score` without `--no-judge`) also needs `GOOGLE_API_KEY`.
 
 ## Repository layout
 
 ```
+ask.py                 ask one question; runs the evaluated configuration
+demo/                  test-run browser (app.py), worked examples (CASES.md)
 src/controller.py      deterministic routing, every decision logged
 src/nodes/             premise_checker, planner, retriever, adaptive_retriever,
                        critic, critic_router, synthesizer, decider, finalizer

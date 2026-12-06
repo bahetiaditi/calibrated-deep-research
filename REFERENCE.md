@@ -5817,3 +5817,38 @@ untested ablations "the agency contract". The new README:
 
 Every number in it traces to `results/metrics_test.md` or the C38 results
 entry.
+
+**2026-12-06 — Runnable: `ask.py`, the demo app, worked cases (review step 3).**
+- `ask.py "question"` runs exactly the evaluated configuration:
+  `eval_config(..., "agent", "test", data/asks)`, so the frozen corpus via
+  `frozen_components`, the DeepInfra pins and the fitted decision rule. It
+  writes to the gitignored data/asks/, never to results/. It checks setup
+  before spending anything: no DEEPINFRA_API_KEY, or no
+  data/qdrant/retrieval_eval, gives exit status 2 and the command that fixes
+  it. Only DeepInfra is needed; the pins leave every other provider out of
+  the agent's chains.
+- The README previously suggested `run_research(question)` with default
+  components. That reads the development collection, not the frozen corpus
+  the results came from. It has been replaced by `ask.py`.
+- `demo/build_recorded.py` packages the agent and B0 records and judgments
+  for all 96 test questions into demo/recorded.json, graded by
+  `metrics.grade`. It also writes demo/CASES.md: three wins (D1-09 premise,
+  D4-04 partial, B03 grounding) and two failures (B13 over-abstention, D2-07
+  underspecified). `demo/app.py` (Gradio) browses the records, filtered by
+  category and by who was right. It needs only gradio and recorded.json, so
+  it can be hosted. A live tab switches on only when `ask.preflight` passes.
+- Head to head on the 96 test questions, the agent alone was right on 13 and
+  B0 alone on 23. The app surfaces this; it is not hidden behind the Tier D
+  result.
+- tests/test_ask.py (7) and tests/test_demo.py (9). The demo tests fail if
+  recorded.json or CASES.md drift from the records, or if their counts drift
+  from the results table (agent 6 and B0 13 false answers; 27 and 42 correct
+  A–C).
+- The README "6 of 10 underspecified" was corrected to 5 of 10 judged false
+  answers. The agent gave ANSWER on 6, and the judge graded D2-09 correct.
+- .env.example now says which key each task needs. "All free" was out of
+  date.
+- Fix (same day): `ask.preflight` read DEEPINFRA_API_KEY from os.environ
+  before anything had loaded .env (`get_config` does not; `has_env` and
+  `require_env` do), so a key kept in .env was reported missing. It now uses
+  `has_env`. Regression test: `test_key_in_dotenv_is_found`.

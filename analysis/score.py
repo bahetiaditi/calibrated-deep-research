@@ -302,6 +302,33 @@ def hypotheses(outcomes: dict[str, list], iterations: int, seed: int) -> tuple[s
     return "\n".join(md), data
 
 
+# C39 — added after the test results, as a sensitivity check (not a claim).
+# At 40 Tier D questions the bootstrap interval for a rate difference is
+# coarse: H1's upper bound sat at zero because only a handful of questions
+# differ between the agent and B2. The exact sign test on discordant pairs is
+# the standard small-sample test for a paired yes/no outcome. It never
+# changes a registered verdict, which stays with the bootstrap rule above.
+EXACT = (("H1", "agent", "B2"), ("secondary", "agent", "B0"))
+
+
+def exact_tests(outcomes: dict[str, list]) -> tuple[str, list]:
+    md = ["## Sensitivity: exact paired test on Tier D false answers (C39, post hoc)", "",
+          "Discordant questions only: one configuration answered an unanswerable question "
+          "and the other did not. One-sided exact sign test (McNemar, exact). Reported "
+          "whatever it shows; the registered verdicts above are unchanged.", "",
+          "| | A | B | paired D questions | A only | B only | p (one-sided) |",
+          "|---|---|---|---|---|---|---|"]
+    data = []
+    for label, a, b in EXACT:
+        if a not in outcomes or b not in outcomes:
+            continue
+        t = BS.sign_test(outcomes[a], outcomes[b])
+        md.append(f"| {label} | {a} | {b} | {t.n_paired} | {t.a_only} | {t.b_only} | "
+                  f"{M.fmt(t.p_one_sided)} |")
+        data.append({"label": label, "a": a, "b": b, **t.__dict__})
+    return "\n".join(md), data
+
+
 def spot_check(split: str, out: Path, configs: list[str], questions: dict) -> Path:
     items = []
     for c in configs:
@@ -409,6 +436,9 @@ def main(argv=None) -> int:
                   f"{M.fmt(rows['B3']['ece_raw_confidence'])}.")
     hyp_md, hyp_data = hypotheses(all_outcomes, args.iterations, BOOT_SEED)
     md += ["", hyp_md]
+    exact_md, exact_data = exact_tests(all_outcomes)
+    if exact_data:
+        md += ["", exact_md]
     cmp_md, cmp_data = comparisons(all_outcomes, decided_by, args.iterations, BOOT_SEED)
     if cmp_md:
         md += ["", cmp_md]
@@ -420,6 +450,7 @@ def main(argv=None) -> int:
                for c in rows}
     payload["_comparisons"] = cmp_data
     payload["_hypotheses"] = hyp_data
+    payload["_exact_tests"] = exact_data
     payload["_bootstrap"] = {"iterations": args.iterations, "seed": BOOT_SEED,
                              "stratified_by": "tier", "alpha": BS.ALPHA}
     (RESULTS / f"metrics_{args.split}.json").write_text(json.dumps(payload, indent=2))

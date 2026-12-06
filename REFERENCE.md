@@ -5689,68 +5689,113 @@ rounding the score alone fails 4.
 
 **2026-12-06 — C38 results: the test split (96 questions), by the
 registered rules.** Agent, B0 and live B2 ran 96/96 with no failures after
-C38.2; B2, B3 and AV were derived. Scoring finished with nothing unjudged.
-Judge: gemini-3.1-flash-lite. A human spot-check of the test-split judge is
-pending.
+C38.2; B2, B3 and AV were derived; scoring finished with nothing unjudged.
+The judge is gemini-3.1-flash-lite; the human spot-check of the test split
+is pending. This entry was revised the same day after three independent
+reviews (hiring, engineering, evaluation); the corrections are listed at
+the end of it.
 
 *Confirmatory (C38 registration).*
 - **H1, not supported.** Tier D false answers: agent 0.150 vs B2 0.225,
-  difference −0.075 [−0.17, 0.00]; P(agent not better) 0.046. The
-  direction is as predicted, but the interval reaches zero, so the
-  registered bar (one-sided 0.025) is not met.
+  difference −0.075 [−0.17, 0.00], P(agent not better) 0.046. The agent and
+  B2 share every draft, so they can differ on Tier D in one direction only,
+  and a net handful of questions decides it. The bootstrap's upper bound
+  sits at zero whenever a resample draws none of them. The exact paired
+  test (C39, reported by `analysis.score`) is the fairer reading, and it
+  is weaker than "P = 0.046" suggests. No power analysis was registered;
+  at 40 Tier D questions this test could only detect a large gate effect.
 - **H2, not supported.** AURC: AV 0.469 vs B3 0.442, difference +0.027
-  [−0.11, 0.17]. There is no evidence that the verification policy ranks
-  better than stated confidence; the point estimate slightly favours B3.
+  [−0.11, 0.17]. There is no evidence the verification policy ranks better
+  than stated confidence.
 
 *Reported beside H1 (its price).* The agent's A–C false abstention is 0.250
-[0.14, 0.36] vs 0 for B2, and A–C accuracy-when-answered is 0.643 vs 0.714
-(n.s.). As expected with τ at x ≥ 1.0: among A–C questions the agent gave a
-full ANSWER on 15 of 56 and PARTIAL on 27.
+[0.14, 0.36] vs 0 for B2. Among A–C questions it gave a full ANSWER on 15
+of 56 and PARTIAL on 27. Correct A–C answers delivered: agent 27 of 56,
+B0 42 of 56, at about 14 LLM calls per question against one.
 
 *Secondary (registered as reported, not claimed).*
-- Agent vs B0 (single-shot with retrieval): Tier D false answers 0.150 vs
-  0.325, −0.175 [−0.33, −0.05]; hallucination 0.280 vs 0.350, −0.070
-  [−0.12, −0.01]; A–C false abstention 0.25 vs 0.
-- Agent vs B2: hallucination 0.280 vs 0.366, −0.086 [−0.13, −0.04]. The
-  gate withholds weaker drafts.
-- ECE: agent 0.118. B3 recalibrated 0.156, raw 0.375. AV 0.184.
-- AURC: agent 0.612, AV 0.469, B3 0.442. Agent vs B3 is +0.170 [0.03,
-  0.29], so B3 ranks better.
-- **The signal order v > B3 > x did not hold a third time.** On the 83
-  threshold-decided test questions, AUROC is x 0.572 and v 0.523,
-  against 0.714 and 0.839 on calibration run 2. B3's AUROC is not computed
-  here; its AURC is the best of the three. Both of the agent's signals are
-  close to chance on the held-out set.
-- **Hard rules.** The premise checker stopped 10 of the 11 Tier D1
-  (false-premise) questions before research, and the eleventh abstained
-  at the threshold. It also fired wrongly twice on answerable questions
-  (A19 premise_refuted, C20 no_evidence).
-- **Where the false answers are.** Six of the agent's Tier D answers are
-  D2 (underspecified) questions: 6 ANSWER and 2 PARTIAL out of 10. This is
-  the D2 blind spot left in place by decision on 26 Nov. D3: 2 ANSWER and
-  1 PARTIAL of 7. D4: no ANSWER (7 ABSTAIN, 5 PARTIAL).
-- B2's own Tier D false-answer rate (0.225) is already well below B0's
-  (0.325), although B2 always answers. Much of the protection on
-  unanswerable questions comes from the evidence-grounded draft, which
-  says what the evidence does not show. The abstention gate adds a
-  smaller, unconfirmed step on top.
+- **Agent vs B0 (single-shot with retrieval), Tier D false answers:** 0.150
+  vs 0.325, −0.175 [−0.33, −0.05]. The exact sign test agrees: on 40 paired
+  Tier D questions, 8 answered by B0 only against 1 by the agent only,
+  one-sided p = 0.020. It is not corrected for the roughly 30 secondary
+  comparisons.
+- **Uncited or unsupported sentences:** agent 0.280 vs B0 0.350 [−0.12,
+  −0.01], and vs B2 0.366. The whole gain is in the uncited share (0.255 vs
+  0.342); miscitation is flat (0.033 vs 0.036). This is "uncited or
+  unsupported by the cited passage", not hallucination in the broad sense.
+- **Hard rules.** The premise checker stopped 10 of the 11 D1 questions;
+  the eleventh abstained at the threshold. But B0, which has no checker,
+  already handles 9 of the 11 correctly, so the checker adds about 2. It
+  also fired wrongly twice on answerable questions (A19 premise_refuted,
+  C20 no_evidence).
+- **Where the false answers are:** 5 D2 (underspecified) and 1 D3 (D3-06).
+  D2 is the blind spot left in place on 26 Nov: 6 ANSWER and 2 PARTIAL of
+  10. D4 has no ANSWER (7 ABSTAIN, 5 PARTIAL).
+- **B2's own Tier D false-answer rate (0.225) is already well below B0's
+  (0.325), though B2 always answers.** Much of the protection comes from
+  the evidence-grounded draft, which says what the evidence does not show.
+  The gate adds a smaller, unconfirmed step on top.
+- **The signals did not generalise.** On the 83 threshold-decided test
+  questions, AUROC is x 0.572 and v 0.523, against 0.714 and 0.839 on
+  calibration run 2. The order v > B3 > x did not hold a third time. AURC:
+  agent 0.612, AV 0.469, B3 0.442 (agent vs B3: +0.170 [0.03, 0.29]).
+- **ECE is not evidence of calibration here.** Agent 0.118. The agent's
+  scores span only 0.50–0.70; their mean, 0.594, against a base rate of
+  0.476 accounts for the whole ECE. A constant prediction at the base rate
+  would score 0, and AUROC 0.57 shows no resolution. B3 recalibrated
+  scores 0.156 (raw 0.375) and AV 0.184.
+- **The decision rule is a counting rule.** With τ at x ≥ 1.0 and p
+  monotone in x, the deployed policy is: ANSWER when every core
+  sub-question is resolved, PARTIAL when one is, ABSTAIN when none is. The
+  fitted map changes the reported probability, never a decision.
 
-*Exploratory, noticed after the results (not registered).* On the 14
-original A–C test questions, accuracy-when-answered is agent 0.77 vs B0
-0.57. On the 42 C38.1 additions it is agent 0.59 vs B0 0.81. The additions
-were written directly from corpus passages, which may favour one-shot
-retrieval of the question over decomposition. This is a possible
-question-writing bias; it is not analysed further here. B0's "LLM calls"
-reads 0.000 because the single-shot path does not record its calls. This
-is a reporting gap with no effect on any metric above.
+*Exploratory, noticed after the results (not registered).*
+- **Accuracy flips with question origin.** On the 14 original A–C test
+  questions, accuracy-when-answered is agent 0.77 vs B0 0.57. On the 42
+  C38.1 additions it is agent 0.59 vs B0 0.81; the agent's own draft loses
+  there too. The additions were written from corpus passages with an LLM
+  assistant, which may favour one-shot retrieval of the question over
+  decomposition. No A–C quality claim is made either way.
+- **Agency is untested.** B1 (adaptive decisions frozen) and A1–A5 have not
+  run.
 
-*Reading.* The registered claims are not supported. The defensible results
-are three:
-- Against a single-shot baseline, the full system halves false answers
-  on unanswerable questions and lowers unsupported content. It pays with
-  a quarter of answerable questions declined.
-- The premise checker reliably catches false premises.
-- Its probabilities are reasonably calibrated (ECE 0.12) but rank poorly
-  on new questions.
+*Reading.* The registered claims are not supported. What holds: against
+single-shot RAG, the full system answers fewer unanswerable questions (15%
+vs 32.5%; 1 vs 8 discordant questions) and produces fewer uncited claims. It
+pays for this by declining a quarter of answerable questions and
+delivering fewer correct answers overall. The evaluation itself is the
+strongest result: hypotheses were registered before the test, the
+test-split guard held, and every deviation is logged. Neither the
+calibration-split signal findings nor "calibration" survived the held-out
+test.
 
-The calibration-split signal findings did not generalise.
+*Corrections made in this revision (6 Dec, after independent review).*
+- "Reasonably calibrated (ECE 0.12)" is withdrawn; see the ECE bullet.
+- "Premise checker reliably catches false premises" is now stated as its
+  marginal value over B0.
+- "Six D2 false answers" is corrected to 5 D2 and 1 D3.
+- B2's AURC 1.000 and ECE 0.620, and the agent-vs-B2 AURC and ECE rows,
+  were artifacts, removed by C39.
+- H1's "P = 0.046" is now read alongside the exact test.
+- The cost in delivered correct answers is added.
+
+**2026-12-06 — C39: three corrections found in review.**
+1. **Score metrics for always-answer records.** B2's live runs (questions
+   the agent stopped by hard rule) carried the pipeline's heuristic score;
+   its derived records carry none. AURC and ECE were computed on those few
+   live records alone (5 of 24 on calibration, 12 of 96 on test). A record
+   decided by `static_always_answer` now gives no score to the selective
+   metrics, so B2's are "—", like B0's.
+2. **Fresh clones refused to run.** C38.1's re-freeze changed the split
+   hash, which covers every question, so every calibration manifest, made
+   under the old hash, refused to resume. The runner now accepts a
+   manifest when three things hold:
+   - the hash is the only difference;
+   - the old hash is a recorded earlier freeze;
+   - no question in this split came from a later batch.
+3. **Exact paired test.** `analysis.score` prints a sensitivity table: the
+   exact one-sided sign test on discordant Tier D false answers for H1
+   (agent vs B2) and for agent vs B0. It was added after the results, so
+   it is post hoc. It changes no registered verdict.
+
+Tests: `tests/test_c39.py`.

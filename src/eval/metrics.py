@@ -30,6 +30,8 @@ import math
 from dataclasses import dataclass
 from typing import Iterable, Sequence
 
+from src.sufficiency.policy import RULE_STATIC
+
 MIN_COVERAGE = 0.5
 ANSWERED = ("ANSWER", "PARTIAL")
 
@@ -147,8 +149,14 @@ def grade(record: dict, judged: dict) -> Outcome:
         grounding = tuple(judged.get("grounding") or ())
         cited = ()
     budget = record.get("budget") or {}
+    # C39: an always-answer record decides nothing by its score, so it gives
+    # no score for the selective metrics. B2's live runs (questions the agent
+    # stopped by hard rule) still carry the pipeline's heuristic score while
+    # its derived records carry none; mixing them gave B2 an "AURC 1.000" and
+    # "ECE 0.620" computed on 5 records of 24 and 12 of 96 — numbers about nothing.
+    score = None if rule == RULE_STATIC else record.get("score")
     return Outcome(id=record["id"], tier=tier, kind=kind, correct=correct,
-                   correct_if_answered=if_answered, score=record.get("score"),
+                   correct_if_answered=if_answered, score=score,
                    coverage=coverage, grounding=grounding, grounding_cited=cited,
                    tier_d_label=label, llm_calls=budget.get("llm_calls_used"),
                    unjudged=unjudged, selective_unjudged=selective_unjudged)

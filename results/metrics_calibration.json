@@ -102,10 +102,10 @@
     "halluc_uncited": 0.38219895287958117,
     "miscitation": 0.00847457627118644,
     "grounding_unjudged": 0,
-    "aurc": 1.0,
-    "aurc_ties_avg": 1.0,
-    "acc_at_80_coverage": 0.0,
-    "ece": 0.6,
+    "aurc": null,
+    "aurc_ties_avg": null,
+    "acc_at_80_coverage": null,
+    "ece": null,
     "mean_llm_calls": 13.2,
     "ci": {
       "ac_accuracy_answered": {
@@ -154,24 +154,24 @@
         "defined": 1.0
       },
       "aurc": {
-        "lo": 1.0,
-        "hi": 1.0,
-        "defined": 1.0
+        "lo": null,
+        "hi": null,
+        "defined": 0.0
       },
       "aurc_ties_avg": {
-        "lo": 1.0,
-        "hi": 1.0,
-        "defined": 1.0
+        "lo": null,
+        "hi": null,
+        "defined": 0.0
       },
       "acc_at_80_coverage": {
-        "lo": 0.0,
-        "hi": 0.0,
-        "defined": 1.0
+        "lo": null,
+        "hi": null,
+        "defined": 0.0
       },
       "ece": {
-        "lo": 0.23809964285714283,
-        "hi": 1.0,
-        "defined": 1.0
+        "lo": null,
+        "hi": null,
+        "defined": 0.0
       }
     }
   },
@@ -417,38 +417,38 @@
       {
         "key": "aurc",
         "a": 0.32787387259238326,
-        "b": 1.0,
-        "diff": -0.6721261274076167,
-        "lo": -0.917147955946059,
-        "hi": -0.4426791459564403,
-        "defined": 1.0,
+        "b": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "defined": 0.0,
         "n_paired": 24,
-        "p_not_better": 0.0,
-        "better": "A"
+        "p_not_better": null,
+        "better": "\u2014"
       },
       {
         "key": "aurc_ties_avg",
         "a": 0.22670749511021634,
-        "b": 1.0,
-        "diff": -0.7732925048897836,
-        "lo": -0.9260255518422801,
-        "hi": -0.589674040618903,
-        "defined": 1.0,
+        "b": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "defined": 0.0,
         "n_paired": 24,
-        "p_not_better": 0.0,
-        "better": "A"
+        "p_not_better": null,
+        "better": "\u2014"
       },
       {
         "key": "ece",
         "a": 0.18421578947368422,
-        "b": 0.6,
-        "diff": -0.41578421052631576,
-        "lo": -0.7447558055555556,
-        "hi": 0.004288624999999901,
-        "defined": 1.0,
+        "b": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "defined": 0.0,
         "n_paired": 24,
-        "p_not_better": 0.03,
-        "better": "neither"
+        "p_not_better": null,
+        "better": "\u2014"
       }
     ],
     "B3": [
@@ -676,6 +676,17 @@
       "n_paired": 24,
       "p_not_better": 0.242,
       "verdict": "not supported"
+    }
+  ],
+  "_exact_tests": [
+    {
+      "label": "H1",
+      "a": "agent",
+      "b": "B2",
+      "n_paired": 10,
+      "a_only": 0,
+      "b_only": 3,
+      "p_one_sided": 0.125
     }
   ],
   "_bootstrap": {

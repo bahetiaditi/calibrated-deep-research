@@ -190,10 +190,10 @@
     "halluc_uncited": 0.3421828908554572,
     "miscitation": 0.03587443946188341,
     "grounding_unjudged": 0,
-    "aurc": 1.0,
-    "aurc_ties_avg": 1.0,
-    "acc_at_80_coverage": 0.0,
-    "ece": 0.6198583333333333,
+    "aurc": null,
+    "aurc_ties_avg": null,
+    "acc_at_80_coverage": null,
+    "ece": null,
     "mean_llm_calls": 14.833333333333334,
     "ci": {
       "ac_accuracy_answered": {
@@ -242,24 +242,24 @@
         "defined": 1.0
       },
       "aurc": {
-        "lo": 1.0,
-        "hi": 1.0,
-        "defined": 1.0
+        "lo": null,
+        "hi": null,
+        "defined": 0.0
       },
       "aurc_ties_avg": {
-        "lo": 1.0,
-        "hi": 1.0,
-        "defined": 1.0
+        "lo": null,
+        "hi": null,
+        "defined": 0.0
       },
       "acc_at_80_coverage": {
-        "lo": 0.0,
-        "hi": 0.0,
-        "defined": 1.0
+        "lo": null,
+        "hi": null,
+        "defined": 0.0
       },
       "ece": {
-        "lo": 0.5694825347222221,
-        "hi": 0.6674583482142858,
-        "defined": 1.0
+        "lo": null,
+        "hi": null,
+        "defined": 0.0
       }
     }
   },
@@ -603,38 +603,38 @@
       {
         "key": "aurc",
         "a": 0.6118939662766094,
-        "b": 1.0,
-        "diff": -0.3881060337233906,
-        "lo": -0.5223006716543482,
-        "hi": -0.28386557559858094,
-        "defined": 1.0,
+        "b": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "defined": 0.0,
         "n_paired": 96,
-        "p_not_better": 0.0,
-        "better": "A"
+        "p_not_better": null,
+        "better": "\u2014"
       },
       {
         "key": "aurc_ties_avg",
         "a": 0.5013911212944515,
-        "b": 1.0,
-        "diff": -0.4986088787055485,
-        "lo": -0.6252631822304003,
-        "hi": -0.378487311611468,
-        "defined": 1.0,
+        "b": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "defined": 0.0,
         "n_paired": 96,
-        "p_not_better": 0.0,
-        "better": "A"
+        "p_not_better": null,
+        "better": "\u2014"
       },
       {
         "key": "ece",
         "a": 0.11757142857142852,
-        "b": 0.6198583333333333,
-        "diff": -0.5022869047619047,
-        "lo": -0.5780567553447757,
-        "hi": -0.4171445819649699,
-        "defined": 1.0,
+        "b": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "defined": 0.0,
         "n_paired": 96,
-        "p_not_better": 0.0,
-        "better": "A"
+        "p_not_better": null,
+        "better": "\u2014"
       }
     ],
     "B3": [
@@ -862,6 +862,26 @@
       "n_paired": 96,
       "p_not_better": 0.623,
       "verdict": "not supported"
+    }
+  ],
+  "_exact_tests": [
+    {
+      "label": "H1",
+      "a": "agent",
+      "b": "B2",
+      "n_paired": 40,
+      "a_only": 0,
+      "b_only": 3,
+      "p_one_sided": 0.125
+    },
+    {
+      "label": "secondary",
+      "a": "agent",
+      "b": "B0",
+      "n_paired": 40,
+      "a_only": 1,
+      "b_only": 8,
+      "p_one_sided": 0.01953125
     }
   ],
   "_bootstrap": {

@@ -325,6 +325,24 @@ class EvalRunner:
 
     # -- manifest -------------------------------------------------------------
 
+    def _same_split_after_refreeze(self, existing: dict, now: dict) -> bool:
+        """C39: a manifest from before a re-freeze that did not touch this split.
+
+        The split hash covers every question, so C38.1 (72 questions added to
+        test) changed it for calibration too, and every calibration directory
+        refused to resume on a fresh clone. Accepted only when the hash is the
+        only difference, the old hash is a recorded earlier freeze, and no
+        question in this split was added by a later batch (C38.1 adds to test
+        only; tests/test_c38_1.py checks the original 48 split unchanged).
+        """
+        if {k for k in now if existing.get(k) != now[k]} != {"split_hash"}:
+            return False
+        if set(existing) != set(now):
+            return False
+        earlier = {h.get("hash") for h in self.frozen.get("history") or []}
+        return (existing.get("split_hash") in earlier
+                and not any(q.get("batch") for q in self.questions))
+
     def _check_manifest(self) -> None:
         spec = CONFIGS[self.name]
         manifest = {
@@ -340,7 +358,7 @@ class EvalRunner:
         if path.exists():
             existing = json.loads(path.read_text())
             existing.pop("started_at", None)
-            if existing != manifest:
+            if existing != manifest and not self._same_split_after_refreeze(existing, manifest):
                 raise EvalRefused(
                     f"{self.dir} was started under different settings; results "
                     f"from two configurations must not share a directory.\n"

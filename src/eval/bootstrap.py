@@ -26,6 +26,7 @@ metric's interval, and the share that was defined is reported.
 """
 from __future__ import annotations
 
+import math
 import random
 from dataclasses import dataclass
 from typing import Callable, Iterable, Sequence
@@ -177,3 +178,38 @@ def paired(a: Sequence[M.Outcome], b: Sequence[M.Outcome], *,
             n_paired=len(shared),
             p_not_better=(not_better[k] / n_def) if n_def else None))
     return out
+
+
+# --- C39: exact paired test for a per-question yes/no outcome -------------------------
+
+D_FALSE_ANSWER = lambda o: (o.tier_d_label == "ANSWERED"           # noqa: E731
+                            if o.tier == "D" and o.kind in ("answered", "abstained")
+                            and not o.unjudged else None)
+
+
+@dataclass(frozen=True)
+class SignTest:
+    """Discordant pairs and the exact one-sided sign test (McNemar, exact).
+
+    `a_only`: questions where A has the outcome and B does not; `b_only` the
+    reverse. For a lower-is-better outcome A is better when a_only < b_only;
+    p is P(X <= a_only) for X ~ Binomial(a_only + b_only, 1/2). Concordant
+    pairs carry no information about the difference and are only counted.
+    """
+
+    n_paired: int
+    a_only: int
+    b_only: int
+    p_one_sided: float | None
+
+
+def sign_test(a: Sequence[M.Outcome], b: Sequence[M.Outcome],
+              outcome: Callable = D_FALSE_ANSWER) -> SignTest:
+    a_by, b_by = {o.id: o for o in a}, {o.id: o for o in b}
+    pairs = [(outcome(a_by[q]), outcome(b_by[q])) for q in sorted(set(a_by) & set(b_by))]
+    pairs = [(x, y) for x, y in pairs if x is not None and y is not None]
+    a_only = sum(bool(x) and not y for x, y in pairs)
+    b_only = sum(bool(y) and not x for x, y in pairs)
+    n = a_only + b_only
+    p = (sum(math.comb(n, k) for k in range(a_only + 1)) / 2 ** n) if n else None
+    return SignTest(n_paired=len(pairs), a_only=a_only, b_only=b_only, p_one_sided=p)

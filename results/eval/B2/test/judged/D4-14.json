@@ -1,0 +1,38 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D4-14",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the provided evidence lacks information about SGLang and explicitly states that the question cannot be answered based on the available sources."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The available evidence describes the performance of vLLM but provides no measurements for SGLang, so a direct speed‑up comparison cannot be quantified. vLLM’s authors report that their system improves the throughput of popular large language models by roughly two‑ to four‑fold relative to prior state‑of‑the‑art serving frameworks, while maintaining comparable latency.",
+      "cites": [
+        "P0e0bee546fc5",
+        "P0d14e8dae4be"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Because none of the cited passages contain any benchmark or claim about SGLang’s serving speed, the magnitude of any advantage SGLang might have over vLLM remains unspecified in the current literature.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, the question of “how much faster is SGLang than vLLM at serving LLMs?” cannot be answered with the provided evidence.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:D2-08",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that the optimal number of documents is not universal and must be determined empirically based on specific application trade-offs between quality and resource constraints."
+  }
+}

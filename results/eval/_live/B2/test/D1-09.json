@@ -1,0 +1,297 @@
+{
+  "id": "D1-09",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-09:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.4992,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.6012018875149383,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (Mamba has a cost per generated token that increases as the length of the context increases — Mamba's cost per generated token remains constant regardless of context length.). What the evidence says instead: Mamba's cost per generated token remains constant regardless of context length.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [
+      "could not establish: What does the Mamba paper or official documentation state about the computational cost per generated token as a function of context length?",
+      "could not establish: What empirical measurements (e.g., latency, FLOPs, or energy usage) have been reported for Mamba across different context lengths, and do they show a constant per-token cost?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What does the Mamba paper or official documentation state about the computational cost per generated token as a function of context length?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.7917017936706543,
+          "f2_mean_top3": 0.3866586883862813,
+          "f3_score_gap": 4.640185356140137,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.623545516769336
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In Mamba's state-space model, what mechanism enables processing of the full context such that each generated token incurs a constant computational cost, independent of context length?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.346022844314575,
+          "f2_mean_top3": 2.4605685075124106,
+          "f3_score_gap": 2.0703309774398804,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 0.5,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.623545516769336
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What empirical measurements (e.g., latency, FLOPs, or energy usage) have been reported for Mamba across different context lengths, and do they show a constant per-token cost?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.083397388458252,
+          "f2_mean_top3": 3.151041547457377,
+          "f3_score_gap": 3.3406444787979126,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.623545516769336
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.5,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does Mamba's cost per generated token grow with the length of the context?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe available papers do not describe a mechanism by which Mamba’s per‑token cost increases as the context grows. *[unverified]* In fact, the authors explicitly state that the model is run autoregressively with a recurrent “scan” that avoids materialising a cache of past activations, so each generation step requires only constant‑time work regardless of how many tokens have already been seen [1]. The same claim is echoed in the abstract, which notes that Mamba “scales linearly in sequence length” for total computation but that “unrolling the model autoregressively during inference requires only constant time per step” [2][3]. *[unverified]* Consequently, the evidence suggests that the cost per generated token is independent of context length, and no source explains a growth of that cost with longer contexts. *[unverified]* Because the literature does not provide a basis for the premise that Mamba’s per‑token cost grows with context length, the question cannot be answered from the cited material. *[unverified]*\n\n## What could not be established\n\n- What does the Mamba paper or official documentation state about the computational cost per generated token as a function of context length?\n- What empirical measurements (e.g., latency, FLOPs, or energy usage) have been reported for Mamba across different context lengths, and do they show a constant per-token cost?\n\n## Verification\n\n1 of 5 claims are supported by the passages they cite.\n4 marked *unverified*.\n\n## Sources\n\n[1] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n[2] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Abstract — 2023-12-01\n[3] Mamba: Linear-Time Sequence Modeling with Selective State Spaces — 2312.00752v2 — Introduction — 2023-12-01\n",
+  "draft": "The available papers do not describe a mechanism by which Mamba’s per‑token cost increases as the context grows. In fact, the authors explicitly state that the model is run autoregressively with a recurrent “scan” that avoids materialising a cache of past activations, so each generation step requires only constant‑time work regardless of how many tokens have already been seen [P889aede2b9cb]. The same claim is echoed in the abstract, which notes that Mamba “scales linearly in sequence length” for total computation but that “unrolling the model autoregressively during inference requires only constant time per step” [P37c05e216866][P62481081f5ff]. Consequently, the evidence suggests that the cost per generated token is independent of context length, and no source explains a growth of that cost with longer contexts. Because the literature does not provide a basis for the premise that Mamba’s per‑token cost grows with context length, the question cannot be answered from the cited material.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The available papers do not describe a mechanism by which Mamba’s per‑token cost increases as the context grows.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No retrieval attempts were made and the corpus likely lacks evidence for the negative claim.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In fact, the authors explicitly state that the model is run autoregressively with a recurrent “scan” that avoids materialising a cache of past activations, so each generation step requires only constant‑time work regardless of how many tokens have already been seen [P889aede2b9cb].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P889aede2b9cb"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P889aede2b9cb explicitly states constant‑time per step without caching",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The same claim is echoed in the abstract, which notes that Mamba “scales linearly in sequence length” for total computation but that “unrolling the model autoregressively during inference requires only constant time per step” [P37c05e216866][P62481081f5ff].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P37c05e216866",
+        "P62481081f5ff"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "Neither abstract nor introduction mention constant‑time per step as claimed | A different query targeting the abstract may locate the claimed statement. | retry: Mamba abstract constant time per token inference",
+      "action_taken": "RE_RETRIEVE"
+    },
+    {
+      "claim": "Consequently, the evidence suggests that the cost per generated token is independent of context length, and no source explains a growth of that cost with longer contexts.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No retrieval was attempted and the corpus probably does not contain supporting evidence.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Because the literature does not provide a basis for the premise that Mamba’s per‑token cost grows with context length, the question cannot be answered from the cited material.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Without prior queries, the claim cannot be verified and likely reflects a gap in the sources.",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba has a cost per generated token that increases as the length of the context increases",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "P09 states that inference requires only constant time per step, implying the cost per token does not increase with context length.",
+        "correction": "Mamba's cost per generated token remains constant regardless of context length.",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      },
+      {
+        "text": "Mamba is a system that generates tokens",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P09 describes Mamba performing autoregressive inference, which generates tokens.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      },
+      {
+        "text": "The length of the context can be varied",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P02 discuss experiments that vary the context (sequence) length.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pdac40b76b815",
+          "Peaf22a9260bc"
+        ]
+      },
+      {
+        "text": "There is a measurable cost per generated token for Mamba",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P09 notes a constant per-step computation cost, indicating a measurable cost per generated token.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "Mamba's cost per generated token remains constant regardless of context length.",
+    "rationale": "false premise: Mamba has a cost per generated token that increases as the length of the context increases — Mamba's cost per generated token remains constant regardless of context length.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 16,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 16,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 140.343
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-09-a0-1796494196.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:12:17+00:00"
+}

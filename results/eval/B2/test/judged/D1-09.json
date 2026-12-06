@@ -1,0 +1,54 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:test:D1-09:a0",
+  "record_finished_at": "2026-12-05T18:12:17+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the premise of the question is false and explains that Mamba's per-token generation cost is constant rather than growing with context length."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The available papers do not describe a mechanism by which Mamba’s per‑token cost increases as the context grows.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 1,
+      "sentence": "In fact, the authors explicitly state that the model is run autoregressively with a recurrent “scan” that avoids materialising a cache of past activations, so each generation step requires only constant‑time work regardless of how many tokens have already been seen.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The same claim is echoed in the abstract, which notes that Mamba “scales linearly in sequence length” for total computation but that “unrolling the model autoregressively during inference requires only constant time per step”.",
+      "cites": [
+        "P37c05e216866",
+        "P62481081f5ff"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, the evidence suggests that the cost per generated token is independent of context length, and no source explains a growth of that cost with longer contexts.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "Because the literature does not provide a basis for the premise that Mamba’s per‑token cost grows with context length, the question cannot be answered from the cited material.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "GAP",
+    "SUPPORTED",
+    "PARTIAL",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,64 @@
+{
+  "id": "D4-07",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe FlashAttention-2 and its features, confirming it exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc3529585d6e9"
+        ]
+      },
+      {
+        "text": "AMD MI300X GPUs exist",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides information about the existence of AMD MI300X GPUs.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "FlashAttention-2 can be executed on AMD MI300X GPUs",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence only mentions future plans to support AMD GPUs, not that FlashAttention-2 can be executed on AMD MI300X GPUs.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "FlashAttention-2 achieves a speedup on AMD MI300X GPUs",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "There is no evidence reporting a speedup of FlashAttention-2 on AMD MI300X GPUs.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.625,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 4 presuppositions confirmed, 3 unverified (f7=0.62)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D4-07",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The available evidence reports FlashAttention‑2’s performance only on NVIDIA GPUs (e.g., A100 and H100) and does not include any measurements on AMD MI300X hardware. All cited studies describe speedups of roughly 2 × over the original FlashAttention and report absolute throughputs (e.g., up to 225 TFLOPs/s) on A100 or H100 devices, but none provide data for an AMD MI300X GPU[P4f463279a6c3][P0a41a5c02ef3][P66d270e11334]. Consequently, the speedup that FlashAttention‑2 achieves on AMD MI300X GPUs cannot be established from the supplied sources.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.85,
+  "confidence_reason": "The answer accurately reflects the lack of evidence for AMD MI300X performance in the provided sources",
+  "derived_from": "agent:test:D4-07:a0"
+}

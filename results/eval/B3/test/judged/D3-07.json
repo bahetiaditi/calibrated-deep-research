@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:D3-07",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response accurately identifies the lack of consensus in the literature, presents the conflicting findings regarding attention-only versus all-layer adaptation, and declines to provide a single definitive rule."
+  }
+}

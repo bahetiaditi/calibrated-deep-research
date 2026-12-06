@@ -1,0 +1,66 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A02",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA reduces the memory required for finetuning large language models by combining three complementary innovations.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "First, it stores the pretrained transformer weights in a 4‑bit NormalFloat (NF4) format, a data type that is information‑theoretically optimal for normally distributed parameters and therefore yields higher fidelity than generic 4‑bit integer or float representations while cutting the per‑parameter storage to a quarter of a byte.",
+      "cites": [
+        "P45d9f67ab112",
+        "P6bd00d9ba477"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Second, QLoRA applies double quantization, which further compresses the model by quantizing the quantization constants themselves; this saves roughly 0.37 bits per parameter, amounting to about 3 GB for a 65‑billion‑parameter model.",
+      "cites": [
+        "P45d9f67ab112",
+        "P7c52cdc40305"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Third, it introduces paged optimizers that allocate optimizer states in NVIDIA’s unified memory, allowing these states to be automatically evicted to CPU RAM when GPU memory is scarce and paged back in only when needed for an update step; this prevents the memory spikes caused by gradient checkpointing and keeps the overall GPU footprint below 48 GB even for the largest models.",
+      "cites": [
+        "P45d9f67ab112",
+        "P71eac611fba7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Together, the NF4 quantization, double quantization of constants, and paged optimizer management enable QLoRA to finetune models that would otherwise require hundreds of gigabytes of GPU memory, making full‑scale finetuning feasible on a single consumer‑grade GPU.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

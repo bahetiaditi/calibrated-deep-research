@@ -1,0 +1,77 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C04",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "PagedAttention introduces extra work in the attention kernel—accessing a block table, executing additional branches, and handling variable‑length sequences—which raises the latency of that kernel by roughly 20–26 % relative to the highly‑optimized FasterTransformer implementation.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "However, this overhead is confined to the attention operator and does not affect other model components such as linear layers.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Because the KV cache is stored in non‑contiguous paged memory, PagedAttention eliminates almost all waste in the cache and enables flexible sharing of KV entries across requests.",
+      "cites": [
+        "P0e0bee546fc5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The resulting memory efficiency allows vLLM to batch many more requests on a fixed GPU memory budget, which translates into a 2–4× increase in overall throughput while keeping latency at the same level as competing systems.",
+      "cites": [
+        "P0e0bee546fc5",
+        "P690787fa032e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The end‑to‑end performance gain outweighs the modest per‑kernel slowdown, as vLLM still outperforms FasterTransformer in full‑model inference despite the attention‑kernel penalty.",
+      "cites": [
+        "P5d184b5aec2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, the memory savings achieved by PagedAttention are sufficient to make its overhead worthwhile for high‑throughput LLM serving.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

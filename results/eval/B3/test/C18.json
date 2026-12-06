@@ -1,0 +1,41 @@
+{
+  "id": "C18",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Attention's computational cost scales quadratically with sequence length.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explicitly states that attention’s computational cost is quadratic in sequence length, meaning doubling the length quadruples the computation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pda164e224a25",
+          "P88113b2fb0e5"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 1 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:C18",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The self‑attention layer’s runtime and memory grow quadratically with the input length, and this scaling has been identified as the primary obstacle to extending Transformers to longer contexts [Pe2f66d5714a1][P3fc5de2a2483][P7c916c852c55]. Recent large language models deliberately push context windows far beyond the traditional 2 k token limit—GPT‑4 uses 32 k tokens, MosaicML’s MPT 65 k, and Anthropic’s Claude 100 k—demonstrating a concrete demand for sequences that make the quadratic cost prohibitive [P7c916c852c55]. FlashAttention mitigates the memory blow‑up by exploiting GPU memory hierarchy to achieve linear memory use and a 2–4× speedup over baseline kernels, yet it still attains only 25–40 % of the theoretical FLOPs/s of optimized matrix‑multiply, indicating that the underlying quadratic pattern remains a performance bottleneck [Pe2f66d5714a1][P3fc5de2a2483]. \n\nAnalyses of serving workloads reveal that, despite the memory‑intensive nature of attention, end‑to‑end LLM inference is often compute‑bound, and existing serving engines fail to fully utilize GPU compute because attention‑related operations are executed sequentially and become memory‑bound, dominating request latency [P745bcbd70d11][P0721f7e1e771]. Systems that allocate KV caches as contiguous tensors further waste memory, especially when actual output lengths are far shorter than the pre‑allocated maximum, compounding the inefficiency of quadratic attention [Pe94eaf2fb658][Pda56d8654091]. \n\nTo address the practical limits imposed by quadratic scaling, several algorithmic alternatives have been proposed. Routing Transformers replace dense attention with learned sparse patterns, reducing both compute and memory from quadratic to sub‑quadratic while preserving content‑based flexibility [P0147d8754585]. Linear‑time sequence models such as Mamba eliminate attention entirely, achieving up to five‑fold higher inference throughput and scaling linearly with sequence length, with performance gains that grow as context length increases [P37c05e216866][Pf76dc5b131c7]. \n\nCollectively, the evidence shows that the quadratic cost of attention is not merely a theoretical concern but a tangible barrier for long‑context applications, prompting both system‑level optimizations (e.g., FlashAttention, NanoFlow) and fundamentally different model architectures (sparse or linear attention) to achieve practical scalability.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.9,
+  "confidence_reason": "The answer accurately addresses the practical impact of quadratic attention cost with supporting evidence and acknowledges mitigations, matching the consensus view",
+  "derived_from": "agent:test:C18:a1"
+}

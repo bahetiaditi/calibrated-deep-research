@@ -1,0 +1,93 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A11",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Chinchilla authors built three distinct predictive pipelines to answer the fixed‑FLOPs trade‑off between model parameters ( N ) and training tokens ( D ).",
+      "cites": [
+        "P4c2158190f5c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Each pipeline began by training a broad sweep of models that varied both size and data, then used the resulting loss curves to fit an empirical scaling estimator; the three pipelines differed in the fitting methodology and the subset of runs they emphasized.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 2,
+      "sentence": "Approach 1 fitted a power‑law relationship directly to the smoothed training loss, weighting points with higher compute more heavily.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Approach 2 applied an alternative fitting routine that treated the same loss data but used a different weighting scheme, yielding predictions nearly identical to Approach 1.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Approach 3 employed a third fitting strategy that down‑weighted low‑compute points as outliers, which led to a slightly more aggressive recommendation for smaller models at large compute budgets.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 5,
+      "sentence": "All three pipelines converged on the same qualitative conclusion: the optimal compute‑optimal policy is to increase model size and token count in roughly equal proportion, roughly 20 tokens per parameter, and that the existing Gopher model is substantially over‑sized for its compute budget.",
+      "cites": [
+        "P15345e8fa52c",
+        "Pec68fe117f66"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 6,
+      "sentence": "The first two approaches gave almost identical optimal N and D predictions, while the third suggested even smaller models would be optimal when compute scales up.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Thus the authors’ three methods largely agree on the direction and magnitude of the compute split, with only minor quantitative divergence in the third approach.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "PARTIAL",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

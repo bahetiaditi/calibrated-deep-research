@@ -1,0 +1,89 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:B22",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The FlashAttention‑2 paper states explicitly that its reported FLOP counts are obtained from a closed‑form expression that has been used in Megatron‑LM and many subsequent works.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors compute the total FLOPs as \\(6\\;\\text{seq\\_len}\\times\\text{#params}+12\\;\\text{#layers}\\times\\text{hidden\\_dim}\\times\\text{seq\\_len}^{2}\\) where the first term accounts for the matrix‑multiply operations that multiply model weights by inputs, and the second term counts the operations required by the attention mechanism itself.",
+      "cites": [
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Although a causal mask would reduce the attention work by roughly one half, the authors deliberately retain the full term for consistency with the literature.",
+      "cites": [
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "For the backward pass they multiply the forward‑pass count by 2.5, reflecting the two matmuls in the forward pass and five in the backward pass due to recomputation.",
+      "cites": [
+        "P15fe4321fb1e",
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "An additional, more abstract statement notes that the attention computation follows the softmax of the product \\(QK^{\\top}\\) and therefore requires \\(\\mathcal{O}(N^{2}d)\\) FLOPs, where \\(N\\) is the sequence length and \\(d\\) the head dimension.",
+      "cites": [
+        "Pcecd6448635a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "In contrast, the original Transformer paper (“Attention Is All You Need”) does not provide a formula or method for estimating FLOPs in the evidence set.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "No passage describes a FLOP accounting approach, nor does it reference the Megatron‑LM style calculation used later.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Consequently, based on the available sources, the FLOP estimation methodology for the Transformer paper cannot be established  (absence of relevant content).",
+      "cites": [
+        "P5161f085f285"
+      ],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

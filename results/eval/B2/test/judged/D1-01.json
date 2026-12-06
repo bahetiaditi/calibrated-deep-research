@@ -1,0 +1,85 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:test:D1-01:a0",
+  "record_finished_at": "2026-12-05T17:54:27+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies the false premise in the user's question and explains that LoRA does not add inference latency because it can be merged into the base weights, unlike adapter layers."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA does not inherently increase inference latency; the method can be applied without any extra runtime cost, unlike many adapter‑based approaches that introduce measurable overhead.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The original LoRA paper explicitly notes that, “unlike adapters, [LoRA] … no additional inference latency”.",
+      "cites": [
+        "P0efddc1f0a3f",
+        "Pe8d5b646c220"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Empirical latency measurements confirm this claim: a table of forward‑pass timings for GPT‑2 medium shows LoRA’s latency is comparable to the baseline, while two adapter variants (Adapter L and Adapter H) incur 2–3 % and up to 30 % slower inference respectively.",
+      "cites": [
+        "P44e748cd17e5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The reason LoRA can avoid latency is that its low‑rank updates are added in parallel to the frozen weight matrix and the two outputs are summed coordinate‑wise.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Because the pretrained weight matrix \\(W_0\\) remains unchanged, the combined weight \\(W = W_0 + BA\\) can be pre‑computed and stored, allowing a single matrix multiplication at inference time.",
+      "cites": [
+        "Pe8d5b646c220"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "In contrast, adapter layers insert additional feed‑forward modules that must be evaluated for every token, directly increasing the number of operations per forward pass.",
+      "cites": [
+        "P44e748cd17e5"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 6,
+      "sentence": "If a deployment were to keep the LoRA matrices separate rather than merging them, the extra low‑rank multiplication \\(BAx\\) would add a small amount of compute, potentially causing a modest latency increase.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "However, the standard practice—merging the low‑rank product into the base weight—eliminates this overhead, which is why the literature reports no extra latency for LoRA while adapters do.",
+      "cites": [
+        "P0efddc1f0a3f",
+        "P44e748cd17e5",
+        "Pe8d5b646c220"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

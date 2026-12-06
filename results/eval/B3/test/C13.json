@@ -1,0 +1,53 @@
+{
+  "id": "C13",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Retrieval-augmented models exist",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe retrieval-augmented generation as a technique that combines a parametric model with external memory, confirming such models exist.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c17b0dda383",
+          "P0e4dd708cbd6",
+          "P376cfa74986a"
+        ]
+      },
+      {
+        "text": "Models store knowledge in their parameters",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence states that large pre-trained language models store factual knowledge in their parameters.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P8c34ece2e39c",
+          "P8610633df871"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:C13",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Retrieval‑augmented models are built on top of large pre‑trained language models that already encode a substantial amount of factual knowledge in their parameters, a fact repeatedly documented in the literature on parametric memory [P8c34ece2e39c][Pb353a5407096]. The RAG architecture explicitly combines this parametric knowledge with a non‑parametric document store that is accessed at inference time, treating the retrieved passage as a latent variable that conditions the generator [P8c34ece2e39c][P376cfa74986a][P46c165b10982]. Because the generator remains a standard seq2seq transformer (e.g., BART or T5), it continues to draw on its internal weight‑based representations when producing text, even after the retrieved context is appended [P941e15179e5b][P22d32c40be05]. \n\nHybrid models are motivated by the limitations of purely parametric systems—such as difficulty updating knowledge, lack of provenance, and hallucinations—and they aim to “address some of these issues because knowledge can be directly revised and expanded, and accessed knowledge can be inspected” [Pb353a5407096]. However, the same sources emphasize that the parametric component is not discarded; rather, it is “grounded” by the external documents, meaning the model still relies on its internal knowledge base to interpret the retrieved text and to generate fluent output [P0e4dd708cbd6][P4c17b0dda383]. Consequently, while retrieval can reduce the burden on the model’s stored facts—especially for up‑to‑date or domain‑specific information—it does not eliminate the dependence on the parameters that encode language structure, reasoning patterns, and a core set of world facts [P7b5f388f4fcc][P22d32c40be05]. \n\nIn sum, retrieval‑augmented models continue to depend on the knowledge embedded in their own parameters, using external retrieval to supplement and correct that knowledge rather than to replace it entirely [P8c34ece2e39c][Pb353a5407096][P22d32c40be05].",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.9,
+  "confidence_reason": "The answer accurately reflects the consensus that retrieval-augmented models still rely on parametric knowledge while using external retrieval to supplement it",
+  "derived_from": "agent:test:C13:a0"
+}

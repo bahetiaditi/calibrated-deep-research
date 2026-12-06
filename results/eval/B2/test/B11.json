@@ -1,0 +1,69 @@
+{
+  "id": "B11",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 has a known efficiency on A100 GPUs",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 reports FlashAttention‑2 reaching 50–73% of theoretical peak FLOPs on A100 GPUs, providing explicit efficiency numbers.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3d0e7601963b"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 was evaluated on H100 GPUs and its efficiency on H100 is lower than its efficiency on A100",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 and P05 state that FlashAttention‑2 attains only about 35% utilization on H100 GPUs, which is lower than its 50–73% utilization on A100.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb9ecc35028e4",
+          "P39f68425d53e"
+        ]
+      },
+      {
+        "text": "FlashAttention-3 exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 mentions FlashAttention v3, confirming its existence.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb9ecc35028e4"
+        ]
+      },
+      {
+        "text": "FlashAttention-3 achieved a measurable performance on H100 GPUs",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P08 reports FlashAttention‑3 achieving a peak of 740 TFLOPs/s (~75% of H100 peak) on H100 GPUs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pba73220f2046"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:B11",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "FlashAttention‑2, which attains 50‑73 % of the theoretical FP16/BF16 peak on Ampere‑based A100 GPUs, reaches only about 35 % of the H100’s peak when run on Hopper hardware[Pb9ecc35028e4]. The shortfall is not due to a fundamental algorithmic limitation but to the fact that FlashAttention‑2 was designed before the Hopper‑specific architectural features were available, and therefore does not exploit them. In particular, it lacks the asynchrony of Tensor‑Core operations, the new Tensor Memory Access (TMA) pathways, and warp‑specialized scheduling that can overlap computation with data movement on H100. Because these capabilities remain unused, the kernel becomes memory‑bound and cannot approach the higher arithmetic intensity that Hopper offers[P39f68425d53e].\n\nFlashAttention‑3 was introduced to close this gap. By incorporating three Hopper‑oriented techniques—(1) asynchronous Tensor‑Core execution combined with TMA to overlap compute and transfers, (2) warp‑specialization that lets different warps handle distinct phases of the attention pipeline, and (3) interleaving block‑wise matrix‑multiply with the soft‑max step—the new implementation dramatically raises utilization. On an H100, FlashAttention‑3 reaches roughly 740 TFLOP/s in FP16/BF16, which corresponds to about 75 % of the device’s peak, and even attains ~1.2 PFLOP/s in FP8, a 1.3× improvement over FP16 throughput[P6909801b5b6f]. These results show that, once the Hopper‑specific asynchrony and data‑movement optimizations are applied, attention can approach the efficiency of optimized GEMM kernels on the newer GPU generation.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:B11:a0"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "B15",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Parametric-only language models exist.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes parametric-only seq2seq baselines and models that operate without external memory.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P179f4a6db00a"
+        ]
+      },
+      {
+        "text": "Parametric-only language models must be retrained to learn new facts.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence states that adding new parametric knowledge requires fine‑tuning, implying retraining is necessary for parametric‑only models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf0e05c90edf7"
+        ]
+      },
+      {
+        "text": "Retrieval-augmented language models exist.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence introduces Retrieval‑Augmented Generation models that combine parametric and non‑parametric memory.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P179f4a6db00a"
+        ]
+      },
+      {
+        "text": "Retrieval-augmented language models need not be retrained to learn new facts.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explains that RAG can update knowledge via retrieval without retraining the underlying model.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P479abd294eb9"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B15",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Large language models that rely solely on their internal parameters encode factual knowledge directly in the weights of the network, so any change to that knowledge requires adjusting those weights through additional training [P8c34ece2e39c]. Because the stored facts are distributed across millions or billions of parameters, the only way to incorporate new information is to perform fine‑tuning or full retraining, which updates the relevant weight sub‑spaces [P8c34ece2e39c]. This makes “updating world knowledge” an open research problem for purely parametric systems, as the model cannot simply ingest a new fact without altering its parameter matrix [P8c34ece2e39c].\n\nRetrieval‑augmented generation (RAG) models address this limitation by pairing a pre‑trained seq2seq generator with an explicit, non‑parametric memory that indexes external documents such as Wikipedia [P179f4a6db00a]. The non‑parametric component is a dense vector index accessed by a neural retriever, and it can be refreshed or expanded with newly added passages without modifying the generator’s parameters [P179f4a6db00a]. Consequently, when a new fact appears in the indexed corpus, the retriever can surface it at inference time, allowing the model to produce up‑to‑date, grounded answers without any further weight updates [P179f4a6db00a].\n\nEmpirically, RAG systems generate language that is more specific, diverse, and factually accurate than a comparable parametric‑only seq2seq baseline, demonstrating that external memory can supply current knowledge more effectively than static parameters [P179f4a6db00a]. In sum, parametric‑only models must be retrained because their knowledge is baked into immutable weights, whereas retrieval‑augmented models can remain unchanged and still learn new facts simply by updating the external index they query [P8c34ece2e39c][P179f4a6db00a].",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.0,
+  "av_inputs": {
+    "fraction_resolved": 0.0,
+    "verified_fraction": 0.5
+  },
+  "derived_from": "agent:test:B15:a0"
+}

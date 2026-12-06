@@ -1,0 +1,60 @@
+{
+  "id": "B13",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A state space model exists as a defined concept",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages define state space models as a class of models for dynamic systems, establishing the concept exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P810add35da09",
+          "P3b1f16eb494c"
+        ]
+      },
+      {
+        "text": "An S4 formulation exists that is related to state space models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence states that Structured State Space (S4) models are a recent class of sequence models broadly related to classical state space models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pd9d54fa5ba92"
+        ]
+      },
+      {
+        "text": "The S4 formulation can be transformed into a computation that a neural network can perform",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The S4 formulation is described with discrete parameters and is noted to be a standalone sequence transformation that can be incorporated into end‑to‑end neural network architectures.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pcdd4f800bbbe",
+          "P6b178c3d1622"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:B13",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "A state space model is a mathematical framework that describes how a system’s internal (latent) state evolves over time in response to inputs, typically using differential or difference equations, and can be viewed as any recurrent process with a hidden state [P3b1f16eb494c][P810add35da09]. In engineering and statistics this formulation underlies Kalman filters, hidden Markov models, linear dynamical systems, dynamic causal modeling, and Markov decision processes, illustrating its broad applicability across control, signal processing, and reinforcement learning [P3b1f16eb494c]. The core idea is that the current state is a function of the previous state and the new input, so the model naturally captures temporal dependencies [Pd9e980fc714b].\n\nStructured state space models (S4) adapt the classic state‑space formulation for deep learning by specifying a continuous‑time linear system with matrices A, B, C and a discretization step Δ, then converting the recurrence into a convolution‑like operation that can be evaluated with linear‑time algorithms [Pd9d54fa5ba92][Pd9e980fc714b]. Because the parameters (Δ, A, B, C) are constant across time, the system is time‑invariant, which permits the use of clever alternate computation paths that avoid materializing the full D·N hidden state and instead rely on a pre‑computed kernel applied to the input sequence [Pd9d54fa5ba92]. This kernel can be expressed as a matrix multiplication or 1‑D convolution, making the S4 layer differentiable and directly implementable as a neural‑network module that participates in back‑propagation [Pd9d54fa5ba92][Pf09ecaa6be0b]. \n\nA hardware‑aware algorithm further exploits the memory hierarchy of modern GPUs to compute the kernel efficiently, achieving O(L) time and memory scaling with sequence length L, which is essential for training long‑sequence models at scale [Pf09ecaa6be0b]. When embedded in architectures such as Mamba, the S4 layer provides context‑dependent reasoning without attention while retaining the ability to learn representations through gradient descent, thereby turning the abstract state‑space recurrence into a practical neural computation [Pc82a1cede949].",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:B13:a0"
+}

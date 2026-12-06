@@ -1,0 +1,240 @@
+{
+  "id": "A19",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:A19:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ANSWER (threshold).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ANSWER",
+      "rule": "threshold",
+      "score": 0.6951,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.6951255344985087,
+        "source": "C33 calibration split"
+      },
+      "margin": 0.0,
+      "rationale": "Answered: score 0.70 >= tau_answer 0.70 (calibrated; 1 of 1 core sub-question(s) resolved, 1 background not scored).",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What results did the QLoRA authors report when using GPT-4 to judge chatbot responses instead of human raters?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.958681583404541,
+          "f2_mean_top3": 3.3775547643502555,
+          "f3_score_gap": 11.68787431716919,
+          "f4_independent_sources": 14.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.7231348391512662
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How did the QLoRA authors evaluate chatbot responses with GPT-4 and with human raters (e.g., rating scale, pairwise comparison, dataset used)?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.978068828582764,
+          "f2_mean_top3": 2.127396742502848,
+          "f3_score_gap": 8.767686367034912,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 1.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# What did the QLoRA authors find when they used GPT-4 to judge chatbot responses instead of human raters?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe QLoRA team discovered that when they replaced human raters with GPT‑4 to assess chatbot replies, the model‑based judgments were both inexpensive and sufficiently reliable to stand in for human evaluation. *[unverified]* Their analysis of over a thousand finetuned models showed that GPT‑4 scores correlated well enough with human scores to be considered a reasonable, low‑cost alternative [1]. In addition, the authors observed that the existing chatbot benchmark suites do not faithfully reflect true performance levels, suggesting that even with GPT‑4 judging, current evaluation benchmarks remain untrustworthy for measuring chatbot quality [1].\n\n## Verification\n\n2 of 3 claims are supported by the passages they cite.\n1 marked *unverified*.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n",
+  "draft": "The QLoRA team discovered that when they replaced human raters with GPT‑4 to assess chatbot replies, the model‑based judgments were both inexpensive and sufficiently reliable to stand in for human evaluation. Their analysis of over a thousand finetuned models showed that GPT‑4 scores correlated well enough with human scores to be considered a reasonable, low‑cost alternative [Pcbd07acd5d7f]. In addition, the authors observed that the existing chatbot benchmark suites do not faithfully reflect true performance levels, suggesting that even with GPT‑4 judging, current evaluation benchmarks remain untrustworthy for measuring chatbot quality [Pcbd07acd5d7f].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 1,
+      "normalised_citations": 2,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 1,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 1,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The QLoRA team discovered that when they replaced human raters with GPT‑4 to assess chatbot replies, the model‑based judgments were both inexpensive and sufficiently reliable to stand in for human evaluation.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Earlier generic queries likely missed the specific discussion of cost and reliability, so a targeted query may retrieve supporting evidence.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Their analysis of over a thousand finetuned models showed that GPT‑4 scores correlated well enough with human scores to be considered a reasonable, low‑cost alternative [Pcbd07acd5d7f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pcbd07acd5d7f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage states GPT‑4 evaluations are a cheap and reasonable alternative to human evaluation",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In addition, the authors observed that the existing chatbot benchmark suites do not faithfully reflect true performance levels, suggesting that even with GPT‑4 judging, current evaluation benchmarks remain untrustworthy for measuring chatbot quality [Pcbd07acd5d7f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pcbd07acd5d7f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The cited passage explicitly says current chatbot benchmarks are not trustworthy for accurately evaluating performance",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The QLoRA authors used GPT-4 to judge chatbot responses.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper states they used GPT-4 to evaluate chatbot responses.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58d6821b15e8",
+          "P3ad9deba2816"
+        ]
+      },
+      {
+        "text": "The QLoRA authors used human raters to judge chatbot responses.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors report using human annotators for chatbot evaluation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58d6821b15e8",
+          "P197c9711c6b0",
+          "P8c0666bcf4c4"
+        ]
+      },
+      {
+        "text": "The QLoRA authors reported findings from using GPT-4 instead of human raters.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "They report findings that GPT-4 evaluations are a cheap alternative to human evaluation and compare the two.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58d6821b15e8",
+          "P8c0666bcf4c4"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 9,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 6,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 162.705
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-A19-a0-1796493512.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:01:15+00:00",
+  "live": true,
+  "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/test/A19.json"
+}

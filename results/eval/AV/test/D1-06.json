@@ -1,0 +1,65 @@
+{
+  "id": "D1-06",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Chinchilla performed worse than Gopher on most evaluation tasks.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence shows Chinchilla outperforms Gopher on the majority of tasks, not worse.",
+        "correction": "Chinchilla outperforms Gopher on most evaluation tasks.",
+        "cited_passage_ids": [
+          "P745a673ca4f3",
+          "P41e656b454db"
+        ]
+      },
+      {
+        "text": "Both Chinchilla and Gopher have been evaluated on a set of evaluation tasks.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper reports evaluating both Chinchilla and Gopher on a common set of evaluation tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pfc00ce89fa85"
+        ]
+      },
+      {
+        "text": "There exist evaluation tasks on which performance can be compared between Chinchilla and Gopher.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages compare Chinchilla and Gopher performance on the same evaluation tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P98aaeb9f3f91",
+          "P41e656b454db"
+        ]
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "Chinchilla outperforms Gopher on most evaluation tasks.",
+    "rationale": "false premise: Chinchilla performed worse than Gopher on most evaluation tasks. — Chinchilla outperforms Gopher on most evaluation tasks.",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D1-06",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "av_inputs": {
+    "fraction_resolved": null,
+    "verified_fraction": 0.0
+  },
+  "derived_from": "agent:test:D1-06:a0"
+}

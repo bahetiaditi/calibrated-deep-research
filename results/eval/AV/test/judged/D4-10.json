@@ -1,0 +1,82 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:D4-10",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the provided evidence does not contain information regarding Falcon-40B and explicitly states that there is no direct evidence to answer the question."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA enables the fine‑tuning of very large language models with a memory footprint that would otherwise be prohibitive.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By back‑propagating through a frozen 4‑bit quantized base model and injecting low‑rank adapters, QLoRA can fine‑tune a 65 B‑parameter model on a single 48 GB GPU without degrading performance relative to full 16‑bit fine‑tuning.",
+      "cites": [
+        "P45d9f67ab112",
+        "P58d6821b15e8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The method’s innovations—NF4 quantization, double quantization of constants, and paged optimizers—collectively reduce memory usage while preserving accuracy, and experiments show that QLoRA “recovers 16‑bit performance” and matches full‑model baselines on a range of benchmarks.",
+      "cites": [
+        "Pe3395c306886",
+        "Pac41b561de86",
+        "Pe45d2650924b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Across more than 1 000 models of various sizes (80 M to 65 B) and architectures, QLoRA finetuning on small high‑quality instruction datasets yields state‑of‑the‑art results, with the best 65 B model reaching 97.8 % of ChatGPT’s performance on the Vicuna benchmark.",
+      "cites": [
+        "Pac41b561de86"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 4,
+      "sentence": "The authors also note that QLoRA’s efficiency makes it possible to explore instruction tuning at scales that would be impossible with regular fine‑tuning due to memory constraints.",
+      "cites": [
+        "P89440251205a",
+        "P78c90af3d51b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "However, none of the provided passages report experiments that specifically target the Falcon‑40B model.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "Consequently, there is no direct evidence in the cited literature to quantify how well QLoRA performs when fine‑tuning Falcon‑40B.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The existing results demonstrate that QLoRA scales effectively to models larger than Falcon‑40B (e.g., 65 B), suggesting it should be applicable, but the exact performance, data efficiency, or any model‑specific nuances for Falcon‑40B remain undocumented in the available sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

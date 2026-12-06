@@ -1,0 +1,125 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B24",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA changes a pretrained model by keeping the original weight matrices fixed and adding a pair of low‑rank matrices to each targeted layer, so that the effective weight becomes W + BA where r ≪ min(d,k).",
+      "cites": [
+        "P32f4ecc78d46",
+        "P364fd276edbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Because only the small matrices A and B are updated, the number of trainable parameters can drop by four orders of magnitude compared with full fine‑tuning, and GPU memory use falls by a factor of three.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The low‑rank update captures the intrinsic dimension of the weight change, allowing a tiny adapter to steer the model toward a new task while preserving the bulk of the pretrained knowledge.",
+      "cites": [
+        "P32f4ecc78d46",
+        "P364fd276edbd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "LoRA modules can be attached to selected weight groups—most commonly the query and value projections in the attention block—so that task‑specific behavior is introduced by altering only those attention pathways.",
+      "cites": [
+        "Pca6c7f9e53dc",
+        "Pf4d9477389ee",
+        "P9c4ed0ca50cc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Multiple adapters can coexist with a shared frozen backbone, enabling rapid task switching by swapping the A and B matrices without re‑loading a full fine‑tuned model.",
+      "cites": [
+        "P91995c1f3443"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "At inference the adapters are merged into the frozen weights, incurring no extra latency.",
+      "cites": [
+        "P91995c1f3443"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "RAG alters a pretrained model’s behavior through a non‑parametric memory rather than by changing its internal parameters.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "A RAG system pairs a pre‑trained seq2seq generator with a dense vector index of external documents (e.g., Wikipedia) that is queried by a pre‑trained neural retriever; the retrieved passages are fed into the generator as additional context.",
+      "cites": [
+        "P8c34ece2e39c",
+        "P179f4a6db00a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Because the generator’s weights remain frozen, the model’s output is steered by the retrieved text rather than by weight updates, allowing the system to incorporate up‑to‑date factual information without re‑training the parametric component.",
+      "cites": [
+        "P8c34ece2e39c"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 9,
+      "sentence": "The conditioning can be static across the whole output or dynamic per token, and experiments show that RAG produces more specific, diverse, and factual language than a comparable parametric‑only baseline.",
+      "cites": [
+        "P179f4a6db00a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "This architecture also provides provenance for generated answers, addressing the need for explainable and updatable knowledge without modifying the underlying model parameters.",
+      "cites": [
+        "P8c34ece2e39c"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

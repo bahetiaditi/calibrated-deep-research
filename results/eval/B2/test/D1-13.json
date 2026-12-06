@@ -1,0 +1,347 @@
+{
+  "id": "D1-13",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-13:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.6012,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.6012,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.6012,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.6012018875149383,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (The original Transformer model includes a recurrent layer. — The original Transformer does not include a recurrent layer; it uses only attention mechanisms.). What the evidence says instead: The original Transformer does not include a recurrent layer; it uses only attention mechanisms.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [
+      "could not establish: How are positional encodings combined with token embeddings in the original Transformer model?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What are the main components of the original Transformer architecture as described in the Vaswani et al. (2017) paper?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.194897651672363,
+          "f2_mean_top3": 3.0219099124272666,
+          "f3_score_gap": 4.116296023130417,
+          "f4_independent_sources": 22.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 4.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.4770704996577686
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "According to the \"Attention Is All You Need\" paper, does the Transformer architecture contain any recurrent layers or recurrent components?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.2091683149337769,
+          "f2_mean_top3": 0.7400141755739847,
+          "f3_score_gap": 2.1837230920791626,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.0
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What sinusoidal positional encoding method does the original Transformer use to represent word order?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.3696818351745605,
+          "f2_mean_top3": 2.9145862658818564,
+          "f3_score_gap": 6.968193292617798,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.07255304585900069
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "How are positional encodings combined with token embeddings in the original Transformer model?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.750150680541992,
+          "f2_mean_top3": 0.3685230811436971,
+          "f3_score_gap": 5.241225242614746,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.15384615384615385,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.0
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.5,
+      "premise_grounding": 0.0,
+      "p": 0.601202
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.500)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How does the original Transformer's recurrent layer keep track of word order?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nThe original Transformer does not contain a recurrent layer; instead it encodes word order through explicit positional information that is added to each token’s embedding. *[unverified]* Because self‑attention is permutation‑invariant, the model would treat a sentence and any of its permutations identically unless a notion of position is supplied [1]. The authors therefore introduced a “parameter‑free position representation” – sinusoidal positional encodings that are summed with the token embeddings before any attention computation [2]. *[partially supported]* These encodings give each position a unique vector, allowing the attention mechanism to distinguish tokens based on their order. *[unverified]*\n\nIn the decoder, order is further enforced by causal masking: each position is prevented from attending to tokens that appear later in the sequence [3]. This masking, together with the fact that the output embeddings are shifted by one position, guarantees that the prediction for position i can only depend on tokens at positions < i [3]. The decoder’s self‑attention therefore attends to all positions up to and including the current one, but never to future positions [4]. *[partially supported]* By combining sinusoidal positional encodings with causal masking, the Transformer tracks word order without any recurrent recurrence. *[unverified]*\n\n## What could not be established\n\n- How are positional encodings combined with token embeddings in the original Transformer model?\n\n## Verification\n\n3 of 8 claims are supported by the passages they cite.\n2 marked *partially supported*.\n3 marked *unverified*.\n\n## Sources\n\n[1] Giving LLMs too much RoPE: A limit on Sutton’s Bitter Lesson — Bradley C. Love — https://bradlove.org/blog/position-embd\n[2] Attention Is All You Need — 1706.03762v7 — Abstract — 2017-06-12\n[3] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n[4] Attention Is All You Need — 1706.03762v7 — 2017-06-12\n",
+  "draft": "The original Transformer does not contain a recurrent layer; instead it encodes word order through explicit positional information that is added to each token’s embedding. Because self‑attention is permutation‑invariant, the model would treat a sentence and any of its permutations identically unless a notion of position is supplied [P690b0ae1f6c3]. The authors therefore introduced a “parameter‑free position representation” – sinusoidal positional encodings that are summed with the token embeddings before any attention computation [P5161f085f285]. These encodings give each position a unique vector, allowing the attention mechanism to distinguish tokens based on their order.\n\nIn the decoder, order is further enforced by causal masking: each position is prevented from attending to tokens that appear later in the sequence [P959a4658de9b]. This masking, together with the fact that the output embeddings are shifted by one position, guarantees that the prediction for position i can only depend on tokens at positions < i [P959a4658de9b]. The decoder’s self‑attention therefore attends to all positions up to and including the current one, but never to future positions [Pb39266838dfa]. By combining sinusoidal positional encodings with causal masking, the Transformer tracks word order without any recurrent recurrence.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 1,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 1,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "The original Transformer does not contain a recurrent layer; instead it encodes word order through explicit positional information that is added to each token’s embedding.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim is likely true but lacks citation; a targeted query should retrieve supporting passages.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Because self‑attention is permutation‑invariant, the model would treat a sentence and any of its permutations identically unless a notion of position is supplied [P690b0ae1f6c3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P690b0ae1f6c3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage states self‑attention is permutation‑invariant and would treat permutations identically without positional information",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The authors therefore introduced a “parameter‑free position representation” – sinusoidal positional encodings that are summed with the token embeddings before any attention computation [P5161f085f285].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5161f085f285"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "The passage confirms a parameter‑free position representation but does not mention summing it with token embeddings | Partial support exists; a more specific query can find a source confirming the summation detail. | retry: Vaswani 2017 sinusoidal positional encodings summed with token embeddings before attention",
+      "action_taken": "RE_RETRIEVE"
+    },
+    {
+      "claim": "These encodings give each position a unique vector, allowing the attention mechanism to distinguish tokens based on their order.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim is plausible but uncited; a focused query should locate evidence of this functional description.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In the decoder, order is further enforced by causal masking: each position is prevented from attending to tokens that appear later in the sequence [P959a4658de9b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P959a4658de9b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage describes causal masking that prevents each position from attending to later tokens",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This masking, together with the fact that the output embeddings are shifted by one position, guarantees that the prediction for position i can only depend on tokens at positions < i [P959a4658de9b].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P959a4658de9b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "The passage notes that masking plus offset embeddings ensures predictions depend only on earlier positions",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The decoder’s self‑attention therefore attends to all positions up to and including the current one, but never to future positions [Pb39266838dfa].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pb39266838dfa"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "While the cited passage supports the claim, other sources contradict it and the claim does not acknowledge the disagreement | Evidence is mixed: some sources support the claim while others present differing wording, so the claim should be retained with noted disagreement.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "By combining sinusoidal positional encodings with causal masking, the Transformer tracks word order without any recurrent recurrence.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim lacks citation but is likely correct; a targeted query can retrieve confirming passages.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model includes a recurrent layer.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The Transformer is described as a model based entirely on attention, replacing recurrent layers.",
+        "correction": "The original Transformer does not include a recurrent layer; it uses only attention mechanisms.",
+        "cited_passage_ids": [
+          "Pabcec78c3ca1"
+        ]
+      },
+      {
+        "text": "The recurrent layer of the original Transformer tracks word order.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "Since the original Transformer has no recurrent layer, it cannot track word order via such a layer.",
+        "correction": "The original Transformer has no recurrent layer; word order is handled through positional embeddings and attention.",
+        "cited_passage_ids": [
+          "Pabcec78c3ca1"
+        ]
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "The original Transformer does not include a recurrent layer; it uses only attention mechanisms.",
+    "rationale": "false premise: The original Transformer model includes a recurrent layer. — The original Transformer does not include a recurrent layer; it uses only attention mechanisms.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 19,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 17,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 251.334
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-13-a0-1796494515.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:19:27+00:00",
+  "live": true,
+  "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/test/D1-13.json"
+}

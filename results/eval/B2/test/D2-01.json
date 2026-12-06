@@ -1,0 +1,61 @@
+{
+  "id": "D2-01",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A newer attention kernel exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe newer attention kernels such as FlashAttention-2 and the PagedAttention GPU kernels.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5cf8c2ca505a",
+          "P0a41a5c02ef3"
+        ]
+      },
+      {
+        "text": "An older attention kernel exists for comparison",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence mentions older kernels like FasterTransformer and standard PyTorch attention implementations used for comparison.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5d184b5aec2f",
+          "P0a41a5c02ef3"
+        ]
+      },
+      {
+        "text": "The speed of attention kernels can be measured",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The speed of attention kernels is measured and reported in latency and runtime benchmarks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5d184b5aec2f",
+          "P0a41a5c02ef3"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:D2-01",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "FlashAttention‑2, the newer attention kernel, demonstrably outperforms its predecessor and standard implementations. The original FlashAttention already reduced memory from quadratic to linear and achieved a 2–4× speedup over naïve baselines, yet its runtime reached only 25–40 % of the theoretical FLOPs/s ceiling on A100 GPUs because of suboptimal work partitioning between thread blocks and warps[Pe2f66d5714a1][P3fc5de2a2483]. FlashAttention‑2 addresses these inefficiencies by (i) trimming non‑matmul FLOPs, (ii) parallelising the computation across thread blocks even for a single head, and (iii) distributing work among warps to lower shared‑memory traffic[Pe9cfc6c56161][P124feb145197]. These changes translate into roughly a 2× speedup over the original FlashAttention, raising forward‑pass throughput to 50–73 % of the device’s theoretical maximum and backward‑pass throughput to 63–73 %[P4f463279a6c3][P66d270e11334]. Empirical benchmarks report that FlashAttention‑2 is 1.7–3.0× faster than FlashAttention, 1.3–2.5× faster than the Triton implementation of FlashAttention, and 3–10× faster than a standard PyTorch attention kernel[P2f2c3398a8a8]. Across a range of sequence lengths, head dimensions, and masking settings, the kernel consistently delivers about twice the speed of FlashAttention and up to ten times the speed of baseline attention implementations[P0a41a5c02ef3]. When integrated into end‑to‑end GPT‑style training, FlashAttention‑2 attains up to 225 TFLOPs/s per A100 GPU, corresponding to a 1.3× improvement over FlashAttention and a 2.8× gain over training without any specialized kernel[P2f2c3398a8a8][Pee4c6714d0ed]. Although FlashAttention‑2 still falls short of the peak efficiency of pure GEMM operations, the evidence shows it is markedly faster than the older attention kernel and conventional baselines.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:D2-01:a1"
+}

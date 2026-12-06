@@ -1,0 +1,86 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:D2-01",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provides a confident, definitive answer despite the question being underspecified regarding which kernels, hardware, and conditions are being compared."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2, the newer attention kernel, demonstrably outperforms its predecessor and standard implementations.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The original FlashAttention already reduced memory from quadratic to linear and achieved a 2–4× speedup over naïve baselines, yet its runtime reached only 25–40 % of the theoretical FLOPs/s ceiling on A100 GPUs because of suboptimal work partitioning between thread blocks and warps.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "FlashAttention‑2 addresses these inefficiencies by (i) trimming non‑matmul FLOPs, (ii) parallelising the computation across thread blocks even for a single head, and (iii) distributing work among warps to lower shared‑memory traffic.",
+      "cites": [
+        "Pe9cfc6c56161",
+        "P124feb145197"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "These changes translate into roughly a 2× speedup over the original FlashAttention, raising forward‑pass throughput to 50–73 % of the device’s theoretical maximum and backward‑pass throughput to 63–73 %.",
+      "cites": [
+        "P4f463279a6c3",
+        "P66d270e11334"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Empirical benchmarks report that FlashAttention‑2 is 1.7–3.0× faster than FlashAttention, 1.3–2.5× faster than the Triton implementation of FlashAttention, and 3–10× faster than a standard PyTorch attention kernel.",
+      "cites": [
+        "P2f2c3398a8a8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Across a range of sequence lengths, head dimensions, and masking settings, the kernel consistently delivers about twice the speed of FlashAttention and up to ten times the speed of baseline attention implementations.",
+      "cites": [
+        "P0a41a5c02ef3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "When integrated into end‑to‑end GPT‑style training, FlashAttention‑2 attains up to 225 TFLOPs/s per A100 GPU, corresponding to a 1.3× improvement over FlashAttention and a 2.8× gain over training without any specialized kernel.",
+      "cites": [
+        "P2f2c3398a8a8",
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Although FlashAttention‑2 still falls short of the peak efficiency of pure GEMM operations, the evidence shows it is markedly faster than the older attention kernel and conventional baselines.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

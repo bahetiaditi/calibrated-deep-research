@@ -1,0 +1,68 @@
+{
+  "id": "B08",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA is a parameter-efficient fine-tuning method used in neural networks.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly describes LoRA as an efficient adaptation strategy, i.e., a parameter‑efficient fine‑tuning method.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P12b2e107c0cc"
+        ]
+      },
+      {
+        "text": "Adapter layers are a parameter-efficient fine-tuning method used in neural networks.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 notes that many works have proposed inserting adapter layers as a parameter‑efficient adaptation technique.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pfe8be205663e"
+        ]
+      },
+      {
+        "text": "LoRA has an inference cost that can be measured.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P11 states that LoRA introduces no inference latency, implying its inference cost is defined (zero) and thus measurable.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P91995c1f3443"
+        ]
+      },
+      {
+        "text": "Adapter layers have an inference cost that can be measured.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P12 provides measured inference latency values for adapter layers, showing that their inference cost can be quantified.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P44e748cd17e5"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:B08",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "LoRA inserts low‑rank matrices into the frozen transformer layers and therefore adds only a tiny fraction of extra parameters to the model. The original LoRA paper notes that the method “greatly reduces the number of trainable parameters” and cuts the GPU memory requirement by a factor of three compared with full fine‑tuning [P84c1e1634e66][P2646ca0395b3]. Because the added matrices are low‑rank, the additional arithmetic at inference time is limited to a small matrix‑multiply per adapted projection. In a systematic latency study of a retrieval‑augmented generation system, the authors measured inference latency and memory for dozens of LoRA configurations on Llama‑3 models and reported that the LoRA adapters “acting only on the q and v attention projections consistently dominate the front” of the latency‑memory trade‑off curve [P9ab76ff0f5f3]. Although the study does not give absolute latency numbers, the fact that LoRA‑only configurations are evaluated alongside the base model implies that the extra cost is modest enough to be considered in a Pareto analysis.\n\nThe term “adapter layers” is often used to refer to any parameter‑efficient fine‑tuning module, including the low‑rank adapters that LoRA implements [Pd2c651aad52d]. However, the evidence set does not contain any measurement of inference cost for alternative adapter designs (e.g., bottleneck adapters, prefix‑tuning, or other PEFT modules). The only quantitative memory discussion for LoRA during training is that the LoRA weights occupy only a few megabytes (≈26 MB) while activation gradients dominate the memory budget [Pa461eadefdee]; this highlights that the static storage cost of the adapters is negligible, but it does not translate directly into inference‑time overhead.\n\nConsequently, the available evidence supports the view that LoRA’s low‑rank adapters impose a very small inference‑time burden relative to the frozen base model, as reflected by modest latency increases in empirical evaluations [P9ab76ff0f5f3]. In contrast, there is no reported data on the inference cost of other adapter layer families, so a direct comparison cannot be drawn from the current literature. The missing measurements of latency, FLOPs, or memory for non‑LoRA adapters constitute a gap that would need to be filled to answer the question more comprehensively.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:B08:a0"
+}

@@ -1,0 +1,93 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D2-08",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that the optimal number of documents is not universal and must be determined empirically based on specific application trade-offs between quality and resource constraints."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Retrieval‑augmented generation (RAG) systems retrieve a fixed‑size set of documents, denoted “top‑K”, before the generator conditions on them.",
+      "cites": [
+        "P5bd9ede138b1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The generator then either marginalises over a single document for the whole output (RAG‑Sequence) or over a document for each token (RAG‑Token), both of which rely on the same top‑K list.",
+      "cites": [
+        "Pb0ae17ff75fc",
+        "P3b76f3ee9a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Because the retrieved set is a hyper‑parameter, the appropriate value of K is not prescribed by a single rule but must be chosen by weighing the trade‑offs that arise in practice.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Empirical work on a documentation‑grounded RAG assistant shows that increasing K can improve answer groundedness and correctness but also raises inference latency, memory consumption, and training cost.",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 4,
+      "sentence": "The same study reports that adapters acting only on the query‑ and value‑projections dominate the Pareto front, indicating that modest changes to the retrieval component (including the size of K) can have outsized effects on efficiency.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, the optimal K depends on the specific quality requirements (e.g., token‑level F1, groundedness) and the resource budget (latency, memory) of the deployment.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In the original DPR‑based retriever used for RAG, the top‑K documents are obtained by solving a maximum inner‑product search, which can be performed in sub‑linear time, making it feasible to increase K without prohibitive computational cost.",
+      "cites": [
+        "P5bd9ede138b1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "However, the marginal benefit of adding more documents diminishes once the most relevant items have been captured, and larger K values can introduce noise that harms generation quality.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Therefore, the answer to “how many documents should I retrieve?” is: retrieve a top‑K set, where K is tuned for the target application by balancing answer quality against latency and memory constraints.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The evidence does not prescribe a universal numeric value; instead, it recommends empirical selection of K based on the desired trade‑off between retrieval coverage and system efficiency.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

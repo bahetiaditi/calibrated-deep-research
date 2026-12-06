@@ -1,0 +1,103 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D2-03",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system failed to identify the ambiguous referent 'it' and instead provided a list of memory-saving statistics for various unrelated technologies."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 eliminates the quadratic memory growth of the attention matrix by recomputing intermediate tiles, turning the cost into a linear function of sequence length and thereby achieving “up to 10‑20× memory saving” compared with the naïve implementation.",
+      "cites": [
+        "P5cf8c2ca505a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The same linear‑memory property is highlighted in the original FlashAttention work, which frames the improvement as a shift from quadratic to linear memory usage.",
+      "cites": [
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Low‑Rank Adaptation (LoRA) cuts the VRAM needed for training large Transformers by roughly two‑thirds: on a GPT‑3‑175B model the required memory drops from 1.2 TB to 350 GB.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because LoRA stores only the low‑rank update matrices, the checkpoint size shrinks dramatically—from 350 GB to about 35 MB, a reduction of roughly 10 000×.",
+      "cites": [
+        "P1da7c92076c5"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Quantized finetuning with QLORA pushes the memory savings even further.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "For a 65 B‑parameter model, the GPU memory required for finetuning falls from more than 780 GB to under 48 GB, a reduction of more than 15×.",
+      "cites": [
+        "Pac41b561de86"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "QLORA’s double‑quantization step alone saves about 0.37 bits per parameter, which translates to roughly 3 GB less memory for a 65 B model.",
+      "cites": [
+        "P71eac611fba7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "WKVQuant targets the key/value cache of autoregressive Transformers, quantizing both weights and the cache to lower‑bit integers, but the paper does not provide explicit quantitative memory‑saving figures beyond the general claim that quantization “reduces memory consumption”.",
+      "cites": [
+        "Pc9990a996313"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Taken together, the reported techniques achieve memory reductions ranging from an order‑of‑magnitude decrease in checkpoint size (LoRA), through multi‑fold savings in training VRAM (FlashAttention‑2, LoRA, QLORA), to modest per‑parameter bit‑level savings in cache quantization (WKVQuant).",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 9,
+      "sentence": "The most concrete numbers are the 10‑20× saving of FlashAttention‑2, the 2/3 VRAM cut and 10 000× checkpoint compression of LoRA, and the >15× finetuning memory reduction of QLORA.",
+      "cites": [
+        "P5cf8c2ca505a",
+        "P1da7c92076c5",
+        "Pac41b561de86",
+        "P71eac611fba7"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

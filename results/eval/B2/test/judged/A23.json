@@ -1,0 +1,98 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A23",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Transformer was evaluated on the Wall Street Journal (WSJ) portion of the Penn Treebank and achieved an F1 score of 91.3 when trained only on the 40 K WSJ sentences, and 92.7 when trained in a semi‑supervised setting that added roughly 17 M high‑confidence sentences.",
+      "cites": [
+        "P2ca4c5cff8e3",
+        "Pb8e2a669a0eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "These results placed the model above most previously reported discriminative parsers—Vinyals & Kaiser (88.3 F1), Petrov et al.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "(90.4 F1), and Zhu et al.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "(90.4 F1)—but just shy of the best discriminative system, the Recurrent Neural Network Grammar (91.7 F1).",
+      "cites": [
+        "P2ca4c5cff8e3",
+        "Pb8e2a669a0eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "In the semi‑supervised regime the Transformer also outperformed the BerkeleyParser and other RNN sequence‑to‑sequence models, yet remained below the top generative approaches such as Dyer et al.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "(93.3 F1).",
+      "cites": [
+        "Pb8e2a669a0eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The authors describe the architecture used for these experiments as a four‑layer Transformer with a model dimension of 1024, trained on the WSJ data and, for the larger setting, on additional high‑confidence and BerkeleyParser corpora.",
+      "cites": [
+        "P5d1454f64698"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Notably, the model required no task‑specific tuning beyond the standard hyper‑parameters used for machine translation, yet still “generalizes well to English constituency parsing” and performs competitively even with limited training data.",
+      "cites": [
+        "P5161f085f285",
+        "Pb8e2a669a0eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus, the Transformer proved capable of achieving near‑state‑of‑the‑art parsing accuracy, surpassing many earlier discriminative parsers while falling short of the very highest scores reported by specialized RNN‑based grammars.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

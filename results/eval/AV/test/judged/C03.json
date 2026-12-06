@@ -1,0 +1,120 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:C03",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba’s selection mechanism replaces the uniform processing of all tokens in a sequence with a context‑dependent gating that decides which states to retain.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "This design yields several concrete benefits.",
+      "cites": [],
+      "label": "NOT_A_CLAIM"
+    },
+    {
+      "i": 2,
+      "sentence": "By discarding irrelevant intermediate information, the model can scale linearly in both computation and memory with sequence length, unlike quadratic‑cost attention, and inference requires only constant time per step because no cache of past elements is needed.",
+      "cites": [
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Empirically, the mechanism enables faster inference—about five times the throughput of comparably sized Transformers—and improves quality on dense modalities such as language, genomics, and audio, with the 3 B‑parameter Mamba matching or surpassing Transformers that are twice as large.",
+      "cites": [
+        "P702fb650b24e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "When the context length is increased, the selection mechanism continues to boost performance, whereas baseline models plateau or degrade, as shown by experiments that fix model size while varying sequence length.",
+      "cites": [
+        "Pdac40b76b815"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The ability to “selectively remember” relevant tokens also allows Mamba to solve synthetic tasks that require long‑range dependency tracking, such as induction‑head and copying benchmarks, and to extrapolate these solutions to sequences millions of tokens long.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "These advantages come with trade‑offs.",
+      "cites": [],
+      "label": "NOT_A_CLAIM"
+    },
+    {
+      "i": 7,
+      "sentence": "The selection step precludes the use of standard efficient convolution kernels that many SSM‑based models rely on; consequently the authors had to devise a hardware‑aware parallel algorithm for the recurrent mode to retain speed.",
+      "cites": [
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "This extra engineering effort reflects a cost in implementation complexity.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Moreover, the selection mechanism is a broader concept that can be applied to various architectures (RNNs, CNNs, different parameter choices), but its integration requires replacing the first multiplicative gate of the H3 block with an activation function and adding an SSM to the main branch, altering the conventional block design.",
+      "cites": [
+        "Pa523752c0771"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "While these modifications are not shown to degrade accuracy, they represent a departure from more familiar gated designs and may affect ease of adoption.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "In sum, Mamba’s selection mechanism trades the simplicity and cache‑friendly nature of uniform attention for a context‑dependent gating that delivers linear‑time scaling, higher throughput, and superior long‑context performance, at the expense of losing some convolutional efficiencies and necessitating specialized hardware‑aware implementations.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "NOT_A_CLAIM",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "NOT_A_CLAIM",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

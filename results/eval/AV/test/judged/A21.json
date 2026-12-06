@@ -1,0 +1,88 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:A21",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PARTIAL",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "RAG couples a dense‑vector retriever with a seq2seq generator.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The retriever is the Dense Passage Retriever (DPR), which consists of a BERT‑based query encoder that scores passages in a pre‑built dense index of Wikipedia articles.",
+      "cites": [
+        "P941e15179e5b",
+        "P376cfa74986a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The generator is a pre‑trained BART model that consumes the retrieved passage(s) together with the original query to produce the output sequence.",
+      "cites": [
+        "P941e15179e5b",
+        "P179f4a6db00a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "During fine‑tuning the whole system is trained end‑to‑end, but only a subset of the retriever’s parameters are updated.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The document encoder that produces the passage embeddings and the static index are kept fixed, while the query encoder (the BERT component that maps the input query to a dense vector) is fine‑tuned together with the BART generator.",
+      "cites": [
+        "P3d4b842e0ace",
+        "P0fe66410c5a2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Thus the parts that change are the query‑encoder weights of DPR and all of BART’s parameters; the passage‑encoder and index remain unchanged.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Both the retriever and generator can be jointly optimized by marginalising over the retrieved documents, either using a single passage for all tokens (RAG‑Sequence) or a different passage per token (RAG‑Token).",
+      "cites": [
+        "P46c165b10982",
+        "P0fe66410c5a2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "In practice, fine‑tuning therefore updates the query‑encoder side of the retriever and the full generator, leaving the non‑parametric memory (the dense Wikipedia index) untouched.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,65 @@
+{
+  "id": "A20",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The authors of the Retrieval‑Augmented Generation (RAG) paper conducted an experiment that swapped the retrieval index to assess its effect on the model's world knowledge.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper describes an index hot‑swapping experiment to test how changing the retrieval index updates the model's world knowledge.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe7fed777ba40",
+          "P56d14b65e639"
+        ]
+      },
+      {
+        "text": "The RAG authors reported accuracy metrics for the model after swapping the retrieval index.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors report accuracies (e.g., 70% and 68% on matching indices, 12% and 4% on mismatched indices) after swapping the retrieval index.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5758f572a828"
+        ]
+      },
+      {
+        "text": "The RAG model includes a retrieval index that can be replaced or swapped.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The RAG architecture includes a non‑parametric retrieval index that can be replaced or hot‑swapped.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe7fed777ba40",
+          "P56d14b65e639"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:A20",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The authors evaluated the effect of “hot‑swapping’’ the non‑parametric memory by constructing two separate Wikipedia indexes, one from the December 2016 dump and another from the December 2018 dump, and then comparing the model’s answers when each index was used at test time [Pe7fed777ba40]. To probe whether the model’s world knowledge could be updated simply by replacing the index, they assembled a list of 82 political leaders whose positions changed between the two dates and queried the RAG model with a fixed template (“Who is {position}?”) against each index [P5758f572a828]. When the index matched the temporal period of the leaders, the model answered correctly about 70 % of the time for the 2016 leaders and about 68 % for the 2018 leaders [P5758f572a828]. By contrast, using a mismatched index caused performance to collapse: accuracy fell to roughly 12 % when the 2018 index was paired with 2016 leaders and to only 4 % when the 2016 index was paired with 2018 leaders [Pd322df20ff9c][P5758f572a828]. These results demonstrate that swapping the retrieval index can effectively refresh the model’s factual knowledge without any further training, but that the model relies heavily on the index being up‑to‑date.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.7111241547617737,
+  "av_inputs": {
+    "fraction_resolved": 0.3333333333333333,
+    "verified_fraction": 0.6
+  },
+  "derived_from": "agent:test:A20:a0"
+}

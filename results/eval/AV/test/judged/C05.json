@@ -1,0 +1,112 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:C05",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PARTIAL",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Empirical work shows that increasing the LoRA rank does not guarantee better downstream performance.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In a systematic sweep over ranks from 1 to 1024 on GPT‑2 Medium, validation loss continued to improve only up to r = 16, while task‑specific metrics such as BLEU peaked at r = 4 and then remained flat or slightly declined for larger ranks.",
+      "cites": [
+        "P6b382eed0138"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This pattern indicates that a modest rank can already capture the useful adaptation subspace, and that adding more parameters yields diminishing returns or even harms quality.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Theoretical analysis of LoRA’s formulation suggests that as the rank approaches the full rank of the pretrained weight matrix the method should converge to full‑parameter fine‑tuning, implying that higher rank increases expressiveness.",
+      "cites": [
+        "Pe8d5b646c220"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "However, this convergence argument does not assert a monotonic improvement in empirical performance; it merely states that the capacity to represent any full‑rank update is available when the rank is large enough.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The same line of work explicitly asks whether the “optimal” adaptation matrix is truly rank‑deficient and what rank is practical, acknowledging that the best rank may be far below the full rank of the model.",
+      "cites": [
+        "Pb0f2a56ecf63"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Other studies highlight that the choice of rank interacts with hyper‑parameters such as the scaling factor α, which is set proportional to the rank to avoid retuning learning rates.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This scaling mitigates the need for extensive hyper‑parameter search but does not eliminate the fact that performance can plateau once a sufficient rank is reached.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Taken together, the evidence indicates that a higher LoRA rank is not universally better.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "There exists an optimal rank that balances parameter efficiency and task performance, and this optimum varies with model size, dataset, and evaluation metric.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Beyond that point, increasing rank offers little benefit and may even degrade results, while very low ranks can under‑fit the adaptation task.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Consequently, practitioners should treat rank as a tunable hyper‑parameter rather than assume that larger values will always improve outcomes.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

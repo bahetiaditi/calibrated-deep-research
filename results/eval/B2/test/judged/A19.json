@@ -1,0 +1,47 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:test:A19:a0",
+  "record_finished_at": "2026-12-05T18:01:15+00:00",
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The QLoRA team discovered that when they replaced human raters with GPT‑4 to assess chatbot replies, the model‑based judgments were both inexpensive and sufficiently reliable to stand in for human evaluation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Their analysis of over a thousand finetuned models showed that GPT‑4 scores correlated well enough with human scores to be considered a reasonable, low‑cost alternative.",
+      "cites": [
+        "Pcbd07acd5d7f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In addition, the authors observed that the existing chatbot benchmark suites do not faithfully reflect true performance levels, suggesting that even with GPT‑4 judging, current evaluation benchmarks remain untrustworthy for measuring chatbot quality.",
+      "cites": [
+        "Pcbd07acd5d7f"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

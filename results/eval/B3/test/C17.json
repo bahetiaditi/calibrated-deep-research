@@ -1,0 +1,52 @@
+{
+  "id": "C17",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A model has a compute budget that can be allocated to inference and training.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence discusses a compute budget used for training and notes that inference also consumes compute, implying the budget can be allocated between the two.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pbcc634befd2e",
+          "P7fcdda2701ac"
+        ]
+      },
+      {
+        "text": "Inference and training both consume compute resources.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages explicitly state that both training (pre‑training) and inference require substantial compute resources.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb11df698114d",
+          "Pbcc634befd2e"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:C17",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Evidence from recent scaling‑law analyses shows that the optimal split of a compute budget depends on the expected inference workload. Beyond Chinchilla‑Optimal explicitly incorporates inference cost and finds that when a model is expected to serve on the order of a billion requests, the compute‑optimal strategy is to train a smaller model for longer rather than a larger one for fewer tokens [Pe44e9ae00164]. In this regime the total FLOPs required can be reduced by up to 28 % while still meeting quality targets, indicating that allocating a larger share of the budget to inference (or to the inference‑driven portion of the workload) yields overall savings. \n\nThe same conclusion is reinforced by the original compute‑optimal training work, which showed that training a model that is “under‑parameterized” relative to the Chinchilla prescription reduces both training and downstream inference costs [P1826d72a8cac][Pb11df698114d][Pbcc634befd2e][Pf21da1904113]. Because inference cost is amortized over many downstream uses, a smaller, better‑trained model lowers the per‑query compute expense. \n\nEmpirical studies of serving systems further highlight that inference is a dominant compute consumer. Analyses of large‑scale LLM serving reveal that end‑to‑end inference is compute‑bound for typical workloads, and existing engines fail to exploit the available compute efficiently [P745bcbd70d11]. Quantisation research demonstrates that reducing inference precision (e.g., W4A8KV4, block‑wise 6‑bit, or weight/KV cache quantisation) can cut memory and arithmetic demand, directly lowering the inference compute share [Pfcadfb3ef9bd][P71434571a92d][Pc9990a996313]. \n\nIn the reinforcement‑learning context, scaling laws identify inference compute as the primary driver of total cost, and allocating more compute to sampling completions during RL training improves performance [P199b305d7dc8]. This again points to a scenario where boosting inference‑related compute is beneficial. \n\nTaken together, the evidence suggests that when a model is expected to handle substantial inference demand, a larger portion of the overall compute budget should be reserved for inference (or for training a smaller model that reduces inference cost). Conversely, for modest inference workloads, the traditional emphasis on training compute remains justified, as the marginal gains from shifting budget to inference are limited. The optimal balance therefore hinges on the scale of expected inference usage.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.85,
+  "confidence_reason": "The answer directly addresses the trade‑off with supporting evidence and nuance, reflecting the current consensus that allocation depends on expected inference demand",
+  "derived_from": "agent:test:C17:a0"
+}

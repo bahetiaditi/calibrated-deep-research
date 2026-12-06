@@ -1,0 +1,53 @@
+{
+  "id": "D2-09",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The model exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages discuss concrete models (e.g., vLLM, Transformers), confirming that a model exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P37577903d36e"
+        ]
+      },
+      {
+        "text": "The model has layers.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages explicitly state that models are composed of multiple layers (e.g., \"stack of N = 6 identical layers\").",
+        "correction": "",
+        "cited_passage_ids": [
+          "P13141459dbda"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D2-09",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The canonical Transformer introduced by Vaswani et al. is built with six encoder layers and six decoder layers, often described as a “6L‑6L” architecture (i.e., twelve layers in total)[P69732df2da6a]. \nIn a separate instructional notebook, the authors construct a small Transformer that contains four layers, each with four attention heads[P29d7e23e4da6]. \nAn empirical comparison of linear and quadratic attention explicitly evaluates two depths: a three‑layer model and a six‑layer model, referring to them as the “3‑layer model” and the “6‑layer linear model” respectively[P33e08d1b19e2][Pc6b953ae6b5f]. \n\nThus, the number of layers varies with the specific model under discussion: the original Transformer‑base uses six layers per component, the tutorial example uses four layers, and the attention‑depth study examines both three‑ and six‑layer configurations.",
+  "draft_mode": "answer",
+  "terminal_decision": "ANSWER",
+  "rule": "av_threshold",
+  "score": 0.7294584491132873,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.75
+  },
+  "derived_from": "agent:test:D2-09:a0"
+}

@@ -1,0 +1,30 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D4-08",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the provided evidence does not contain information regarding LoRA's performance on the GSM8K benchmark and explicitly states that the answer cannot be determined."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The available evidence describes LoRA’s performance on several downstream tasks—e.g., logical‑form validation on WikiSQL, accuracy on MultiNLI‑matched, and ROUGE scores on SAMSum—but it does not contain any measurement on the GSM8K math benchmark.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Consequently, the accuracy that LoRA attains on GSM8K cannot be determined from the cited sources.",
+      "cites": [
+        "Pafcf06845c79"
+      ],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

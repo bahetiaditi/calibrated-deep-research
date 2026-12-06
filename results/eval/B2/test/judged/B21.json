@@ -1,0 +1,76 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B21",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention reduces memory traffic by exploiting the asymmetric GPU memory hierarchy, namely the high‑bandwidth off‑chip memory (HBM) and the on‑chip SRAM (shared memory) available on each streaming multiprocessor.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The algorithm tiles the attention computation so that blocks of the query, key and value matrices (Q, K, V) are loaded once into shared memory and reused for multiple matrix‑multiply steps, avoiding repeated loads from HBM.",
+      "cites": [
+        "P795e20101baf"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In the backward pass it recomputes the intermediate attention matrices S and P after Q, K, V are already resident in SRAM, eliminating the need to store the full N × N matrices and achieving a 10–20× memory saving that makes memory usage linear in sequence length rather than quadratic.",
+      "cites": [
+        "P8c2166aab21e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "FlashAttention‑2 further improves this by partitioning work across thread blocks and warps, which increases occupancy and reduces unnecessary shared‑memory reads and writes; each warp processes a slice of QKᵀ and multiplies it with a shared slice of V without inter‑warp communication, cutting shared‑memory traffic.",
+      "cites": [
+        "P40877f7dab8b",
+        "Pedb49062d232",
+        "P8296920578ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "These tiling, recomputation, and work‑partitioning strategies together lower the volume of data transferred between HBM and SRAM, moving the kernel toward the compute‑bound roofline and delivering 2–3× speedups over the original implementation.",
+      "cites": [
+        "Pedb49062d232",
+        "P8296920578ee",
+        "P66d270e11334"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The supplied evidence does not describe Mamba’s scan kernel, so a comparable analysis of how that kernel leverages the GPU memory hierarchy cannot be provided from the available sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

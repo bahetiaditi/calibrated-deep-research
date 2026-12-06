@@ -1,0 +1,50 @@
+{
+  "id": "B21",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba's scan kernel uses the GPU memory hierarchy to cut memory traffic.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passage explains that Mamba loads parameters from slow HBM to fast SRAM, performs computation in SRAM, and writes results back to HBM, reducing memory I/O across the GPU memory hierarchy.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P01f3cc825692"
+        ]
+      },
+      {
+        "text": "FlashAttention uses the GPU memory hierarchy to cut memory traffic.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passage states that FlashAttention exploits the asymmetric GPU memory hierarchy to achieve linear memory usage and significant memory savings.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:B21",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "FlashAttention reduces memory traffic by exploiting the asymmetric GPU memory hierarchy, namely the high‑bandwidth off‑chip memory (HBM) and the on‑chip SRAM (shared memory) available on each streaming multiprocessor. The algorithm tiles the attention computation so that blocks of the query, key and value matrices (Q, K, V) are loaded once into shared memory and reused for multiple matrix‑multiply steps, avoiding repeated loads from HBM [P795e20101baf]. In the backward pass it recomputes the intermediate attention matrices S and P after Q, K, V are already resident in SRAM, eliminating the need to store the full N × N matrices and achieving a 10–20× memory saving that makes memory usage linear in sequence length rather than quadratic [P8c2166aab21e]. FlashAttention‑2 further improves this by partitioning work across thread blocks and warps, which increases occupancy and reduces unnecessary shared‑memory reads and writes; each warp processes a slice of QKᵀ and multiplies it with a shared slice of V without inter‑warp communication, cutting shared‑memory traffic [P40877f7dab8b][Pedb49062d232][P8296920578ee]. These tiling, recomputation, and work‑partitioning strategies together lower the volume of data transferred between HBM and SRAM, moving the kernel toward the compute‑bound roofline and delivering 2–3× speedups over the original implementation [Pedb49062d232][P8296920578ee][P66d270e11334].\n\nThe supplied evidence does not describe Mamba’s scan kernel, so a comparable analysis of how that kernel leverages the GPU memory hierarchy cannot be provided from the available sources.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.2,
+  "confidence_reason": "The answer omits any discussion of Mamba's scan kernel, leaving the question only partially answered",
+  "derived_from": "agent:test:B21:a0"
+}

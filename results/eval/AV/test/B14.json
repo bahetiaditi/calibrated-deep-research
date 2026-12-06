@@ -1,0 +1,63 @@
+{
+  "id": "B14",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba includes a timestep Δ.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passage P03 explicitly describes a timestep Δ used in Mamba's formulation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P00c8c8aedd6e"
+        ]
+      },
+      {
+        "text": "Mamba's timestep Δ functions as a gate in a recurrent network.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P03 states that Δ generalizes RNN gates, acting like a gate that controls state updates.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P00c8c8aedd6e"
+        ]
+      },
+      {
+        "text": "Mamba is a recurrent network.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 describes Mamba as a recurrent model, confirming it is a recurrent network.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe5e2d277c52d"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B14",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Mamba processes a sequence by repeatedly applying a structured state‑space update that is discretized with a timestep Δ, and this Δ functions as a data‑dependent gate that decides how much of the previous hidden state to retain versus how much to overwrite with the current token xₜ. In the continuous formulation the state dynamics are governed by a differential equation; discretizing it with Δ yields the recurrence hₜ₊₁ = exp(ΔA) hₜ + … where the magnitude of Δ directly scales the contribution of the new input xₜ to the next state [P00c8c8aedd6e]. When Δ is large, exp(ΔA) becomes small, effectively resetting hₜ and allowing the model to focus on xₜ; when Δ is tiny, exp(ΔA)≈I, so the previous state persists and the current input is largely ignored. This behavior mirrors the opening and closing of a gate in classic recurrent networks such as the update gate gₜ in GRUs or LSTMs, which modulate the blend of old and new information [P00c8c8aedd6e]. \n\nThe authors explicitly relate the selection mechanism that makes A, B, C, D functions of the input to concepts of gating, hypernetworks, and data‑dependence, noting that Δ alone provides sufficient selectivity to induce gating in the state‑space parameters [P8d8ea25ec594]. Further theoretical work identifies the gating mechanism as the pivotal architectural choice that endows selective state‑space models with expressive power, confirming that Δ’s role as a gate is central to Mamba’s performance [Pd22ca6e1ba7c]. Because Mamba’s architecture is fully recurrent—its computation proceeds by scanning the sequence rather than using attention—it relies on this Δ‑driven gating to achieve context‑dependent reasoning while maintaining linear time complexity [P62481081f5ff]. Thus, Δ acts as a continuous, input‑conditioned gate that determines whether the model forgets its past state or incorporates the current token, directly analogous to the gating operations in traditional recurrent networks.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.0,
+  "av_inputs": {
+    "fraction_resolved": 0.0,
+    "verified_fraction": 0.375
+  },
+  "derived_from": "agent:test:B14:a0"
+}

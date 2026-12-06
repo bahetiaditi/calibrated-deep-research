@@ -1,0 +1,111 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:B07",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "PagedAttention was created to eliminate the severe memory waste that arises from the way large‑language‑model (LLM) serving systems manage the key‑value (KV) cache.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In existing engines each request reserves a single, contiguous block of GPU memory for the KV cache, even though the length of the prompt and the generated output are unknown until runtime.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This leads to large portions of the allocated cache remaining unused, with fragmentation and redundant duplication limiting the number of requests that can be batched together and capping throughput.",
+      "cites": [
+        "P0e0bee546fc5",
+        "Pf6ec79eabadd",
+        "Pe76117d2bc58"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The problem is amplified by the dynamic growth of the cache as tokens are generated, which can exhaust GPU memory for new or ongoing requests.",
+      "cites": [
+        "P603944dbe8e7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "PagedAttention solves this by treating the KV cache as a virtual memory space that is divided into fixed‑size pages (or blocks) and mapped from logical to physical locations on demand.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "A request’s cache is represented as a sequence of logical KV blocks that are filled left‑to‑right as tokens are produced, while the physical blocks can reside anywhere in GPU memory and need not be contiguous.",
+      "cites": [
+        "Pea957c1851ef",
+        "P1bf94a39c0a1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The attention kernel fetches each KV block separately, allowing the system to allocate only the pages actually needed and to reclaim or evict pages when they become free.",
+      "cites": [
+        "P1bf94a39c0a1",
+        "P12912f462c4d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "This design mirrors operating‑system paging: memory is partitioned into pages, logical pages are mapped to physical pages, and the OS‑style copy‑on‑write mechanism is employed to share and update cache contents without full duplication.",
+      "cites": [
+        "P690787fa032e",
+        "Pea957c1851ef"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "By borrowing these OS concepts—virtual memory abstraction, page‑level allocation, non‑contiguous physical layout, and dynamic page management—PagedAttention reduces KV‑cache waste to near zero, enabling far larger batch sizes and delivering 2–4× higher throughput at comparable latency.",
+      "cites": [
+        "P0e0bee546fc5",
+        "Pe76117d2bc58",
+        "P690787fa032e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The approach therefore directly addresses the fragmentation and over‑reservation issues that have long limited efficient LLM serving.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

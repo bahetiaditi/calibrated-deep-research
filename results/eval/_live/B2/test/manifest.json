@@ -1,0 +1,16 @@
+{
+  "config": "B2",
+  "isolates": "value of the abstention layer (always answer)",
+  "overrides": {
+    "agency.d5_terminal_decision": false,
+    "agency.skip_research_on_failed_premise": false
+  },
+  "pins": {
+    "llm.pin.judgment": "deepinfra:openai/gpt-oss-120b",
+    "llm.pin.mechanical": "deepinfra:openai/gpt-oss-20b"
+  },
+  "split": "test",
+  "split_hash": "55e8fb047208eb3b5d440f28f96e61ac870718f9b903de879b5af5ced816b4a4",
+  "scorer": "calibrated",
+  "started_at": "2026-12-05T17:50:00+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D4-12",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the provided evidence does not contain information regarding the KILT benchmark and explicitly states that the score cannot be determined from the sources."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The available evidence describes Retrieval‑Augmented Generation (RAG) and its performance on several open‑domain question‑answering tasks, but it never reports a result on the KILT benchmark.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The cited passages discuss RAG’s state‑of‑the‑art results on tasks such as NQ, TQA, and other QA datasets, and they provide detailed accuracy figures for those tasks, yet none mention KILT or give a corresponding score.",
+      "cites": [
+        "P8c34ece2e39c",
+        "P179f4a6db00a",
+        "P5758f572a828"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, the score that RAG achieves on the KILT benchmark cannot be determined from the provided sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

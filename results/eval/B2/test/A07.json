@@ -1,0 +1,69 @@
+{
+  "id": "A07",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The vLLM paper exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence includes multiple passages from the vLLM paper, confirming its existence.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Paedce79f52fe"
+        ]
+      },
+      {
+        "text": "The vLLM paper reports the proportion of KV cache memory in existing serving systems that actually stores token states.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 explicitly reports that only 20.4%‑38.2% of KV cache memory stores actual token states in existing systems.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3367ea1ac7de"
+        ]
+      },
+      {
+        "text": "Existing serving systems have KV cache memory.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper discusses KV cache memory in existing serving systems (e.g., P05, P07).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3367ea1ac7de",
+          "Pd0f37970fd88"
+        ]
+      },
+      {
+        "text": "The vLLM paper provides an explanation for why only that proportion of KV cache memory stores token states.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 explains that fragmentation and pre‑allocation cause only a small fraction of KV cache memory to store token states.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3367ea1ac7de"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:A07",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "The vLLM paper reports that in today’s LLM serving engines only a minority of the KV‑cache memory actually holds the token states needed for generation. Profiling across several systems shows that roughly 20 %–38 % of the allocated KV‑cache space contains the key‑value tensors that represent the dynamic states of the request, i.e., the token‑level context [P3367ea1ac7de][P2e2c8cf70035]. The remaining 60 %–80 % is occupied by memory that does not store token data.\n\nThis low utilization stems from three sources of waste. First, existing systems pre‑reserve large contiguous chunks for each request, leaving many slots empty until new tokens are generated [P113763b009d4]. Second, internal fragmentation arises because the fixed‑size blocks do not always align with the exact amount of KV data needed for a token, causing partially filled blocks to be under‑used [P113763b009d4]. Third, external fragmentation occurs when the pre‑allocated sizes differ across requests, preventing the reuse of freed space and blocking other requests from fitting into the memory pool [P113763b009d4][P3367ea1ac7de]. Together, these forms of fragmentation and the lack of mechanisms to share KV‑cache across parallel decoding paths (e.g., beam search) mean that most of the KV‑cache memory is idle or holds only transient activation tensors rather than the actual token states [P3367ea1ac7de].",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:A07:a0"
+}

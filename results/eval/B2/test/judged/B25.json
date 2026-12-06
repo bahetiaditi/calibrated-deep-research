@@ -1,0 +1,110 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B25",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Chinchilla’s compute‑optimal scaling laws argue that, for a fixed FLOP budget, the best performance is achieved by a model that is substantially smaller than the largest models trained with the same compute, provided it is trained on proportionally more data.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Empirically, a 70 B‑parameter Chinchilla model trained on 1.4 T tokens outperforms the 280 B‑parameter Gopher model that used the same compute, and its inference and memory footprints are also lower.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pb11df698114d",
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The three predictive approaches in the original study all converge on the principle that model size and token count should increase in roughly equal proportion as compute grows, and they even note a concave trend at very high budgets that may over‑estimate optimal size.",
+      "cites": [
+        "Pec68fe117f66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Thus, Chinchilla’s conclusion is that, under a fixed compute budget, one should not favour adding more parameters at the expense of training data; instead, a balanced or data‑heavy regime yields higher quality.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "QLoRA addresses a different budget constraint—memory during fine‑tuning—by freezing a 4‑bit‑quantized pretrained model and updating only a small low‑rank adapter.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This reduces the memory required for back‑propagation by 5–10 × while preserving accuracy within about 1 % of full‑precision LoRA.",
+      "cites": [
+        "Pb1c036d89a96",
+        "Pa65b4ee08ffd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Because the base model’s parameters remain frozen, the effective number of trainable parameters is tiny, allowing practitioners to fine‑tune very large models (e.g., 33 B on a 24 GB GPU, 65 B on a 46 GB GPU) without exceeding the memory budget.",
+      "cites": [
+        "Pb1c036d89a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "In this regime, the fixed budget does not force a reduction in total model parameters; instead, the budget is satisfied by quantizing and freezing the bulk of the model while only a few parameters are learned.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Comparing the two, Chinchilla advises allocating a fixed compute budget toward a smaller model and more data, implying that more parameters are not beneficial when training from scratch.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "QLoRA, by contrast, shows that when the budget is dominated by memory rather than raw compute, one can retain a very large parameter count by quantizing and freezing the model, training only a modest set of adapters.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "The two conclusions are therefore not contradictory but apply to different resource constraints: compute‑optimal scaling discourages oversized models for a given FLOP budget, whereas parameter‑efficient fine‑tuning demonstrates that a fixed memory budget can be met without sacrificing model size, provided the parameters are frozen and quantized.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

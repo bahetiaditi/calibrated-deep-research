@@ -1,0 +1,97 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B10",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA demonstrates that 4‑bit quantization can preserve essentially the same task performance as full 16‑bit finetuning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Using the NormalFloat 4 (NF4) data type with double quantization, the authors report mean 5‑shot MMLU accuracies that are indistinguishable from bfloat16 across LLaMA models from 7 B to 65 B parameters, with differences of at most one percentage point and often a slight gain (e.g., 39.0 % vs 38.4 % for 7 B, 50.7 % vs 50.6 % for 65 B).",
+      "cites": [
+        "P6bd971390235"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The paper explicitly states that NF4 “fully recovers the 16‑bit LoRA MMLU performance” and that the only noticeable drop occurs with the less‑effective FP4 format, which lags by roughly one point.",
+      "cites": [
+        "P4d4438432558"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Across a broader set of instruction‑following benchmarks, QLoRA’s NF4 results “match 16‑bit full finetuning and 16‑bit LoRA finetuning performance on academic benchmarks with well‑established evaluation setups”, reinforcing the claim that 4‑bit quantization incurs negligible accuracy loss.",
+      "cites": [
+        "P6bd00d9ba477"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Subsequent benchmark reports corroborate this high fidelity.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "A public benchmark of OpenLLM models notes “over 99 % accuracy recovery on OpenLLM v1 and nearly 99 % on v2” for 4‑bit models on academic tasks.",
+      "cites": [
+        "P5d7a9bf2b58f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The same source observes “minimal performance loss” in real‑world coding evaluations, with 8‑bit models retaining 99.9 % and 4‑bit models 98.9 % of the original accuracy.",
+      "cites": [
+        "P5d7a9bf2b58f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Independent commentary on 4‑bit quantization across domains describes the typical degradation as “<1–2 %” while delivering 8× compression and up to 3.7× compute speed‑ups.",
+      "cites": [
+        "Pa15a4bc88726"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Taken together, the evidence indicates that 4‑bit quantization via QLoRA’s NF4 scheme retains essentially the full accuracy of 16‑bit baselines—within one percentage point on standard language‑understanding benchmarks—and that later independent benchmarks observe >99 % of the original performance on both academic and coding tasks, confirming that the accuracy loss is generally well below 2 %.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

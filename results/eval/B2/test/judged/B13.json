@@ -1,0 +1,97 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B13",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "A state space model is a mathematical framework that describes how a system’s internal (latent) state evolves over time in response to inputs, typically using differential or difference equations, and can be viewed as any recurrent process with a hidden state.",
+      "cites": [
+        "P3b1f16eb494c",
+        "P810add35da09"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In engineering and statistics this formulation underlies Kalman filters, hidden Markov models, linear dynamical systems, dynamic causal modeling, and Markov decision processes, illustrating its broad applicability across control, signal processing, and reinforcement learning.",
+      "cites": [
+        "P3b1f16eb494c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The core idea is that the current state is a function of the previous state and the new input, so the model naturally captures temporal dependencies.",
+      "cites": [
+        "Pd9e980fc714b"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Structured state space models (S4) adapt the classic state‑space formulation for deep learning by specifying a continuous‑time linear system with matrices A, B, C and a discretization step Δ, then converting the recurrence into a convolution‑like operation that can be evaluated with linear‑time algorithms.",
+      "cites": [
+        "Pd9d54fa5ba92",
+        "Pd9e980fc714b"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 4,
+      "sentence": "Because the parameters (Δ, A, B, C) are constant across time, the system is time‑invariant, which permits the use of clever alternate computation paths that avoid materializing the full D·N hidden state and instead rely on a pre‑computed kernel applied to the input sequence.",
+      "cites": [
+        "Pd9d54fa5ba92"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This kernel can be expressed as a matrix multiplication or 1‑D convolution, making the S4 layer differentiable and directly implementable as a neural‑network module that participates in back‑propagation.",
+      "cites": [
+        "Pd9d54fa5ba92",
+        "Pf09ecaa6be0b"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "A hardware‑aware algorithm further exploits the memory hierarchy of modern GPUs to compute the kernel efficiently, achieving O(L) time and memory scaling with sequence length L, which is essential for training long‑sequence models at scale.",
+      "cites": [
+        "Pf09ecaa6be0b"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "When embedded in architectures such as Mamba, the S4 layer provides context‑dependent reasoning without attention while retaining the ability to learn representations through gradient descent, thereby turning the abstract state‑space recurrence into a practical neural computation.",
+      "cites": [
+        "Pc82a1cede949"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

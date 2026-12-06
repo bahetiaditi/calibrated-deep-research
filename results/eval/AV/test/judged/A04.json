@@ -1,0 +1,89 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:A04",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba reports that its recurrent‑mode inference runs roughly five times faster than a Transformer of comparable size, with several measurements indicating a 4–5× speedup.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors note that “Mamba enjoys fast inference (5× higher throughput than Transformers)” and that “Mamba can achieve 5× higher throughput than Transformers”.",
+      "cites": [
+        "P37c05e216866",
+        "Pe5e2d277c52d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "A more detailed benchmark of the SSM scan operation shows “Mamba achieves 4‑5× higher inference throughput than a Transformer of similar size, since without the KV cache it can use much higher batch sizes”.",
+      "cites": [
+        "Pf8286b6624d3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In terms of model quality, the paper claims that a 3‑billion‑parameter Mamba model matches the performance of Transformers that are twice as large.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Specifically, “Mamba‑3B’s quality matches that of Transformers twice its size (e.g. 4 points higher avg. on common sense reasoning compared to Pythia‑3B and even exceeding Pythia‑7B)”, and the abstract states that the Mamba‑3B model “outperforms Transformers of the same size and matches Transformers twice its size, both in pretraining and downstream evaluation”.",
+      "cites": [
+        "P702fb650b24e",
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The authors further assert that Mamba is the first linear‑time model to achieve “Transformer‑quality performance” across modalities and that it “matches the performance of a very strong Transformer recipe (Transformer++)”.",
+      "cites": [
+        "Pea39ebcf9bf0",
+        "P91eda08b7d90"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Together, these results indicate that Mamba delivers a substantial inference‑throughput advantage—approximately fivefold—while preserving or surpassing the predictive quality of larger Transformer baselines.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The reported quality gains are observed in language modeling benchmarks (e.g., common‑sense reasoning) and extend to other domains such as audio and genomics, where Mamba also outperforms prior state‑of‑the‑art Transformers.",
+      "cites": [
+        "Pea39ebcf9bf0"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

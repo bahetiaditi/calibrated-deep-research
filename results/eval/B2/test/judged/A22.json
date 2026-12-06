@@ -1,0 +1,74 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A22",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The dot‑product between a query and a key is the sum of d_k pairwise products.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "If the components of q and k are independent with mean 0 and variance 1, the dot‑product has mean 0 and variance d_k (), so its magnitude grows like √d_k.",
+      "cites": [
+        "P8585da03484b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "When these unscaled values are fed to the softmax, the large magnitudes push the exponentials into regions where the softmax outputs are near 0 or 1, which makes the gradients of the softmax extremely small and hampers learning ().",
+      "cites": [
+        "P87cfc1fb869b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "By dividing the dot‑product by √d_k the variance of the scaled scores is normalized to 1, keeping the softmax in a regime with well‑behaved gradients and preventing saturation ().",
+      "cites": [
+        "P87cfc1fb869b"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 4,
+      "sentence": "This scaling therefore stabilizes training while preserving the computational efficiency of dot‑product attention, which otherwise would require the more expensive additive compatibility function to avoid the same problem ().",
+      "cites": [
+        "P87cfc1fb869b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The Transformer therefore adopts “scaled dot‑product attention” (computing softmax(QKᵀ / √d_k) V) to ensure that the distribution of attention logits remains balanced across different model sizes and head dimensions ().",
+      "cites": [
+        "Pe64f071476ee"
+      ],
+      "label": "PARTIAL"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "PARTIAL"
+  ],
+  "grounding_trimmed": 0
+}

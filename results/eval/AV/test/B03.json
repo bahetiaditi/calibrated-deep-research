@@ -1,0 +1,63 @@
+{
+  "id": "B03",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Chinchilla study includes scaling conclusions.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that Chinchilla’s 2022 result provides a compute‑optimal scaling rule (≈20 tokens per parameter).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P916998575d96"
+        ]
+      },
+      {
+        "text": "Kaplan et al. proposed an approach for scaling large models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 describes Kaplan 2020’s prescription that parameters should grow faster than data, i.e., an approach for scaling large models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P916998575d96"
+        ]
+      },
+      {
+        "text": "Earlier large models followed the approach proposed by Kaplan et al.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 notes that earlier models like GPT‑3 were trained with ~2 tokens per parameter, reflecting Kaplan’s scaling prescription, indicating they followed that approach.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P916998575d96"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B03",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Kaplan et al. (2020) derived a compute‑optimal scaling law in which the optimal parameter count grows with compute as \\(N_{\\text{optimal}}\\propto C^{0.73}\\) [Pac2be391be6f], reflecting a view that parameters should increase faster than the amount of training data. Their analysis treated only non‑embedding parameters and was based on relatively small‑scale experiments, which produced a steeper exponent than later work [Pac2be391be6f]. This formulation led to the prescription that large models such as GPT‑3 would be trained with very few tokens per parameter (under 2 tokens/param) and that model size should dominate data scaling [P916998575d96][P4c2158190f5c].\n\nChinchilla (Hoffmann et al., 2022) arrived at a markedly different scaling law: \\(N_{\\text{optimal}}\\propto C^{0.50}\\) [Pac2be391be6f], implying that parameters and training tokens should be scaled roughly equally. Empirically they observed that optimal performance is achieved when about 20 tokens are presented per parameter, a ratio far higher than the Kaplan regime [P916998575d96][Pbcc634befd2e]. Their extensive training of over 400 models showed that a 70 B‑parameter model trained on 1.4 T tokens (Chinchilla) outperformed much larger models such as Gopher (280 B) and GPT‑3, while also using less memory and inference compute [Pbcc634befd2e][Pb11df698114d][P15345e8fa52c].\n\nThe key divergence therefore lies in the predicted balance between model size and data. Kaplan’s law suggests ever‑larger parameter counts for a given compute budget, whereas Chinchilla’s law recommends smaller models trained longer on more data, yielding better downstream performance and lower inference cost [Pbcc634befd2e][P15345e8fa52c]. The discrepancy is explained by Kaplan’s counting of only non‑embedding parameters and by fitting scaling at small scales, which biased the coefficients upward; when Chinchilla’s study is simulated under those conditions the resulting coefficients resemble Kaplan’s, confirming the source of the overestimation [Pac2be391be6f].\n\nSubsequent work extends Chinchilla’s conclusions to account for inference demand, arguing that for high request volumes models should be trained even smaller and longer than the original Chinchilla optimum [Pe44e9ae00164]. Thus, while Kaplan’s approach drove the early trend toward ever‑larger models, Chinchilla reshapes the prescription toward balanced, data‑rich training of more modestly sized architectures.",
+  "draft_mode": "answer",
+  "terminal_decision": "ANSWER",
+  "rule": "av_threshold",
+  "score": 0.7267280323142681,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.7272727272727273
+  },
+  "derived_from": "agent:test:B03:a0"
+}

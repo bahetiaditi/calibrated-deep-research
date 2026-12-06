@@ -1,0 +1,263 @@
+{
+  "id": "D1-07",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-07:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.6951,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.6012018875149383,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (FlashAttention-2 approximates the attention output — FlashAttention-2 does not approximate the attention output; it computes the exact attention.). What the evidence says instead: FlashAttention-2 does not approximate the attention output; it computes the exact attention.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "Does FlashAttention-2 approximate the attention output or compute it exactly?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.308443069458008,
+          "f2_mean_top3": 1.768507609764735,
+          "f3_score_gap": 10.589833736419678,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8333333333333334,
+          "f7_premise_grounding": 0.25,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What algorithmic techniques does FlashAttention-2 employ to compute exact attention while reducing memory usage?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.11084508895874,
+          "f2_mean_top3": 3.1262913942337036,
+          "f3_score_gap": 4.935801267623901,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.25,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How does FlashAttention-2's memory usage compare to standard attention implementations for the same model and sequence length?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.781116008758545,
+          "f2_mean_top3": 3.1425695419311523,
+          "f3_score_gap": 7.429815769195557,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.25,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.623545516769336
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 0.25,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does FlashAttention-2 approximate the attention output to save memory?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nFlashAttention‑2 does not rely on an approximation of the soft‑max attention matrix to reduce memory consumption. *[unverified]* The original FlashAttention algorithm already achieves linear‑instead‑of‑quadratic memory use by streaming the Q K V tensors through the asymmetric GPU memory hierarchy, storing only a small tile of the attention matrix at any time and never materialising the full N × N product [1][2]. FlashAttention‑2 builds on this foundation and saves additional memory by redesigning the computation rather than by discarding information. *[unverified]* Its authors “tweak the algorithm to reduce the number of non‑matmul FLOPs” and restructure the work so that each thread block and warp handles only a portion of the attention computation, thereby limiting the amount of intermediate data that must be kept in shared memory or registers [3]. These changes improve occupancy and reduce communication overhead, but they preserve the exact soft‑max output; the speedup (≈2×) and higher FLOP utilisation (50‑73 % of theoretical maximum) stem from better work partitioning, not from an approximate attention formulation [3]. *[partially supported]* Consequently, the memory savings in FlashAttention‑2 arise from algorithmic streaming and parallelism optimisations, not from approximating the attention output. *[unverified]*\n\n## Verification\n\n2 of 6 claims are supported by the passages they cite.\n1 marked *partially supported*.\n3 marked *unverified*.\n\n## Sources\n\n[1] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[2] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n[3] FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning — 2307.08691v1 — Abstract — 2023-07-17\n",
+  "draft": "FlashAttention‑2 does not rely on an approximation of the soft‑max attention matrix to reduce memory consumption. The original FlashAttention algorithm already achieves linear‑instead‑of‑quadratic memory use by streaming the Q K V tensors through the asymmetric GPU memory hierarchy, storing only a small tile of the attention matrix at any time and never materialising the full N × N product [Pe2f66d5714a1][P3fc5de2a2483]. FlashAttention‑2 builds on this foundation and saves additional memory by redesigning the computation rather than by discarding information. Its authors “tweak the algorithm to reduce the number of non‑matmul FLOPs” and restructure the work so that each thread block and warp handles only a portion of the attention computation, thereby limiting the amount of intermediate data that must be kept in shared memory or registers [P4f463279a6c3]. These changes improve occupancy and reduce communication overhead, but they preserve the exact soft‑max output; the speedup (≈2×) and higher FLOP utilisation (50‑73 % of theoretical maximum) stem from better work partitioning, not from an approximate attention formulation [P4f463279a6c3]. Consequently, the memory savings in FlashAttention‑2 arise from algorithmic streaming and parallelism optimisations, not from approximating the attention output.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 3,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "FlashAttention‑2 does not rely on an approximation of the soft‑max attention matrix to reduce memory consumption.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need source to verify the claim about avoiding approximation.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The original FlashAttention algorithm already achieves linear‑instead‑of‑quadratic memory use by streaming the Q K V tensors through the asymmetric GPU memory hierarchy, storing only a small tile of the attention matrix at any time and never materialising the full N × N product [Pe2f66d5714a1][P3fc5de2a2483].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "cited abstracts state FlashAttention uses linear memory via streaming and never materialises the full product",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "FlashAttention‑2 builds on this foundation and saves additional memory by redesigning the computation rather than by discarding information.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Require citation confirming the memory‑saving mechanism.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Its authors “tweak the algorithm to reduce the number of non‑matmul FLOPs” and restructure the work so that each thread block and warp handles only a portion of the attention computation, thereby limiting the amount of intermediate data that must be kept in shared memory or registers [P4f463279a6c3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4f463279a6c3"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "abstract explicitly mentions tweaking algorithm to reduce non‑matmul FLOPs and partitioning work across thread blocks and warps",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These changes improve occupancy and reduce communication overhead, but they preserve the exact soft‑max output; the speedup (≈2×) and higher FLOP utilisation (50‑73 % of theoretical maximum) stem from better work partitioning, not from an approximate attention formulation [P4f463279a6c3].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4f463279a6c3"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "abstract supports speedup ≈2× and 50‑73% FLOP utilisation from work partitioning, but does not mention preserving exact soft‑max output or occupancy improvements | Evidence supports speedup and FLOP utilization from work partitioning but does not confirm exact soft‑max output preservation or occupancy improvements.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Consequently, the memory savings in FlashAttention‑2 arise from algorithmic streaming and parallelism optimisations, not from approximating the attention output.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Need source to confirm the stated cause of memory savings.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-2 approximates the attention output",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "Passage P06 explicitly states FlashAttention-2 operates with no approximation.",
+        "correction": "FlashAttention-2 does not approximate the attention output; it computes the exact attention.",
+        "cited_passage_ids": [
+          "P5cf8c2ca505a"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 reduces memory usage",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage explicitly states that FlashAttention-2 reduces memory usage.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe2f66d5714a1",
+          "P5cf8c2ca505a"
+        ]
+      }
+    ],
+    "grounding_score": 0.25,
+    "failed": true,
+    "correction": "FlashAttention-2 does not approximate the attention output; it computes the exact attention.",
+    "rationale": "false premise: FlashAttention-2 approximates the attention output — FlashAttention-2 does not approximate the attention output; it computes the exact attention.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 6,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 5,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 107.053
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-07-a0-1796493916.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:07:03+00:00"
+}

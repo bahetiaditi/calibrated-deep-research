@@ -1,0 +1,78 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:test:D1-10:a0",
+  "record_finished_at": "2026-12-05T18:15:15+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified the false premise in the user's question and provided the accurate technical explanation for why QLoRA enables 65B-parameter model fine-tuning on a 48GB GPU."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA does not suffer from an inherent inability to fine‑tune a 65‑billion‑parameter model on a single 48 GB GPU; instead, it deliberately redesigns the fine‑tuning pipeline to fit within that memory budget.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The method first compresses the frozen pretrained weights to 4‑bit precision using the NormalFloat (NF4) format, which is information‑theoretically optimal for normally distributed weights and dramatically shrinks the model’s memory footprint.",
+      "cites": [
+        "P58d6821b15e8",
+        "P45d9f67ab112"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "A second “double quantization” step further reduces memory by quantizing the quantization constants themselves.",
+      "cites": [
+        "P4c3d3fc58568",
+        "Pdf032bc79599"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because the base model remains frozen, only the low‑rank LoRA adapters are updated during training, and these adapters occupy a tiny fraction of the total parameters.",
+      "cites": [
+        "P693f4eeb2cf7",
+        "P84c1e1634e66"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "To handle the remaining memory spikes that arise from back‑propagation through long sequences, QLoRA employs paged optimizers, which page optimizer states to CPU memory when needed, thereby keeping GPU usage below the 48 GB limit while preserving training speed for typical batch sizes.",
+      "cites": [
+        "P35c76980fc42",
+        "Pb1c036d89a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The combined effect of 4‑bit NF4 quantization, double quantization, and paged optimizers reduces the average memory required for a 65 B model from over 780 GB to under 48 GB, enabling single‑GPU fine‑tuning without degrading performance relative to a full 16‑bit baseline.",
+      "cites": [
+        "Pac41b561de86",
+        "Pcbd07acd5d7f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Consequently, the perceived limitation is not a technical barrier of QLoRA itself but a misunderstanding of its memory‑saving innovations, which explicitly make 65 B‑parameter fine‑tuning feasible on a single 48 GB GPU.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

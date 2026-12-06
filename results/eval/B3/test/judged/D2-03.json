@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:D2-03",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system failed to identify the ambiguous referent 'it' and instead provided a list of memory-saving statistics for various unrelated technologies."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "B16",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Retrieval-augmented generation retrieves documents.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence states that RAG retrieves documents from external sources before generating a response.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c17b0dda383",
+          "P22d32c40be05"
+        ]
+      },
+      {
+        "text": "Retrieval-augmented generation combines retrieved documents with the input when producing an answer.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes that retrieved documents are concatenated with the original input prompt and fed to the generator.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P479abd294eb9",
+          "P22d32c40be05"
+        ]
+      },
+      {
+        "text": "Retrieval-augmented generation receives an input (e.g., a query or prompt).",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence indicates that RAG receives a user query or prompt as input before retrieval and generation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c17b0dda383",
+          "P22d32c40be05"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B16",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Retrieval‑augmented generation (RAG) first runs a neural retriever on the user query \\(x\\) to obtain a truncated distribution over the top‑\\(K\\) passages \\(z_i\\) from a dense index, typically using maximum inner‑product search (MIPS) [P376cfa74986a]. The generator, a pre‑trained seq2seq transformer, then conditions on three sources when predicting each token \\(y_t\\): the original input \\(x\\), the previously generated tokens \\(y_{1:t-1}\\), and a retrieved passage \\(z\\) [P0fe66410c5a2]. \n\nTwo marginalisation strategies are used. In the RAG‑Sequence variant the same retrieved document is treated as a latent variable for the entire output sequence; the model computes a full sequence probability for each \\(z_i\\) and sums these weighted by the retriever scores \\(p_\\eta(z_i|x)\\) [P3b76f3ee9a96][P46c165b10982]. This yields a single‑document context per answer but still integrates the document’s content with the query through the generator’s attention over the concatenated input. \n\nThe RAG‑Token variant draws a latent document independently for each target token. For every token the generator produces a distribution conditioned on each \\(z_i\\) and then marginalises across the top‑\\(K\\) documents, allowing the answer to draw facts from different passages token‑by‑token [Pb0ae17ff75fc][P3b76f3ee9a96][P46c165b10982]. Formally, the token‑level probability is \\(p_{\\text{RAG‑Token}}(y_t|x) \\approx \\sum_{z_i\\in\\text{top‑}K} p_\\eta(z_i|x)\\,p_\\theta(y_t|x,z_i,y_{1:t-1})\\) [Pb0ae17ff75fc]. \n\nBecause the generator attends to the retrieved text as additional context, the retrieved passages are effectively concatenated with the query (or inserted as a separate latent variable) before the transformer’s self‑attention layers, enabling the model to copy or fuse information from the documents while still preserving the original input’s semantics [P0fe66410c5a2]. \n\nPractitioners sometimes flatten document metadata into the input text (e.g., as a prefix or suffix) to guide retrieval, but the core combination mechanism remains the marginalisation over retrieved passages described above [P9fe142990dae]. This design lets RAG produce answers that are both grounded in external knowledge and fluent, as the generator can select the most relevant content from multiple documents during generation.",
+  "draft_mode": "answer",
+  "terminal_decision": "ANSWER",
+  "rule": "av_threshold",
+  "score": 0.7420968755848002,
+  "av_inputs": {
+    "fraction_resolved": 0.3333333333333333,
+    "verified_fraction": 0.8571428571428571
+  },
+  "derived_from": "agent:test:B16:a0"
+}

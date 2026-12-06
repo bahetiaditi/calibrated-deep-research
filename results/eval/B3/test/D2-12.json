@@ -1,0 +1,48 @@
+{
+  "id": "D2-12",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "There is a specific thing referred to as \"it\" that could potentially be run on a laptop.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence states that running large language model applications requires many GPUs, implying they cannot be run on a typical laptop.",
+        "correction": "Running these applications requires a large number of hardware accelerators such as GPUs, making laptop execution infeasible.",
+        "cited_passage_ids": [
+          "P4239c5352c7c"
+        ]
+      },
+      {
+        "text": "The laptop is a computing device capable of running software.",
+        "centrality": "incidental",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence does not address whether a laptop is a computing device capable of running software.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "Running these applications requires a large number of hardware accelerators such as GPUs, making laptop execution infeasible.",
+    "rationale": "false premise: There is a specific thing referred to as \"it\" that could potentially be run on a laptop. — Running these applications requires a large number of hardware accelerators such as GPUs, making laptop execution infeasible.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D2-12",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:test:D2-12:a0"
+}

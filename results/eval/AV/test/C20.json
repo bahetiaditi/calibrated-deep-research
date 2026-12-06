@@ -1,0 +1,64 @@
+{
+  "id": "C20",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA is a technique for finetuning large models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly states LoRA is a widely used finetuning method for large models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P73b7d07f77eb"
+        ]
+      },
+      {
+        "text": "Finetuning large models has a memory problem",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 notes that finetuning very large models requires hundreds of GB of GPU memory, indicating a memory problem.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P14532193a403"
+        ]
+      },
+      {
+        "text": "LoRA is intended to address the memory problem of finetuning large models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P07 describe LoRA's small memory footprint and its reduction of memory requirements, showing it is intended to address the memory problem.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P73b7d07f77eb",
+          "Pd2c651aad52d"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:C20",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "no_evidence",
+  "score": null,
+  "av_inputs": {
+    "fraction_resolved": 0.0,
+    "verified_fraction": 0.0
+  },
+  "derived_from": "agent:test:C20:a0"
+}

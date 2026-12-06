@@ -1,0 +1,60 @@
+{
+  "id": "D1-14",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "vLLM has a PagedAttention kernel",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 describes the PagedAttention kernel used by vLLM.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P1bf94a39c0a1"
+        ]
+      },
+      {
+        "text": "FasterTransformer has an attention kernel",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 and P05 refer to the attention kernel implemented in FasterTransformer.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5d184b5aec2f"
+        ]
+      },
+      {
+        "text": "vLLM's PagedAttention kernel is faster than FasterTransformer's attention kernel",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "P04 states that the PagedAttention kernel has 20–26% higher latency than FasterTransformer's attention kernel.",
+        "correction": "The PagedAttention kernel is slower, exhibiting 20–26% higher latency than FasterTransformer's attention kernel.",
+        "cited_passage_ids": [
+          "P5d184b5aec2f"
+        ]
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": true,
+    "correction": "The PagedAttention kernel is slower, exhibiting 20–26% higher latency than FasterTransformer's attention kernel.",
+    "rationale": "false premise: vLLM's PagedAttention kernel is faster than FasterTransformer's attention kernel — The PagedAttention kernel is slower, exhibiting 20–26% higher latency than FasterTransformer's attention kernel.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-14",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:test:D1-14:a0"
+}

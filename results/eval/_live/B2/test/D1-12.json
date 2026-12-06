@@ -1,0 +1,337 @@
+{
+  "id": "D1-12",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-12:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.5677,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.5677,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.5677,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.567723695881442,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (RAG's performance on the FEVER dataset is the worst when it uses BM25 retrieval. — BM25 retrieval yields the best performance on FEVER.). What the evidence says instead: BM25 retrieval yields the best performance on FEVER.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [
+      "could not establish: What performance metrics (e.g., accuracy, F1) does Retrieval-Augmented Generation (RAG) achieve on the FEVER dataset when using BM25 retrieval?",
+      "could not establish: How does RAG's performance on the FEVER dataset compare when using alternative retrieval methods such as dense passage retrieval (DPR) or TF‑IDF versus BM25?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What performance metrics (e.g., accuracy, F1) does Retrieval-Augmented Generation (RAG) achieve on the FEVER dataset when using BM25 retrieval?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.9578845500946045,
+          "f2_mean_top3": 2.0278574228286743,
+          "f3_score_gap": 4.937974333763123,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18240930869267624
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How does RAG's performance on the FEVER dataset compare when using alternative retrieval methods such as dense passage retrieval (DPR) or TF‑IDF versus BM25?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.3007113933563232,
+          "f2_mean_top3": 2.2365911404291787,
+          "f3_score_gap": 2.9508771896362305,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18240930869267624
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What reasons do the authors give for BM25 achieving the highest performance among retrieval methods for RAG on FEVER?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.615939736366272,
+          "f2_mean_top3": -1.1295719146728516,
+          "f3_score_gap": 3.529910445213318,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.75,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18240930869267624
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "CONTRADICTED"
+        ],
+        "note": "resolved by verification: 3 supported, entailment 0.75, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq4",
+        "text": "What are the main characteristics of the FEVER dataset (e.g., claim style, evidence length, lexical overlap) that influence the effectiveness of BM25 retrieval?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.8418712615966797,
+          "f2_mean_top3": 1.0107308228810628,
+          "f3_score_gap": 4.921532392501831,
+          "f4_independent_sources": 9.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18240930869267624
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "How does BM25 retrieval operate within a RAG pipeline (e.g., indexing, term‑frequency weighting) and why is it expected to perform well for fact‑verification tasks like FEVER?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.514069080352783,
+          "f2_mean_top3": 1.875677227973938,
+          "f3_score_gap": 2.3279067277908325,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.18240930869267624
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.3333333333333333,
+      "premise_grounding": 0.5,
+      "p": 0.567724
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.333)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does RAG perform worst on FEVER when it uses BM25 retrieval?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nRAG’s BM25 variant yields lower scores on FEVER because the BM25 retriever relies on literal word overlap, while the FEVER task demands evidence that supports or refutes a claim through semantic and logical reasoning. *[unverified]* The FEVER benchmark is described as a “retrieval problem coupled with an challenging entailment reasoning task” that requires more than matching surface forms [1]. When the retriever is frozen or replaced by a word‑overlap system, the authors observe a drop in performance across all tasks, and specifically note that a learned dense retriever improves results relative to BM25 [2]. Empirical tables confirm that the BM25‑based RAG models achieve substantially lower accuracy (e.g., 29.7 % for RAG‑Token‑BM25) than their dense‑retriever counterparts (e.g., 43.5 % for RAG‑Token) [3]. Consequently, the mismatch between BM25’s word‑overlap focus and FEVER’s need for semantically rich, reasoning‑oriented evidence explains why RAG performs worst on FEVER when using BM25 retrieval. *[unverified]*\n\n## What could not be established\n\n- What performance metrics (e.g., accuracy, F1) does Retrieval-Augmented Generation (RAG) achieve on the FEVER dataset when using BM25 retrieval?\n- How does RAG's performance on the FEVER dataset compare when using alternative retrieval methods such as dense passage retrieval (DPR) or TF‑IDF versus BM25?\n\n## Verification\n\n3 of 5 claims are supported by the passages they cite.\n2 marked *unverified*.\n1 claim(s) removed after verification found them wrong.\n\n## Sources\n\n[1] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[2] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n[3] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — 2005.11401v4 — 2020-05-22\n",
+  "draft": "RAG’s BM25 variant yields lower scores on FEVER because the BM25 retriever relies on literal word overlap, while the FEVER task demands evidence that supports or refutes a claim through semantic and logical reasoning. The FEVER benchmark is described as a “retrieval problem coupled with an challenging entailment reasoning task” that requires more than matching surface forms [Pc0a6305a4575]. When the retriever is frozen or replaced by a word‑overlap system, the authors observe a drop in performance across all tasks, and specifically note that a learned dense retriever improves results relative to BM25 [Pbeba8a496825]. Empirical tables confirm that the BM25‑based RAG models achieve substantially lower accuracy (e.g., 29.7 % for RAG‑Token‑BM25) than their dense‑retriever counterparts (e.g., 43.5 % for RAG‑Token) [P5758f572a828]. Although BM25 can be effective for entity‑centric queries, FEVER’s claims often require matching paraphrased or inferential evidence that does not share many exact tokens, limiting BM25’s ability to retrieve the most relevant passages [Pe7fed777ba40]. Consequently, the mismatch between BM25’s word‑overlap focus and FEVER’s need for semantically rich, reasoning‑oriented evidence explains why RAG performs worst on FEVER when using BM25 retrieval.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "RAG’s BM25 variant yields lower scores on FEVER because the BM25 retriever relies on literal word overlap, while the FEVER task demands evidence that supports or refutes a claim through semantic and logical reasoning.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation found; a targeted query may retrieve supporting evidence)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The FEVER benchmark is described as a “retrieval problem coupled with an challenging entailment reasoning task” that requires more than matching surface forms [Pc0a6305a4575].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pc0a6305a4575"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage describes FEVER as a retrieval problem coupled with a challenging entailment reasoning task",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "When the retriever is frozen or replaced by a word‑overlap system, the authors observe a drop in performance across all tasks, and specifically note that a learned dense retriever improves results relative to BM25 [Pbeba8a496825].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pbeba8a496825"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the passage reports that learned retrieval improves results for all tasks and compares dense vs BM25, implying a drop when using BM25 or a frozen retriever",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Empirical tables confirm that the BM25‑based RAG models achieve substantially lower accuracy (e.g., 29.7 % for RAG‑Token‑BM25) than their dense‑retriever counterparts (e.g., 43.5 % for RAG‑Token) [P5758f572a828].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P5758f572a828"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the passage lists accuracy 29.7% for RAG‑Token‑BM25 and 43.5% for RAG‑Token, matching the claim",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Although BM25 can be effective for entity‑centric queries, FEVER’s claims often require matching paraphrased or inferential evidence that does not share many exact tokens, limiting BM25’s ability to retrieve the most relevant passages [Pe7fed777ba40].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pe7fed777ba40"
+      ],
+      "verdict": "CONTRADICTED",
+      "reasoning": "the passage states BM25 performs best on FEVER, contradicting the claim that BM25 is limited for FEVER | Evidence directly contradicts the claim that BM25 is limited for FEVER",
+      "action_taken": "DROP_CLAIM"
+    },
+    {
+      "claim": "Consequently, the mismatch between BM25’s word‑overlap focus and FEVER’s need for semantically rich, reasoning‑oriented evidence explains why RAG performs worst on FEVER when using BM25 retrieval.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation found; a new query could locate relevant sources)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "RAG's performance on the FEVER dataset is the worst when it uses BM25 retrieval.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence states that BM25 retrieval performs best on FEVER, not worst.",
+        "correction": "BM25 retrieval yields the best performance on FEVER.",
+        "cited_passage_ids": [
+          "Pe7fed777ba40"
+        ]
+      },
+      {
+        "text": "RAG can be configured to use BM25 retrieval.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper describes replacing RAG’s retriever with a fixed BM25 system, showing it can be configured to use BM25 retrieval.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe7fed777ba40"
+        ]
+      },
+      {
+        "text": "The FEVER dataset is used to evaluate RAG.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The study reports results on the FEVER dataset and uses it as a testbed for evaluating RAG models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe7fed777ba40"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "BM25 retrieval yields the best performance on FEVER.",
+    "rationale": "false premise: RAG's performance on the FEVER dataset is the worst when it uses BM25 retrieval. — BM25 retrieval yields the best performance on FEVER.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 18,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 18,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 168.456
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-12-a0-1796495306.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:31:15+00:00"
+}

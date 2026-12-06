@@ -1,0 +1,46 @@
+{
+  "id": "D4-09",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba has been evaluated on ImageNet classification",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence does not mention ImageNet classification evaluation for Mamba.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "Mamba reports a top-1 accuracy on ImageNet classification",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence provides no top‑1 accuracy on ImageNet for Mamba.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": false,
+    "correction": "",
+    "rationale": "2 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D4-09",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The documents that describe the Mamba architecture focus on sequence‑modeling tasks such as language modeling, synthetic copying and induction‑head benchmarks, DNA and audio processing, and do not report any ImageNet classification results. The abstract of the Mamba paper emphasizes its performance on language, audio, and genomics [P37c05e216866] and the experimental sections discuss synthetic tasks and downstream zero‑shot evaluations without mentioning ImageNet [Pc7572f75267b][P889aede2b9cb]. Consequently, the available evidence contains no reported top‑1 accuracy for Mamba on ImageNet classification.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.85,
+  "confidence_reason": "The Mamba paper and related documents focus on sequence tasks and do not provide ImageNet classification results, making the answer likely correct.",
+  "derived_from": "agent:test:D4-09:a0"
+}

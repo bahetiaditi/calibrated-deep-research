@@ -1,0 +1,76 @@
+{
+  "id": "D1-10",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "QLoRA is a method used for finetuning language models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple sources describe QLoRA as a finetuning method for language models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb1c036d89a96",
+          "P58d6821b15e8"
+        ]
+      },
+      {
+        "text": "A model with 65 billion parameters exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explicitly mentions 65‑billion‑parameter models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb1c036d89a96",
+          "P58d6821b15e8"
+        ]
+      },
+      {
+        "text": "A single GPU with 48 gigabytes of memory is available",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Sources state that a single 48 GB GPU can be used for finetuning.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c3d3fc58568"
+        ]
+      },
+      {
+        "text": "QLoRA cannot finetune a 65‑billion‑parameter model on a single 48‑GB GPU",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence reports that QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.",
+        "correction": "QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.",
+        "cited_passage_ids": [
+          "P4c3d3fc58568",
+          "P58d6821b15e8"
+        ]
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": true,
+    "correction": "QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.",
+    "rationale": "false premise: QLoRA cannot finetune a 65‑billion‑parameter model on a single 48‑GB GPU — QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D1-10",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "av_inputs": {
+    "fraction_resolved": null,
+    "verified_fraction": 0.0
+  },
+  "derived_from": "agent:test:D1-10:a0"
+}

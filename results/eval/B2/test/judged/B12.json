@@ -1,0 +1,100 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B12",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA represents a weight update as a low‑rank product ΔW = B A, where A ∈ ℝ^{r×k} and B ∈ ℝ^{d×r}.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In practice the update is initialized so that ΔW starts at zero, which is achieved by setting one of the two matrices to zero and the other to a random Gaussian.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The default in the PEFT library follows the scheme “B = 0, A ∼ 𝒩(0,σ²)”.",
+      "cites": [
+        "P22913263a591",
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "An alternative “A = 0, B ∼ 𝒩(0,σ²)” is also possible, but empirical work shows the former generally yields better performance.",
+      "cites": [
+        "P22913263a591"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "During the forward pass the low‑rank contribution is scaled by a constant α divided by the rank r, i.e. α / r · B A x.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This scaling makes the effective learning‑rate of the LoRA branch comparable to that of the base model and reduces the need to retune hyper‑parameters when the rank changes.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 6,
+      "sentence": "In most implementations the scaling factor α is not tuned per experiment; instead it is set once when a rank is first tried and then kept fixed.",
+      "cites": [
+        "P2a030c1cacf7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Early LoRA work used α = 16 as a default, while later practice often adopts α ≈ 2 r as a rule of thumb  or a constant value such as α = 32 in recent large‑scale finetuning studies.",
+      "cites": [
+        "Pac8bf56e6177",
+        "Pac8bf56e6177",
+        "Pde14ada873fc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Thus, the scaling factor is typically chosen heuristically—either proportional to the rank (≈2 r) or as a fixed constant (e.g., 16 or 32)—and then left unchanged across training.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

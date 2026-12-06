@@ -1,0 +1,57 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D2-10",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provided a confident answer by assuming the context of FlashAttention-2 despite the original question being underspecified and lacking a defined system or baseline."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 accelerates attention computation by roughly a factor of two to four relative to conventional, optimized attention kernels.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The authors note that the original FlashAttention already achieved “2‑4× runtime speedup over optimized baselines” and that FlashAttention‑2 “yields 2‑4× wall‑clock speedup over optimized baseline attention implementations”.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P0d052347f438"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In the introduction the same range is reiterated, describing a “2‑4× wall‑clock time speedup over optimized baselines”.",
+      "cites": [
+        "P5cf8c2ca505a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "When the method is evaluated in full‑model training, the reported improvement is more precise: on GPT‑style models run on eight A100 GPUs, FlashAttention‑2 delivers a **2.8× speedup** compared with a baseline that does not use FlashAttention at all, a figure echoed in the end‑to‑end training results where the authors state “up to 2.8× speedup compared to a baseline without FlashAttention”.",
+      "cites": [
+        "Pee4c6714d0ed",
+        "P2f2c3398a8a8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Thus, the speedup over the baseline is reported both as a general 2‑4× improvement for the attention kernel itself and as a measured 2.8× acceleration for full‑model training workloads.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

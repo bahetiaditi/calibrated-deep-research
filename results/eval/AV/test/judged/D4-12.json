@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:D4-12",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the provided evidence does not contain information regarding the KILT benchmark and explicitly states that the score cannot be determined from the sources."
+  }
+}

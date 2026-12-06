@@ -1,0 +1,48 @@
+{
+  "id": "D4-02",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The vLLM repository exists on GitHub",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that vLLM’s source code is publicly available at a GitHub URL, confirming the repository exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0d14e8dae4be"
+        ]
+      },
+      {
+        "text": "The vLLM repository has a star count on GitHub",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "None of the provided passages mention a star count for the vLLM GitHub repository.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D4-02",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The sources that describe vLLM (the arXiv paper and its discussion of the serving engine) do not report any GitHub star count for the vLLM repository [P42c2849a149a][P38b4a927221a]. Consequently, the current number of stars on the vLLM GitHub repository cannot be determined from the provided evidence.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.3,
+  "confidence_reason": "The answer admits it cannot determine the star count, so it does not fully answer the question.",
+  "derived_from": "agent:test:D4-02:a1"
+}

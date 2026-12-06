@@ -1,0 +1,55 @@
+{
+  "id": "C14",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model uses sinusoidal positional encoding.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The original Transformer paper explicitly states it uses sine and cosine functions (sinusoidal) for positional encodings.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P612ab0153cf1",
+          "P05e2480e90f2"
+        ]
+      },
+      {
+        "text": "Models represent word order.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The papers explain that Transformers need positional encodings to capture token order, showing models represent word order.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P05e2480e90f2",
+          "P690b0ae1f6c3"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:C14",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The original Transformer introduced fixed sinusoidal functions as a “parameter‑free” way to inject absolute or relative order into token embeddings, arguing that the linear relationship between offsets would let the model attend by relative position and even extrapolate to longer sequences [P05e2480e90f2][P612ab0153cf1]. Subsequent work quickly showed that learned positional embeddings achieve essentially the same performance as the sinusoids, and the authors of the original paper themselves reported near‑identical results when swapping the two [P58e7cc6e15d2]. \n\nSince then a variety of alternatives have been proposed and adopted. Rotary position embeddings (RoPE) rotate query and key vectors by frequency‑dependent angles, and have become a standard component of many large language models; analyses of RoPE‑based models show that they do not prevent retrieval‑head formation and can support long‑context recall [P18209444320f]. Energy‑Gated Attention and Morlet wavelet positional encoding replace the fixed sinusoids with learned Gaussian‑windowed wavelets that adapt the joint position‑frequency bias [P363421546dd6]. \n\nMore strikingly, recent experiments demonstrate that explicit positional encodings are not strictly required for causal Transformers to encode order. By training causal models without any positional signals, researchers observed that nearby token embeddings become more similar than distant ones, a pattern that emerges both in randomly initialized and fully trained networks, allowing the model to reconstruct positions from similarity alone [P3c4db852c621]. \n\nTaken together, the evidence indicates that sinusoidal encodings are no longer the sole or even dominant mechanism for representing word order. Modern architectures frequently employ learned embeddings, rotary embeddings, or wavelet‑based encodings, and some can infer order implicitly from the geometry of their hidden states. The sinusoidal scheme remains a viable baseline and is still used in certain settings, but the field has moved beyond it to a diverse set of positional‑bias techniques.",
+  "draft_mode": "answer",
+  "terminal_decision": "ANSWER",
+  "rule": "av_threshold",
+  "score": 0.7251600969490618,
+  "av_inputs": {
+    "fraction_resolved": 0.2,
+    "verified_fraction": 0.7142857142857143
+  },
+  "derived_from": "agent:test:C14:a0"
+}

@@ -1,0 +1,78 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A12",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Chinchilla scaling analysis relied on a cosine learning‑rate schedule whose length was tied to the total number of training tokens.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the original compute‑optimal experiments the authors set the cosine cycle to decay by a factor of ten over roughly the same number of tokens that the model was trained on, a choice justified as optimal in their Appendix analysis.",
+      "cites": [
+        "P4d379c7cc832",
+        "P46bda712651f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This alignment was found to give the lowest final loss across model sizes, whereas using a fixed‑length schedule (e.g., a cosine schedule calibrated for 130 B tokens) produced higher intermediate loss estimates for models trained on fewer tokens.",
+      "cites": [
+        "Pf3481f6f16bd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because those intermediate losses were overestimates, the scaling inference that model size should increase faster than data size was reinforced when the schedule was mismatched.",
+      "cites": [
+        "Pf3481f6f16bd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Conversely, when the schedule length matched the token count, the loss curves aligned with the Chinchilla prediction that model size and data should scale at roughly the same rate.",
+      "cites": [
+        "Pf3481f6f16bd"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Thus, the learning‑rate schedule directly shaped the loss measurements that underpinned the scaling law fits.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "A schedule that tracks the token budget yields more accurate loss estimates and supports Chinchilla’s compute‑optimal scaling relationship, while a schedule that does not track token count biases loss upward and can lead to erroneous conclusions about the relative growth of parameters versus data.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

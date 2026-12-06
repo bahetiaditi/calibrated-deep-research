@@ -1,0 +1,115 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D3-10",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that perplexity is not a universal metric for model superiority, explains the technical constraints that prevent direct comparisons, and emphasizes the need for downstream evaluation."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Perplexity quantifies the uncertainty a model faces when predicting the next token, and it is traditionally reported alongside cross‑entropy and bits‑per‑character as an intrinsic measure of language‑model quality.",
+      "cites": [
+        "Pa1e5101d8d87"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Because perplexity directly reflects the probability the model assigns to held‑out text, a lower value is often taken to mean the model captures the distribution of language more faithfully; indeed, some authors argue that a model that scores well on perplexity is “simply a good language model, almost by definition”.",
+      "cites": [
+        "P79814a57b23d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "However, perplexity values are not absolute across architectures or experimental setups.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The score depends on tokenization method, preprocessing steps, vocabulary size, and context length, so two models evaluated on different tokenizers or datasets cannot be compared straightforwardly.",
+      "cites": [
+        "P53abc4b59376"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Even when the same tokenization is used, per‑wordpiece perplexities should not be compared to per‑word perplexities because they measure different granularities.",
+      "cites": [
+        "Pb3f2e3de3ab3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Moreover, a character‑level model may attain a lower perplexity than a word‑level model without being superior for downstream tasks, illustrating that lower perplexity does not guarantee overall usefulness.",
+      "cites": [
+        "Pe73ed5249d2f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "A further confound is test‑set contamination: large models trained on internet‑scale corpora often see the evaluation text during pre‑training, allowing them to memorize the test set and achieve artificially low perplexity without genuine language understanding.",
+      "cites": [
+        "P090ebf1a77aa",
+        "Pd8dd3c007df0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Consequently, a low perplexity score can sometimes reflect memorization rather than modeling ability.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Empirical work shows that lower perplexity can correlate with better downstream performance in some cases; for example, the Mamba architecture achieves both lower pre‑training perplexity and improved downstream metrics such as reduced FID on speech generation, suggesting a positive relationship in that setting.",
+      "cites": [
+        "Pea39ebcf9bf0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Yet the broader literature emphasizes that language models are also judged on extrinsic tasks—reading comprehension, question answering, and other benchmarks—because intrinsic metrics alone do not capture task‑specific competence.",
+      "cites": [
+        "Pa1e5101d8d87"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "In sum, while a lower perplexity is a useful indicator that a model better predicts token sequences under the evaluated conditions, it is not a fully reliable proof of overall superiority.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Comparisons must control for tokenization, vocabulary, context, and data overlap, and must be complemented by downstream evaluations to assess practical performance.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

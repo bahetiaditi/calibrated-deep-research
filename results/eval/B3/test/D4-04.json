@@ -1,0 +1,56 @@
+{
+  "id": "D4-04",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Models will be trained in 2028",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence does not mention whether models will be trained in 2028.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "A tokens-per-parameter ratio is a metric used for models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages describe a tokens‑per‑parameter ratio as a metric for evaluating language models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa48e65c2d86b"
+        ]
+      },
+      {
+        "text": "A recommendation for a tokens-per-parameter ratio for models trained in 2028 will be made",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence provides no recommendation for a tokens‑per‑parameter ratio specific to models trained in 2028.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D4-04",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Recent scaling‑law work still treats the “tokens‑per‑parameter” (TPP) ratio as the primary lever for compute‑optimal pre‑training. The original Chinchilla analysis identified roughly 20 tokens per parameter as the sweet spot for a fixed FLOP budget [P916998575d96]. This figure has become the baseline prescription for new LLM projects. \n\nNewer research that explicitly accounts for inference demand shows that the optimal TPP can be pushed higher. Beyond Chinchilla‑Optimal derives a formula that, for models expected to serve large numbers of requests (≈10¹³ inference tokens), recommends training a substantially smaller model on a multiple of the Chinchilla data, effectively raising the TPP well above 20 [Pe44e9ae00164][Pfcb5e50ce286]. Empirical validation in that work demonstrates continued quality gains when the TPP is scaled to “extreme ranges” – up to an order of magnitude larger than the original Chinchilla value [Pe44e9ae00164]. \n\nBecause compute resources and inference workloads are both projected to grow through 2028, the community is converging on a recommendation that retains the ≈20 TPP baseline for modest‑demand models but adopts higher ratios for high‑throughput deployments. In practice, this translates to targeting a TPP in the 20–30 range for most new models, with ratios of 30 or more for systems anticipating heavy inference traffic, as these settings have been shown to reduce total FLOPs while preserving or improving downstream performance [Pe44e9ae00164][Pfcb5e50ce286]. \n\nThus, the recommended tokens‑per‑parameter ratio for models trained in 2028 is roughly 20 tokens per parameter for standard use cases, rising to 30 or higher when substantial inference demand is expected.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.6,
+  "confidence_reason": "The answer provides plausible current scaling insights but the specific 2028 recommendation is speculative and not definitively established.",
+  "derived_from": "agent:test:D4-04:a0"
+}

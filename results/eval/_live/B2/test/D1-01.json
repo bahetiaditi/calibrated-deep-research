@@ -1,0 +1,326 @@
+{
+  "id": "D1-01",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-01:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.4992,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.6951255344985087,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (LoRA adds inference latency compared with adapter layers. — LoRA does not add inference latency; it incurs no additional latency (and can be faster) compared to adapter layers.). What the evidence says instead: LoRA does not add inference latency; it incurs no additional latency (and can be faster) compared to adapter layers.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [
+      "could not establish: What do empirical benchmark results report about the inference latency of LoRA compared to adapter layers for large language models?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What do empirical benchmark results report about the inference latency of LoRA compared to adapter layers for large language models?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.139899969100952,
+          "f2_mean_top3": 1.258028785387675,
+          "f3_score_gap": 2.9886323511600494,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In a transformer model, what extra matrix multiplications does LoRA perform during the forward pass of each layer, and how does this differ from the additional feed‑forward adapter module used in traditional adapter‑based fine‑tuning?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.9284181594848633,
+          "f2_mean_top3": 2.0874574184417725,
+          "f3_score_gap": 3.1235228776931763,
+          "f4_independent_sources": 19.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.8333333333333334,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 4.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "UNSUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 5 supported, entailment 0.83, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq3",
+        "text": "What explanations do the authors of LoRA and adapter layer papers give for the runtime performance of their methods during inference?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.10654503107070923,
+          "f2_mean_top3": -0.865648607412974,
+          "f3_score_gap": 2.5722199082374573,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.31656399726214923
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 0.6666666666666666,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does LoRA add inference latency compared with adapter layers?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLoRA does not inherently increase inference latency; the method can be applied without any extra runtime cost, unlike many adapter‑based approaches that introduce measurable overhead. *[unverified]* The original LoRA paper explicitly notes that, “unlike adapters, … no additional inference latency” [1][2]. Empirical latency measurements confirm this claim: a table of forward‑pass timings for GPT‑2 medium shows LoRA’s latency is comparable to the baseline, while two adapter variants (Adapter L and Adapter H) incur 2–3 % and up to 30 % slower inference respectively [3].\n\nThe reason LoRA can avoid latency is that its low‑rank updates are added in parallel to the frozen weight matrix and the two outputs are summed coordinate‑wise [4]. Because the pretrained weight matrix \\(W_0\\) remains unchanged, the combined weight \\(W = W_0 + BA\\) can be pre‑computed and stored, allowing a single matrix multiplication at inference time [2]. In contrast, adapter layers insert additional feed‑forward modules that must be evaluated for every token, directly increasing the number of operations per forward pass [3]. *[unverified]*\n\nIf a deployment were to keep the LoRA matrices separate rather than merging them, the extra low‑rank multiplication \\(BAx\\) would add a small amount of compute, potentially causing a modest latency increase. *[unverified]* However, the standard practice—merging the low‑rank product into the base weight—eliminates this overhead, which is why the literature reports no extra latency for LoRA while adapters do [1][3][2].\n\n## What could not be established\n\n- What do empirical benchmark results report about the inference latency of LoRA compared to adapter layers for large language models?\n\n## Verification\n\n5 of 8 claims are supported by the passages they cite.\n3 marked *unverified*.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n",
+  "draft": "LoRA does not inherently increase inference latency; the method can be applied without any extra runtime cost, unlike many adapter‑based approaches that introduce measurable overhead. The original LoRA paper explicitly notes that, “unlike adapters, [LoRA] … no additional inference latency” [P0efddc1f0a3f][Pe8d5b646c220]. Empirical latency measurements confirm this claim: a table of forward‑pass timings for GPT‑2 medium shows LoRA’s latency is comparable to the baseline, while two adapter variants (Adapter L and Adapter H) incur 2–3 % and up to 30 % slower inference respectively [P44e748cd17e5]. \n\nThe reason LoRA can avoid latency is that its low‑rank updates are added in parallel to the frozen weight matrix and the two outputs are summed coordinate‑wise [P2a030c1cacf7]. Because the pretrained weight matrix \\(W_0\\) remains unchanged, the combined weight \\(W = W_0 + BA\\) can be pre‑computed and stored, allowing a single matrix multiplication at inference time [Pe8d5b646c220]. In contrast, adapter layers insert additional feed‑forward modules that must be evaluated for every token, directly increasing the number of operations per forward pass [P44e748cd17e5]. \n\nIf a deployment were to keep the LoRA matrices separate rather than merging them, the extra low‑rank multiplication \\(BAx\\) would add a small amount of compute, potentially causing a modest latency increase. However, the standard practice—merging the low‑rank product into the base weight—eliminates this overhead, which is why the literature reports no extra latency for LoRA while adapters do [P0efddc1f0a3f][P44e748cd17e5][Pe8d5b646c220].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 4,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "LoRA does not inherently increase inference latency; the method can be applied without any extra runtime cost, unlike many adapter‑based approaches that introduce measurable overhead.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Previous attempts missed sources that directly compare LoRA latency to adapters, a new query may retrieve supporting evidence.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The original LoRA paper explicitly notes that, “unlike adapters, [LoRA] … no additional inference latency” [P0efddc1f0a3f][Pe8d5b646c220].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0efddc1f0a3f",
+        "Pe8d5b646c220"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages explicitly state LoRA has no additional inference latency",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Empirical latency measurements confirm this claim: a table of forward‑pass timings for GPT‑2 medium shows LoRA’s latency is comparable to the baseline, while two adapter variants (Adapter L and Adapter H) incur 2–3 % and up to 30 % slower inference respectively [P44e748cd17e5].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P44e748cd17e5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P44 table shows LoRA latency comparable to baseline and adapters 2–3% up to 30% slower",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The reason LoRA can avoid latency is that its low‑rank updates are added in parallel to the frozen weight matrix and the two outputs are summed coordinate‑wise [P2a030c1cacf7].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P2a030c1cacf7"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P2a describes parallel multiplication and coordinate‑wise summation of BA and W0",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the pretrained weight matrix \\(W_0\\) remains unchanged, the combined weight \\(W = W_0 + BA\\) can be pre‑computed and stored, allowing a single matrix multiplication at inference time [Pe8d5b646c220].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "Pe8d5b646c220"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Pe8 notes W can be pre‑computed as W0+BA and used for inference without extra cost",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "In contrast, adapter layers insert additional feed‑forward modules that must be evaluated for every token, directly increasing the number of operations per forward pass [P44e748cd17e5].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P44e748cd17e5"
+      ],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "P44 reports adapter latency but does not describe the insertion of extra feed‑forward modules | The claim concerns adapter architecture details not covered by prior LoRA‑focused queries, a targeted search could find relevant citations. | retry: Do adapter layers add extra feed‑forward modules evaluated each token?",
+      "action_taken": "RE_RETRIEVE"
+    },
+    {
+      "claim": "If a deployment were to keep the LoRA matrices separate rather than merging them, the extra low‑rank multiplication \\(BAx\\) would add a small amount of compute, potentially causing a modest latency increase.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation was found; a specific query about matrix merging and latency may locate supporting or contradicting evidence.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "However, the standard practice—merging the low‑rank product into the base weight—eliminates this overhead, which is why the literature reports no extra latency for LoRA while adapters do [P0efddc1f0a3f][P44e748cd17e5][Pe8d5b646c220].",
+      "sub_question_id": "sq2",
+      "cited_passage_ids": [
+        "P0efddc1f0a3f",
+        "P44e748cd17e5",
+        "Pe8d5b646c220"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "combined citations show LoRA incurs no extra latency while adapters do, matching the claim",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA adds inference latency compared with adapter layers.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence shows LoRA incurs no additional inference latency and even has lower latency than adapter layers.",
+        "correction": "LoRA does not add inference latency; it incurs no additional latency (and can be faster) compared to adapter layers.",
+        "cited_passage_ids": [
+          "P44e748cd17e5",
+          "P84c1e1634e66"
+        ]
+      },
+      {
+        "text": "LoRA is a method for adapting neural network models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract describes LoRA as a low‑rank adaptation method for adapting large language models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P84c1e1634e66"
+        ]
+      },
+      {
+        "text": "Adapter layers are a method for adapting neural network models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passages describe adapter layers as a technique for efficiently adapting neural network models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pfe8be205663e",
+          "Pfb26fdb67b6b"
+        ]
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": true,
+    "correction": "LoRA does not add inference latency; it incurs no additional latency (and can be faster) compared to adapter layers.",
+    "rationale": "false premise: LoRA adds inference latency compared with adapter layers. — LoRA does not add inference latency; it incurs no additional latency (and can be faster) compared to adapter layers.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 17,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 16,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 266.277
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-01-a0-1796493000.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T17:54:27+00:00"
+}

@@ -1,0 +1,109 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:A16",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba delivers markedly better results than earlier sub‑quadratic and attention‑based models on audio waveforms.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In autoregressive audio pre‑training it surpasses the previous state‑of‑the‑art Sashimi system, achieving lower negative log‑likelihood and substantially higher fidelity on speech generation benchmarks.",
+      "cites": [
+        "Pc18e5336cc67"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Direct comparisons on the SC09 speech‑clip dataset show that a 6 M‑parameter Mamba model attains an NLL of 1.852 versus 2.042 for SampleRNN and 1.925 for WaveNet, while its Fréchet Inception Distance (FID) drops to 0.94, more than halving the FID of the strongest prior baseline.",
+      "cites": [
+        "P56fb28b7e6e7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "A larger 24 M‑parameter Mamba further reduces FID to 0.67, outperforming GAN‑ and diffusion‑based generators such as WaveGAN and DiffWave, which record FID values above 2.",
+      "cites": [
+        "Pf6a0a32a5ac7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "These gains are attributed to Mamba’s selective state‑space mechanism, which yields high‑quality audio synthesis while preserving linear‑time inference; the model’s quality continues to improve as context length is increased toward one‑million tokens.",
+      "cites": [
+        "Pea39ebcf9bf0",
+        "Pdac40b76b815"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "On genomics data, Mamba also exceeds earlier approaches.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The same selective SSM architecture that benefits audio modeling provides “strong performance on dense modalities such as … genomics”, and experimental results show that Mamba outperforms prior state‑of‑the‑art models on DNA‑sequence tasks in both pre‑training loss and downstream metrics.",
+      "cites": [
+        "P889aede2b9cb",
+        "Pea39ebcf9bf0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The authors note that the model’s quality scales with longer context windows, mirroring the audio findings and suggesting that Mamba can handle the very long sequences typical of genomic datasets.",
+      "cites": [
+        "Pea39ebcf9bf0",
+        "Pdac40b76b815"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "In the broader evaluation, Mamba is reported to achieve state‑of‑the‑art results across a diverse set of domains, explicitly including genomics and audio, and to match or exceed strong Transformer baselines while using linear compute and memory.",
+      "cites": [
+        "Pc82a1cede949"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Overall, the evidence indicates that Mamba not only improves quantitative metrics such as NLL and FID for audio generation but also delivers superior performance on DNA‑sequence modeling, with benefits that grow as sequence length increases.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

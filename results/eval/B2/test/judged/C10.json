@@ -1,0 +1,122 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C10",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Recurrent models that keep a single, fixed‑size hidden vector can process sequences far longer than traditional n‑gram or attention‑based systems.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Early work showed that a plain recurrent neural network (RNN) language model already outperformed a strong Kneser‑Ney 5‑gram baseline on the One Billion Word benchmark, achieving a large reduction in perplexity despite the model’s constant‑size state.",
+      "cites": [
+        "P6a7935d937a3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "More recent architectures replace the generic RNN recurrence with a structured state‑space that is updated in a strictly sequential, “recurrent” mode.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The Mamba family of models implements such selective state spaces, discarding attention, MLP blocks, and even convolutions, yet still scales linearly with sequence length and attains state‑of‑the‑art results on language modeling tasks that involve sequences up to a million tokens long.",
+      "cites": [
+        "P812492db5982",
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "These results demonstrate that a fixed‑size recurrent state can retain enough information to support high‑quality language modeling on very long contexts.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "However, the evidence does not directly address whether the hidden state can store and retrieve *exact* token‑level details from distant positions.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "The reported improvements are measured in perplexity and downstream benchmark scores, which reflect statistical prediction quality rather than deterministic recall of specific items.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The binary‑neuron self‑wiring model shows that long‑term memory can be encoded in connectivity patterns, but it does not rely on a fixed‑size recurrent vector and therefore does not speak to the present question.",
+      "cites": [
+        "P49bdda093222"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Likewise, analyses of retrieval heads and rotary position embeddings focus on attention‑based copying mechanisms, not on recurrent state recall.",
+      "cites": [
+        "P18209444320f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In sum, fixed‑size recurrent architectures such as standard RNNs and the newer selective state‑space models can handle extremely long inputs and achieve strong predictive performance, indicating that they preserve useful information across long spans.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Yet the current literature provides no direct evidence that these models can retrieve *exact* token‑level facts from distant context solely via their bounded hidden state.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 11,
+      "sentence": "Demonstrating precise recall would require tasks that explicitly test memory fidelity, which are absent from the cited studies.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 12,
+      "sentence": "Consequently, while recurrent states are capable of processing long contexts, whether they can guarantee exact recall remains an open empirical question.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

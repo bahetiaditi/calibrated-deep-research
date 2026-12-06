@@ -1,0 +1,349 @@
+{
+  "id": "D1-08",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-08:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.6951,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.6012018875149383,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (LoRA needs more GPU memory during training than full fine-tuning — LoRA uses less GPU memory during training than full fine-tuning.). What the evidence says instead: LoRA uses less GPU memory during training than full fine-tuning.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What GPU memory consumption does LoRA require during training compared to full fine-tuning, as reported in the original LoRA paper or subsequent empirical studies?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.286324977874756,
+          "f2_mean_top3": 3.4516591231028237,
+          "f3_score_gap": 2.7991158962249756,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.875,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "How many trainable parameters does LoRA introduce relative to the total parameters of the base model, and how does this compare to the number of parameters updated in full fine-tuning?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.218682289123535,
+          "f2_mean_top3": 2.3136032025019326,
+          "f3_score_gap": 5.6078842878341675,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Why does LoRA, which updates only a small set of low‑rank adapter parameters, require less GPU memory for storing gradients and optimizer states compared to full fine‑tuning?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.309954643249512,
+          "f2_mean_top3": 4.607280572255452,
+          "f3_score_gap": 2.263690233230591,
+          "f4_independent_sources": 17.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What are the memory overhead components (model weights, gradients, optimizer states, activation checkpoints) for full fine-tuning, and how do they differ when using LoRA adapters?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.220613956451416,
+          "f2_mean_top3": 3.2262556552886963,
+          "f3_score_gap": 1.7897250652313232,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.7457221081451061
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "Under what conditions (e.g., high rank adapters, large batch sizes) could LoRA's memory usage approach or exceed that of full fine-tuning?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.5799977779388428,
+          "f2_mean_top3": 3.435506025950114,
+          "f3_score_gap": 1.352637529373169,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 0.0,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why does LoRA need more GPU memory during training than full fine-tuning?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLoRA does not require more GPU memory than full fine‑tuning; on the contrary it cuts the memory demand substantially. *[unverified]* By freezing the pretrained weights and inserting only low‑rank matrices \\(A\\) and \\(B\\) into each Transformer layer, LoRA eliminates the need to store optimizer states for the vast majority of parameters. *[unverified]* The original paper reports a reduction of VRAM usage by up to two‑thirds when the rank \\(r\\) is much smaller than the model dimension, shrinking the training footprint from 1.2 TB to 350 GB for GPT‑3 175 B [1][2][3]. This saving stems from the fact that only the tiny adapter matrices are updated, so the optimizer only tracks a few megabytes of state instead of the terabytes required for full‑parameter updates [4]. *[partially supported]*\n\nThe remaining memory consumption is dominated by activation gradients, which are similar for LoRA and full fine‑tuning because the forward pass still computes the full model’s activations. *[unverified]* For a 7 B LLaMA model, LoRA’s input‑gradient memory is 567 MB while the adapter parameters occupy only 26 MB; even with gradient checkpointing the gradients (≈18 MB per sequence) outweigh the adapter weights, and the frozen base model itself still consumes several gigabytes [5]. Thus the memory advantage of LoRA is limited by activation storage rather than by the adapters. *[unverified]*\n\nIn summary, LoRA needs less GPU memory than full fine‑tuning because it freezes the base model and trains only low‑rank adapters, avoiding optimizer state for most parameters; the residual memory cost is primarily due to activation gradients, not the adapters themselves [3][5].\n\n## Verification\n\n3 of 8 claims are supported by the passages they cite.\n1 marked *partially supported*.\n4 marked *unverified*.\n\n## Sources\n\n[1] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[2] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[3] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — 2021-06-17\n[5] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Background — 2023-05-23\n",
+  "draft": "LoRA does not require more GPU memory than full fine‑tuning; on the contrary it cuts the memory demand substantially. By freezing the pretrained weights and inserting only low‑rank matrices \\(A\\) and \\(B\\) into each Transformer layer, LoRA eliminates the need to store optimizer states for the vast majority of parameters. The original paper reports a reduction of VRAM usage by up to two‑thirds when the rank \\(r\\) is much smaller than the model dimension, shrinking the training footprint from 1.2 TB to 350 GB for GPT‑3 175 B [P84c1e1634e66][P2646ca0395b3][P1da7c92076c5]. This saving stems from the fact that only the tiny adapter matrices are updated, so the optimizer only tracks a few megabytes of state instead of the terabytes required for full‑parameter updates [P91995c1f3443].\n\nThe remaining memory consumption is dominated by activation gradients, which are similar for LoRA and full fine‑tuning because the forward pass still computes the full model’s activations. For a 7 B LLaMA model, LoRA’s input‑gradient memory is 567 MB while the adapter parameters occupy only 26 MB; even with gradient checkpointing the gradients (≈18 MB per sequence) outweigh the adapter weights, and the frozen base model itself still consumes several gigabytes [Pa461eadefdee]. Thus the memory advantage of LoRA is limited by activation storage rather than by the adapters.\n\nIn summary, LoRA needs less GPU memory than full fine‑tuning because it freezes the base model and trains only low‑rank adapters, avoiding optimizer state for most parameters; the residual memory cost is primarily due to activation gradients, not the adapters themselves [P1da7c92076c5][Pa461eadefdee].",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 5,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 4,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "LoRA does not require more GPU memory than full fine‑tuning; on the contrary it cuts the memory demand substantially.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No source was queried and no sub‑question exists, so the claim cannot be verified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "By freezing the pretrained weights and inserting only low‑rank matrices \\(A\\) and \\(B\\) into each Transformer layer, LoRA eliminates the need to store optimizer states for the vast majority of parameters.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation or sub‑question is available, leaving the claim unverifiable.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The original paper reports a reduction of VRAM usage by up to two‑thirds when the rank \\(r\\) is much smaller than the model dimension, shrinking the training footprint from 1.2 TB to 350 GB for GPT‑3 175 B [P84c1e1634e66][P2646ca0395b3][P1da7c92076c5].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P84c1e1634e66",
+        "P2646ca0395b3",
+        "P1da7c92076c5"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passages explicitly report a 2/3 VRAM reduction and the 1.2 TB→350 GB figure",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "This saving stems from the fact that only the tiny adapter matrices are updated, so the optimizer only tracks a few megabytes of state instead of the terabytes required for full‑parameter updates [P91995c1f3443].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P91995c1f3443"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Passage notes optimizer‑state reduction but does not quantify it as “few megabytes vs terabytes” | Evidence confirms optimizer‑state reduction but does not support the specific megabyte‑vs‑terabyte magnitude.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "The remaining memory consumption is dominated by activation gradients, which are similar for LoRA and full fine‑tuning because the forward pass still computes the full model’s activations.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation or sub‑question was provided, so the claim cannot be verified.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "For a 7 B LLaMA model, LoRA’s input‑gradient memory is 567 MB while the adapter parameters occupy only 26 MB; even with gradient checkpointing the gradients (≈18 MB per sequence) outweigh the adapter weights, and the frozen base model itself still consumes several gigabytes [Pa461eadefdee].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pa461eadefdee"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage provides the exact 567 MB input‑gradient and 26 MB adapter numbers and checkpointing details",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus the memory advantage of LoRA is limited by activation storage rather than by the adapters.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | Without a source or sub‑question, the claim remains unverifiable.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "In summary, LoRA needs less GPU memory than full fine‑tuning because it freezes the base model and trains only low‑rank adapters, avoiding optimizer state for most parameters; the residual memory cost is primarily due to activation gradients, not the adapters themselves [P1da7c92076c5][Pa461eadefdee].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P1da7c92076c5",
+        "Pa461eadefdee"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Combined citations confirm lower memory use via frozen base and that residual cost is from activation gradients",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA needs more GPU memory during training than full fine-tuning",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence states LoRA is chosen when GPU memory is limited, implying it uses less memory than full fine-tuning.",
+        "correction": "LoRA uses less GPU memory during training than full fine-tuning.",
+        "cited_passage_ids": [
+          "P7446398620d1"
+        ]
+      },
+      {
+        "text": "LoRA is a method used for training neural networks",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes LoRA as an adaptation strategy for training neural network layers via low-rank updates.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P32f4ecc78d46"
+        ]
+      },
+      {
+        "text": "Full fine-tuning is a method used for training neural networks",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence defines fine-tuning as a common approach where all model parameters are updated during training.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa237e50620f9"
+        ]
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "LoRA uses less GPU memory during training than full fine-tuning.",
+    "rationale": "false premise: LoRA needs more GPU memory during training than full fine-tuning — LoRA uses less GPU memory during training than full fine-tuning.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 12,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 172.936
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-08-a0-1796494023.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:09:56+00:00"
+}

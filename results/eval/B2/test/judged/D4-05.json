@@ -1,0 +1,38 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D4-05",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that FlashAttention-4 is not mentioned in the provided documents and explains that the requested information cannot be established."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The supplied documents do not contain any measurement or claim about FlashAttention‑4, nor do they compare it with FlashAttention‑3.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 1,
+      "sentence": "All of the cited passages describe FlashAttention‑2 and its speedup relative to the original FlashAttention implementation (e.g., a roughly 2× improvement) but none mention a FlashAttention‑4 version or a comparison with FlashAttention‑3.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, the specific speedup that FlashAttention‑4 reports over FlashAttention‑3 cannot be established from the available evidence.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "GAP",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

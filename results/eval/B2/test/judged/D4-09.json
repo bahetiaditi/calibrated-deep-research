@@ -1,0 +1,39 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D4-09",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the provided evidence does not contain the requested information and explains why the architecture is not typically associated with ImageNet classification results."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The documents that describe the Mamba architecture focus on sequence‑modeling tasks such as language modeling, synthetic copying and induction‑head benchmarks, DNA and audio processing, and do not report any ImageNet classification results.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The abstract of the Mamba paper emphasizes its performance on language, audio, and genomics  and the experimental sections discuss synthetic tasks and downstream zero‑shot evaluations without mentioning ImageNet.",
+      "cites": [
+        "P37c05e216866",
+        "Pc7572f75267b",
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, the available evidence contains no reported top‑1 accuracy for Mamba on ImageNet classification.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

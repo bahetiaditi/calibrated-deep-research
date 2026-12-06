@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:D4-07",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the provided evidence lacks information regarding AMD MI300X GPUs and explicitly states that the speedup cannot be established from the sources."
+  }
+}

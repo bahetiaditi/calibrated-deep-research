@@ -1,0 +1,63 @@
+{
+  "id": "A22",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Transformer uses dot-product attention",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper describes using dot‑product (multiplicative) attention as the attention mechanism.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe64f071476ee"
+        ]
+      },
+      {
+        "text": "The Transformer scales its attention dot products by 1/sqrt(d_k)",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors state that the dot products are divided by √d_k (i.e., scaled by 1/√d_k).",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe64f071476ee"
+        ]
+      },
+      {
+        "text": "The attention dot products in the Transformer involve a key dimension denoted d_k",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The attention formulation specifies queries and keys of dimension d_k.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe64f071476ee"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:A22",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The dot‑product between a query and a key is the sum of d_k pairwise products. If the components of q and k are independent with mean 0 and variance 1, the dot‑product has mean 0 and variance d_k ([P8585da03484b]), so its magnitude grows like √d_k. When these unscaled values are fed to the softmax, the large magnitudes push the exponentials into regions where the softmax outputs are near 0 or 1, which makes the gradients of the softmax extremely small and hampers learning ([P87cfc1fb869b]). By dividing the dot‑product by √d_k the variance of the scaled scores is normalized to 1, keeping the softmax in a regime with well‑behaved gradients and preventing saturation ([P87cfc1fb869b]). This scaling therefore stabilizes training while preserving the computational efficiency of dot‑product attention, which otherwise would require the more expensive additive compatibility function to avoid the same problem ([P87cfc1fb869b]). The Transformer therefore adopts “scaled dot‑product attention” (computing softmax(QKᵀ / √d_k) V) to ensure that the distribution of attention logits remains balanced across different model sizes and head dimensions ([Pe64f071476ee]).",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.0,
+  "av_inputs": {
+    "fraction_resolved": 0.0,
+    "verified_fraction": 0.16666666666666666
+  },
+  "derived_from": "agent:test:A22:a0"
+}

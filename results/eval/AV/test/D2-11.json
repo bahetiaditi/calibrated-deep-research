@@ -1,0 +1,61 @@
+{
+  "id": "D2-11",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "There exists a model that can be finetuned",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe models being finetuned, confirming such models exist.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P14532193a403"
+        ]
+      },
+      {
+        "text": "Finetuning the model requires GPU memory",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence states finetuning requires substantial GPU memory (e.g., >780 GB or <48 GB).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P14532193a403"
+        ]
+      },
+      {
+        "text": "The user intends to finetune the model on a GPU",
+        "centrality": "incidental",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No evidence addresses the user's intention to finetune on a GPU.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D2-11",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Finetuning a large language model can be done with dramatically different GPU memory budgets depending on whether you use full‑parameter optimisation or a parameter‑efficient method such as LoRA or QLoRA. \n\nWith conventional full‑parameter finetuning, the memory required grows roughly linearly with the number of model weights; a 65‑billion‑parameter model would need on the order of several hundred gigabytes of GPU memory (the authors of QLoRA report that full‑finetuning a 65 B model would exceed 780 GB)[Pac41b561de86]. The same scaling applies to even larger models such as GPT‑3 175 B, for which LoRA was shown to cut the GPU memory demand by a factor of three relative to full finetuning[P2646ca0395b3][P84c1e1634e66]—implying a requirement of roughly 260 GB for a 175 B model if LoRA is used instead of full finetuning. \n\nLoRA itself reduces the memory footprint by freezing the pretrained weights and only training low‑rank adapter matrices. The authors of LoRA measured a three‑fold reduction in GPU memory compared with full finetuning of GPT‑3 175 B[P2646ca0395b3][P84c1e1634e66], and the number of trainable parameters shrinks by about 10 000×, which directly translates into lower activation and gradient storage. \n\nQuantised adapter finetuning (QLoRA) pushes the savings further by storing the base model in 4‑bit precision while still training LoRA adapters. Empirical results show that a 65 B model can be finetuned with less than 48 GB of GPU memory, a 33 B model with roughly 21 GB, a 13 B model with about 10 GB, and a 7 B model with only 6 GB[Pac41b561de86]. These figures are an order of magnitude lower than the >780 GB needed for full‑precision finetuning of the same 65 B model, making single‑GPU training feasible for models that were previously only trainable on multi‑GPU clusters. \n\nIn practice, the memory you need therefore depends on the model size and the finetuning technique you adopt: \n\n* Full‑precision finetuning of a 65 B model → > 780 GB (multi‑GPU). \n* LoRA on the same model → roughly one‑third of that, ≈ 260 GB. \n* QLoRA (4‑bit quantised base + LoRA adapters) → < 48 GB for 65 B, ~21 GB for 33 B, ~10 GB for 13 B, ~6 GB for 7 B. \n\nIf you are working with smaller specialised models (e.g., a 3.8 B telecom‑focused LLM) the same QLoRA approach would comfortably fit on a single consumer‑grade GPU, although the exact number is not reported in the cited work. \n\nThus, to finetune a large model you should plan for at least a few hundred gigabytes of GPU memory for LoRA‑based training, and under 50 GB if you can employ QLoRA’s 4‑bit quantisation.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6985000901229156,
+  "av_inputs": {
+    "fraction_resolved": 0.25,
+    "verified_fraction": 0.5
+  },
+  "derived_from": "agent:test:D2-11:a0"
+}

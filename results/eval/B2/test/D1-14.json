@@ -1,0 +1,390 @@
+{
+  "id": "D1-14",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-14:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.6951,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.567723695881442,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (vLLM's PagedAttention kernel is faster than FasterTransformer's attention kernel — PagedAttention kernel has 20–26% higher latency (i.e., is slower) than FasterTransformer's attention kernel.). What the evidence says instead: PagedAttention kernel has 20–26% higher latency (i.e., is slower) than FasterTransformer's attention kernel.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What benchmark latency (ms per token) does vLLM report for its PagedAttention kernel on an A100 GPU?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.198236465454102,
+          "f2_mean_top3": 2.9636199474334717,
+          "f3_score_gap": 3.4699512720108032,
+          "f4_independent_sources": 8.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.7857142857142857,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [
+          "PARTIAL",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "What benchmark latency (ms per token) does FasterTransformer report for its attention kernel on an A100 GPU under comparable settings?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.494011402130127,
+          "f2_mean_top3": 3.036645452181498,
+          "f3_score_gap": 4.173012375831604,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What are the key algorithmic and implementation differences between vLLM's PagedAttention kernel and FasterTransformer's attention kernel?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.637714862823486,
+          "f2_mean_top3": 4.7279588381449384,
+          "f3_score_gap": 3.3873698711395264,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4.1",
+        "text": "How does the paging mechanism used in vLLM's PagedAttention affect memory access patterns?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 2.5362563133239746,
+          "f2_mean_top3": 1.8448839982350667,
+          "f3_score_gap": 2.0727060735225677,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq4.2",
+        "text": "How does the static memory layout used by FasterTransformer affect memory access patterns?",
+        "status": "in_progress",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -5.71576452255249,
+          "f2_mean_top3": -6.339173634847005,
+          "f3_score_gap": 1.4687438011169434,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": null,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": null
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "What explanations do the vLLM developers give for the observed latency overhead of PagedAttention relative to FasterTransformer's attention kernel?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.954350471496582,
+          "f2_mean_top3": 3.344621260960897,
+          "f3_score_gap": 2.9223434925079346,
+          "f4_independent_sources": 7.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 0.6666666666666666,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why is vLLM's PagedAttention kernel faster than FasterTransformer's attention kernel?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nvLLM’s PagedAttention kernel gains speed not from a lower arithmetic cost than FasterTransformer’s kernel, but from a fundamentally different memory‑management strategy that eliminates the fragmentation that plagues conventional KV‑cache implementations. *[unverified]* Traditional serving systems reserve a single contiguous KV block sized for the maximum possible sequence length, which leaves 60‑80 % of GPU memory unused and forces each request to carry a full copy of the cache, limiting the number of concurrent requests that can be batched [1][2]. *[partially supported]* PagedAttention instead partitions the KV cache into fixed‑size blocks (typically 16 tokens) that can reside anywhere in GPU memory, mirroring an OS paging scheme [3]. *[partially supported]* This block‑level allocation means memory is allocated only for tokens that actually exist, achieving near‑zero waste and enabling 2–4× higher throughput at the same latency [2].\n\nThe flexible block mapping does introduce extra work—accessing a block table, extra branches, and handling variable sequence lengths—so the raw attention kernel latency is 20–26 % higher than the highly‑optimized FasterTransformer implementation [4]. However, because vLLM can pack many more requests into the same GPU memory, it sustains 1.7–2.7× higher request rates than Orca and 2.7–8× higher rates than other baselines, while keeping end‑to‑end latency comparable [5]. The overall system therefore outperforms FasterTransformer despite the modest kernel‑level slowdown, as the reduced memory waste allows larger batches and fewer swaps or recomputations [6][4]. *[partially supported]*\n\nIn sum, vLLM’s PagedAttention kernel is faster in practice because its block‑wise, non‑contiguous KV cache eliminates memory fragmentation, dramatically improves memory utilization, and permits higher batching, which outweighs the small per‑kernel overhead relative to FasterTransformer’s attention kernel. [2][3][4][5]\n\n## Verification\n\n4 of 8 claims are supported by the passages they cite.\n3 marked *partially supported*.\n1 marked *unverified*.\n\n## Sources\n\n[1] LLM Optimization: Paged Attention Reduces GPU Memory Waste — https://www.linkedin.com/posts/amit-shekhar-iitbhu_kv-cache-key-value-cache-is-an-optimization-activity-7441373162686246912-7M_c\n[2] Paged Attention in LLMs — https://www.dailydoseofds.com/p/paged-attention-in-llms\n[3] [PDF] Efficient Memory Management for Large Language Model Serving ... — https://arxiv.org/pdf/2309.06180\n[4] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[5] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[6] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n",
+  "draft": "vLLM’s PagedAttention kernel gains speed not from a lower arithmetic cost than FasterTransformer’s kernel, but from a fundamentally different memory‑management strategy that eliminates the fragmentation that plagues conventional KV‑cache implementations. Traditional serving systems reserve a single contiguous KV block sized for the maximum possible sequence length, which leaves 60‑80 % of GPU memory unused and forces each request to carry a full copy of the cache, limiting the number of concurrent requests that can be batched [P2fdaa16609d0][Pe76117d2bc58]. PagedAttention instead partitions the KV cache into fixed‑size blocks (typically 16 tokens) that can reside anywhere in GPU memory, mirroring an OS paging scheme [P42c2849a149a]. This block‑level allocation means memory is allocated only for tokens that actually exist, achieving near‑zero waste and enabling 2–4× higher throughput at the same latency [Pe76117d2bc58].\n\nThe flexible block mapping does introduce extra work—accessing a block table, extra branches, and handling variable sequence lengths—so the raw attention kernel latency is 20–26 % higher than the highly‑optimized FasterTransformer implementation [P5d184b5aec2f]. However, because vLLM can pack many more requests into the same GPU memory, it sustains 1.7–2.7× higher request rates than Orca and 2.7–8× higher rates than other baselines, while keeping end‑to‑end latency comparable [P7762da668fc9]. The overall system therefore outperforms FasterTransformer despite the modest kernel‑level slowdown, as the reduced memory waste allows larger batches and fewer swaps or recomputations [P4d94bb575098][P5d184b5aec2f].\n\nIn sum, vLLM’s PagedAttention kernel is faster in practice because its block‑wise, non‑contiguous KV cache eliminates memory fragmentation, dramatically improves memory utilization, and permits higher batching, which outweighs the small per‑kernel overhead relative to FasterTransformer’s attention kernel. [Pe76117d2bc58][P42c2849a149a][P5d184b5aec2f][P7762da668fc9]",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "vLLM’s PagedAttention kernel gains speed not from a lower arithmetic cost than FasterTransformer’s kernel, but from a fundamentally different memory‑management strategy that eliminates the fragmentation that plagues conventional KV‑cache implementations.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | No citation found and retrieval budget exhausted, so the claim remains a gap.",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Traditional serving systems reserve a single contiguous KV block sized for the maximum possible sequence length, which leaves 60‑80 % of GPU memory unused and forces each request to carry a full copy of the cache, limiting the number of concurrent requests that can be batched [P2fdaa16609d0][Pe76117d2bc58].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P2fdaa16609d0",
+        "Pe76117d2bc58"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Citations confirm large memory waste but do not explicitly state single contiguous block reservation or the concurrency limitation | Evidence confirms memory waste but does not substantiate the contiguous block or concurrency limitation details.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "PagedAttention instead partitions the KV cache into fixed‑size blocks (typically 16 tokens) that can reside anywhere in GPU memory, mirroring an OS paging scheme [P42c2849a149a].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P42c2849a149a"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Passage confirms block partitioning but does not specify the typical 16‑token block size | Sources verify block partitioning but do not confirm the typical 16‑token block size.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "This block‑level allocation means memory is allocated only for tokens that actually exist, achieving near‑zero waste and enabling 2–4× higher throughput at the same latency [Pe76117d2bc58].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe76117d2bc58"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage directly states near‑zero waste and 2–4× higher throughput at equal latency",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The flexible block mapping does introduce extra work—accessing a block table, extra branches, and handling variable sequence lengths—so the raw attention kernel latency is 20–26 % higher than the highly‑optimized FasterTransformer implementation [P5d184b5aec2f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P5d184b5aec2f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage reports 20–26% higher kernel latency and extra overheads",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, because vLLM can pack many more requests into the same GPU memory, it sustains 1.7–2.7× higher request rates than Orca and 2.7–8× higher rates than other baselines, while keeping end‑to‑end latency comparable [P7762da668fc9].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P7762da668fc9"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Passage provides the exact 1.7–2.7× and 2.7–8× higher request rates with comparable latency",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The overall system therefore outperforms FasterTransformer despite the modest kernel‑level slowdown, as the reduced memory waste allows larger batches and fewer swaps or recomputations [P4d94bb575098][P5d184b5aec2f].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P4d94bb575098",
+        "P5d184b5aec2f"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Citation shows overall outperformance but does not demonstrate that reduced waste leads to larger batches or fewer swaps/recomputations | Overall outperformance is shown, yet the link to reduced waste enabling larger batches or fewer swaps lacks direct support.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "In sum, vLLM’s PagedAttention kernel is faster in practice because its block‑wise, non‑contiguous KV cache eliminates memory fragmentation, dramatically improves memory utilization, and permits higher batching, which outweighs the small per‑kernel overhead relative to FasterTransformer’s attention kernel. [Pe76117d2bc58][P42c2849a149a][P5d184b5aec2f][P7762da668fc9]",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pe76117d2bc58",
+        "P42c2849a149a",
+        "P5d184b5aec2f",
+        "P7762da668fc9"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "All asserted benefits (fragmentation elimination, memory utilization, higher batching, and offsetting overhead) are directly supported by the cited passages",
+      "action_taken": "ACCEPT"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "vLLM has a PagedAttention kernel",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 describes vLLM using a PagedAttention kernel for attention computation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P1bf94a39c0a1"
+        ]
+      },
+      {
+        "text": "FasterTransformer has an attention kernel",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 and P05 refer to the highly-optimized FasterTransformer implementation and its attention kernel.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5d184b5aec2f"
+        ]
+      },
+      {
+        "text": "vLLM's PagedAttention kernel is faster than FasterTransformer's attention kernel",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "P04 states that PagedAttention incurs 20–26% higher attention kernel latency than FasterTransformer, indicating it is slower.",
+        "correction": "PagedAttention kernel has 20–26% higher latency (i.e., is slower) than FasterTransformer's attention kernel.",
+        "cited_passage_ids": [
+          "P5d184b5aec2f"
+        ]
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": true,
+    "correction": "PagedAttention kernel has 20–26% higher latency (i.e., is slower) than FasterTransformer's attention kernel.",
+    "rationale": "false premise: vLLM's PagedAttention kernel is faster than FasterTransformer's attention kernel — PagedAttention kernel has 20–26% higher latency (i.e., is slower) than FasterTransformer's attention kernel.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 19,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 20,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 259.215
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-14-a0-1796494767.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:23:46+00:00",
+  "live": true,
+  "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/test/D1-14.json"
+}

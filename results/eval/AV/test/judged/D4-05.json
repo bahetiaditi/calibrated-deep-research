@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:D4-05",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that FlashAttention-4 is not mentioned in the provided documents and explains that the requested information cannot be established."
+  }
+}

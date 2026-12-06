@@ -1,0 +1,84 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B11",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PARTIAL",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2, which attains 50‑73 % of the theoretical FP16/BF16 peak on Ampere‑based A100 GPUs, reaches only about 35 % of the H100’s peak when run on Hopper hardware.",
+      "cites": [
+        "Pb9ecc35028e4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The shortfall is not due to a fundamental algorithmic limitation but to the fact that FlashAttention‑2 was designed before the Hopper‑specific architectural features were available, and therefore does not exploit them.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In particular, it lacks the asynchrony of Tensor‑Core operations, the new Tensor Memory Access (TMA) pathways, and warp‑specialized scheduling that can overlap computation with data movement on H100.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Because these capabilities remain unused, the kernel becomes memory‑bound and cannot approach the higher arithmetic intensity that Hopper offers.",
+      "cites": [
+        "P39f68425d53e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "FlashAttention‑3 was introduced to close this gap.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "By incorporating three Hopper‑oriented techniques—(1) asynchronous Tensor‑Core execution combined with TMA to overlap compute and transfers, (2) warp‑specialization that lets different warps handle distinct phases of the attention pipeline, and (3) interleaving block‑wise matrix‑multiply with the soft‑max step—the new implementation dramatically raises utilization.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "On an H100, FlashAttention‑3 reaches roughly 740 TFLOP/s in FP16/BF16, which corresponds to about 75 % of the device’s peak, and even attains ~1.2 PFLOP/s in FP8, a 1.3× improvement over FP16 throughput.",
+      "cites": [
+        "P6909801b5b6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "These results show that, once the Hopper‑specific asynchrony and data‑movement optimizations are applied, attention can approach the efficiency of optimized GEMM kernels on the newer GPU generation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

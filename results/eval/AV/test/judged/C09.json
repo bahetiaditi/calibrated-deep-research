@@ -1,0 +1,131 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:C09",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "PRESENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Chinchilla’s central claim—that the compute‑optimal frontier is reached when model parameters and training tokens are increased in lockstep—originates from an extensive empirical sweep of over 400 training runs, which showed that doubling a model’s size should be accompanied by a doubling of token count to preserve optimal loss for a fixed FLOP budget.",
+      "cites": [
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Subsequent analysis of those same runs extracted power‑law exponents that are close to one for both parameters‑per‑compute and tokens‑per‑compute, reinforcing the “near‑equal” scaling relationship.",
+      "cites": [
+        "Pe87619086cea"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "A later replication effort confirmed that the estimated optimal token‑to‑parameter ratio (≈20 tokens per parameter) aligns with Chinchilla’s policy, although the fitted parametric model differed and confidence intervals remained wide, indicating some statistical uncertainty.",
+      "cites": [
+        "P1bff5a5e81b4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Robustness is further supported by a study that examined the ambiguity in how model parameters are counted.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Although three plausible definitions can differ by up to 15 % in absolute count, the resulting scaling‑law estimates and the compute‑optimal frontier were essentially unchanged, suggesting that the conclusion does not hinge on a precise parameter definition.",
+      "cites": [
+        "Pd451a259af7b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Moreover, a reconciliation of the earlier Kaplan scaling law with Chinchilla’s findings identified methodological differences—Kaplan’s use of non‑embedding parameters and small‑scale data—as the source of divergent coefficients, thereby reaffirming Chinchilla’s exponents once those factors are controlled for.",
+      "cites": [
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Nevertheless, several limitations temper confidence in the claim’s universality.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The original work relied on only two large‑scale models (Chinchilla and Gopher) and lacked intermediate‑scale experiments, which constrains the empirical basis for extrapolation.",
+      "cites": [
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Observed concavity in the loss frontier at very high compute budgets hints that the equal‑scaling rule may overestimate optimal model size in extreme regimes.",
+      "cites": [
+        "P2f2f7ce0745a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "Additionally, when inference demand is substantial—on the order of billions of requests—the optimal training strategy shifts toward smaller models trained on proportionally more data, deviating from the pure Chinchilla prescription.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "In sum, the evidence shows that Chinchilla’s equal‑scaling conclusion is well‑supported across the range of compute budgets examined in the original study and survives scrutiny of parameter‑count definitions and methodological reconciliations.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 11,
+      "sentence": "However, its robustness diminishes at the edges of the explored space: high‑compute, high‑inference scenarios and the scarcity of large‑scale intermediate data points introduce uncertainty, and confidence intervals from replication attempts remain non‑trivial.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 12,
+      "sentence": "Consequently, while the equal‑scaling rule is a reliable guideline for many practical compute budgets, practitioners should treat it as a flexible heuristic rather than an immutable law when operating outside the empirically validated regime.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

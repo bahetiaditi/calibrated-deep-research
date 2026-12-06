@@ -1,0 +1,73 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A08",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "RAG augments a parametric seq‑to‑seq generator with a non‑parametric memory that is built from a dense vector index of Wikipedia articles; the index is created by encoding each 100‑word chunk of a December‑2018 Wikipedia dump and storing the embeddings for fast maximum‑inner‑product search.",
+      "cites": [
+        "P0422bbcac7bb",
+        "P5bd9ede138b1",
+        "P179f4a6db00a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "This external corpus supplies the factual content that the generator can attend to during generation, allowing the system to retrieve up‑to‑date knowledge without retraining the language model itself.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The two RAG formulations differ in how they condition the generator on the retrieved passages.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In RAG‑Sequence the same retrieved document (or set of top‑K documents) is used as context for every token of the output sequence, effectively treating the passage as a single latent variable that generates the whole answer.",
+      "cites": [
+        "P46c165b10982",
+        "P941e15179e5b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "By contrast, RAG‑Token marginalizes over documents at each generation step, permitting each target token to be conditioned on a different retrieved passage; the generator therefore selects the most relevant document for each token independently.",
+      "cites": [
+        "P46c165b10982",
+        "Pb0ae17ff75fc",
+        "P941e15179e5b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This per‑token flexibility enables RAG‑Token to combine information from multiple sources within a single answer, whereas RAG‑Sequence relies on a single source throughout the generation process.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

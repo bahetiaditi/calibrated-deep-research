@@ -1,0 +1,112 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D3-07",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response accurately identifies the lack of consensus in the literature, presents the conflicting findings regarding attention-only versus all-layer adaptation, and declines to provide a single definitive rule."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Evidence on the optimal placement of LoRA adapters remains inconclusive.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 1,
+      "sentence": "Early work on LoRA focused exclusively on the self‑attention matrices, treating the MLP as frozen and leaving its adaptation to future study.",
+      "cites": [
+        "Pf4d9477389ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The original paper therefore recommended attention modules, but did not provide empirical data for MLP layers.",
+      "cites": [
+        "Pf4d9477389ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Subsequent investigations have produced mixed signals.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "An extensive ablation over 20 LoRA configurations on Llama‑3 models found that adapters applied only to the query and value projections consistently occupied the Pareto‑optimal front for token‑level F1, groundedness, correctness, latency and memory, suggesting that attention‑only placement can dominate other choices.",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "In contrast, a later analysis of standard practice (applying LoRA to query and value projections) reported that this limited configuration failed to match full‑finetuning performance for large base models; the authors observed that using LoRA on all linear transformer block layers—including the MLP feed‑forward layers—was required to close the performance gap.",
+      "cites": [
+        "P85a370298db4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The broader literature acknowledges the lack of consensus: the original LoRA paper advocated attention‑module placement, while other works have argued for MLP‑module placement, prompting the development of a “Precise LoRA Placement” (PLoP) method that automatically identifies which module types should receive adapters.",
+      "cites": [
+        "P73b7d07f77eb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "However, PLoP’s theoretical analysis does not yet provide definitive empirical comparisons between attention and MLP placements.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "Taken together, the available data suggest that for many downstream tasks and modest model sizes, targeting the query and value attention projections yields strong efficiency‑performance trade‑offs.",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "For larger models or when aiming to replicate full‑finetuning quality, extending adapters to the MLP layers (i.e., applying LoRA to all linear layers) appears necessary.",
+      "cites": [
+        "P85a370298db4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Because the field has not produced a clear, universally accepted answer, practitioners should consider task‑specific constraints: prioritize attention‑only adapters for low‑resource or latency‑sensitive scenarios, and incorporate MLP adapters when maximal performance is required or when scaling to very large models.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 11,
+      "sentence": "Further systematic studies are needed to resolve the placement debate.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

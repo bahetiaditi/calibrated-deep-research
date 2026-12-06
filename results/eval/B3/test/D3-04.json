@@ -1,0 +1,60 @@
+{
+  "id": "D3-04",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba is an architecture that can be used for language modelling.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages state that Mamba is an SSM-based neural network architecture evaluated on language modeling tasks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pdf96c23bfe03"
+        ]
+      },
+      {
+        "text": "Transformer is an architecture that can be used for language modelling.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe Transformers as the standard architecture used for autoregressive language modeling.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc6d1f6892214"
+        ]
+      },
+      {
+        "text": "Mamba and Transformer are distinct neural network architectures.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence describes Mamba as an attention‑free, SSM‑based model, contrasting it with the attention‑based Transformer architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P37c05e216866"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D3-04",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Mamba’s selective state‑space design gives it a clear efficiency advantage for language modelling. In recurrent mode it attains roughly five times higher generation throughput than comparably sized Transformers, a gain reported both in the inference benchmark (5×) and in the overall generation speed of the model [Pe5e2d277c52d][P702fb650b24e]. This speed stems from its linear‑time scaling with sequence length, whereas the standard self‑attention in Transformers incurs quadratic cost that limits long‑context training and inference [P25b038f40d30][P95cec9d315fd].\n\nBeyond speed, Mamba matches or exceeds the predictive quality of strong Transformer baselines. The 3‑billion‑parameter Mamba model outperforms a same‑size Transformer and reaches the performance of a Transformer that is twice as large, as measured on pre‑training and downstream tasks [P37c05e216866]. Further, when compared against the current “Transformer++” recipe (based on PaLM/LLaMA improvements), Mamba is the first attention‑free architecture to achieve comparable results, especially as sequence length grows [P04f458f89fcb][P91eda08b7d90]. The authors also claim state‑of‑the‑art results across several domains, with language‑modeling performance that matches or surpasses leading Transformers [Pc82a1cede949].\n\nTransformer models, however, remain the dominant foundation for most large‑scale language systems. Their attention mechanism has been shown to deliver superior quality on translation and other sequence‑to‑sequence tasks, and their fully parallelizable architecture enables fast training on modern hardware [P25b038f40d30][Pabcec78c3ca1]. Early work highlighted three desiderata—computational complexity, parallelism, and short path length for long‑range dependencies—that self‑attention satisfies better than recurrent or convolutional alternatives [P95cec9d315fd]. Moreover, many sub‑quadratic approaches historically lagged behind attention‑based models on language tasks [P812492db5982].\n\nThe recent literature suggests that Mamba’s selective SSMs address the key weakness of prior sub‑quadratic models—lack of content‑based reasoning—by making the SSM parameters input‑dependent, thereby regaining the flexibility of attention [P812492db5982][P268d0e13492e][Pc100cabd0c93]. Empirical reports and theoretical analysis confirm that this mechanism yields both high throughput and competitive accuracy [Pd22ca6e1ba7c][Pdf96c23bfe03][P810add35da09]. Consequently, for language modelling where long contexts and inference speed are critical, Mamba currently offers a better trade‑off than standard Transformers, while Transformers retain broader validation and ecosystem support.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.8,
+  "confidence_reason": "The answer provides a well‑supported, balanced comparison with relevant citations, though the field still lacks a definitive consensus.",
+  "derived_from": "agent:test:D3-04:a0"
+}

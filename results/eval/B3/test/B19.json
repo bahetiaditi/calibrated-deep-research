@@ -1,0 +1,60 @@
+{
+  "id": "B19",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Self-attention includes queries, keys, and values.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passages explicitly state that self‑attention uses Query, Key, and Value vectors.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P811fcf987000"
+        ]
+      },
+      {
+        "text": "Queries, keys, and values each have a specific role in self-attention.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes distinct roles: queries indicate what a token seeks, keys store each token’s information, and values provide the information to be combined.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P94100f03632d"
+        ]
+      },
+      {
+        "text": "Queries, keys, and values are derived from the input representations.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The sources explain that queries, keys, and values are obtained by linearly projecting the input representations.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5ceed7a00789"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:B19",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Self‑attention computes a new representation for each token by first turning the token’s hidden state into three vectors – a query, a key and a value – through learned linear projections ( W_q, W_k, W_v ) applied position‑wise [Pfc3b0312cbfc][P4bea7a6d24b0]. In a self‑attention layer the three sets of vectors all originate from the same source: the output of the previous encoder (or decoder) layer, so each token supplies its own query, key and value [Pb39266838dfa][Pfc3b0312cbfc]. \n\nThe query vector acts as a “search” signal: it is compared with every key vector in the sequence to produce a compatibility score. This score is the scaled dot‑product q_i^⊤ k_j divided by √d and then passed through a softmax to obtain attention weights [P45097a7366fe][P8511861ae03e]. The key vectors therefore encode the content against which queries are matched, while the values carry the information that will be aggregated. The final output for position i is the weighted sum of all value vectors, using the attention weights derived from the query–key compatibilities [P45097a7366fe][P8511861ae03e]. \n\nThus, queries determine which positions to attend to, keys provide the criteria for relevance, and values supply the data that is blended into the new representation. In encoder‑decoder attention the same mechanism applies but the queries come from the decoder side while keys and values are taken from the encoder output, illustrating that the source of each vector can be swapped across modules [Pb39266838dfa]. All three projection matrices are learned jointly with the rest of the Transformer, enabling the model to shape queries, keys and values to the task‑specific notion of similarity and information flow.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.95,
+  "confidence_reason": "The answer accurately explains the functions of queries, keys, and values in self-attention and correctly describes their origins from linear projections of the same hidden states (and the encoder-decoder variation)",
+  "derived_from": "agent:test:B19:a0"
+}

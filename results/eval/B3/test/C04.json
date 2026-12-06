@@ -1,0 +1,50 @@
+{
+  "id": "C04",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "PagedAttention has overhead",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly states that PagedAttention introduces extra overheads such as accessing the block table and extra branches, leading to higher latency.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5d184b5aec2f"
+        ]
+      },
+      {
+        "text": "PagedAttention provides memory savings",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 reports concrete memory savings of 6.1%‑9.8% for parallel sampling and 37.6%‑55.2% for beam search due to PagedAttention.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P6fb6ea0c7fc7"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:C04",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "PagedAttention introduces extra work in the attention kernel—accessing a block table, executing additional branches, and handling variable‑length sequences—which raises the latency of that kernel by roughly 20–26 % relative to the highly‑optimized FasterTransformer implementation[P5d184b5aec2f]. However, this overhead is confined to the attention operator and does not affect other model components such as linear layers[P5d184b5aec2f]. Because the KV cache is stored in non‑contiguous paged memory, PagedAttention eliminates almost all waste in the cache and enables flexible sharing of KV entries across requests[P0e0bee546fc5]. The resulting memory efficiency allows vLLM to batch many more requests on a fixed GPU memory budget, which translates into a 2–4× increase in overall throughput while keeping latency at the same level as competing systems[P0e0bee546fc5][P690787fa032e]. The end‑to‑end performance gain outweighs the modest per‑kernel slowdown, as vLLM still outperforms FasterTransformer in full‑model inference despite the attention‑kernel penalty[P5d184b5aec2f]. Consequently, the memory savings achieved by PagedAttention are sufficient to make its overhead worthwhile for high‑throughput LLM serving.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.88,
+  "confidence_reason": "The answer directly addresses the trade‑off with specific performance and memory data, matching the cited evidence, so it is likely correct and complete.",
+  "derived_from": "agent:test:C04:a0"
+}

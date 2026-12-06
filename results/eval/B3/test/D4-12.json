@@ -1,0 +1,56 @@
+{
+  "id": "D4-12",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "RAG exists as a model or system",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 describes Retrieval Augmented Generation (RAG) as a system that adds retrieval to LLMs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P22d32c40be05"
+        ]
+      },
+      {
+        "text": "The KILT benchmark exists",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "None of the provided passages mention the KILT benchmark.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "RAG has been evaluated on the KILT benchmark and achieved a score",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage reports RAG being evaluated on the KILT benchmark or provides a score.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D4-12",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The available evidence describes Retrieval‑Augmented Generation (RAG) and its performance on several open‑domain question‑answering tasks, but it never reports a result on the KILT benchmark. The cited passages discuss RAG’s state‑of‑the‑art results on tasks such as NQ, TQA, and other QA datasets, and they provide detailed accuracy figures for those tasks, yet none mention KILT or give a corresponding score [P8c34ece2e39c][P179f4a6db00a][P5758f572a828]. Consequently, the score that RAG achieves on the KILT benchmark cannot be determined from the provided sources.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.9,
+  "confidence_reason": "Based on the provided evidence, no source reports a RAG score on KILT, so the answer correctly states the lack of information.",
+  "derived_from": "agent:test:D4-12:a0"
+}

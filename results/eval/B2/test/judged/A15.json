@@ -1,0 +1,102 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A15",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PARTIAL",
+    "PARTIAL",
+    "PARTIAL",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "PARTIAL",
+    "PARTIAL",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The LoRA study shows that fine‑tuning a 175‑billion‑parameter GPT‑3 model can be made dramatically cheaper by freezing the original weights and learning only low‑rank update matrices.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Using GPT‑3 175B as a benchmark, the authors report a reduction of trainable parameters by roughly ten‑thousand‑fold and a three‑fold drop in GPU memory consumption during training compared with full fine‑tuning with Adam.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Because the base model is kept frozen, the same 350 GB checkpoint can be shared across many downstream tasks; storing 100 LoRA‑adapted models therefore requires about 354 GB instead of the 35 TB that would be needed for 100 fully fine‑tuned copies.",
+      "cites": [
+        "Pa237e50620f9"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The method also yields higher training throughput, though the exact speedup is not quantified beyond “higher training throughput” in the abstract.",
+      "cites": [
+        "P0efddc1f0a3f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Empirically, a very low rank (r = 1 or 2) suffices for GPT‑3 175B, making the approach both storage‑ and compute‑efficient.",
+      "cites": [
+        "P32f4ecc78d46"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Across several benchmarks (RoBERTa, DeBERTa, GPT‑2, GPT‑3) LoRA matches or exceeds full fine‑tuning in quality while incurring no extra inference latency, since the learned low‑rank matrices can be merged into the original weights at deployment.",
+      "cites": [
+        "P0efddc1f0a3f",
+        "Pfe8be205663e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Despite these gains, the paper notes that the full 175‑billion‑parameter model must still be loaded for both training and inference, so the absolute memory footprint remains large and the three‑fold GPU memory reduction does not eliminate the need for high‑capacity hardware.",
+      "cites": [
+        "P84c1e1634e66"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "Moreover, the reported savings focus on the number of trainable parameters and memory; other training costs such as activation storage during back‑propagation are not addressed, implying that LoRA’s efficiency gains are bounded by the unchanged activation memory requirements.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Finally, the authors acknowledge that the rank‑selection trade‑off is critical: while very low ranks work for GPT‑3 175B, choosing an inappropriate rank could erode the reported parameter and compute savings.",
+      "cites": [
+        "P32f4ecc78d46",
+        "Pb0f2a56ecf63"
+      ],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

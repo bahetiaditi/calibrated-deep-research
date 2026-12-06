@@ -1,0 +1,48 @@
+{
+  "id": "B24",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA can change a pretrained model's behavior without retraining all of its weights.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "LoRA freezes the pretrained model weights and trains low‑rank adapter matrices, allowing the model's behavior to be altered without updating all weights.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P32f4ecc78d46"
+        ]
+      },
+      {
+        "text": "RAG can change a pretrained model's behavior without retraining all of its weights.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "RAG augments a frozen pretrained model with a retrieval component, enabling behavior changes via updated external knowledge without retraining the model's parameters.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P11faeeeb7976"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:B24",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "LoRA changes a pretrained model by keeping the original weight matrices fixed and adding a pair of low‑rank matrices to each targeted layer, so that the effective weight becomes W + BA where r ≪ min(d,k) [P32f4ecc78d46][P364fd276edbd]. Because only the small matrices A and B are updated, the number of trainable parameters can drop by four orders of magnitude compared with full fine‑tuning, and GPU memory use falls by a factor of three [P84c1e1634e66][P2646ca0395b3]. The low‑rank update captures the intrinsic dimension of the weight change, allowing a tiny adapter to steer the model toward a new task while preserving the bulk of the pretrained knowledge [P32f4ecc78d46][P364fd276edbd]. LoRA modules can be attached to selected weight groups—most commonly the query and value projections in the attention block—so that task‑specific behavior is introduced by altering only those attention pathways [Pca6c7f9e53dc][Pf4d9477389ee][P9c4ed0ca50cc]. Multiple adapters can coexist with a shared frozen backbone, enabling rapid task switching by swapping the A and B matrices without re‑loading a full fine‑tuned model [P91995c1f3443]. At inference the adapters are merged into the frozen weights, incurring no extra latency [P91995c1f3443].\n\nRAG alters a pretrained model’s behavior through a non‑parametric memory rather than by changing its internal parameters. A RAG system pairs a pre‑trained seq2seq generator with a dense vector index of external documents (e.g., Wikipedia) that is queried by a pre‑trained neural retriever; the retrieved passages are fed into the generator as additional context [P8c34ece2e39c][P179f4a6db00a]. Because the generator’s weights remain frozen, the model’s output is steered by the retrieved text rather than by weight updates, allowing the system to incorporate up‑to‑date factual information without re‑training the parametric component [P8c34ece2e39c]. The conditioning can be static across the whole output or dynamic per token, and experiments show that RAG produces more specific, diverse, and factual language than a comparable parametric‑only baseline [P179f4a6db00a]. This architecture also provides provenance for generated answers, addressing the need for explainable and updatable knowledge without modifying the underlying model parameters [P8c34ece2e39c].",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:B24:a0"
+}

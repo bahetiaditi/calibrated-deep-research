@@ -1,0 +1,76 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:A01",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA cuts the cost of adapting GPT‑3 175B dramatically.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "When the full 175‑billion‑parameter model is fine‑tuned with Adam, every weight must be stored, updated, and back‑propagated, which dominates both the parameter count and GPU memory footprint.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "By freezing the pretrained weights and inserting low‑rank decomposition matrices into each transformer layer, LoRA reduces the number of trainable parameters by roughly 10 000‑fold and shrinks the GPU memory required for adaptation by about three times compared with conventional full fine‑tuning of GPT‑3 175B.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In addition to the parameter and memory savings, LoRA does not slow down inference.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The method merges the learned low‑rank updates with the original weight matrices before deployment, so the forward pass uses the same weight tensor as the base model.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, LoRA introduces no extra inference latency, a claim reinforced by the authors’ description that the merged weights “thus not introducing any latency” and by the explicit statement of “No Additional Inference Latency” in the paper’s discussion of deployment.",
+      "cites": [
+        "P0efddc1f0a3f",
+        "Pfe8be205663e",
+        "Pe8d5b646c220"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Therefore, LoRA achieves a 10 000‑fold reduction in trainable parameters and a three‑fold reduction in GPU memory consumption for adapting GPT‑3 175B, while preserving the inference speed of the original model.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

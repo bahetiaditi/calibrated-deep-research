@@ -1,0 +1,99 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B19",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Self‑attention computes a new representation for each token by first turning the token’s hidden state into three vectors – a query, a key and a value – through learned linear projections ( W_q, W_k, W_v ) applied position‑wise.",
+      "cites": [
+        "Pfc3b0312cbfc",
+        "P4bea7a6d24b0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In a self‑attention layer the three sets of vectors all originate from the same source: the output of the previous encoder (or decoder) layer, so each token supplies its own query, key and value.",
+      "cites": [
+        "Pb39266838dfa",
+        "Pfc3b0312cbfc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The query vector acts as a “search” signal: it is compared with every key vector in the sequence to produce a compatibility score.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This score is the scaled dot‑product q_i^⊤ k_j divided by √d and then passed through a softmax to obtain attention weights.",
+      "cites": [
+        "P45097a7366fe",
+        "P8511861ae03e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The key vectors therefore encode the content against which queries are matched, while the values carry the information that will be aggregated.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The final output for position i is the weighted sum of all value vectors, using the attention weights derived from the query–key compatibilities.",
+      "cites": [
+        "P45097a7366fe",
+        "P8511861ae03e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Thus, queries determine which positions to attend to, keys provide the criteria for relevance, and values supply the data that is blended into the new representation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "In encoder‑decoder attention the same mechanism applies but the queries come from the decoder side while keys and values are taken from the encoder output, illustrating that the source of each vector can be swapped across modules.",
+      "cites": [
+        "Pb39266838dfa"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "All three projection matrices are learned jointly with the rest of the Transformer, enabling the model to shape queries, keys and values to the task‑specific notion of similarity and information flow.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

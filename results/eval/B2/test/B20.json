@@ -1,0 +1,59 @@
+{
+  "id": "B20",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "QLoRA includes paged optimizers",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper states that QLoRA introduces paged optimizers to manage memory spikes.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P35c76980fc42"
+        ]
+      },
+      {
+        "text": "vLLM includes a component called PagedAttention",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "vLLM implements a component called PagedAttention as part of its inference engine.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P6b9f7cc881f9"
+        ]
+      },
+      {
+        "text": "QLoRA's paged optimizers and vLLM's PagedAttention borrow the idea of memory paging",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "Evidence shows vLLM's PagedAttention borrows OS paging ideas to page KV cache entries, but there is no explicit evidence that QLoRA's paged optimizers borrow the idea of memory paging.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P42c2849a149a",
+          "P35c76980fc42"
+        ]
+      }
+    ],
+    "grounding_score": 0.8333333333333334,
+    "failed": false,
+    "correction": "",
+    "rationale": "2 of 3 presuppositions confirmed, 1 unverified (f7=0.83)",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:B20",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "QLoRA’s “paged optimizers” adopt the operating‑system notion of paging by storing the optimizer’s auxiliary tensors (e.g., momentum, variance, and gradient‑checkpoint buffers) in NVIDIA’s unified memory, which automatically moves pages between GPU RAM and host RAM when the GPU cannot hold them all. When a training step requires a page that resides on the CPU, the unified‑memory driver evicts it back onto the GPU; when the GPU runs out of space, pages are evicted to CPU memory. This mechanism mirrors classic virtual‑memory paging and prevents out‑of‑memory crashes caused by gradient‑checkpoint spikes [P71eac611fba7][P7c52cdc40305][P58d6821b15e8].\n\nvLLM’s PagedAttention similarly draws on virtual‑memory paging, but it applies the concept to the attention key‑value (KV) cache used during inference. Instead of allocating a single contiguous block for the entire KV cache, PagedAttention partitions the cache into fixed‑size blocks (“pages”) and stores them in non‑contiguous physical GPU memory. A dynamic mapping table presents a virtual, contiguous view of the cache to the model while the underlying pages can be allocated, deallocated, or moved on demand. This design eliminates fragmentation and enables on‑demand allocation of cache pages, allowing the KV cache to be shared across requests and even distributed over multiple GPUs [P0e0bee546fc5][P8c27e92af85b][P2fe0adb13812][P12912f462c4d].\n\nThus, both systems borrow the idea of paging to decouple logical memory layout from physical storage, but they page different data structures: QLoRA pages optimizer state tensors between GPU and CPU, whereas vLLM pages the KV attention cache within GPU memory (and across GPUs) to reduce waste and support dynamic sequence lengths.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:B20:a0"
+}

@@ -1,0 +1,280 @@
+{
+  "id": "D1-05",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-05:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6951255344985087,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.6951,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.6951255344985087,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (QLoRA updates the weights of the 4-bit quantized base model during finetuning. — In QLoRA, the 4-bit quantized base model weights remain frozen; only the LoRA adapter weights are updated during finetuning.). What the evidence says instead: In QLoRA, the 4-bit quantized base model weights remain frozen; only the LoRA adapter weights are updated during finetuning.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "During QLoRA finetuning of a 4-bit quantized model, are the original model weights modified, or are only the LoRA adapter weights trained?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 6.989532947540283,
+          "f2_mean_top3": 6.401212374369304,
+          "f3_score_gap": 3.569653272628784,
+          "f4_independent_sources": 13.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "In QLoRA finetuning of a 4-bit quantized model, which parameters are updated – the base model weights, the quantization scaling factors, or the LoRA adapter weights?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 7.171253204345703,
+          "f2_mean_top3": 6.430686791737874,
+          "f3_score_gap": 2.49210786819458,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "How does QLoRA integrate LoRA adapters with a 4-bit quantized base model during finetuning?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 3.5430338382720947,
+          "f2_mean_top3": 3.1395930449167886,
+          "f3_score_gap": 1.1429927349090576,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.14285714285714285,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.5,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 0.5,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# How does QLoRA update the weights of the 4-bit quantized base model during finetuning?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nQLoRA does not modify the parameters of the underlying 4‑bit quantized model at all. *[unverified]* The pretrained weights are first compressed to a 4‑bit NormalFloat (NF4) representation, stored on‑device, and de‑quantized to BFloat16 only when they are used in a forward or backward pass[1][2]. During finetuning the model is treated as frozen: gradients are back‑propagated through the de‑quantized tensors, but the gradient with respect to the base‑model weights is never materialized or applied[3][2]. Instead, the loss drives updates solely in the Low‑Rank Adapter (LoRA) matrices that are injected into each layer[4][3]. These adapter weights (the rank‑decomposition matrices L₁ and L₂) are the only trainable parameters; they receive the back‑propagated gradients and are updated by the optimizer while the quantized base model remains unchanged[5][6]. Thus, QLoRA’s finetuning updates consist exclusively of adjusting the LoRA adapters, with the 4‑bit base model staying frozen and merely serving as a conduit for gradient flow. *[unverified]*\n\n## Verification\n\n4 of 6 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — 2023-05-23\n[3] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Background — 2023-05-23\n[4] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[5] How 4-bit Quantization Enables Efficient LoRA Fine-Tuning — https://medium.com/@mailpraveenreddy.c/qlora-explained-how-4-bit-quantization-enables-efficient-lora-fine-tuning-7fe16aef9b62\n[6] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n",
+  "draft": "QLoRA does not modify the parameters of the underlying 4‑bit quantized model at all. The pretrained weights are first compressed to a 4‑bit NormalFloat (NF4) representation, stored on‑device, and de‑quantized to BFloat16 only when they are used in a forward or backward pass[P6bd00d9ba477][Pcd0694a65655]. During finetuning the model is treated as frozen: gradients are back‑propagated through the de‑quantized tensors, but the gradient with respect to the base‑model weights is never materialized or applied[Pd2c651aad52d][Pcd0694a65655]. Instead, the loss drives updates solely in the Low‑Rank Adapter (LoRA) matrices that are injected into each layer[P2646ca0395b3][Pd2c651aad52d]. These adapter weights (the rank‑decomposition matrices L₁ and L₂) are the only trainable parameters; they receive the back‑propagated gradients and are updated by the optimizer while the quantized base model remains unchanged[P693f4eeb2cf7][Pb1c036d89a96]. Thus, QLoRA’s finetuning updates consist exclusively of adjusting the LoRA adapters, with the 4‑bit base model staying frozen and merely serving as a conduit for gradient flow.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "QLoRA does not modify the parameters of the underlying 4‑bit quantized model at all.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Existing queries missed passages that directly state the base model stays unchanged, so a new phrasing is needed.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The pretrained weights are first compressed to a 4‑bit NormalFloat (NF4) representation, stored on‑device, and de‑quantized to BFloat16 only when they are used in a forward or backward pass[P6bd00d9ba477][Pcd0694a65655].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P6bd00d9ba477",
+        "Pcd0694a65655"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both cited passages describe NF4 4‑bit compression and de‑quantization to BFloat16 for forward and backward passes",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "During finetuning the model is treated as frozen: gradients are back‑propagated through the de‑quantized tensors, but the gradient with respect to the base‑model weights is never materialized or applied[Pd2c651aad52d][Pcd0694a65655].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "Pd2c651aad52d",
+        "Pcd0694a65655"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited passages state the model is frozen during finetuning and gradients are back‑propagated only to adapter weights, not to base‑model weights",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Instead, the loss drives updates solely in the Low‑Rank Adapter (LoRA) matrices that are injected into each layer[P2646ca0395b3][Pd2c651aad52d].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P2646ca0395b3",
+        "Pd2c651aad52d"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both citations explain that LoRA injects trainable low‑rank matrices and updates are driven solely by those adapters",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "These adapter weights (the rank‑decomposition matrices L₁ and L₂) are the only trainable parameters; they receive the back‑propagated gradients and are updated by the optimizer while the quantized base model remains unchanged[P693f4eeb2cf7][Pb1c036d89a96].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P693f4eeb2cf7",
+        "Pb1c036d89a96"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Cited sources say the LoRA adapter matrices are the only trainable parameters while the quantized base model remains unchanged",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Thus, QLoRA’s finetuning updates consist exclusively of adjusting the LoRA adapters, with the 4‑bit base model staying frozen and merely serving as a conduit for gradient flow.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (A different query may retrieve explicit confirmation that only LoRA adapters are trained.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "QLoRA updates the weights of the 4-bit quantized base model during finetuning.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence states that QLoRA keeps the 4-bit quantized base model weights frozen and only updates the LoRA adapter weights.",
+        "correction": "In QLoRA, the 4-bit quantized base model weights remain frozen; only the LoRA adapter weights are updated during finetuning.",
+        "cited_passage_ids": [
+          "P693f4eeb2cf7"
+        ]
+      },
+      {
+        "text": "A 4-bit quantized base model exists and can be finetuned.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes quantizing all model weights to 4-bit and then fine‑tuning via LoRA adapters, demonstrating that a 4-bit quantized base model exists and can be finetuned.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P693f4eeb2cf7",
+          "Pb1c036d89a96",
+          "P6bd00d9ba477"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "In QLoRA, the 4-bit quantized base model weights remain frozen; only the LoRA adapter weights are updated during finetuning.",
+    "rationale": "false premise: QLoRA updates the weights of the 4-bit quantized base model during finetuning. — In QLoRA, the 4-bit quantized base model weights remain frozen; only the LoRA adapter weights are updated during finetuning.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 14,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 13,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 244.648
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-05-a0-1796493267.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T17:58:32+00:00"
+}

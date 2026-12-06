@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:D4-06",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the information is missing from the provided sources and explicitly states that a dollar figure cannot be determined."
+  }
+}

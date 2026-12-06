@@ -1,0 +1,50 @@
+{
+  "id": "D1-13",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer includes a recurrent layer.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The paper states the Transformer replaces recurrent layers with attention, dispensing with recurrence entirely.",
+        "correction": "The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.",
+        "cited_passage_ids": [
+          "Pabcec78c3ca1"
+        ]
+      },
+      {
+        "text": "The recurrent layer of the original Transformer keeps track of word order.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "Since the Transformer has no recurrent layer, it cannot use such a layer to track word order.",
+        "correction": "The original Transformer has no recurrent layer; word order is handled via positional embeddings, not recurrence.",
+        "cited_passage_ids": [
+          "Pabcec78c3ca1"
+        ]
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.",
+    "rationale": "false premise: The original Transformer includes a recurrent layer. — The original Transformer does not include a recurrent layer; it relies solely on attention mechanisms.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-13",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:test:D1-13:a0"
+}

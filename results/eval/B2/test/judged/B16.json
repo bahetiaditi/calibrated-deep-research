@@ -1,0 +1,114 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B16",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Retrieval‑augmented generation (RAG) first runs a neural retriever on the user query \\(x\\) to obtain a truncated distribution over the top‑\\(K\\) passages \\(z_i\\) from a dense index, typically using maximum inner‑product search (MIPS).",
+      "cites": [
+        "P376cfa74986a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The generator, a pre‑trained seq2seq transformer, then conditions on three sources when predicting each token \\(y_t\\): the original input \\(x\\), the previously generated tokens \\(y_{1:t-1}\\), and a retrieved passage \\(z\\).",
+      "cites": [
+        "P0fe66410c5a2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Two marginalisation strategies are used.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In the RAG‑Sequence variant the same retrieved document is treated as a latent variable for the entire output sequence; the model computes a full sequence probability for each \\(z_i\\) and sums these weighted by the retriever scores \\(p_\\eta(z_i|x)\\).",
+      "cites": [
+        "P3b76f3ee9a96",
+        "P46c165b10982"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "This yields a single‑document context per answer but still integrates the document’s content with the query through the generator’s attention over the concatenated input.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The RAG‑Token variant draws a latent document independently for each target token.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "For every token the generator produces a distribution conditioned on each \\(z_i\\) and then marginalises across the top‑\\(K\\) documents, allowing the answer to draw facts from different passages token‑by‑token.",
+      "cites": [
+        "Pb0ae17ff75fc",
+        "P3b76f3ee9a96",
+        "P46c165b10982"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Formally, the token‑level probability is \\(p_{\\text{RAG‑Token}}(y_t|x) \\approx \\sum_{z_i\\in\\text{top‑}K} p_\\eta(z_i|x)\\,p_\\theta(y_t|x,z_i,y_{1:t-1})\\).",
+      "cites": [
+        "Pb0ae17ff75fc"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Because the generator attends to the retrieved text as additional context, the retrieved passages are effectively concatenated with the query (or inserted as a separate latent variable) before the transformer’s self‑attention layers, enabling the model to copy or fuse information from the documents while still preserving the original input’s semantics.",
+      "cites": [
+        "P0fe66410c5a2"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 9,
+      "sentence": "Practitioners sometimes flatten document metadata into the input text (e.g., as a prefix or suffix) to guide retrieval, but the core combination mechanism remains the marginalisation over retrieved passages described above.",
+      "cites": [
+        "P9fe142990dae"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "This design lets RAG produce answers that are both grounded in external knowledge and fluent, as the generator can select the most relevant content from multiple documents during generation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

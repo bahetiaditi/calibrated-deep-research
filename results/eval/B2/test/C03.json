@@ -1,0 +1,48 @@
+{
+  "id": "C03",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba has a selection mechanism",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages explicitly state that Mamba includes a selection mechanism.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb98c0a0cf346"
+        ]
+      },
+      {
+        "text": "Mamba's selection mechanism involves trade-offs",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes a trade‑off between smaller, more efficient states and larger, more effective states, indicating trade‑offs in the selection mechanism.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P268d0e13492e"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:C03",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "Mamba’s selection mechanism replaces the uniform processing of all tokens in a sequence with a context‑dependent gating that decides which states to retain. This design yields several concrete benefits. By discarding irrelevant intermediate information, the model can scale linearly in both computation and memory with sequence length, unlike quadratic‑cost attention, and inference requires only constant time per step because no cache of past elements is needed[P889aede2b9cb]. Empirically, the mechanism enables faster inference—about five times the throughput of comparably sized Transformers—and improves quality on dense modalities such as language, genomics, and audio, with the 3 B‑parameter Mamba matching or surpassing Transformers that are twice as large[P702fb650b24e]. When the context length is increased, the selection mechanism continues to boost performance, whereas baseline models plateau or degrade, as shown by experiments that fix model size while varying sequence length[Pdac40b76b815]. The ability to “selectively remember” relevant tokens also allows Mamba to solve synthetic tasks that require long‑range dependency tracking, such as induction‑head and copying benchmarks, and to extrapolate these solutions to sequences millions of tokens long[Pc7572f75267b].\n\nThese advantages come with trade‑offs. The selection step precludes the use of standard efficient convolution kernels that many SSM‑based models rely on; consequently the authors had to devise a hardware‑aware parallel algorithm for the recurrent mode to retain speed[P37c05e216866]. This extra engineering effort reflects a cost in implementation complexity. Moreover, the selection mechanism is a broader concept that can be applied to various architectures (RNNs, CNNs, different parameter choices), but its integration requires replacing the first multiplicative gate of the H3 block with an activation function and adding an SSM to the main branch, altering the conventional block design[Pa523752c0771]. While these modifications are not shown to degrade accuracy, they represent a departure from more familiar gated designs and may affect ease of adoption.\n\nIn sum, Mamba’s selection mechanism trades the simplicity and cache‑friendly nature of uniform attention for a context‑dependent gating that delivers linear‑time scaling, higher throughput, and superior long‑context performance, at the expense of losing some convolutional efficiencies and necessitating specialized hardware‑aware implementations.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:C03:a0"
+}

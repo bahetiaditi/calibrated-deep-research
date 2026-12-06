@@ -1,0 +1,91 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:A17",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba solves the induction‑heads synthetic benchmark with perfect accuracy, matching the task’s requirement to retrieve a memorised token and copy it in the appropriate context.",
+      "cites": [
+        "Pc7572f75267b",
+        "P889aede2b9cb"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The key to this performance is its selective state‑space (SSM) layer, which can remember the relevant token while discarding intervening information, a capability that standard attention heads lack.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 2,
+      "sentence": "The model is trained on sequences of length 256, but its learned mechanism extrapolates far beyond this horizon.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "During evaluation the authors test lengths ranging from 64 up to 1 048 576 tokens, i.e. up to one‑million‑token contexts.",
+      "cites": [
+        "P1a5446241ea4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Mamba maintains perfect task performance at the longest length, demonstrating flawless generalisation to sequences that are roughly 4 000 × longer than those seen during training (1 048 576 ÷ 256 ≈ 4096).",
+      "cites": [
+        "Pc7572f75267b",
+        "P1a5446241ea4"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "By contrast, competing approaches fail to exceed a 2× increase over their training context.",
+      "cites": [
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "These results indicate that Mamba’s linear‑time architecture not only solves the induction‑heads task but also scales its solution indefinitely, preserving accuracy even when the context length is increased by orders of magnitude.",
+      "cites": [
+        "P889aede2b9cb",
+        "Pc7572f75267b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The evidence therefore shows that Mamba’s selective SSM layer provides both perfect task solving and extraordinary extrapolation capability, far surpassing the generalisation limits of prior methods.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

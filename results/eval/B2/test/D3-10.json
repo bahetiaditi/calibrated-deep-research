@@ -1,0 +1,48 @@
+{
+  "id": "D3-10",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Perplexity can be computed for language models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe perplexity as a metric that is calculated for language models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa1e5101d8d87"
+        ]
+      },
+      {
+        "text": "There exist multiple language models that can be compared.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence mentions several language models (e.g., Chinchilla, Gopher) and their direct comparison.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P45a460191248"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:D3-10",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "Perplexity quantifies the uncertainty a model faces when predicting the next token, and it is traditionally reported alongside cross‑entropy and bits‑per‑character as an intrinsic measure of language‑model quality[Pa1e5101d8d87]. Because perplexity directly reflects the probability the model assigns to held‑out text, a lower value is often taken to mean the model captures the distribution of language more faithfully; indeed, some authors argue that a model that scores well on perplexity is “simply a good language model, almost by definition”[P79814a57b23d]. \n\nHowever, perplexity values are not absolute across architectures or experimental setups. The score depends on tokenization method, preprocessing steps, vocabulary size, and context length, so two models evaluated on different tokenizers or datasets cannot be compared straightforwardly[P53abc4b59376]. Even when the same tokenization is used, per‑wordpiece perplexities should not be compared to per‑word perplexities because they measure different granularities[Pb3f2e3de3ab3]. Moreover, a character‑level model may attain a lower perplexity than a word‑level model without being superior for downstream tasks, illustrating that lower perplexity does not guarantee overall usefulness[Pe73ed5249d2f]. \n\nA further confound is test‑set contamination: large models trained on internet‑scale corpora often see the evaluation text during pre‑training, allowing them to memorize the test set and achieve artificially low perplexity without genuine language understanding[P090ebf1a77aa][Pd8dd3c007df0]. Consequently, a low perplexity score can sometimes reflect memorization rather than modeling ability. \n\nEmpirical work shows that lower perplexity can correlate with better downstream performance in some cases; for example, the Mamba architecture achieves both lower pre‑training perplexity and improved downstream metrics such as reduced FID on speech generation, suggesting a positive relationship in that setting[Pea39ebcf9bf0]. Yet the broader literature emphasizes that language models are also judged on extrinsic tasks—reading comprehension, question answering, and other benchmarks—because intrinsic metrics alone do not capture task‑specific competence[Pa1e5101d8d87]. \n\nIn sum, while a lower perplexity is a useful indicator that a model better predicts token sequences under the evaluated conditions, it is not a fully reliable proof of overall superiority. Comparisons must control for tokenization, vocabulary, context, and data overlap, and must be complemented by downstream evaluations to assess practical performance.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:D3-10:a0"
+}

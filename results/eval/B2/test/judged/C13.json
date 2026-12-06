@@ -1,0 +1,93 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C13",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Retrieval‑augmented models are built on top of large pre‑trained language models that already encode a substantial amount of factual knowledge in their parameters, a fact repeatedly documented in the literature on parametric memory.",
+      "cites": [
+        "P8c34ece2e39c",
+        "Pb353a5407096"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The RAG architecture explicitly combines this parametric knowledge with a non‑parametric document store that is accessed at inference time, treating the retrieved passage as a latent variable that conditions the generator.",
+      "cites": [
+        "P8c34ece2e39c",
+        "P376cfa74986a",
+        "P46c165b10982"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Because the generator remains a standard seq2seq transformer (e.g., BART or T5), it continues to draw on its internal weight‑based representations when producing text, even after the retrieved context is appended.",
+      "cites": [
+        "P941e15179e5b",
+        "P22d32c40be05"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Hybrid models are motivated by the limitations of purely parametric systems—such as difficulty updating knowledge, lack of provenance, and hallucinations—and they aim to “address some of these issues because knowledge can be directly revised and expanded, and accessed knowledge can be inspected”.",
+      "cites": [
+        "Pb353a5407096"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "However, the same sources emphasize that the parametric component is not discarded; rather, it is “grounded” by the external documents, meaning the model still relies on its internal knowledge base to interpret the retrieved text and to generate fluent output.",
+      "cites": [
+        "P0e4dd708cbd6",
+        "P4c17b0dda383"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, while retrieval can reduce the burden on the model’s stored facts—especially for up‑to‑date or domain‑specific information—it does not eliminate the dependence on the parameters that encode language structure, reasoning patterns, and a core set of world facts.",
+      "cites": [
+        "P7b5f388f4fcc",
+        "P22d32c40be05"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In sum, retrieval‑augmented models continue to depend on the knowledge embedded in their own parameters, using external retrieval to supplement and correct that knowledge rather than to replace it entirely.",
+      "cites": [
+        "P8c34ece2e39c",
+        "Pb353a5407096",
+        "P22d32c40be05"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

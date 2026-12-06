@@ -1,0 +1,128 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C17",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Evidence from recent scaling‑law analyses shows that the optimal split of a compute budget depends on the expected inference workload.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Beyond Chinchilla‑Optimal explicitly incorporates inference cost and finds that when a model is expected to serve on the order of a billion requests, the compute‑optimal strategy is to train a smaller model for longer rather than a larger one for fewer tokens.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In this regime the total FLOPs required can be reduced by up to 28 % while still meeting quality targets, indicating that allocating a larger share of the budget to inference (or to the inference‑driven portion of the workload) yields overall savings.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The same conclusion is reinforced by the original compute‑optimal training work, which showed that training a model that is “under‑parameterized” relative to the Chinchilla prescription reduces both training and downstream inference costs.",
+      "cites": [
+        "P1826d72a8cac",
+        "Pb11df698114d",
+        "Pbcc634befd2e",
+        "Pf21da1904113"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Because inference cost is amortized over many downstream uses, a smaller, better‑trained model lowers the per‑query compute expense.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Empirical studies of serving systems further highlight that inference is a dominant compute consumer.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Analyses of large‑scale LLM serving reveal that end‑to‑end inference is compute‑bound for typical workloads, and existing engines fail to exploit the available compute efficiently.",
+      "cites": [
+        "P745bcbd70d11"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Quantisation research demonstrates that reducing inference precision (e.g., W4A8KV4, block‑wise 6‑bit, or weight/KV cache quantisation) can cut memory and arithmetic demand, directly lowering the inference compute share.",
+      "cites": [
+        "Pfcadfb3ef9bd",
+        "P71434571a92d",
+        "Pc9990a996313"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "In the reinforcement‑learning context, scaling laws identify inference compute as the primary driver of total cost, and allocating more compute to sampling completions during RL training improves performance.",
+      "cites": [
+        "P199b305d7dc8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "This again points to a scenario where boosting inference‑related compute is beneficial.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Taken together, the evidence suggests that when a model is expected to handle substantial inference demand, a larger portion of the overall compute budget should be reserved for inference (or for training a smaller model that reduces inference cost).",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Conversely, for modest inference workloads, the traditional emphasis on training compute remains justified, as the marginal gains from shifting budget to inference are limited.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 12,
+      "sentence": "The optimal balance therefore hinges on the scale of expected inference usage.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

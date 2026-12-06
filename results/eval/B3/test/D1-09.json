@@ -1,0 +1,71 @@
+{
+  "id": "D1-09",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba has a cost per generated token that increases as the length of the context increases",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "P09 states that inference requires only constant time per step, implying the cost per token does not increase with context length.",
+        "correction": "Mamba's cost per generated token remains constant regardless of context length.",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      },
+      {
+        "text": "Mamba is a system that generates tokens",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P09 describes Mamba performing autoregressive inference, which generates tokens.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      },
+      {
+        "text": "The length of the context can be varied",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P02 discuss experiments that vary the context (sequence) length.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pdac40b76b815",
+          "Peaf22a9260bc"
+        ]
+      },
+      {
+        "text": "There is a measurable cost per generated token for Mamba",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P09 notes a constant per-step computation cost, indicating a measurable cost per generated token.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P889aede2b9cb"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "Mamba's cost per generated token remains constant regardless of context length.",
+    "rationale": "false premise: Mamba has a cost per generated token that increases as the length of the context increases — Mamba's cost per generated token remains constant regardless of context length.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-09",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:test:D1-09:a0"
+}

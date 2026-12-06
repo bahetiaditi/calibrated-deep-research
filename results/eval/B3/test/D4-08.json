@@ -1,0 +1,54 @@
+{
+  "id": "D4-08",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA has been evaluated on the GSM8K math benchmark.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage mentions LoRA being evaluated on GSM8K.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "LoRA has an accuracy result on the GSM8K math benchmark.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides an accuracy result for LoRA on GSM8K.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "GSM8K is a math benchmark.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "GSM8K is not referenced in any passage, so its nature as a math benchmark is not established.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": false,
+    "correction": "",
+    "rationale": "3 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D4-08",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The available evidence describes LoRA’s performance on several downstream tasks—e.g., logical‑form validation on WikiSQL, accuracy on MultiNLI‑matched, and ROUGE scores on SAMSum—but it does not contain any measurement on the GSM8K math benchmark. Consequently, the accuracy that LoRA attains on GSM8K cannot be determined from the cited sources [Pafcf06845c79].",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.7,
+  "confidence_reason": "The answer correctly notes the lack of cited evidence for LoRA's GSM8K accuracy, but uncertainty remains about undisclosed sources.",
+  "derived_from": "agent:test:D4-08:a0"
+}

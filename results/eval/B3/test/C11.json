@@ -1,0 +1,74 @@
+{
+  "id": "C11",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "4-bit QLoRA finetuning exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that QLoRA is a finetuning method that uses 4-bit quantization.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c3d3fc58568"
+        ]
+      },
+      {
+        "text": "Full 16-bit finetuning exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 and P06 refer to full 16-bit finetuning as a baseline for comparison.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c3d3fc58568",
+          "Pc64f78840330"
+        ]
+      },
+      {
+        "text": "Finetuning can be performed at multiple scales",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 and P06 describe finetuning models ranging from 125M to 65B parameters, showing multiple scales.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58d6821b15e8",
+          "Pc64f78840330"
+        ]
+      },
+      {
+        "text": "Studies have compared 4-bit QLoRA finetuning to full 16-bit finetuning",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06, P07, and P09 report direct comparisons between 4-bit QLoRA finetuning and full 16-bit finetuning.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc64f78840330",
+          "Pf12cf2b057af",
+          "Pe3395c306886"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:C11",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Evidence from the QLoRA paper shows that a 4‑bit quantized base model combined with LoRA adapters can recover the performance of full 16‑bit finetuning on a range of academic benchmarks. The authors report that using the NF4 data type with double quantization “fully recovers the 16‑bit LoRA MMLU performance” and that “4‑bit QLoRA with NF4 data type matches 16‑bit full finetuning and 16‑bit LoRA finetuning performance on academic benchmarks”[P4d4438432558]. A broader statement in the same work claims that “4‑bit QL ORA tuning reliably yields results matching 16‑bit methods” and that no degradation was observed compared with full‑finetuning in their experiments[Pe3395c306886]. \n\nThe experimental scope includes models from 125 M up to 65 B parameters. In one set of experiments the authors test LLaMA models of 7 B, 13 B, 33 B and 65 B, showing that NF4 with double quantization “matches BFloat16 performance” across these sizes on the MMLU benchmark[P4d4438432558]. Additional results on smaller models (125 M–13 B) also demonstrate that 4‑bit QLoRA “replicates the performance of the fully finetuned 16‑bit baseline”[Pc64f78840330]. \n\nHowever, the authors explicitly acknowledge a gap in the evidence for the largest scales. In the limitations section they note that they “did not establish that QL ORA can match full‑16‑bit finetuning performance at 33 B and 65 B scales” because of the immense resource costs, leaving this question to future work[P4ff74dcbc924]. This caveat contrasts with the earlier claim of matching performance up to 65 B, indicating that the large‑scale results are based on indirect evidence (e.g., extrapolation from smaller models or limited runs) rather than a definitive, fully‑controlled comparison. \n\nThus, while 4‑bit QLoRA has been shown to match full 16‑bit finetuning on many model sizes—including up to 13 B and in some reported cases up to 65 B—the evidence does not conclusively demonstrate matching performance at every scale, particularly for the very largest models where a direct, exhaustive validation is still missing. The current literature therefore supports parity at a broad but not exhaustive range of scales, and further empirical work is needed to confirm equivalence at the highest parameter counts.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.9,
+  "confidence_reason": "The answer accurately reflects the QLoRA paper's claims and limitations regarding scale coverage",
+  "derived_from": "agent:test:C11:a0"
+}

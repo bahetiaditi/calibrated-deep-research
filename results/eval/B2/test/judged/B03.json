@@ -1,0 +1,129 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B03",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Kaplan et al.",
+      "cites": [],
+      "label": "NOT_A_CLAIM"
+    },
+    {
+      "i": 1,
+      "sentence": "(2020) derived a compute‑optimal scaling law in which the optimal parameter count grows with compute as \\(N_{\\text{optimal}}\\propto C^{0.73}\\), reflecting a view that parameters should increase faster than the amount of training data.",
+      "cites": [
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Their analysis treated only non‑embedding parameters and was based on relatively small‑scale experiments, which produced a steeper exponent than later work.",
+      "cites": [
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "This formulation led to the prescription that large models such as GPT‑3 would be trained with very few tokens per parameter (under 2 tokens/param) and that model size should dominate data scaling.",
+      "cites": [
+        "P916998575d96",
+        "P4c2158190f5c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Chinchilla (Hoffmann et al., 2022) arrived at a markedly different scaling law: \\(N_{\\text{optimal}}\\propto C^{0.50}\\), implying that parameters and training tokens should be scaled roughly equally.",
+      "cites": [
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Empirically they observed that optimal performance is achieved when about 20 tokens are presented per parameter, a ratio far higher than the Kaplan regime.",
+      "cites": [
+        "P916998575d96",
+        "Pbcc634befd2e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Their extensive training of over 400 models showed that a 70 B‑parameter model trained on 1.4 T tokens (Chinchilla) outperformed much larger models such as Gopher (280 B) and GPT‑3, while also using less memory and inference compute.",
+      "cites": [
+        "Pbcc634befd2e",
+        "Pb11df698114d",
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "The key divergence therefore lies in the predicted balance between model size and data.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 8,
+      "sentence": "Kaplan’s law suggests ever‑larger parameter counts for a given compute budget, whereas Chinchilla’s law recommends smaller models trained longer on more data, yielding better downstream performance and lower inference cost.",
+      "cites": [
+        "Pbcc634befd2e",
+        "P15345e8fa52c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The discrepancy is explained by Kaplan’s counting of only non‑embedding parameters and by fitting scaling at small scales, which biased the coefficients upward; when Chinchilla’s study is simulated under those conditions the resulting coefficients resemble Kaplan’s, confirming the source of the overestimation.",
+      "cites": [
+        "Pac2be391be6f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Subsequent work extends Chinchilla’s conclusions to account for inference demand, arguing that for high request volumes models should be trained even smaller and longer than the original Chinchilla optimum.",
+      "cites": [
+        "Pe44e9ae00164"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "Thus, while Kaplan’s approach drove the early trend toward ever‑larger models, Chinchilla reshapes the prescription toward balanced, data‑rich training of more modestly sized architectures.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "NOT_A_CLAIM",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

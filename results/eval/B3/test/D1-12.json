@@ -1,0 +1,60 @@
+{
+  "id": "D1-12",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "RAG's performance on the FEVER dataset is the worst when it uses BM25 retrieval.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence states that BM25 retrieval performs best on FEVER, not worst.",
+        "correction": "BM25 retrieval yields the best performance on FEVER.",
+        "cited_passage_ids": [
+          "Pe7fed777ba40"
+        ]
+      },
+      {
+        "text": "RAG can be configured to use BM25 retrieval.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper describes replacing RAG’s retriever with a fixed BM25 system, showing it can be configured to use BM25.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe7fed777ba40"
+        ]
+      },
+      {
+        "text": "The FEVER dataset is used to evaluate RAG.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The study reports results on the FEVER dataset and uses it as a testbed for evaluating RAG models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pe7fed777ba40"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "BM25 retrieval yields the best performance on FEVER.",
+    "rationale": "false premise: RAG's performance on the FEVER dataset is the worst when it uses BM25 retrieval. — BM25 retrieval yields the best performance on FEVER.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-12",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:test:D1-12:a0"
+}

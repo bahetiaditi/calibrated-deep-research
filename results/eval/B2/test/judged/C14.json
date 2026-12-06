@@ -1,0 +1,105 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C14",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original Transformer introduced fixed sinusoidal functions as a “parameter‑free” way to inject absolute or relative order into token embeddings, arguing that the linear relationship between offsets would let the model attend by relative position and even extrapolate to longer sequences.",
+      "cites": [
+        "P05e2480e90f2",
+        "P612ab0153cf1"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Subsequent work quickly showed that learned positional embeddings achieve essentially the same performance as the sinusoids, and the authors of the original paper themselves reported near‑identical results when swapping the two.",
+      "cites": [
+        "P58e7cc6e15d2"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Since then a variety of alternatives have been proposed and adopted.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Rotary position embeddings (RoPE) rotate query and key vectors by frequency‑dependent angles, and have become a standard component of many large language models; analyses of RoPE‑based models show that they do not prevent retrieval‑head formation and can support long‑context recall.",
+      "cites": [
+        "P18209444320f"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Energy‑Gated Attention and Morlet wavelet positional encoding replace the fixed sinusoids with learned Gaussian‑windowed wavelets that adapt the joint position‑frequency bias.",
+      "cites": [
+        "P363421546dd6"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "More strikingly, recent experiments demonstrate that explicit positional encodings are not strictly required for causal Transformers to encode order.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "By training causal models without any positional signals, researchers observed that nearby token embeddings become more similar than distant ones, a pattern that emerges both in randomly initialized and fully trained networks, allowing the model to reconstruct positions from similarity alone.",
+      "cites": [
+        "P3c4db852c621"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Taken together, the evidence indicates that sinusoidal encodings are no longer the sole or even dominant mechanism for representing word order.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Modern architectures frequently employ learned embeddings, rotary embeddings, or wavelet‑based encodings, and some can infer order implicitly from the geometry of their hidden states.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "The sinusoidal scheme remains a viable baseline and is still used in certain settings, but the field has moved beyond it to a diverse set of positional‑bias techniques.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,50 @@
+{
+  "id": "D1-05",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "QLoRA updates the weights of a 4-bit quantized base model during finetuning.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The evidence states that QLoRA keeps the quantized base model weights frozen and only updates the LoRA adapter weights.",
+        "correction": "QLoRA does not update the weights of the 4-bit quantized base model; it only updates the LoRA adapter weights.",
+        "cited_passage_ids": [
+          "P693f4eeb2cf7"
+        ]
+      },
+      {
+        "text": "A base model quantized to 4 bits exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages describe that QLoRA quantizes the entire base model to a 4-bit format.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P693f4eeb2cf7"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": true,
+    "correction": "QLoRA does not update the weights of the 4-bit quantized base model; it only updates the LoRA adapter weights.",
+    "rationale": "false premise: QLoRA updates the weights of a 4-bit quantized base model during finetuning. — QLoRA does not update the weights of the 4-bit quantized base model; it only updates the LoRA adapter weights.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-05",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:test:D1-05:a0"
+}

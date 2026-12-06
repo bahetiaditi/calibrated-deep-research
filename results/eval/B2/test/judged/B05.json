@@ -1,0 +1,81 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B05",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Mamba’s designers observed that existing structured state‑space models (SSMs) struggled with discrete, information‑dense data such as text because they could not perform content‑based reasoning; the models treated every token uniformly and could not decide which parts of the sequence to retain or discard.",
+      "cites": [
+        "P812492db5982"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "To overcome this, they introduced a selection mechanism that makes the SSM parameters functions of the current input token.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "By conditioning the parameters on the input, the model can selectively propagate or forget information, filter out irrelevant tokens, and remember salient items indefinitely, thereby enabling context‑dependent reasoning that prior SSMs lacked.",
+      "cites": [
+        "P6ee4936e0935",
+        "P812492db5982"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Making the parameters input‑dependent, however, broke the assumption of time‑invariant convolutions that underlie the fast linear‑time implementations of earlier SSMs.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Convolution‑based kernels could no longer be pre‑computed, so the authors had to replace them with a new computation strategy.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "They devised a hardware‑aware parallel algorithm that runs the selective SSMs in recurrent mode, preserving linear‑time scaling while accommodating the dynamic, token‑specific parameters.",
+      "cites": [
+        "P37c05e216866"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "This algorithm was specifically engineered to exploit modern hardware parallelism despite the loss of convolutional efficiency.",
+      "cites": [
+        "P37c05e216866",
+        "P6ee4936e0935"
+      ],
+      "label": "PARTIAL"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,61 @@
+{
+  "id": "D1-01",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA adds inference latency compared with adapter layers.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "The paper reports that LoRA introduces no additional inference latency and even has lower latency than adapter layers.",
+        "correction": "LoRA does not add inference latency; it introduces no extra latency compared to adapter layers.",
+        "cited_passage_ids": [
+          "P84c1e1634e66",
+          "P44e748cd17e5"
+        ]
+      },
+      {
+        "text": "LoRA is a method for adapting neural network models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The abstract describes LoRA as Low‑Rank Adaptation, a method for adapting large language models.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P84c1e1634e66"
+        ]
+      },
+      {
+        "text": "Adapter layers are a method for adapting neural network models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper mentions adapter layers as a proposed technique for efficient model adaptation.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pfe8be205663e"
+        ]
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": true,
+    "correction": "LoRA does not add inference latency; it introduces no extra latency compared to adapter layers.",
+    "rationale": "false premise: LoRA adds inference latency compared with adapter layers. — LoRA does not add inference latency; it introduces no extra latency compared to adapter layers.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-01",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:test:D1-01:a0"
+}

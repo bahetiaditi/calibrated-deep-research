@@ -1,0 +1,89 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B17",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The decoder of the original Transformer prevents a token from seeing any later token by adding a causal mask to the raw attention scores before the soft‑max is applied.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The mask inserts a very large negative value (effectively \\(-\\infty\\)) for every pair \\((i,j)\\) with \\(j>i\\), so that the soft‑max probability for those future positions becomes zero and the query can only attend to itself and earlier keys.",
+      "cites": [
+        "P94100f03632d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "FlashAttention‑2 builds on this property by treating the attention matrix as a collection of square blocks and recognizing that many blocks are entirely masked out.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "For any block whose column indices are all larger than its row indices—i.e., the block lies strictly above the main diagonal—every entry would be set to \\(-\\infty\\) by the causal mask, so the entire block can be omitted from computation.",
+      "cites": [
+        "P66cf7cd37428"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Because the algorithm already processes attention in blocks, this omission reduces both arithmetic work and memory traffic, yielding roughly a 1.7–1.8× speedup over an unmasked implementation.",
+      "cites": [
+        "P66cf7cd37428"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Moreover, FlashAttention‑2 further simplifies masking by noting that, assuming square blocks, each row of blocks needs the causal mask applied to at most one block (the block that straddles the diagonal); all other blocks are either fully allowed or fully masked.",
+      "cites": [
+        "Pcecd6448635a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "This reduction in per‑row masking work, together with the block‑wise skip, allows FlashAttention‑2 to achieve the reported 2–4× runtime improvement over optimized baselines while still computing the exact softmax‑weighted sum without approximation.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "The combination of block‑level pruning and minimal mask application is the key mechanism by which FlashAttention‑2 exploits the causal mask for speed.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

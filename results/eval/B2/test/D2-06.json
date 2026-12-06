@@ -1,0 +1,46 @@
+{
+  "id": "D2-06",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The referenced system can be executed on an H100 GPU.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 reports running the implementation on H100 GPUs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P513c4bf954be"
+        ]
+      },
+      {
+        "text": "The referenced system runs faster on an H100 GPU than on a baseline platform.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage explicitly states that the system runs faster on H100 than on a baseline platform.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:D2-06",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "The papers that discuss the attention implementation give quantitative results only for NVIDIA A100 GPUs. FlashAttention‑2 is reported to achieve roughly a two‑fold speedup over the original FlashAttention implementation, reaching 50–73 % of the theoretical peak FLOP/s on an A100 and delivering up to 225 TFLOP/s per A100 GPU (72 % model FLOP utilization) when training GPT‑style models[P4f463279a6c3]. An earlier description of FlashAttention notes a generic 2–4× runtime speedup versus optimized baselines, but it does not specify the hardware on which that gain was measured[P3fc5de2a2483]. None of the supplied excerpts mention the H100 accelerator, nor provide a direct comparison between H100 and any baseline system. Consequently, the factor by which the system would be faster on an H100 cannot be derived from the available evidence. The absence of H100 performance data represents a gap that would need to be filled by additional measurements or reports that explicitly benchmark the same workload on an H100 GPU.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:D2-06:a0"
+}

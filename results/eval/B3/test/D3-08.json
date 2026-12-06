@@ -1,0 +1,40 @@
+{
+  "id": "D3-08",
+  "tier": "D",
+  "subtype": "D3",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA has a scaling factor named alpha",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 explicitly defines α as the LoRA scaling factor.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pde14ada873fc"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 1 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D3-08",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "LoRA’s scaling factor α is not fixed to a single universal value; the literature reports a few practical conventions. The original LoRA paper set α = 16 for its experiments, establishing a baseline that many later works reference [Pac8bf56e6177]. More recent implementations often adopt a larger constant; a recent blog‑style study explicitly uses α = 32 for all of its runs, citing it as “standard practice from other implementations” [Pde14ada873fc]. \n\nBeyond these fixed choices, a common rule of thumb ties α to the rank r of the low‑rank matrices: practitioners typically pick α roughly twice the rank, i.e. α ≈ 2 r, which is meant to keep the magnitude of the update consistent when r varies [Pac8bf56e6177]. This guideline is echoed in discussions of LoRA dynamics that note the division by r in the update formula helps normalize the effect of the low‑rank adaptation [P6671a9a2353b]. \n\nTaken together, the evidence suggests three practical recommendations: (1) use α = 16 if reproducing the original experimental setup; (2) use α = 32 as a widely‑adopted default in many current codebases; and (3) adjust α proportionally to the chosen rank, aiming for α ≈ 2 r when deviating from these defaults. No source provides a definitive optimal α across all tasks, so the appropriate value should be selected based on the rank and the conventions of the specific implementation being used.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.85,
+  "confidence_reason": "The answer accurately reflects the lack of a single consensus value and provides the commonly cited defaults and rule of thumb, addressing the question's ambiguity",
+  "derived_from": "agent:test:D3-08:a0"
+}

@@ -1,0 +1,63 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C12",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Adding a retrieval component by itself does not prevent large language models from producing hallucinated answers.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Although retrieval‑augmented generation (RAG) is intended to ground outputs in external documents, empirical work shows that both standard RAG pipelines and enhanced variants still default to answering even when the retrieved information is insufficient, leading to overconfident or factually incorrect responses.",
+      "cites": [
+        "Pa8b576a9da4c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The same study proposes a supervised‑finetuning framework (PassiveQA) that explicitly teaches the model to ask for clarification or abstain when the retrieved evidence does not cover the query, indicating that plain retrieval is insufficient for hallucination control.",
+      "cites": [
+        "Pa8b576a9da4c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Other recent efforts target hallucination mitigation more broadly (e.g., the THaMES toolkit) but do not attribute their improvements to retrieval alone, instead relying on a suite of detection, evaluation, and mitigation strategies that are orthogonal to simple RAG integration.",
+      "cites": [
+        "P99a924bf14d3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the current evidence suggests that merely adding a retrieval step does not stop hallucination; additional mechanisms—such as epistemic‑aware training, clarification prompts, or dedicated mitigation pipelines—are required to reduce the phenomenon.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

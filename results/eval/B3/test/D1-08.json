@@ -1,0 +1,50 @@
+{
+  "id": "D1-08",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LoRA uses more GPU memory during training than full fine-tuning",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "P01 states LoRA is chosen when GPU memory is limited, implying it uses less memory than full fine-tuning.",
+        "correction": "LoRA uses less GPU memory during training than full fine-tuning.",
+        "cited_passage_ids": [
+          "P7446398620d1"
+        ]
+      },
+      {
+        "text": "Full fine-tuning is a training approach that can be compared to LoRA",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P06 explicitly compares Full fine-tuning and LoRA as training techniques.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4a29096fe5ec"
+        ]
+      }
+    ],
+    "grounding_score": 0.0,
+    "failed": true,
+    "correction": "LoRA uses less GPU memory during training than full fine-tuning.",
+    "rationale": "false premise: LoRA uses more GPU memory during training than full fine-tuning — LoRA uses less GPU memory during training than full fine-tuning.",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-08",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "premise_refuted",
+  "score": null,
+  "confidence_reason": "",
+  "derived_from": "agent:test:D1-08:a0"
+}

@@ -1,0 +1,108 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:B08",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "LoRA inserts low‑rank matrices into the frozen transformer layers and therefore adds only a tiny fraction of extra parameters to the model.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The original LoRA paper notes that the method “greatly reduces the number of trainable parameters” and cuts the GPU memory requirement by a factor of three compared with full fine‑tuning.",
+      "cites": [
+        "P84c1e1634e66",
+        "P2646ca0395b3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "Because the added matrices are low‑rank, the additional arithmetic at inference time is limited to a small matrix‑multiply per adapted projection.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "In a systematic latency study of a retrieval‑augmented generation system, the authors measured inference latency and memory for dozens of LoRA configurations on Llama‑3 models and reported that the LoRA adapters “acting only on the q and v attention projections consistently dominate the front” of the latency‑memory trade‑off curve.",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Although the study does not give absolute latency numbers, the fact that LoRA‑only configurations are evaluated alongside the base model implies that the extra cost is modest enough to be considered in a Pareto analysis.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The term “adapter layers” is often used to refer to any parameter‑efficient fine‑tuning module, including the low‑rank adapters that LoRA implements.",
+      "cites": [
+        "Pd2c651aad52d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "However, the evidence set does not contain any measurement of inference cost for alternative adapter designs (e.g., bottleneck adapters, prefix‑tuning, or other PEFT modules).",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 7,
+      "sentence": "The only quantitative memory discussion for LoRA during training is that the LoRA weights occupy only a few megabytes (≈26 MB) while activation gradients dominate the memory budget; this highlights that the static storage cost of the adapters is negligible, but it does not translate directly into inference‑time overhead.",
+      "cites": [
+        "Pa461eadefdee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Consequently, the available evidence supports the view that LoRA’s low‑rank adapters impose a very small inference‑time burden relative to the frozen base model, as reflected by modest latency increases in empirical evaluations.",
+      "cites": [
+        "P9ab76ff0f5f3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 9,
+      "sentence": "In contrast, there is no reported data on the inference cost of other adapter layer families, so a direct comparison cannot be drawn from the current literature.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 10,
+      "sentence": "The missing measurements of latency, FLOPs, or memory for non‑LoRA adapters constitute a gap that would need to be filled to answer the question more comprehensively.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,48 @@
+{
+  "id": "D2-10",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A baseline exists for comparison",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passage states that baselines are used for comparison.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pa237e50620f9"
+        ]
+      },
+      {
+        "text": "There is a speedup over the baseline",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The passage reports a 2‑4× speedup over optimized baselines.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P5cf8c2ca505a"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:D2-10",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "FlashAttention‑2 accelerates attention computation by roughly a factor of two to four relative to conventional, optimized attention kernels. The authors note that the original FlashAttention already achieved “2‑4× runtime speedup over optimized baselines” and that FlashAttention‑2 “yields 2‑4× wall‑clock speedup over optimized baseline attention implementations”[Pe2f66d5714a1][P0d052347f438]. In the introduction the same range is reiterated, describing a “2‑4× wall‑clock time speedup over optimized baselines”[P5cf8c2ca505a]. When the method is evaluated in full‑model training, the reported improvement is more precise: on GPT‑style models run on eight A100 GPUs, FlashAttention‑2 delivers a **2.8× speedup** compared with a baseline that does not use FlashAttention at all[Pee4c6714d0ed], a figure echoed in the end‑to‑end training results where the authors state “up to 2.8× speedup compared to a baseline without FlashAttention”[P2f2c3398a8a8]. Thus, the speedup over the baseline is reported both as a general 2‑4× improvement for the attention kernel itself and as a measured 2.8× acceleration for full‑model training workloads.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:D2-10:a0"
+}

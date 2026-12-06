@@ -1,0 +1,68 @@
+{
+  "id": "A17",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Mamba exists as a model",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages describe Mamba as a model architecture.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pea39ebcf9bf0"
+        ]
+      },
+      {
+        "text": "The induction heads task exists",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages explicitly discuss the Induction Heads task as an existing benchmark.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P530a2c17df69"
+        ]
+      },
+      {
+        "text": "Mamba has been evaluated on the induction heads task",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Evidence shows Mamba was trained and evaluated on the induction heads task, achieving perfect performance.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pc7572f75267b"
+        ]
+      },
+      {
+        "text": "Mamba has a defined training length",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper states Mamba was trained with a specific context length (e.g., 2048 tokens).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P311a2d3fa8d8"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:A17",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "Mamba solves the induction‑heads synthetic benchmark with perfect accuracy, matching the task’s requirement to retrieve a memorised token and copy it in the appropriate context [Pc7572f75267b][P889aede2b9cb]. The key to this performance is its selective state‑space (SSM) layer, which can remember the relevant token while discarding intervening information, a capability that standard attention heads lack [Pc7572f75267b]. \n\nThe model is trained on sequences of length 256, but its learned mechanism extrapolates far beyond this horizon. During evaluation the authors test lengths ranging from 64 up to 1 048 576 tokens, i.e. up to one‑million‑token contexts [P1a5446241ea4]. Mamba maintains perfect task performance at the longest length, demonstrating flawless generalisation to sequences that are roughly 4 000 × longer than those seen during training (1 048 576 ÷ 256 ≈ 4096) [Pc7572f75267b][P1a5446241ea4]. By contrast, competing approaches fail to exceed a 2× increase over their training context [Pc7572f75267b]. \n\nThese results indicate that Mamba’s linear‑time architecture not only solves the induction‑heads task but also scales its solution indefinitely, preserving accuracy even when the context length is increased by orders of magnitude [P889aede2b9cb][Pc7572f75267b]. The evidence therefore shows that Mamba’s selective SSM layer provides both perfect task solving and extraordinary extrapolation capability, far surpassing the generalisation limits of prior methods.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:A17:a0"
+}

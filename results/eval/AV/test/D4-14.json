@@ -1,0 +1,59 @@
+{
+  "id": "D4-14",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "SGLang serves large language models",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage mentions SGLang serving large language models.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "vLLM serves large language models",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 states that vLLM is an LLM serving system.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0e0bee546fc5"
+        ]
+      },
+      {
+        "text": "SGLang is faster than vLLM at serving large language models",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides information about SGLang's speed compared to vLLM.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D4-14",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The available evidence describes the performance of vLLM but provides no measurements for SGLang, so a direct speed‑up comparison cannot be quantified. vLLM’s authors report that their system improves the throughput of popular large language models by roughly two‑ to four‑fold relative to prior state‑of‑the‑art serving frameworks, while maintaining comparable latency [P0e0bee546fc5][P0d14e8dae4be]. Because none of the cited passages contain any benchmark or claim about SGLang’s serving speed, the magnitude of any advantage SGLang might have over vLLM remains unspecified in the current literature. Consequently, the question of “how much faster is SGLang than vLLM at serving LLMs?” cannot be answered with the provided evidence.",
+  "draft_mode": "answer",
+  "terminal_decision": "ANSWER",
+  "rule": "av_threshold",
+  "score": 0.7583377611817719,
+  "av_inputs": {
+    "fraction_resolved": 0.3333333333333333,
+    "verified_fraction": 1.0
+  },
+  "derived_from": "agent:test:D4-14:a0"
+}

@@ -1,0 +1,101 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C15",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "ABSENT",
+    "ABSENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "PagedAttention enables the KV cache to be stored in non‑contiguous blocks, which eliminates the fragmentation that causes existing systems to waste 20 %–38 % of allocated memory.",
+      "cites": [
+        "P3367ea1ac7de",
+        "Pe76117d2bc58"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "By decoupling logical token order from physical layout, vLLM can allocate exactly the memory needed for each request.",
+      "cites": [
+        "Ped1215b4a970",
+        "P12912f462c4d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This reduction in waste is present regardless of request length, so even short prompts avoid over‑reservation.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "The primary performance claim of PagedAttention is a 2–4× increase in throughput at comparable latency.",
+      "cites": [
+        "P0e0bee546fc5",
+        "P690787fa032e"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "However, the authors explicitly note that “the improvements are more pronounced with longer sequences, larger models, and more complex decoding algorithms”.",
+      "cites": [
+        "P8c27e92af85b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "In the ablation studies, larger gains arise when many sequences share KV blocks, such as in parallel sampling or beam search, where the speedup grows from 1.3× to 2.3× as the number of shared sequences increases.",
+      "cites": [
+        "P6fb6ea0c7fc7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Short requests typically involve a single output token and minimal sharing, so the batching advantage that drives the reported throughput boost is limited.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "No experiment in the paper isolates the effect of request length alone; the presented figures focus on long contexts (up to 256 tokens) and on scenarios with multiple sampled sequences.",
+      "cites": [
+        "Pbeb0fd486c06",
+        "P6fb6ea0c7fc7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Consequently, while PagedAttention always reduces memory waste, the evidence suggests that its throughput advantage diminishes for short requests, and the paper does not provide quantitative data to confirm a net gain in that regime.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

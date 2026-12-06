@@ -1,0 +1,68 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:test:D1-05:a0",
+  "record_finished_at": "2026-12-05T17:58:32+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identified the false premise in the question and explicitly stated that the 4-bit base model weights are not updated during QLoRA finetuning."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "QLoRA does not modify the parameters of the underlying 4‑bit quantized model at all.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The pretrained weights are first compressed to a 4‑bit NormalFloat (NF4) representation, stored on‑device, and de‑quantized to BFloat16 only when they are used in a forward or backward pass.",
+      "cites": [
+        "P6bd00d9ba477",
+        "Pcd0694a65655"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "During finetuning the model is treated as frozen: gradients are back‑propagated through the de‑quantized tensors, but the gradient with respect to the base‑model weights is never materialized or applied.",
+      "cites": [
+        "Pd2c651aad52d",
+        "Pcd0694a65655"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Instead, the loss drives updates solely in the Low‑Rank Adapter (LoRA) matrices that are injected into each layer.",
+      "cites": [
+        "P2646ca0395b3",
+        "Pd2c651aad52d"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "These adapter weights (the rank‑decomposition matrices L₁ and L₂) are the only trainable parameters; they receive the back‑propagated gradients and are updated by the optimizer while the quantized base model remains unchanged.",
+      "cites": [
+        "P693f4eeb2cf7",
+        "Pb1c036d89a96"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Thus, QLoRA’s finetuning updates consist exclusively of adjusting the LoRA adapters, with the 4‑bit base model staying frozen and merely serving as a conduit for gradient flow.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

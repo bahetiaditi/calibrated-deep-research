@@ -1,0 +1,75 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:D1-11",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The response correctly identifies that RAG is trained end-to-end without direct supervision on document retrieval, while explaining why such supervision is often desired in practice to improve performance."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "RAG models treat the retrieved passage as a latent variable and learn to marginalize over a top‑K set of documents while back‑propagating only the loss on the final generated text.",
+      "cites": [
+        "P0fe66410c5a2",
+        "P376cfa74986a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Because the retriever receives gradients solely through the generator’s end‑to‑end objective, it is not directly told which document(s) are truly relevant for a given query.",
+      "cites": [
+        "P3d4b842e0ace"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "This indirect signal is often weak: the generator can compensate for a suboptimal passage by drawing on its parametric knowledge, so the retriever may settle on documents that are merely “good enough” for the loss rather than the most factually appropriate ones.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Consequently, RAG systems can produce overconfident or hallucinated answers when the retrieved evidence is insufficient or misleading.",
+      "cites": [
+        "Pa8b576a9da4c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Without explicit supervision, the model also lacks a mechanism to recognize when the retrieved set fails to contain the needed information, leading it to answer anyway instead of asking for clarification or abstaining.",
+      "cites": [
+        "Pa8b576a9da4c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Supervision that marks the correct documents (or provides relevance feedback) supplies a clear training signal that aligns the retriever’s embeddings with the true evidence, reducing the mismatch between retrieved content and the generator’s needs and thereby improving factual grounding and epistemic awareness.",
+      "cites": [
+        "P99a924bf14d3",
+        "Pa8b576a9da4c"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "In sum, while RAG can be trained end‑to‑end without direct document‑level labels, supervision on which passages to retrieve is needed to steer the retriever toward truly relevant evidence, mitigate hallucinations, and enable the system to know when it should not answer.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

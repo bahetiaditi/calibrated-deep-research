@@ -1,0 +1,64 @@
+{
+  "id": "D4-13",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model was evaluated on the WMT 2016 English‑Romanian translation task.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage states that the original Transformer was evaluated on WMT 2016 English‑Romanian, nor that it was not.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P25b038f40d30"
+        ]
+      },
+      {
+        "text": "The evaluation of the original Transformer on WMT 2016 English‑Romanian reported a BLEU score.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "There is no evidence reporting a BLEU score for the original Transformer on WMT 2016 English‑Romanian.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P25b038f40d30"
+        ]
+      },
+      {
+        "text": "The WMT 2016 English‑Romanian translation task exists as a benchmark dataset.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "While WMT test sets are mentioned as benchmark datasets, no passage explicitly confirms the existence of the 2016 English‑Romanian task.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P828e1d9f9831",
+          "Pa70d90bdd284"
+        ]
+      }
+    ],
+    "grounding_score": 0.5,
+    "failed": false,
+    "correction": "",
+    "rationale": "3 presupposition(s) unverified — the corpus is silent, not contradictory (f7=0.50)",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:D4-13",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The original Transformer paper reports BLEU scores only for the WMT 2014 English‑German (28.4 BLEU) and English‑French (41.8 BLEU) test sets, and does not provide a result for the WMT 2016 English‑Romanian task[P25b038f40d30]. Consequently, the evidence does not contain a BLEU score for the original Transformer on WMT 2016 English‑Romanian, and that value cannot be established from the supplied sources.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.0,
+  "av_inputs": {
+    "fraction_resolved": 0.0,
+    "verified_fraction": 1.0
+  },
+  "derived_from": "agent:test:D4-13:a0"
+}

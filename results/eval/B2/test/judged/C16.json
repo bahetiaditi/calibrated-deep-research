@@ -1,0 +1,120 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C16",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PARTIAL",
+    "PRESENT",
+    "PRESENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Larger batches can raise inference throughput, but the gain is not unbounded.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Batching lets many requests share the static model weights, which amortizes weight‑loading costs and raises the arithmetic intensity of matrix‑multiplication kernels, so throughput initially climbs as more requests are processed in parallel.",
+      "cites": [
+        "Pd06c63d25ae0"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "However, the attention kernels that dominate the decoding step do not benefit from larger batches: their arithmetic intensity stays nearly constant, so they quickly become limited by DRAM bandwidth.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Empirical measurements show that as batch size grows, attention kernels hit the memory‑bandwidth ceiling and the overall throughput plateaus.",
+      "cites": [
+        "Pd06c63d25ae0",
+        "P4a42c9989c1c",
+        "P0b0d9196fd6b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Memory consumption of the key‑value (KV) cache further restricts batch scaling.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "The KV cache must store a separate set of key and value matrices for each token of every request, and its size grows with both sequence length and batch count.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "When the cache is allocated contiguously, it can consume a large fraction of GPU memory (≈30 % in a 13 B‑parameter model) and become the dominant factor that caps the maximum batch size.",
+      "cites": [
+        "Pd0f37970fd88",
+        "P1952bdcac3b8"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Inefficient KV management therefore limits how many requests can be batched before the GPU runs out of memory, curtailing any throughput gains.",
+      "cites": [
+        "Pb835d2fe17a5"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 8,
+      "sentence": "Techniques such as paged attention and block‑level memory management (e.g., vLLM) reduce KV fragmentation and waste, yielding 2–4× higher throughput, especially for longer sequences, but even these systems still encounter the memory‑bandwidth ceiling of attention kernels at large batch sizes.",
+      "cites": [
+        "P13e5ccd0a1b7",
+        "Pf6ec79eabadd"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 9,
+      "sentence": "Consequently, increasing batch size improves LLM inference throughput only up to the point where memory‑bandwidth saturation of attention and KV‑cache memory limits are reached.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 10,
+      "sentence": "Beyond that point, larger batches do not yield further speedup and may even degrade performance due to increased padding and memory pressure.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 11,
+      "sentence": "The relationship is therefore monotonic only within a bounded regime, not universally.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

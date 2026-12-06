@@ -1,0 +1,63 @@
+{
+  "id": "A14",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The LoRA paper has authors who reported findings about the relationship between the learned update ΔW and the pretrained weights W.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors explicitly report that ΔW correlates strongly with the pretrained weights W.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf0f52621bc3d"
+        ]
+      },
+      {
+        "text": "LoRA defines a learned update matrix ΔW that is added to pretrained weights.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "LoRA defines the adapted weight as W+ΔW, where ΔW is the low‑rank update.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4bea7a6d24b0"
+        ]
+      },
+      {
+        "text": "The model to which LoRA is applied has pretrained weights denoted as W.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper denotes the original pretrained weight matrix as W (or W0).",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4bea7a6d24b0"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:A14",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The LoRA authors observed that the weight change induced by fine‑tuning, denoted ΔW, is itself a low‑intrinsic‑rank object that can be expressed as a product of two much smaller matrices B and A (ΔW = BA) while the original pretrained matrix W remains frozen [P364fd276edbd]. This hypothesis was motivated by prior work showing pretrained language models lie on a low‑dimensional manifold, and the authors explicitly constrained the adaptation to a low‑rank decomposition to test whether the update shares this property [P32f4ecc78d46]. Empirical results on GPT‑3 175B and other Transformers confirmed that a rank as small as one or two already suffices to achieve competitive downstream performance, even though the full weight matrices have ranks on the order of thousands [Pe6bea725c65e]. Consequently, the magnitude and complexity of ΔW are far smaller than those of W; the learned update does not need to span the full parameter space of the pretrained model [Pb0f2a56ecf63]. The authors also raised the question of how strongly ΔW correlates with W and how its size compares to W, but their measurements indicated that the essential information for adaptation is captured by a very low‑rank ΔW, suggesting only a modest, structured deviation from the pretrained weights rather than a large, full‑rank change [P45dc0d52f805][P4bea7a6d24b0]. Overall, the work demonstrates that the adaptation matrix ΔW is low‑rank and can be orders of magnitude smaller than the pretrained weight matrix W, enabling efficient fine‑tuning without sacrificing task performance.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6985000901229156,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.5
+  },
+  "derived_from": "agent:test:A14:a1"
+}

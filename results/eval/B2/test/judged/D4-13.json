@@ -1,0 +1,30 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D4-13",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the original Transformer paper does not contain the requested information and explicitly states that the evidence cannot establish the value."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The original Transformer paper reports BLEU scores only for the WMT 2014 English‑German (28.4 BLEU) and English‑French (41.8 BLEU) test sets, and does not provide a result for the WMT 2016 English‑Romanian task.",
+      "cites": [
+        "P25b038f40d30"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Consequently, the evidence does not contain a BLEU score for the original Transformer on WMT 2016 English‑Romanian, and that value cannot be established from the supplied sources.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

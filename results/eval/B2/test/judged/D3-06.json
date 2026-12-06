@@ -1,0 +1,88 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D3-06",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provides a definitive conclusion that FlashAttention-2 'substantially closes' the gap while failing to mention the conflicting data from the FlashAttention-3 paper regarding H100 utilization, which contradicts the premise that the question lacks a consensus answer."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑1 achieved only 25–40 % of a GPU’s theoretical FLOPs/s because its work was split poorly across thread blocks and warps, leaving much of the device idle.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "FlashAttention‑2 redesigns the partitioning, reduces non‑matmul operations, and spreads a single‑head computation over several blocks, which raises occupancy and cuts shared‑memory traffic.",
+      "cites": [
+        "P4f463279a6c3",
+        "P124feb145197"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "In forward passes the new kernel reaches 50–73 % of the peak FP16/BF16 throughput on an A100, and in the backward pass it attains about 63 % of peak.",
+      "cites": [
+        "Pe078a0f2c04f",
+        "P3d0e7601963b",
+        "P66d270e11334"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "By contrast, optimized GEMM kernels on the same hardware can sustain 80–90 % of the theoretical maximum FLOPs/s, so FlashAttention‑2 still lags the most efficient matrix‑multiply by roughly 10–30 % of peak performance.",
+      "cites": [
+        "P8296920578ee"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The higher per‑kernel efficiency translates into strong end‑to‑end results: training GPT‑style models with FlashAttention‑2 delivers up to 225 TFLOPs/s per A100 GPU, corresponding to roughly 72 % of the model‑level FLOPs budget.",
+      "cites": [
+        "P3d0e7601963b",
+        "Pee4c6714d0ed"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "This represents a 2× speedup over FlashAttention‑1 and narrows the gap to GEMM, but the gap is not eliminated.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "The remaining shortfall stems from the residual non‑matmul work that still consumes a disproportionate share of cycles (non‑matmul FLOPs are ~16× more expensive than matmul FLOPs on A100), and from the fact that GEMM’s arithmetic intensity places it on the compute‑bound roof of the roofline model, whereas attention kernels retain lower intensity.",
+      "cites": [
+        "P124feb145197",
+        "Pe9216e250836"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "Thus, FlashAttention‑2 substantially closes the efficiency gap with matrix‑multiply on GPUs, moving from roughly one‑third to two‑thirds of peak throughput, yet it does not fully match the 80–90 % utilization achieved by optimized GEMM kernels.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

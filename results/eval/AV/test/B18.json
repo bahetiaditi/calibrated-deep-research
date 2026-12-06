@@ -1,0 +1,63 @@
+{
+  "id": "B18",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The original Transformer model includes multi-head attention.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The original \"Attention Is All You Need\" paper describes Multi-Head Attention as several attention layers running in parallel.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P45097a7366fe"
+        ]
+      },
+      {
+        "text": "Multi-query and grouped-query variants of attention exist.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The FlashAttention-2 paper explicitly mentions the existence of Multi-query and Grouped-query attention variants.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P45b70016fddd"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 supports multi-query and grouped-query attention variants.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence describes the variants but does not explicitly state that FlashAttention-2 supports them.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P45b70016fddd"
+        ]
+      }
+    ],
+    "grounding_score": 0.8333333333333334,
+    "failed": false,
+    "correction": "",
+    "rationale": "2 of 3 presuppositions confirmed, 1 unverified (f7=0.83)",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:B18",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The Transformer introduced multi‑head attention (MHA) as a set of parallel attention layers in which each head receives its own learned linear projections of queries, keys and values, computes a scaled‑dot‑product attention, and then the head outputs are concatenated and linearly projected back to the model dimension [Pb6eeca1bdcd7][P8585da03484b]. In the original architecture eight such heads are used, and the encoder and decoder stacks are built around this MHA module [P13141459dbda][Pb6eeca1bdcd7]. The purpose of having distinct Q, K, V projections per head is to let the model attend to different representation subspaces simultaneously [P8585da03484b].\n\nGrouped‑query attention (GQA) modifies this design by sharing the key and value projections across multiple heads while keeping separate query projections. This sharing reduces the memory required to store distinct K and V matrices for every head, yet empirical results show that GQA retains quality comparable to full MHA [P435755508a2a]. Multi‑query attention follows the same principle of sharing K and V across all heads, but the provided evidence does not describe its exact formulation, so its precise relationship to the original MHA cannot be detailed from the current sources [—].\n\nFlashAttention‑2 implements the core attention kernel—computing S = QKᵀ, applying a row‑wise softmax, and multiplying by V—using a highly parallel and memory‑efficient algorithm [P6fbcad49ae11]. Because both GQA and multi‑query attention preserve the same mathematical steps (Q",
+  "draft_mode": "answer",
+  "terminal_decision": "ANSWER",
+  "rule": "av_threshold",
+  "score": 0.7251600969490618,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.7142857142857143
+  },
+  "derived_from": "agent:test:B18:a0"
+}

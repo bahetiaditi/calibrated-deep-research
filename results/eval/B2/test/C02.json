@@ -1,0 +1,48 @@
+{
+  "id": "C02",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Chinchilla rule proposes that approximately 20 training tokens per parameter is optimal.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple sources state that the Chinchilla rule recommends roughly 20 training tokens per parameter as the optimal ratio.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P916998575d96"
+        ]
+      },
+      {
+        "text": "The Chinchilla rule is used as a target for determining training data size relative to model parameters.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The rule is described as a target for setting training data size relative to model parameters, using the 20‑tokens‑per‑parameter guideline.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P916998575d96"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:C02",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "The original Chinchilla analysis identified a compute‑optimal training regime in which roughly twenty tokens are consumed per model parameter, a ratio that has been widely cited as the “right” target for large‑language‑model pre‑training [Pbcc634befd2e][Pa48e65c2d86b][P916998575d96]. Subsequent work that revisited the scaling derivations confirms the robustness of this prescription: Hoffmann et al. (2022) found that ambiguities in how parameters are counted do not materially alter the scaling‑law estimates or the compute‑optimal point, and a later reconciliation of Kaplan’s and Chinchilla’s laws re‑affirms Chinchilla’s exponents after accounting for methodological differences [Pd451a259af7b][Pac2be391be6f]. \n\nHowever, the rule was derived under the assumption that inference cost is negligible relative to training cost. When inference demand is substantial—on the order of a billion requests—the optimal allocation shifts. By extending the Chinchilla formulas to include inference compute, researchers showed that models should be trained “smaller and longer” than the original Chinchilla optimum, meaning a higher tokens‑per‑parameter ratio improves quality under heavy inference workloads [Pe44e9ae00164]. Empirical validation with 47 models further demonstrated that model performance keeps rising as the tokens‑per‑parameter ratio is pushed to extreme values, well beyond the canonical twenty‑to‑one balance [Pe44e9ae00164]. \n\nThus, the twenty‑tokens‑per‑parameter guideline remains well‑supported for compute‑optimal pre‑training when inference is modest, and the underlying scaling coefficients have survived robustness checks. Yet, for scenarios with large inference budgets, the optimal target moves toward higher token counts per parameter, and the simple 20× rule no longer captures the best trade‑off. The current evidence therefore suggests that the Chinchilla ratio is still a useful baseline, but it is not universally optimal; practitioners must adjust the target upward when inference demand dominates the overall compute budget.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:C02:a0"
+}

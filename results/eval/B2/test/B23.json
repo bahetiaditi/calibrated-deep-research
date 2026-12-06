@@ -1,0 +1,68 @@
+{
+  "id": "B23",
+  "tier": "B",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Transformers use a KV cache",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P04 explains that Transformers cache key and value vectors during generation, known as KV cache.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P362ce3972682"
+        ]
+      },
+      {
+        "text": "The KV cache limits the number of requests a Transformer can serve at once",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P08 states that the number of requests that can be batched is constrained by GPU memory, especially the KV cache size.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P618a5299b7b2"
+        ]
+      },
+      {
+        "text": "Mamba is a model that can serve requests",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P13 reports that Mamba achieves higher inference throughput, indicating it can be used to serve requests.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf8286b6624d3"
+        ]
+      },
+      {
+        "text": "Mamba avoids the limit imposed by the KV cache",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P13 notes that Mamba avoids the KV cache, allowing much higher batch sizes and bypassing the KV‑cache limit.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf8286b6624d3"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 4 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:B23",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "The key‑value (KV) cache is the dominant memory consumer when serving a Transformer because it must retain the key and value tensors for every token that has already been generated. For a 13 B‑parameter model each token requires roughly 800 KB of KV storage, so a request that can generate up to 2 048 tokens needs about 1.6 GB of cache memory [P618a5299b7b2]. Since the cache occupies more than 30 % of GPU memory in typical deployments [P2e2c8cf70035], the total number of requests that can be batched together is bounded by the fixed capacity of the GPU’s memory [P618a5299b7b2][P0e0bee546fc5]. Existing serving systems exacerbate the problem by allocating a contiguous block of memory for each request based on its maximum possible length, which creates reserved slots for future tokens and both internal and external fragmentation [Pe94eaf2fb658]. The combination of large per‑request cache footprints and inefficient allocation therefore makes the serving pipeline memory‑bound, limiting the batch size and overall throughput [P618a5299b7b2][P5c9f646ffa37][Pf6ec79eabadd].\n\nMamba sidesteps this limitation by eliminating the attention mechanism and its associated KV cache altogether. Its architecture relies on selective state‑space models (SSMs) that are scanned recurrently; during autoregressive inference only a constant‑size hidden state is updated, so no cache of past keys or values is needed [P889aede2b9cb]. Because the memory required per token grows linearly with the hidden dimension rather than quadratically with sequence length, Mamba’s per‑request memory footprint is far smaller than that of a Transformer [P37c05e216866]. This reduction allows the model to use much larger batch sizes, as the inference throughput of Mamba is 4–5× higher than a comparable Transformer precisely because it can avoid the KV cache bottleneck [Pf8286b6624d3]. In summary, the KV cache limits how many requests a Transformer can serve by consuming a large, often fragmented portion of GPU memory, while Mamba avoids that limit by replacing attention with a cache‑free SSM scan that scales linearly and requires only constant‑time per step.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:B23:a0"
+}

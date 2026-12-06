@@ -1,0 +1,60 @@
+{
+  "id": "D1-11",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "RAG retrieves documents",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence explicitly states that RAG retrieves a set of relevant documents.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P479abd294eb9"
+        ]
+      },
+      {
+        "text": "RAG is trained",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence describes training the retriever and generator end‑to‑end, indicating RAG is trained.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P0fe66410c5a2"
+        ]
+      },
+      {
+        "text": "RAG requires supervision on which documents to retrieve during training",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence notes that RAG’s retriever is initialized with DPR, which uses retrieval supervision, implying supervision is required during training.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf506f9f806ea"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D1-11",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "RAG models treat the retrieved passage as a latent variable and learn to marginalize over a top‑K set of documents while back‑propagating only the loss on the final generated text [P0fe66410c5a2][P376cfa74986a]. Because the retriever receives gradients solely through the generator’s end‑to‑end objective, it is not directly told which document(s) are truly relevant for a given query [P3d4b842e0ace]. This indirect signal is often weak: the generator can compensate for a suboptimal passage by drawing on its parametric knowledge, so the retriever may settle on documents that are merely “good enough” for the loss rather than the most factually appropriate ones. Consequently, RAG systems can produce overconfident or hallucinated answers when the retrieved evidence is insufficient or misleading [Pa8b576a9da4c]. Without explicit supervision, the model also lacks a mechanism to recognize when the retrieved set fails to contain the needed information, leading it to answer anyway instead of asking for clarification or abstaining [Pa8b576a9da4c]. Supervision that marks the correct documents (or provides relevance feedback) supplies a clear training signal that aligns the retriever’s embeddings with the true evidence, reducing the mismatch between retrieved content and the generator’s needs and thereby improving factual grounding and epistemic awareness [P99a924bf14d3][Pa8b576a9da4c]. In sum, while RAG can be trained end‑to‑end without direct document‑level labels, supervision on which passages to retrieve is needed to steer the retriever toward truly relevant evidence, mitigate hallucinations, and enable the system to know when it should not answer.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.92,
+  "confidence_reason": "The answer accurately explains the weak training signal for the retriever in end‑to‑end RAG and why explicit supervision improves relevance and reduces hallucinations.",
+  "derived_from": "agent:test:D1-11:a0"
+}

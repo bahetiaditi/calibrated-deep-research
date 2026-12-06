@@ -1,0 +1,63 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:C19",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "CONTRADICTED",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "CONTRADICTED",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The most recent large‑scale study of compute‑optimal language models (Chinchilla) reports that it “uniformly and significantly outperforms” earlier models such as Gopher on a wide range of downstream tasks, including “generation toxicity from Real Toxicity Prompts (RTP) alongside toxicity classification accuracy” and measures of gender and occupation bias.",
+      "cites": [
+        "P45a460191248"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 1,
+      "sentence": "However, the paper does not provide quantitative results showing whether Chinchilla’s toxicity or bias scores are lower than those of the compared models; it only notes that these aspects were part of the evaluation suite.",
+      "cites": [
+        "P45a460191248"
+      ],
+      "label": "GAP"
+    },
+    {
+      "i": 2,
+      "sentence": "Consequently, while Chinchilla demonstrates overall superior performance on many benchmarks, the evidence does not establish that a better‑performing language model necessarily generates less toxic or biased text.",
+      "cites": [
+        "P45a460191248"
+      ],
+      "label": "GAP"
+    },
+    {
+      "i": 3,
+      "sentence": "The existing literature therefore lacks direct comparative data linking improvements in language‑model quality (e.g., lower perplexity or higher downstream accuracy) to reductions in toxic or biased output.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "Further empirical work that isolates toxicity and bias metrics while controlling for model quality would be needed to answer the question definitively.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "PARTIAL",
+    "GAP",
+    "GAP",
+    "GAP",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

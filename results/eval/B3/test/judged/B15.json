@@ -1,0 +1,95 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B3:derived:B15",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "coverage_answer": [
+    "PRESENT",
+    "PRESENT",
+    "PRESENT",
+    "PARTIAL"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "Large language models that rely solely on their internal parameters encode factual knowledge directly in the weights of the network, so any change to that knowledge requires adjusting those weights through additional training.",
+      "cites": [
+        "P8c34ece2e39c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "Because the stored facts are distributed across millions or billions of parameters, the only way to incorporate new information is to perform fine‑tuning or full retraining, which updates the relevant weight sub‑spaces.",
+      "cites": [
+        "P8c34ece2e39c"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 2,
+      "sentence": "This makes “updating world knowledge” an open research problem for purely parametric systems, as the model cannot simply ingest a new fact without altering its parameter matrix.",
+      "cites": [
+        "P8c34ece2e39c"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Retrieval‑augmented generation (RAG) models address this limitation by pairing a pre‑trained seq2seq generator with an explicit, non‑parametric memory that indexes external documents such as Wikipedia.",
+      "cites": [
+        "P179f4a6db00a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "The non‑parametric component is a dense vector index accessed by a neural retriever, and it can be refreshed or expanded with newly added passages without modifying the generator’s parameters.",
+      "cites": [
+        "P179f4a6db00a"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, when a new fact appears in the indexed corpus, the retriever can surface it at inference time, allowing the model to produce up‑to‑date, grounded answers without any further weight updates.",
+      "cites": [
+        "P179f4a6db00a"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 6,
+      "sentence": "Empirically, RAG systems generate language that is more specific, diverse, and factually accurate than a comparable parametric‑only seq2seq baseline, demonstrating that external memory can supply current knowledge more effectively than static parameters.",
+      "cites": [
+        "P179f4a6db00a"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 7,
+      "sentence": "In sum, parametric‑only models must be retrained because their knowledge is baked into immutable weights, whereas retrieval‑augmented models can remain unchanged and still learn new facts simply by updating the external index they query.",
+      "cites": [
+        "P8c34ece2e39c",
+        "P179f4a6db00a"
+      ],
+      "label": "SUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "PARTIAL",
+    "SUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED",
+    "PARTIAL",
+    "SUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

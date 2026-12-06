@@ -1,0 +1,10 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:A14",
+  "record_finished_at": null,
+  "coverage_answer": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+  ]
+}

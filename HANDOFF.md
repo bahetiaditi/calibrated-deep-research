@@ -475,3 +475,5 @@ Outputs: `results/eval/<config>/<split>/<id>.json` + `manifest.json` +
    comparison being made.
 7. An evaluation must not count its own failures as the system's (UNJUDGED;
    system_failure separate from abstention).
+
+**6 Dec:** test split complete and scored. H1 not supported (agent 0.150 vs B2 0.225 D false answers, CI [-0.17, 0.00]); H2 not supported (AV 0.469 vs B3 0.442 AURC). Secondary: vs B0, D false answers 0.325→0.150 and hallucination 0.35→0.28 (both significant); premise checker 10/11 D1. Next: human spot-check (results/spot_check_test.md), README results table + plots, write-up; ablations/B1 later under their own registration.

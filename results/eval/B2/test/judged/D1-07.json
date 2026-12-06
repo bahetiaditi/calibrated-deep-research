@@ -1,0 +1,63 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:test:D1-07:a0",
+  "record_finished_at": "2026-12-05T18:07:03+00:00",
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies and rejects the false premise that FlashAttention-2 uses approximation, explaining that it produces exact results through tiling and recomputation."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "FlashAttention‑2 does not rely on an approximation of the soft‑max attention matrix to reduce memory consumption.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The original FlashAttention algorithm already achieves linear‑instead‑of‑quadratic memory use by streaming the Q K V tensors through the asymmetric GPU memory hierarchy, storing only a small tile of the attention matrix at any time and never materialising the full N × N product.",
+      "cites": [
+        "Pe2f66d5714a1",
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "FlashAttention‑2 builds on this foundation and saves additional memory by redesigning the computation rather than by discarding information.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Its authors “tweak the algorithm to reduce the number of non‑matmul FLOPs” and restructure the work so that each thread block and warp handles only a portion of the attention computation, thereby limiting the amount of intermediate data that must be kept in shared memory or registers.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "These changes improve occupancy and reduce communication overhead, but they preserve the exact soft‑max output; the speedup (≈2×) and higher FLOP utilisation (50‑73 % of theoretical maximum) stem from better work partitioning, not from an approximate attention formulation.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "PARTIAL"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, the memory savings in FlashAttention‑2 arise from algorithmic streaming and parallelism optimisations, not from approximating the attention output.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "PARTIAL",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

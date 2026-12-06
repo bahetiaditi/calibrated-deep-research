@@ -1,0 +1,73 @@
+{
+  "id": "A11",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The Chinchilla authors used three approaches to estimate how to split compute between model size and training tokens.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The paper explicitly states it presents three different approaches to estimate the optimal trade‑off between model size and training tokens.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c2158190f5c"
+        ]
+      },
+      {
+        "text": "The Chinchilla authors attempted to estimate how to split compute between model size and training tokens.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The authors describe attempting to answer how to split a fixed FLOPs budget between model size and number of training tokens.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c2158190f5c"
+        ]
+      },
+      {
+        "text": "The Chinchilla paper has authors.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "The evidence references Hoffmann et al. as the authors of the Chinchilla paper.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c2158190f5c"
+        ]
+      },
+      {
+        "text": "Compute can be split between model size and training tokens.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "The work discusses allocating compute between model parameters and training tokens, indicating that such a split is possible.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P4c2158190f5c"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:A11",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The Chinchilla authors built three distinct predictive pipelines to answer the fixed‑FLOPs trade‑off between model parameters ( N ) and training tokens ( D ) [P4c2158190f5c]. Each pipeline began by training a broad sweep of models that varied both size and data, then used the resulting loss curves to fit an empirical scaling estimator; the three pipelines differed in the fitting methodology and the subset of runs they emphasized [Pec68fe117f66]. \n\nApproach 1 fitted a power‑law relationship directly to the smoothed training loss, weighting points with higher compute more heavily [Pec68fe117f66]. Approach 2 applied an alternative fitting routine that treated the same loss data but used a different weighting scheme, yielding predictions nearly identical to Approach 1 [Pec68fe117f66]. Approach 3 employed a third fitting strategy that down‑weighted low‑compute points as outliers, which led to a slightly more aggressive recommendation for smaller models at large compute budgets [Pec68fe117f66]. \n\nAll three pipelines converged on the same qualitative conclusion: the optimal compute‑optimal policy is to increase model size and token count in roughly equal proportion, roughly 20 tokens per parameter, and that the existing Gopher model is substantially over‑sized for its compute budget [P15345e8fa52c][Pec68fe117f66]. The first two approaches gave almost identical optimal N and D predictions, while the third suggested even smaller models would be optimal when compute scales up [Pec68fe117f66]. Thus the authors’ three methods largely agree on the direction and magnitude of the compute split, with only minor quantitative divergence in the third approach.",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.7142306948650039,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.625
+  },
+  "derived_from": "agent:test:A11:a0"
+}

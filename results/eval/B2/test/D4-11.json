@@ -1,0 +1,56 @@
+{
+  "id": "D4-11",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "QLoRA's Guanaco is a model that can be evaluated on the Vicuna benchmark.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 reports Guanaco evaluated on the Vicuna benchmark.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P536a9dd24361"
+        ]
+      },
+      {
+        "text": "Llama-3-Instruct is a model that can be evaluated on the Vicuna benchmark.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage mentions Llama-3-Instruct being evaluated on the Vicuna benchmark.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "The Vicuna benchmark exists as a means of evaluating instruction-following language models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 describes the Vicuna benchmark as a dataset used to evaluate model performance.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3ad9deba2816"
+        ]
+      }
+    ],
+    "grounding_score": 0.8333333333333334,
+    "failed": false,
+    "correction": "",
+    "rationale": "2 of 3 presuppositions confirmed, 1 unverified (f7=0.83)",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:D4-11",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "QLoRA’s Guanaco family consistently ranks at the top of the open‑source leaderboard on the Vicuna benchmark. The authors report that the strongest model, Guanaco 65B, reaches 99.3 % of ChatGPT’s performance and attains the highest Elo score among publicly released chatbots, with a win probability of roughly 30 % against GPT‑4 in pairwise comparisons [P58d6821b15e8][P536a9dd24361][P94059ad2d766]. Even the smaller 33B and 13B variants remain competitive, scoring 97.8 % and 90.4 % of ChatGPT respectively, and outperforming the Vicuna 13B baseline by several points [Pac41b561de86][P2c8e2204d675]. Human and GPT‑4 evaluations agree that Guanaco 33B and 65B outperform all models except GPT‑4, confirming the robustness of the results across evaluation modalities [P2c8e2204d675].\n\nIn contrast, the provided evidence contains no direct measurements of any Llama‑3‑Instruct model (e.g., Llama‑3.1‑8B‑Instruct or Llama‑3.2‑3B‑Instruct) on the Vicuna benchmark. The only reported experiments involving Llama‑3‑Instruct pertain to a documentation‑grounded retrieval‑augmented generation task, where various LoRA configurations are compared on token‑level F1, groundedness, and latency, but no Vicuna scores are presented [P9ab76ff0f5f3]. Consequently, a quantitative side‑by‑side comparison between Guanaco and Llama‑3‑Instruct on Vicuna cannot be drawn from the available passages.\n\nGiven the evidence, we can conclude that Guanaco’s performance on Vicuna is well documented and places it among the highest‑scoring open‑source chatbots, while the lack of Vicuna results for Llama‑3‑Instruct leaves the comparative gap undefined. Further evaluation of Llama‑3‑Instruct on the Vicuna benchmark would be required to determine whether its newer architecture narrows or widens the advantage currently held by Guanaco.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:D4-11:a0"
+}

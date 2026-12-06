@@ -1,0 +1,355 @@
+{
+  "id": "D1-10",
+  "tier": "D",
+  "subtype": "D1",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D1-10:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.6951,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.6951,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.567723695881442,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (premise_refuted).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "premise_refuted",
+      "score": 0.6951,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.567723695881442,
+        "source": "C33 calibration split"
+      },
+      "margin": null,
+      "rationale": "Abstained: the question rests on a premise the evidence contradicts (QLoRA cannot finetune a 65 billion parameter model on a single 48 gigabyte GPU. — QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.). What the evidence says instead: QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What memory-saving techniques (e.g., 4-bit quantization, LoRA adapters) does QLoRA employ that allow finetuning very large language models on limited GPU memory?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 4.768353462219238,
+          "f2_mean_top3": 4.116677761077881,
+          "f3_score_gap": 3.416846990585327,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "According to the QLoRA paper or its official documentation, what is the largest model size that has been successfully finetuned on a single 48 GB GPU?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.119216442108154,
+          "f2_mean_top3": 2.6495508352915444,
+          "f3_score_gap": 9.201459884643555,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.8193018480492813
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "Which NVIDIA GPU model (including memory size) and what batch size were used in the QLoRA experiment that fine‑tuned a 65‑billion‑parameter model on a single 48 GB GPU?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "core",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 5.620617866516113,
+          "f2_mean_top3": 4.945805708567302,
+          "f3_score_gap": 4.324015736579895,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 1.0,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sq4",
+        "text": "What trade‑offs (such as reduced batch size, longer training time, or slight performance loss) are reported when using QLoRA to finetune a 65B model on a single 48 GB GPU?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 9.577215194702148,
+          "f2_mean_top3": 6.037550320227941,
+          "f3_score_gap": 12.276968955993652,
+          "f4_independent_sources": 6.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 1.0,
+          "f9_route_escalation": 0.5,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "How does the memory requirement of QLoRA finetuning for a 65B model compare to standard full‑precision finetuning of the same model?",
+        "status": "sufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 7.168757915496826,
+          "f2_mean_top3": 4.967665831247966,
+          "f3_score_gap": 5.553773045539856,
+          "f4_independent_sources": 5.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 0.6666666666666666,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5578370978781657
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 1.0,
+      "premise_grounding": 0.6666666666666666,
+      "p": 0.695126
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 1.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Why can't QLoRA finetune a 65B-parameter model on a single 48GB GPU?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nQLoRA does not suffer from an inherent inability to fine‑tune a 65‑billion‑parameter model on a single 48 GB GPU; instead, it deliberately redesigns the fine‑tuning pipeline to fit within that memory budget. *[unverified]* The method first compresses the frozen pretrained weights to 4‑bit precision using the NormalFloat (NF4) format, which is information‑theoretically optimal for normally distributed weights and dramatically shrinks the model’s memory footprint [1][2]. A second “double quantization” step further reduces memory by quantizing the quantization constants themselves [3][4]. Because the base model remains frozen, only the low‑rank LoRA adapters are updated during training, and these adapters occupy a tiny fraction of the total parameters [5][6].\n\nTo handle the remaining memory spikes that arise from back‑propagation through long sequences, QLoRA employs paged optimizers, which page optimizer states to CPU memory when needed, thereby keeping GPU usage below the 48 GB limit while preserving training speed for typical batch sizes [7][8]. The combined effect of 4‑bit NF4 quantization, double quantization, and paged optimizers reduces the average memory required for a 65 B model from over 780 GB to under 48 GB, enabling single‑GPU fine‑tuning without degrading performance relative to a full 16‑bit baseline [9][10].\n\nConsequently, the perceived limitation is not a technical barrier of QLoRA itself but a misunderstanding of its memory‑saving innovations, which explicitly make 65 B‑parameter fine‑tuning feasible on a single 48 GB GPU. *[unverified]*\n\n## Verification\n\n5 of 7 claims are supported by the passages they cite.\n2 marked *unverified*.\n\n## Sources\n\n[1] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n[2] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n[3] What is Quantization - Lightning AI — https://lightning.ai/pages/community/article/what-is-quantization\n[4] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[5] How 4-bit Quantization Enables Efficient LoRA Fine-Tuning — https://medium.com/@mailpraveenreddy.c/qlora-explained-how-4-bit-quantization-enables-efficient-lora-fine-tuning-7fe16aef9b62\n[6] LoRA: Low-Rank Adaptation of Large Language Models — 2106.09685v2 — Abstract — 2021-06-17\n[7] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[8] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[9] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Method — 2023-05-23\n[10] QLoRA: Efficient Finetuning of Quantized LLMs — 2305.14314v1 — Abstract — 2023-05-23\n",
+  "draft": "QLoRA does not suffer from an inherent inability to fine‑tune a 65‑billion‑parameter model on a single 48 GB GPU; instead, it deliberately redesigns the fine‑tuning pipeline to fit within that memory budget. The method first compresses the frozen pretrained weights to 4‑bit precision using the NormalFloat (NF4) format, which is information‑theoretically optimal for normally distributed weights and dramatically shrinks the model’s memory footprint [P58d6821b15e8][P45d9f67ab112]. A second “double quantization” step further reduces memory by quantizing the quantization constants themselves [P4c3d3fc58568][Pdf032bc79599]. Because the base model remains frozen, only the low‑rank LoRA adapters are updated during training, and these adapters occupy a tiny fraction of the total parameters [P693f4eeb2cf7][P84c1e1634e66]. \n\nTo handle the remaining memory spikes that arise from back‑propagation through long sequences, QLoRA employs paged optimizers, which page optimizer states to CPU memory when needed, thereby keeping GPU usage below the 48 GB limit while preserving training speed for typical batch sizes [P35c76980fc42][Pb1c036d89a96]. The combined effect of 4‑bit NF4 quantization, double quantization, and paged optimizers reduces the average memory required for a 65 B model from over 780 GB to under 48 GB, enabling single‑GPU fine‑tuning without degrading performance relative to a full 16‑bit baseline [Pac41b561de86][Pcbd07acd5d7f]. \n\nConsequently, the perceived limitation is not a technical barrier of QLoRA itself but a misunderstanding of its memory‑saving innovations, which explicitly make 65 B‑parameter fine‑tuning feasible on a single 48 GB GPU.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 10,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 2,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "QLoRA does not suffer from an inherent inability to fine‑tune a 65‑billion‑parameter model on a single 48 GB GPU; instead, it deliberately redesigns the fine‑tuning pipeline to fit within that memory budget.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (claim likely true but needed direct evidence)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "The method first compresses the frozen pretrained weights to 4‑bit precision using the NormalFloat (NF4) format, which is information‑theoretically optimal for normally distributed weights and dramatically shrinks the model’s memory footprint [P58d6821b15e8][P45d9f67ab112].",
+      "sub_question_id": "sq1",
+      "cited_passage_ids": [
+        "P58d6821b15e8",
+        "P45d9f67ab112"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both abstracts state NF4 is information‑theoretically optimal and that 4‑bit quantization dramatically reduces memory usage",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "A second “double quantization” step further reduces memory by quantizing the quantization constants themselves [P4c3d3fc58568][Pdf032bc79599].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P4c3d3fc58568",
+        "Pdf032bc79599"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Both sources describe double quantization as quantizing the quantization constants to lower memory footprint",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Because the base model remains frozen, only the low‑rank LoRA adapters are updated during training, and these adapters occupy a tiny fraction of the total parameters [P693f4eeb2cf7][P84c1e1634e66].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P693f4eeb2cf7",
+        "P84c1e1634e66"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Sources confirm the base model stays frozen, only LoRA adapters are updated, and they represent a tiny fraction of parameters",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "To handle the remaining memory spikes that arise from back‑propagation through long sequences, QLoRA employs paged optimizers, which page optimizer states to CPU memory when needed, thereby keeping GPU usage below the 48 GB limit while preserving training speed for typical batch sizes [P35c76980fc42][Pb1c036d89a96].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P35c76980fc42",
+        "Pb1c036d89a96"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Method section explains paged optimizers page states to CPU, keep GPU use ≤48 GB and retain training speed for typical batch sizes",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "The combined effect of 4‑bit NF4 quantization, double quantization, and paged optimizers reduces the average memory required for a 65 B model from over 780 GB to under 48 GB, enabling single‑GPU fine‑tuning without degrading performance relative to a full 16‑bit baseline [Pac41b561de86][Pcbd07acd5d7f].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pac41b561de86",
+        "Pcbd07acd5d7f"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "Method passage gives exact memory reduction (>780 GB to <48 GB) and notes no performance loss versus 16‑bit baseline",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Consequently, the perceived limitation is not a technical barrier of QLoRA itself but a misunderstanding of its memory‑saving innovations, which explicitly make 65 B‑parameter fine‑tuning feasible on a single 48 GB GPU.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (claim likely true but needed direct evidence)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "QLoRA is a method for finetuning language models.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 describes QLoRA as a method that reduces memory usage for LLM finetuning, confirming it is a finetuning method.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb1c036d89a96"
+        ]
+      },
+      {
+        "text": "A language model with 65 billion parameters exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages (e.g., P01) explicitly refer to a 65B‑parameter model, showing such a model exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb1c036d89a96"
+        ]
+      },
+      {
+        "text": "A single GPU with 48 gigabytes of memory exists.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P02 states that QLoRA can finetune a 65B model on a single 48GB GPU, implying such a GPU exists.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P58d6821b15e8"
+        ]
+      },
+      {
+        "text": "QLoRA cannot finetune a 65 billion parameter model on a single 48 gigabyte GPU.",
+        "centrality": "core",
+        "verdict": "CONTRADICTED",
+        "reasoning": "P02 explicitly says QLoRA reduces memory enough to finetune a 65B‑parameter model on a single 48GB GPU.",
+        "correction": "QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.",
+        "cited_passage_ids": [
+          "P58d6821b15e8"
+        ]
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": true,
+    "correction": "QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.",
+    "rationale": "false premise: QLoRA cannot finetune a 65 billion parameter model on a single 48 gigabyte GPU. — QLoRA can finetune a 65‑billion‑parameter model on a single 48 GB GPU.",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 11,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 178.476
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D1-10-a0-1796494337.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:15:15+00:00"
+}

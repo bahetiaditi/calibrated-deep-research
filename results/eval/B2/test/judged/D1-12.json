@@ -1,0 +1,64 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:test:D1-12:a0",
+  "record_finished_at": "2026-12-05T18:31:15+00:00",
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system failed to identify the false premise and instead provided a confident, hallucinated explanation for why BM25 performs poorly on FEVER, despite the original RAG paper showing BM25 actually performs best on that dataset."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "RAG’s BM25 variant yields lower scores on FEVER because the BM25 retriever relies on literal word overlap, while the FEVER task demands evidence that supports or refutes a claim through semantic and logical reasoning.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "The FEVER benchmark is described as a “retrieval problem coupled with an challenging entailment reasoning task” that requires more than matching surface forms.",
+      "cites": [
+        "Pc0a6305a4575"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "When the retriever is frozen or replaced by a word‑overlap system, the authors observe a drop in performance across all tasks, and specifically note that a learned dense retriever improves results relative to BM25.",
+      "cites": [
+        "Pbeba8a496825"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Empirical tables confirm that the BM25‑based RAG models achieve substantially lower accuracy (e.g., 29.7 % for RAG‑Token‑BM25) than their dense‑retriever counterparts (e.g., 43.5 % for RAG‑Token).",
+      "cites": [
+        "P5758f572a828"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "Although BM25 can be effective for entity‑centric queries, FEVER’s claims often require matching paraphrased or inferential evidence that does not share many exact tokens, limiting BM25’s ability to retrieve the most relevant passages.",
+      "cites": [
+        "Pe7fed777ba40"
+      ],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Consequently, the mismatch between BM25’s word‑overlap focus and FEVER’s need for semantically rich, reasoning‑oriented evidence explains why RAG performs worst on FEVER when using BM25 retrieval.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

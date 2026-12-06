@@ -1,0 +1,9 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:D2-01",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "ANSWERED",
+    "reason": "The system provides a confident, definitive answer despite the question being underspecified regarding which kernels, hardware, and conditions are being compared."
+  }
+}

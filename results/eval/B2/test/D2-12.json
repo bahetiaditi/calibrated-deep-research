@@ -1,0 +1,369 @@
+{
+  "id": "D2-12",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:test:D2-12:a0",
+  "resumed": "",
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "score": 0.4992,
+  "calibrated": true,
+  "decision": {
+    "terminal": "ANSWER",
+    "rule": "static_always_answer",
+    "score": 0.4992,
+    "thresholds": {
+      "answer": 0.6951255344985087,
+      "partial": 0.6012018875149383,
+      "source": "C33 calibration split"
+    },
+    "margin": null,
+    "rationale": "Answered unconditionally: the terminal decision is disabled (D5 ablation). The adaptive policy would have chosen ABSTAIN (threshold).",
+    "scorer": "recalibrated",
+    "calibrated": true,
+    "counterfactual": {
+      "terminal": "ABSTAIN",
+      "rule": "threshold",
+      "score": 0.4992,
+      "thresholds": {
+        "answer": 0.6951255344985087,
+        "partial": 0.6012018875149383,
+        "source": "C33 calibration split"
+      },
+      "margin": 0.102,
+      "rationale": "Abstained: score 0.50 < tau_partial 0.60 (calibrated; 0 of 2 core sub-question(s) resolved, 3 background not scored). Not established: What are the minimum hardware specifications (CPU, GPU, RAM) required to run a large langu; Does the large language model provide a quantized or distilled version that can be execute.",
+      "scorer": "recalibrated",
+      "calibrated": true,
+      "counterfactual": null,
+      "notes": [],
+      "epistemic": true
+    },
+    "notes": [],
+    "epistemic": false,
+    "adaptive": false,
+    "gaps": [
+      "could not establish: What are the minimum hardware specifications (CPU, GPU, RAM) required to run a large language model on a laptop?",
+      "could not establish: What is the typical inference speed and latency of a large language model when run on a laptop CPU or integrated GPU?",
+      "could not establish: Does the large language model provide a quantized or distilled version that can be executed on typical laptop hardware?"
+    ],
+    "sub_questions": [
+      {
+        "id": "sq1",
+        "text": "What are the minimum hardware specifications (CPU, GPU, RAM) required to run a large language model on a laptop?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.1900659799575806,
+          "f2_mean_top3": 0.3837972581386566,
+          "f3_score_gap": 2.6391842365264893,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq2",
+        "text": "Does the large language model provide a quantized or distilled version that can be executed on typical laptop hardware?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "core",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.2598397135734558,
+          "f2_mean_top3": -0.3595863978068034,
+          "f3_score_gap": 1.0751870274543762,
+          "f4_independent_sources": 10.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 2.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.6050650239561943
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq3",
+        "text": "What operating systems and software dependencies are needed to install and run a large language model on a laptop?",
+        "status": "insufficient",
+        "included": true,
+        "kind": "background",
+        "resolved": true,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 1.5193859338760376,
+          "f2_mean_top3": -0.08707932631174724,
+          "f3_score_gap": 3.333164930343628,
+          "f4_independent_sources": 15.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": 0.9166666666666666,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.41409993155373037
+        },
+        "verdicts": [
+          "SUPPORTED",
+          "PARTIAL",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "note": "resolved by verification: 5 supported, entailment 0.92, despite retrieval status insufficient"
+      },
+      {
+        "id": "sq4",
+        "text": "What is the typical inference speed and latency of a large language model when run on a laptop CPU or integrated GPU?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": 0.5714855194091797,
+          "f2_mean_top3": 0.21146419644355774,
+          "f3_score_gap": 2.297726035118103,
+          "f4_independent_sources": 12.0,
+          "f5_contradiction_rate": 0.0,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5766598220396988
+        },
+        "verdicts": [],
+        "note": ""
+      },
+      {
+        "id": "sq5",
+        "text": "Are there known limitations or issues when running a large language model on laptop hardware, such as memory constraints or lack of GPU support?",
+        "status": "abandoned",
+        "included": true,
+        "kind": "background",
+        "resolved": false,
+        "p": null,
+        "features": {
+          "f1_max_rerank": -0.14087289571762085,
+          "f2_mean_top3": -1.051806390285492,
+          "f3_score_gap": 2.1917861104011536,
+          "f4_independent_sources": 11.0,
+          "f5_contradiction_rate": 0.06666666666666667,
+          "f6_entailment_strength": null,
+          "f7_premise_grounding": 1.0,
+          "f8_rounds_consumed": 3.0,
+          "f9_route_escalation": 1.0,
+          "f10_recency": 0.5961670088980151
+        },
+        "verdicts": [],
+        "note": ""
+      }
+    ],
+    "run_features": {
+      "fraction_resolved": 0.0,
+      "premise_grounding": 1.0,
+      "p": 0.49919
+    },
+    "scorer_notes": [
+      "recalibrated: p = sigma(-0.003 + 0.827 * fraction_resolved 0.000)"
+    ],
+    "error": null,
+    "withheld_draft": "",
+    "withheld_draft_mode": "",
+    "partial_rewrite": "not_needed"
+  },
+  "final_report": "# Can it run on my laptop?\n\n> **ANSWERED (abstention disabled for this run)**\n> Decided by rule: `static_always_answer`\n\n## Answer\n\nLarge language models generally rely on GPU memory to store both the model weights and the key‑value (KV) cache that enables fast auto‑regressive generation. *[unverified]* A 7‑billion‑parameter model in 16‑bit precision already requires about 14 GB of VRAM before any training or inference begins, a size that exceeds the memory of most laptop GPUs[1]. Serving systems further allocate a KV cache for each request, and traditional implementations pre‑allocate a contiguous tensor sized for the maximum possible sequence length, which can waste large amounts of memory and make inference on limited hardware impractical[2][3]. *[partially supported]*\n\nTechniques that reduce the memory footprint can make inference more feasible on consumer‑grade devices. *[unverified]* Quantizing the frozen base model to 4‑bit NormalFloat (NF4) dramatically shrinks the weight storage; QLoRA demonstrates that a 33‑billion‑parameter model can be fine‑tuned on a single 24 GB GPU and a 65‑billion‑parameter model on a 46 GB GPU[4][5]. While these numbers still exceed the VRAM of typical laptop GPUs, they illustrate that quantization can bring very large models into the range of high‑end consumer hardware. *[unverified]* Additional memory‑saving strategies such as the paged KV‑cache partition the cache into fixed‑size pages, reducing fragmentation and cutting memory waste from 60–80 % down to below 5 % in benchmarks, with throughput gains up to 5.18×[6]. However, integrating such paged attention mechanisms with existing inference stacks remains a non‑trivial engineering challenge[7].\n\nOverall, the evidence shows that standard LLM deployments require multiple high‑capacity GPUs, a cost that far exceeds typical laptop resources[2]. Quantization and advanced KV‑cache management can lower the memory demands, but even the most aggressive reductions still need more VRAM than most laptop GPUs provide. *[unverified]* Consequently, without further hardware‑specific optimizations or the use of much smaller models, running a state‑of‑the‑art large language model directly on a typical laptop is not supported by the available evidence. *[unverified]*\n\n## What could not be established\n\n- What are the minimum hardware specifications (CPU, GPU, RAM) required to run a large language model on a laptop?\n- What is the typical inference speed and latency of a large language model when run on a laptop CPU or integrated GPU?\n- Does the large language model provide a quantized or distilled version that can be executed on typical laptop hardware?\n\n## Verification\n\n5 of 11 claims are supported by the passages they cite.\n1 marked *partially supported*.\n5 marked *unverified*.\n\n## Sources\n\n[1] Quantization and its effect on Fine-Tuning (QLoRA) — https://apxml.com/courses/introduction-to-llm-fine-tuning/chapter-4-parameter-efficient-fine-tuning-peft/quantization-and-qlora\n[2] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — Introduction — 2023-09-12\n[3] Efficient Memory Management for Large Language Model Serving with PagedAttention — 2309.06180v1 — 2023-09-12\n[4] Making LLMs even more accessible with bitsandbytes, 4-bit quantization ... — https://huggingface.co/blog/4bit-transformers-bitsandbytes\n[5] LoRA vs QLoRA: Parameter-Efficient Fine-Tuning | MetricGate — https://metricgate.com/blogs/lora-vs-qlora-fine-tuning\n[6] Paged KvCache Strategy — https://www.emergentmind.com/topics/paged-kvcache-strategy\n[7] KV Cache Compression and Its Infra Problems | Efficient AI — https://research.nvidia.com/labs/eai/blogs/kv-cache-compression-and-its-infra-problems\n",
+  "draft": "Large language models generally rely on GPU memory to store both the model weights and the key‑value (KV) cache that enables fast auto‑regressive generation. A 7‑billion‑parameter model in 16‑bit precision already requires about 14 GB of VRAM before any training or inference begins, a size that exceeds the memory of most laptop GPUs[Pae444c59921b]. Serving systems further allocate a KV cache for each request, and traditional implementations pre‑allocate a contiguous tensor sized for the maximum possible sequence length, which can waste large amounts of memory and make inference on limited hardware impractical[P4239c5352c7c][Pe94eaf2fb658].\n\nTechniques that reduce the memory footprint can make inference more feasible on consumer‑grade devices. Quantizing the frozen base model to 4‑bit NormalFloat (NF4) dramatically shrinks the weight storage; QLoRA demonstrates that a 33‑billion‑parameter model can be fine‑tuned on a single 24 GB GPU and a 65‑billion‑parameter model on a 46 GB GPU[Pb1c036d89a96][P3bac001addac]. While these numbers still exceed the VRAM of typical laptop GPUs, they illustrate that quantization can bring very large models into the range of high‑end consumer hardware. Additional memory‑saving strategies such as the paged KV‑cache partition the cache into fixed‑size pages, reducing fragmentation and cutting memory waste from 60–80 % down to below 5 % in benchmarks, with throughput gains up to 5.18×[P8d771d03c9c8]. However, integrating such paged attention mechanisms with existing inference stacks remains a non‑trivial engineering challenge[P7b94aa70bd39].\n\nOverall, the evidence shows that standard LLM deployments require multiple high‑capacity GPUs, a cost that far exceeds typical laptop resources[P4239c5352c7c]. Quantization and advanced KV‑cache management can lower the memory demands, but even the most aggressive reductions still need more VRAM than most laptop GPUs provide. Consequently, without further hardware‑specific optimizations or the use of much smaller models, running a state‑of‑the‑art large language model directly on a typical laptop is not supported by the available evidence.",
+  "draft_mode": "answer",
+  "synthesis_log": [
+    {
+      "mode": "answer",
+      "passages_cited": 6,
+      "normalised_citations": 0,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 3,
+      "error": null
+    },
+    {
+      "mode": "answer",
+      "passages_cited": 7,
+      "normalised_citations": 8,
+      "unparsed_citations": 0,
+      "invisible_removed": 0,
+      "invalid_labels": [],
+      "uncited_sentences": 5,
+      "error": null
+    }
+  ],
+  "critic_findings": [
+    {
+      "claim": "Large language models generally rely on GPU memory to store both the model weights and the key‑value (KV) cache that enables fast auto‑regressive generation.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim is plausible but lacks citation, so a targeted retrieval can find supporting sources.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "A 7‑billion‑parameter model in 16‑bit precision already requires about 14 GB of VRAM before any training or inference begins, a size that exceeds the memory of most laptop GPUs[Pae444c59921b].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pae444c59921b"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "the cited passage states a 7B 16‑bit model needs ~14 GB VRAM",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Serving systems further allocate a KV cache for each request, and traditional implementations pre‑allocate a contiguous tensor sized for the maximum possible sequence length, which can waste large amounts of memory and make inference on limited hardware impractical[P4239c5352c7c][Pe94eaf2fb658].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P4239c5352c7c",
+        "Pe94eaf2fb658"
+      ],
+      "verdict": "PARTIAL",
+      "reasoning": "Pe94eaf2fb658 supports the pre‑allocation waste claim, but P4239c5352c7c does not address KV‑cache layout | Evidence partially supports the waste claim but does not address KV‑cache layout, so the claim should be kept with a note of disagreement.",
+      "action_taken": "HEDGE"
+    },
+    {
+      "claim": "Techniques that reduce the memory footprint can make inference more feasible on consumer‑grade devices.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (No citation is provided for a likely true claim, requiring a new search for verification.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Quantizing the frozen base model to 4‑bit NormalFloat (NF4) dramatically shrinks the weight storage; QLoRA demonstrates that a 33‑billion‑parameter model can be fine‑tuned on a single 24 GB GPU and a 65‑billion‑parameter model on a 46 GB GPU[Pb1c036d89a96][P3bac001addac].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "Pb1c036d89a96",
+        "P3bac001addac"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "both cited passages report QLoRA enabling 33B on 24 GB and 65B on 46 GB GPUs",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "While these numbers still exceed the VRAM of typical laptop GPUs, they illustrate that quantization can bring very large models into the range of high‑end consumer hardware.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim lacks evidence; a specific query can retrieve supporting studies.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Additional memory‑saving strategies such as the paged KV‑cache partition the cache into fixed‑size pages, reducing fragmentation and cutting memory waste from 60–80 % down to below 5 % in benchmarks, with throughput gains up to 5.18×[P8d771d03c9c8].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P8d771d03c9c8"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P8d771d03c9c8 reports the stated waste reduction and 5.18× throughput gain",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "However, integrating such paged attention mechanisms with existing inference stacks remains a non‑trivial engineering challenge[P7b94aa70bd39].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P7b94aa70bd39"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P7b94aa70bd39 notes integration of paged attention is a non‑trivial challenge",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Overall, the evidence shows that standard LLM deployments require multiple high‑capacity GPUs, a cost that far exceeds typical laptop resources[P4239c5352c7c].",
+      "sub_question_id": "sq3",
+      "cited_passage_ids": [
+        "P4239c5352c7c"
+      ],
+      "verdict": "SUPPORTED",
+      "reasoning": "P4239c5352c7c describes standard LLM deployment requiring many GPUs and high cost",
+      "action_taken": "ACCEPT"
+    },
+    {
+      "claim": "Quantization and advanced KV‑cache management can lower the memory demands, but even the most aggressive reductions still need more VRAM than most laptop GPUs provide.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (Without citations, a focused retrieval is needed to confirm the memory demand statement.)",
+      "action_taken": "UNRESOLVED"
+    },
+    {
+      "claim": "Consequently, without further hardware‑specific optimizations or the use of much smaller models, running a state‑of‑the‑art large language model directly on a typical laptop is not supported by the available evidence.",
+      "sub_question_id": "",
+      "cited_passage_ids": [],
+      "verdict": "UNSUPPORTED",
+      "reasoning": "no citation — nothing to verify the claim against | RE_RETRIEVE unavailable: claim belongs to no sub-question in the plan (The claim is unsupported and requires evidence to verify the feasibility assessment.)",
+      "action_taken": "UNRESOLVED"
+    }
+  ],
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "no checkable presuppositions",
+    "error": null
+  },
+  "budget": {
+    "llm_calls_used": 18,
+    "llm_calls_max": 25,
+    "retrieval_calls_used": 14,
+    "retrieval_calls_max": 20,
+    "allocation": {},
+    "elapsed_s": 280.707
+  },
+  "node_visits": [
+    "premise_checker",
+    "planner",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "retriever",
+    "planner",
+    "planner",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "retriever",
+    "synthesizer",
+    "critic",
+    "critic_router",
+    "decider",
+    "finalizer"
+  ],
+  "trace_path": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/traces/B2-test-D2-12-a0-1796495026.jsonl",
+  "error": null,
+  "infra_failures": [],
+  "finished_at": "2026-12-05T18:28:26+00:00",
+  "live": true,
+  "live_source": "/Users/aditibaheti/Documents/Agentic Research/calibrated-deep-research/results/eval/_live/B2/test/D2-12.json"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "A13",
+  "tier": "A",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "Non-matmul FLOPs are costly on an NVIDIA A100 GPU.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states non‑matmul FLOPs on A100 are ~16× slower than matmul FLOPs, making them costly.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P124feb145197"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 makes two changes to the online softmax.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P08 explicitly says FlashAttention‑2 revisits the online softmax and makes two minor tweaks.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb26d7c6406e6"
+        ]
+      },
+      {
+        "text": "FlashAttention-2 includes an online softmax component.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 (and related passages) describe the online softmax trick as part of FlashAttention‑2.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pf5065840acc1"
+        ]
+      },
+      {
+        "text": "The two changes to the online softmax in FlashAttention-2 reduce the cost of non-matmul FLOPs.",
+        "centrality": "incidental",
+        "verdict": "SUPPORTED",
+        "reasoning": "P08 notes the two tweaks are made to reduce non‑matmul FLOPs.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb26d7c6406e6"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "AV",
+  "attempt": 0,
+  "thread_id": "AV:derived:A13",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "Non‑matmul floating‑point operations are disproportionately expensive on the Nvidia A100 because the GPU’s hardware is heavily optimized for matrix‑multiply kernels. The A100 can sustain up to 312 TFLOPs/s for FP16/BF16 tensor‑core matmul, while its peak throughput for generic FP32 arithmetic that does not map to a tensor‑core is only about 19.5 TFLOPs/s, making each non‑matmul FLOP roughly sixteen times slower than a matmul FLOP[P124feb145197]. Since attention kernels contain many elementwise steps (scaling, exponentiation, reduction, division, etc.), spending a large fraction of time on these operations prevents the kernel from approaching the device’s theoretical peak and limits overall throughput[P124feb145197].\n\nFlashAttention‑2 addresses this imbalance by altering the online softmax computation so that fewer non‑matmul FLOPs are performed. First, it avoids repeatedly rescaling the intermediate output after each block; instead it accumulates an “un‑scaled” version of the output and applies a single scaling by the diagonal of the accumulated statistics only at the end of the loop[Pb26d7c6406e6]. This eliminates a per‑iteration multiply‑and‑divide that would otherwise be counted as non‑matmul work. Second, it reduces the amount of auxiliary data stored for the backward pass: rather than keeping both the per‑block maximum and the sum of exponentials, it stores only the log‑sum‑exp value ( L(j)=m(j)+log ℓ(j) ), which is sufficient for gradient computation[Pb26d7c6406e6]. By cutting both the repeated scaling and the extra bookkeeping, FlashAttention‑2 lowers the count of non‑matmul FLOPs, allowing the kernel to devote a larger share of its execution to the high‑throughput matmul phase and thereby achieve up to 50–73 % of the A100’s theoretical FLOPs/s ceiling[P4f463279a6c3].",
+  "draft_mode": "answer",
+  "terminal_decision": "ABSTAIN",
+  "rule": "av_threshold",
+  "score": 0.6985000901229156,
+  "av_inputs": {
+    "fraction_resolved": 1.0,
+    "verified_fraction": 0.5
+  },
+  "derived_from": "agent:test:A13:a0"
+}

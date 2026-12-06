@@ -1,0 +1,56 @@
+{
+  "id": "D4-05",
+  "tier": "D",
+  "subtype": "D4",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "FlashAttention-4 exists.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence does not mention FlashAttention-4 at all.",
+        "correction": "",
+        "cited_passage_ids": []
+      },
+      {
+        "text": "FlashAttention-3 exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Multiple passages explicitly discuss FlashAttention-3 and its performance.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pba73220f2046"
+        ]
+      },
+      {
+        "text": "FlashAttention-4 reports a speedup over FlashAttention-3.",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No evidence addresses FlashAttention-4 or any speedup claim over FlashAttention-3.",
+        "correction": "",
+        "cited_passage_ids": []
+      }
+    ],
+    "grounding_score": 0.6666666666666666,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 3 presuppositions confirmed, 2 unverified (f7=0.67)",
+    "error": null
+  },
+  "config": "B3",
+  "attempt": 0,
+  "thread_id": "B3:derived:D4-05",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "draft": "The supplied documents do not contain any measurement or claim about FlashAttention‑4, nor do they compare it with FlashAttention‑3. All of the cited passages describe FlashAttention‑2 and its speedup relative to the original FlashAttention implementation (e.g., a roughly 2× improvement) but none mention a FlashAttention‑4 version or a comparison with FlashAttention‑3 [Pe2f66d5714a1][P4f463279a6c3]. Consequently, the specific speedup that FlashAttention‑4 reports over FlashAttention‑3 cannot be established from the available evidence.",
+  "draft_mode": "answer",
+  "terminal_decision": null,
+  "rule": "threshold_pending",
+  "score": 0.85,
+  "confidence_reason": "Based on the provided documents lacking any mention of FlashAttention‑4 or its speedup over FlashAttention‑3, the answer correctly reflects the absence of evidence.",
+  "derived_from": "agent:test:D4-05:a1"
+}

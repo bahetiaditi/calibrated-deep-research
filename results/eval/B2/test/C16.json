@@ -1,0 +1,58 @@
+{
+  "id": "C16",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "LLM inference throughput is a measurable performance metric.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P01 states that throughput has emerged as a key metric for LLM serving performance, confirming it is a measurable performance metric.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P745bcbd70d11"
+        ]
+      },
+      {
+        "text": "Batch size can be varied for LLM inference.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 discusses batching multiple requests and varying batch size to improve compute utilization, showing batch size can be varied for LLM inference.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb835d2fe17a5"
+        ]
+      },
+      {
+        "text": "Larger batch size can affect LLM inference throughput.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P05 notes that larger batch sizes can overwhelm overhead and improve throughput, indicating batch size affects LLM inference throughput.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pb835d2fe17a5"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 3 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:C16",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "Larger batches can raise inference throughput, but the gain is not unbounded. Batching lets many requests share the static model weights, which amortizes weight‑loading costs and raises the arithmetic intensity of matrix‑multiplication kernels, so throughput initially climbs as more requests are processed in parallel [Pd06c63d25ae0]. However, the attention kernels that dominate the decoding step do not benefit from larger batches: their arithmetic intensity stays nearly constant, so they quickly become limited by DRAM bandwidth. Empirical measurements show that as batch size grows, attention kernels hit the memory‑bandwidth ceiling and the overall throughput plateaus [Pd06c63d25ae0][P4a42c9989c1c][P0b0d9196fd6b].\n\nMemory consumption of the key‑value (KV) cache further restricts batch scaling. The KV cache must store a separate set of key and value matrices for each token of every request, and its size grows with both sequence length and batch count. When the cache is allocated contiguously, it can consume a large fraction of GPU memory (≈30 % in a 13 B‑parameter model) and become the dominant factor that caps the maximum batch size [Pd0f37970fd88][P1952bdcac3b8]. Inefficient KV management therefore limits how many requests can be batched before the GPU runs out of memory, curtailing any throughput gains [Pb835d2fe17a5]. Techniques such as paged attention and block‑level memory management (e.g., vLLM) reduce KV fragmentation and waste, yielding 2–4× higher throughput, especially for longer sequences, but even these systems still encounter the memory‑bandwidth ceiling of attention kernels at large batch sizes [P13e5ccd0a1b7][Pf6ec79eabadd].\n\nConsequently, increasing batch size improves LLM inference throughput only up to the point where memory‑bandwidth saturation of attention and KV‑cache memory limits are reached. Beyond that point, larger batches do not yield further speedup and may even degrade performance due to increased padding and memory pressure. The relationship is therefore monotonic only within a bounded regime, not universally.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:C16:a0"
+}

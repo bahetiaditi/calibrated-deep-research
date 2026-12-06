@@ -1,0 +1,31 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D4-02",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the information is absent from the provided evidence and explains that it cannot be determined."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The sources that describe vLLM (the arXiv paper and its discussion of the serving engine) do not report any GitHub star count for the vLLM repository.",
+      "cites": [
+        "P42c2849a149a",
+        "P38b4a927221a"
+      ],
+      "label": "GAP"
+    },
+    {
+      "i": 1,
+      "sentence": "Consequently, the current number of stars on the vLLM GitHub repository cannot be determined from the provided evidence.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

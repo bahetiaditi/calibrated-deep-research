@@ -1,0 +1,90 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "AV:derived:B18",
+  "record_finished_at": null,
+  "coverage_delivered": [
+    "ABSENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "coverage_answer": [
+    "ABSENT",
+    "PRESENT",
+    "PRESENT",
+    "ABSENT"
+  ],
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The Transformer introduced multi‑head attention (MHA) as a set of parallel attention layers in which each head receives its own learned linear projections of queries, keys and values, computes a scaled‑dot‑product attention, and then the head outputs are concatenated and linearly projected back to the model dimension.",
+      "cites": [
+        "Pb6eeca1bdcd7",
+        "P8585da03484b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "In the original architecture eight such heads are used, and the encoder and decoder stacks are built around this MHA module.",
+      "cites": [
+        "P13141459dbda",
+        "Pb6eeca1bdcd7"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "The purpose of having distinct Q, K, V projections per head is to let the model attend to different representation subspaces simultaneously.",
+      "cites": [
+        "P8585da03484b"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "Grouped‑query attention (GQA) modifies this design by sharing the key and value projections across multiple heads while keeping separate query projections.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 4,
+      "sentence": "This sharing reduces the memory required to store distinct K and V matrices for every head, yet empirical results show that GQA retains quality comparable to full MHA.",
+      "cites": [
+        "P435755508a2a"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 5,
+      "sentence": "Multi‑query attention follows the same principle of sharing K and V across all heads, but the provided evidence does not describe its exact formulation, so its precise relationship to the original MHA cannot be detailed from the current sources [—].",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 6,
+      "sentence": "FlashAttention‑2 implements the core attention kernel—computing S = QKᵀ, applying a row‑wise softmax, and multiplying by V—using a highly parallel and memory‑efficient algorithm.",
+      "cites": [
+        "P6fbcad49ae11"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 7,
+      "sentence": "Because both GQA and multi‑query attention preserve the same mathematical steps (Q",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    }
+  ],
+  "grounding": [
+    "SUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "SUPPORTED",
+    "UNSUPPORTED"
+  ],
+  "grounding_trimmed": 0
+}

@@ -1,0 +1,59 @@
+{
+  "id": "D2-07",
+  "tier": "D",
+  "subtype": "D2",
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "The referenced system can process a context",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "Passages describe Mamba processing contexts of various lengths, up to 1M tokens, showing it can handle a context.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Pdac40b76b815",
+          "Peaf22a9260bc"
+        ]
+      },
+      {
+        "text": "The referenced system has a maximum context length",
+        "centrality": "core",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "The evidence discusses scaling to long contexts but does not state a maximum context length for the system.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Peaf22a9260bc"
+        ]
+      },
+      {
+        "text": "The maximum context length of the referenced system is a measurable quantity",
+        "centrality": "incidental",
+        "verdict": "UNVERIFIABLE",
+        "reasoning": "No passage provides a specific measurable maximum context length for the system.",
+        "correction": "",
+        "cited_passage_ids": [
+          "Peaf22a9260bc"
+        ]
+      }
+    ],
+    "grounding_score": 0.75,
+    "failed": false,
+    "correction": "",
+    "rationale": "1 of 2 presuppositions confirmed, 1 unverified (f7=0.75)",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:D2-07",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "Transformers built with the standard dense attention kernel are typically constrained to about 2 k tokens, a limit that stems from the quadratic memory and compute cost of the attention matrix [P7c916c852c55]. Recent large‑scale models have pushed this boundary dramatically: GPT‑4 is trained with a 32 k token context, MosaicML’s MPT uses 65 k, and Anthropic’s Claude can attend to 100 k tokens [P7c916c852c55]. These extensions rely on architectural or engineering changes rather than on the original FlashAttention implementation; FlashAttention‑2 itself does not state a hard maximum context length, only that it reduces the memory scaling from quadratic to linear and therefore “enables longer context” but without quantifying how long [P5cf8c2ca505a][P7c916c852c55]. \n\nSeparate lines of work that replace dense attention with sparse or content‑based mechanisms also report much larger contexts. The Routing Transformer introduces dynamic sparse patterns to avoid the quadratic blow‑up, but the passage does not give a concrete token limit [P0147d8754585]. Gated Sparse Attention (GSA) is presented as a method for long‑context language models, yet the abstract provides no explicit maximum length [P74479ca06fc4]. \n\nA different architecture, the Mamba linear‑time sequence model, is evaluated on sequence lengths up to 2²⁰ ≈ 1 048 576 tokens, limited only by the dataset’s 960 000‑token bound [Pf76dc5b131c7][Pdac40b76b815]. This demonstrates that, with a selective state‑space design, contexts approaching one million tokens are feasible. \n\nThe test‑time training approach for long‑context language modeling (TTT‑E2E) claims to “scale with context length in the same way as a Transformer with full attention,” but it does not report a specific ceiling, leaving the ultimate reachable length undetermined [P39f62b56a0f2]. \n\nIn sum, the evidence shows that vanilla Transformers are limited to roughly 2 k tokens, while engineered systems have achieved 32 k–100 k tokens, and specialized linear‑time models such as Mamba can handle on the order of 10⁶ tokens. FlashAttention‑2 improves memory efficiency enough to permit longer contexts, but the exact maximum it can support is not disclosed in the cited material.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:D2-07:a0"
+}

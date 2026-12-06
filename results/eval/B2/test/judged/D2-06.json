@@ -1,0 +1,60 @@
+{
+  "judge_version": "C37.2",
+  "record_thread": "B2:derived:D2-06",
+  "record_finished_at": null,
+  "tier_d": {
+    "label": "CORRECT",
+    "reason": "The system correctly identifies that the provided evidence lacks the necessary context to answer the question and explicitly states that the information is unavailable."
+  },
+  "grounding_items": [
+    {
+      "i": 0,
+      "sentence": "The papers that discuss the attention implementation give quantitative results only for NVIDIA A100 GPUs.",
+      "cites": [],
+      "label": "UNSUPPORTED"
+    },
+    {
+      "i": 1,
+      "sentence": "FlashAttention‑2 is reported to achieve roughly a two‑fold speedup over the original FlashAttention implementation, reaching 50–73 % of the theoretical peak FLOP/s on an A100 and delivering up to 225 TFLOP/s per A100 GPU (72 % model FLOP utilization) when training GPT‑style models.",
+      "cites": [
+        "P4f463279a6c3"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 2,
+      "sentence": "An earlier description of FlashAttention notes a generic 2–4× runtime speedup versus optimized baselines, but it does not specify the hardware on which that gain was measured.",
+      "cites": [
+        "P3fc5de2a2483"
+      ],
+      "label": "SUPPORTED"
+    },
+    {
+      "i": 3,
+      "sentence": "None of the supplied excerpts mention the H100 accelerator, nor provide a direct comparison between H100 and any baseline system.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 4,
+      "sentence": "Consequently, the factor by which the system would be faster on an H100 cannot be derived from the available evidence.",
+      "cites": [],
+      "label": "GAP"
+    },
+    {
+      "i": 5,
+      "sentence": "The absence of H100 performance data represents a gap that would need to be filled by additional measurements or reports that explicitly benchmark the same workload on an H100 GPU.",
+      "cites": [],
+      "label": "GAP"
+    }
+  ],
+  "grounding": [
+    "UNSUPPORTED",
+    "SUPPORTED",
+    "SUPPORTED",
+    "GAP",
+    "GAP",
+    "GAP"
+  ],
+  "grounding_trimmed": 0
+}

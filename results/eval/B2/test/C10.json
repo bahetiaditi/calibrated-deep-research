@@ -1,0 +1,48 @@
+{
+  "id": "C10",
+  "tier": "C",
+  "subtype": null,
+  "split": "test",
+  "premise_check": {
+    "ran": true,
+    "presuppositions": [
+      {
+        "text": "A model with a fixed-size recurrent state exists.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P02 states the model’s hidden state has a fixed dimension D N per input, indicating a fixed-size recurrent state.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P3b1f16eb494c"
+        ]
+      },
+      {
+        "text": "There are tasks that require exact recall from a long context.",
+        "centrality": "core",
+        "verdict": "SUPPORTED",
+        "reasoning": "P08 describes the induction heads task, evaluated on sequences up to length 1,048,576, requiring associative recall from a long context.",
+        "correction": "",
+        "cited_passage_ids": [
+          "P1a5446241ea4"
+        ]
+      }
+    ],
+    "grounding_score": 1.0,
+    "failed": false,
+    "correction": "",
+    "rationale": "all 2 presuppositions confirmed",
+    "error": null
+  },
+  "config": "B2",
+  "attempt": 0,
+  "thread_id": "B2:derived:C10",
+  "calibrated": false,
+  "decision": {},
+  "final_report": "",
+  "error": null,
+  "terminal_decision": "ANSWER",
+  "rule": "static_always_answer",
+  "draft": "Recurrent models that keep a single, fixed‑size hidden vector can process sequences far longer than traditional n‑gram or attention‑based systems. Early work showed that a plain recurrent neural network (RNN) language model already outperformed a strong Kneser‑Ney 5‑gram baseline on the One Billion Word benchmark, achieving a large reduction in perplexity despite the model’s constant‑size state [P6a7935d937a3]. More recent architectures replace the generic RNN recurrence with a structured state‑space that is updated in a strictly sequential, “recurrent” mode. The Mamba family of models implements such selective state spaces, discarding attention, MLP blocks, and even convolutions, yet still scales linearly with sequence length and attains state‑of‑the‑art results on language modeling tasks that involve sequences up to a million tokens long [P812492db5982][P37c05e216866]. These results demonstrate that a fixed‑size recurrent state can retain enough information to support high‑quality language modeling on very long contexts.\n\nHowever, the evidence does not directly address whether the hidden state can store and retrieve *exact* token‑level details from distant positions. The reported improvements are measured in perplexity and downstream benchmark scores, which reflect statistical prediction quality rather than deterministic recall of specific items. The binary‑neuron self‑wiring model shows that long‑term memory can be encoded in connectivity patterns, but it does not rely on a fixed‑size recurrent vector and therefore does not speak to the present question [P49bdda093222]. Likewise, analyses of retrieval heads and rotary position embeddings focus on attention‑based copying mechanisms, not on recurrent state recall [P18209444320f].\n\nIn sum, fixed‑size recurrent architectures such as standard RNNs and the newer selective state‑space models can handle extremely long inputs and achieve strong predictive performance, indicating that they preserve useful information across long spans. Yet the current literature provides no direct evidence that these models can retrieve *exact* token‑level facts from distant context solely via their bounded hidden state. Demonstrating precise recall would require tasks that explicitly test memory fidelity, which are absent from the cited studies. Consequently, while recurrent states are capable of processing long contexts, whether they can guarantee exact recall remains an open empirical question.",
+  "draft_mode": "answer",
+  "derived_from": "agent:test:C10:a0"
+}

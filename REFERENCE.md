@@ -5799,3 +5799,21 @@ test.
    it is post hoc. It changes no registered verdict.
 
 Tests: `tests/test_c39.py`.
+
+**2026-12-06 — README rewritten, results first (review step 2).** The old
+README was written before any implementation. It said "No results are
+reported yet" and described a learned multi-feature decision model that was
+never shipped. It also claimed every API used was free, and it called the
+untested ablations "the agency contract". The new README:
+- opens with the test-split table (agent vs B0 vs B2), with intervals and
+  the cost rows;
+- reports both failed hypotheses, the signals that did not generalise, the
+  counting-rule decision, the untested agency and the D2 blind spot;
+- shows two real test-split outputs;
+- lists the limitations, including question provenance and the single
+  judge;
+- gives commands that work, including recomputing every number with no API
+  keys (`analysis.score --split test --no-judge`, verified on a fresh clone).
+
+Every number in it traces to `results/metrics_test.md` or the C38 results
+entry.

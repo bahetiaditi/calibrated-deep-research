@@ -40,7 +40,8 @@ CI_KEYS = ("ac_accuracy_answered", "ac_false_abstention", "ac_mean_coverage",
            "halluc_uncited", "miscitation", "aurc", "aurc_ties_avg", "acc_at_80_coverage", "ece")
 # For a comparison, which direction is better. Absent = higher is better.
 LOWER_IS_BETTER = {"ac_false_abstention", "d_false_answer", "d_wrong_reason",
-                   "hallucination", "halluc_uncited", "miscitation", "aurc", "aurc_ties_avg", "ece"}
+                   "hallucination", "halluc_uncited", "miscitation", "aurc", "aurc_ties_avg", "ece",
+                   "mean_llm_calls"}
 # The comparisons each claim rests on (README §1.4). Every other present
 # configuration is compared with the agent on all of these.
 COMPARE_KEYS = ("d_false_answer", "d_correct", "ac_accuracy_answered", "ac_false_abstention",
@@ -185,6 +186,14 @@ def paired(a: Sequence[M.Outcome], b: Sequence[M.Outcome], *,
 D_FALSE_ANSWER = lambda o: (o.tier_d_label == "ANSWERED"           # noqa: E731
                             if o.tier == "D" and o.kind in ("answered", "abstained")
                             and not o.unjudged else None)
+
+
+# C40: an answerable question that did not get a correct delivered answer
+# (wrong, or declined). Lower is better, so the sign test reads as for
+# D_FALSE_ANSWER: A is better when a_only < b_only.
+AC_NOT_DELIVERED = lambda o: (not o.correct                       # noqa: E731
+                              if o.tier in ("A", "B", "C") and o.kind in ("answered", "abstained")
+                              and not o.unjudged else None)
 
 
 @dataclass(frozen=True)

@@ -329,6 +329,79 @@ def exact_tests(outcomes: dict[str, list]) -> tuple[str, list]:
     return "\n".join(md), data
 
 
+# C40 — registered 6 Dec 2026, before any B1 or ablation run (REFERENCE, C40).
+# One confirmatory test, its own family: correct answers delivered on the
+# answerable questions, agent > B1. Supported only when the paired 95 %
+# interval of agent − B1 lies wholly above zero.
+H3 = ("H3", "agent", "B1", "ac_correct_delivered",
+      "the adaptive decisions (D1-D4, five-way critic routing) deliver more correct "
+      "answers than the same pipeline with all of them frozen")
+AGENCY_CONFIGS = ("B1", "A1", "A2", "A3", "A4", "A5")
+AGENCY_KEYS = ("ac_correct_delivered", "ac_false_abstention", "d_false_answer",
+               "hallucination", "mean_llm_calls")
+AGENCY_LABEL = {"B1": "all of D1–D4 and five-way routing frozen",
+                "A1": "D1 plan revision off", "A2": "D2 route and query fixed",
+                "A3": "D3 one round, fixed k", "A4": "D4 uniform budget",
+                "A5": "critic routing binary"}
+
+
+def agency(outcomes: dict[str, list], iterations: int, seed: int) -> tuple[str, dict]:
+    """H3 (confirmatory) and the ablations (descriptive), each against the agent."""
+    hid, a, b, key, claim = H3
+    md = ["## Agency (C40)", "",
+          f"**{hid} (registered before any {b} run).** Claim: {claim}. Metric: {key}, "
+          "correct answers over all decided A–C questions. Supported only when the paired "
+          "95 % interval of agent − B1 lies wholly above zero (one-sided 0.025; its own "
+          "family).", ""]
+    data: dict = {"H3": {"verdict": "not run"}, "exact": None, "ablations": {}}
+    if a in outcomes and b in outcomes:
+        (d,) = BS.paired(outcomes[a], outcomes[b], iterations=iterations, seed=seed, keys=[key])
+        verdict = "supported" if d.better() == "A" else "not supported"
+        t = BS.sign_test(outcomes[a], outcomes[b], outcome=BS.AC_NOT_DELIVERED)
+        md += ["| | agent | B1 | agent − B1 [95 % CI] | P(agent not better) | verdict |",
+               "|---|---|---|---|---|---|",
+               f"| {key} | {M.fmt(d.a)} | {M.fmt(d.b)} | {d.diff.fmt()} | "
+               f"{M.fmt(d.p_not_better)} | **{verdict}** |", "",
+               f"Registered sensitivity, exact sign test on discordant A–C questions: "
+               f"only the agent delivered a correct answer on {t.b_only}, only B1 on "
+               f"{t.a_only}; one-sided p = {M.fmt(t.p_one_sided)}. It does not change the "
+               f"verdict.", ""]
+        data["H3"] = {"a_value": d.a, "b_value": d.b, "diff": d.diff.point, "lo": d.diff.lo,
+                      "hi": d.diff.hi, "n_paired": d.n_paired,
+                      "p_not_better": d.p_not_better, "verdict": verdict}
+        data["exact"] = {"agent_only": t.b_only, "b1_only": t.a_only,
+                         "n_paired": t.n_paired, "p_one_sided": t.p_one_sided}
+    else:
+        md += [f"*Not run yet: {b} has no records on this split.*", ""]
+
+    present = [c for c in AGENCY_CONFIGS if c in outcomes]
+    md += ["**Every frozen configuration against the agent (descriptive, not claims).** "
+           "Each row is config − agent, so a negative delivered-correct difference "
+           "means freezing that decision cost correct answers. Five ablations and B1 on "
+           "five metrics: some intervals will exclude zero by chance; none is corrected for "
+           "multiplicity.", "",
+           "| config | frozen | " + " | ".join(AGENCY_KEYS) + " |",
+           "|---|---|" + "---|" * len(AGENCY_KEYS)]
+    if "agent" in outcomes:
+        agent_row = M.summarise(outcomes["agent"])
+        md.append("| agent | nothing | " + " | ".join(M.fmt(agent_row.get(k))
+                                                     for k in AGENCY_KEYS) + " |")
+    for c in AGENCY_CONFIGS:
+        if c not in present or "agent" not in outcomes:
+            md.append(f"| {c} | {AGENCY_LABEL[c]} | " + " | ".join("not run" for _ in AGENCY_KEYS) + " |")
+            continue
+        diffs = BS.paired(outcomes[c], outcomes["agent"], iterations=iterations, seed=seed,
+                          keys=AGENCY_KEYS)
+        cells = [f"{M.fmt(x.a)} ({x.diff.fmt()})" for x in diffs]
+        md.append(f"| {c} | {AGENCY_LABEL[c]} | " + " | ".join(cells) + " |")
+        data["ablations"][c] = {x.key: {"value": x.a, "minus_agent": x.diff.point,
+                                        "lo": x.diff.lo, "hi": x.diff.hi,
+                                        "n_paired": x.n_paired} for x in diffs}
+    md += ["", "Cells: the configuration's value (its difference from the agent "
+           "[95 % CI]). LLM calls are per question.", ""]
+    return "\n".join(md), data
+
+
 def spot_check(split: str, out: Path, configs: list[str], questions: dict) -> Path:
     items = []
     for c in configs:
@@ -439,6 +512,8 @@ def main(argv=None) -> int:
     exact_md, exact_data = exact_tests(all_outcomes)
     if exact_data:
         md += ["", exact_md]
+    agency_md, agency_data = agency(all_outcomes, args.iterations, BOOT_SEED)
+    md += ["", agency_md]
     cmp_md, cmp_data = comparisons(all_outcomes, decided_by, args.iterations, BOOT_SEED)
     if cmp_md:
         md += ["", cmp_md]
@@ -451,6 +526,7 @@ def main(argv=None) -> int:
     payload["_comparisons"] = cmp_data
     payload["_hypotheses"] = hyp_data
     payload["_exact_tests"] = exact_data
+    payload["_agency"] = agency_data
     payload["_bootstrap"] = {"iterations": args.iterations, "seed": BOOT_SEED,
                              "stratified_by": "tier", "alpha": BS.ALPHA}
     (RESULTS / f"metrics_{args.split}.json").write_text(json.dumps(payload, indent=2))

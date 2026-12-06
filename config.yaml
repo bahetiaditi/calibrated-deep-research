@@ -453,7 +453,13 @@ agency:
 
   # Static counterparts used when the corresponding flag is false.
   static:
-    route_rule: arxiv_meta            # A2: fixed route for every sub-question
+    # C40: the whole corpus, chosen before any B1 or A2 run. Until C40 this was
+    # arxiv_meta (abstracts only): 115 of 982 passages, holding evidence for
+    # 20 of the 216 test gold claims. Beating that would show that searching
+    # the corpus beats not searching it, not that adaptivity helps. A fixed
+    # pipeline someone would actually build searches everything with the
+    # sub-question verbatim; that is the baseline adaptivity has to beat.
+    route_rule: evidence_store        # B1, A2: fixed route for every sub-question
     query_verbatim: true              # A2: query = sub-question text
     fixed_top_k: 8                    # A3: one round, fixed k, always stop
     uniform_budget_split: true        # A4

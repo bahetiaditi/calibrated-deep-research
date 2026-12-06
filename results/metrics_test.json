@@ -5,6 +5,7 @@
     "ac_answered": 42,
     "ac_accuracy_answered": 0.6428571428571429,
     "ac_false_abstention": 0.25,
+    "ac_correct_delivered": 0.48214285714285715,
     "ac_mean_coverage": 0.5904761904761905,
     "d_correct": 0.8,
     "d_false_answer": 0.15,
@@ -93,6 +94,7 @@
     "ac_answered": 56,
     "ac_accuracy_answered": 0.75,
     "ac_false_abstention": 0.0,
+    "ac_correct_delivered": 0.75,
     "ac_mean_coverage": 0.6979166666666667,
     "d_correct": 0.675,
     "d_false_answer": 0.325,
@@ -181,6 +183,7 @@
     "ac_answered": 56,
     "ac_accuracy_answered": 0.7142857142857143,
     "ac_false_abstention": 0.0,
+    "ac_correct_delivered": 0.7142857142857143,
     "ac_mean_coverage": 0.6375000000000001,
     "d_correct": 0.75,
     "d_false_answer": 0.225,
@@ -269,6 +272,7 @@
     "ac_answered": 9,
     "ac_accuracy_answered": 1.0,
     "ac_false_abstention": 0.8392857142857143,
+    "ac_correct_delivered": 0.16071428571428573,
     "ac_mean_coverage": 0.8657407407407408,
     "d_correct": 0.975,
     "d_false_answer": 0.025,
@@ -358,6 +362,7 @@
     "ac_answered": 18,
     "ac_accuracy_answered": 0.8333333333333334,
     "ac_false_abstention": 0.6785714285714286,
+    "ac_correct_delivered": 0.26785714285714285,
     "ac_mean_coverage": 0.6625000000000001,
     "d_correct": 0.95,
     "d_false_answer": 0.05,
@@ -884,6 +889,13 @@
       "p_one_sided": 0.01953125
     }
   ],
+  "_agency": {
+    "H3": {
+      "verdict": "not run"
+    },
+    "exact": null,
+    "ablations": {}
+  },
   "_bootstrap": {
     "iterations": 1000,
     "seed": 20261130,

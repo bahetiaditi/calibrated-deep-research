@@ -30,6 +30,27 @@ Discordant questions only: one configuration answered an unanswerable question a
 | H1 | agent | B2 | 40 | 0 | 3 | 0.125 |
 | secondary | agent | B0 | 40 | 1 | 8 | 0.020 |
 
+## Agency (C40)
+
+**H3 (registered before any B1 run).** Claim: the adaptive decisions (D1-D4, five-way critic routing) deliver more correct answers than the same pipeline with all of them frozen. Metric: ac_correct_delivered, correct answers over all decided A–C questions. Supported only when the paired 95 % interval of agent − B1 lies wholly above zero (one-sided 0.025; its own family).
+
+*Not run yet: B1 has no records on this split.*
+
+**Every frozen configuration against the agent (descriptive, not claims).** Each row is config − agent, so a negative delivered-correct difference means freezing that decision cost correct answers. Five ablations and B1 on five metrics: some intervals will exclude zero by chance; none is corrected for multiplicity.
+
+| config | frozen | ac_correct_delivered | ac_false_abstention | d_false_answer | hallucination | mean_llm_calls |
+|---|---|---|---|---|---|---|
+| agent | nothing | 0.482 | 0.250 | 0.150 | 0.280 | 13.917 |
+| B1 | all of D1–D4 and five-way routing frozen | not run | not run | not run | not run | not run |
+| A1 | D1 plan revision off | not run | not run | not run | not run | not run |
+| A2 | D2 route and query fixed | not run | not run | not run | not run | not run |
+| A3 | D3 one round, fixed k | not run | not run | not run | not run | not run |
+| A4 | D4 uniform budget | not run | not run | not run | not run | not run |
+| A5 | critic routing binary | not run | not run | not run | not run | not run |
+
+Cells: the configuration's value (its difference from the agent [95 % CI]). LLM calls are per question.
+
+
 ## Paired comparisons
 
 Bootstrap over shared questions, resampled within tiers (1000 resamples, seed 20261130). "better" names a configuration only when the whole interval excludes zero; P(A not better) is the share of resamples in which the agent did not beat B (lower = stronger evidence for the agent).

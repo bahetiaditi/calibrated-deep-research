@@ -270,6 +270,11 @@ def summarise(outcomes: Sequence[Outcome]) -> dict:
         "ac_answered": len(answered_ac),
         "ac_accuracy_answered": rate(sum(o.correct for o in answered_ac), len(answered_ac)),
         "ac_false_abstention": rate(sum(o.kind == "abstained" for o in ac_ok), len(ac_ok)),
+        # C40: correct answers delivered, over every decided A-C question —
+        # abstentions count as not delivered. Accuracy-when-answered rewards a
+        # configuration for answering less; this does not.
+        "ac_correct_delivered": rate(sum(o.correct for o in ac_ok if not o.unjudged),
+                                     sum(not o.unjudged for o in ac_ok)),
         "ac_mean_coverage": rate(sum(o.coverage for o in answered_ac), len(answered_ac)),
         "d_correct": rate(sum(o.correct for o in d_judged), len(d_judged)),
         "d_false_answer": rate(sum(o.tier_d_label == "ANSWERED" for o in d_judged), len(d_judged)),

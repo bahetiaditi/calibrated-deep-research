@@ -481,3 +481,4 @@ Outputs: `results/eval/<config>/<split>/<id>.json` + `manifest.json` +
 **6 Dec, night:** README rewritten results-first (step 2). Next: runnable `ask` command + demo (3), repo cleanup (4), test spot-check (5).
 **6 Dec, late:** step 3 done: `ask.py`, demo/app.py (recorded runs + live tab), demo/CASES.md. Next: repo cleanup (4), test spot-check (5).
 **6 Dec, late:** step 4 done (cleanup; see REFERENCE). Remaining: test-split human spot-check (5), optional B1 (6), repo rename (user's call).
+**6 Dec, night:** C40 registered (H3 agent vs B1, ablations descriptive; static route = whole corpus). Next: user runs B1 (smoke --limit 2 first), score, then A1–A5.

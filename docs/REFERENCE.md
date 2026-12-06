@@ -5881,3 +5881,102 @@ entry.
   support, not authority. The stated time per question is now about three
   minutes: the first live `ask.py` run took 186 s and 11 LLM calls.
 - Empty placeholder directories removed: writeup/, benchmark/case_studies/.
+
+**C40 registration — agency: B1 and the ablations A1–A5. Written 6 Dec
+2026, before any B1 or A1–A5 run on any split.** (The C40 in the original
+plan, the writeup, was never started. This entry takes the number.) It is
+the registration that C38's test-run plan required: "B1 and the ablations
+A1–A5 run later, under their own registration, before any of their results
+are read."
+
+*What is known when this is written.* The 96 test questions, and the
+agent's, B0's and the derived configurations' results on them, are all
+known. No B1 or ablation output exists. What is registered here is the
+comparison and the rule; the questions and the agent's runs are unchanged.
+
+*One change to the baseline, made now and before any run: the static route
+is the whole corpus.* `agency.static.route_rule` was `arxiv_meta`. That
+restricted B1 and A2 to paper abstracts: 115 of the 982 passages, which hold
+the evidence for 20 of the 216 test gold claims. An agent that beat that
+baseline would have shown that searching the corpus beats not searching it.
+The baseline is now `evidence_store`: every sub-question searches the whole
+corpus with its own text as the query, one round, top 8. That is the fixed
+pipeline someone would actually build, and the strongest simple static
+policy available. The §2.2 rule ("arXiv for academic-sounding sub-questions,
+web otherwise") was never implemented, and it would be weaker than this.
+Nothing else in B1 or A1–A5 changes: they are the C33-era definitions in
+`src/eval/configs.py`. B1 keeps D5 (see that file's docstring), with the
+same calibrated scorer and the same τ as the agent.
+
+*Confirmatory: one hypothesis, its own family.*
+- **H3 — agency.** On correct answers delivered over the decided A–C
+  questions (`ac_correct_delivered`; an abstention counts as not
+  delivered), agent > B1. The comparison is paired over the questions both
+  configurations decided, using the bootstrap of C37.5 (within tiers, 1000
+  resamples, seed 20261130). **Supported** only when the 95 % interval of
+  agent − B1 lies wholly above zero (one-sided 0.025). H1 and H2 are already
+  decided; H3 does not share their alpha.
+- Why this metric. D1–D4 and the five-way routing act on research. Under the
+  registered decision rule, better research shows up as more core
+  sub-questions resolved, so more answers and more correct ones.
+  Accuracy-when-answered would reward a configuration for answering less.
+- Registered sensitivity (does not change the verdict): an exact one-sided
+  sign test on the discordant A–C questions, where exactly one of the two
+  delivered a correct answer.
+- Reported beside H3, always: the price. Mean LLM calls per question, Tier D
+  false answers and hallucination, agent vs B1, each with its interval.
+
+*How each outcome will be read (written now).*
+- **Supported:** the adaptive decisions measurably earn their cost on this
+  test set. The size of the gain and the LLM-call price are stated together.
+- **Not supported, interval spans zero:** the §2.1 test is failed as
+  written. On this test set, a static pipeline was not shown to be worse.
+  The README will say that, and not "agency helps a little". It will also
+  say that the test is underpowered (below).
+- **Interval wholly below zero:** the frozen pipeline delivers more correct
+  answers. That is reported as the agency hurting.
+
+*Power, stated before the run.* There are 56 answerable questions. The
+agent delivers 27. A simulation of the exact sign test, with 25–45 % of
+questions discordant, gives:
+- for a true gain of 10 points: power 0.13–0.24;
+- for 15 points: 0.32–0.55;
+- for 20 points: 0.53–0.86.
+(Agent vs B0 was 45 % discordant on A–C.) A gain under about 15 points is
+more likely missed than found. "Not supported" therefore means "not shown",
+never "shown to be absent".
+
+*Secondary and descriptive: A1–A5.* Each ablation, and B1, is reported
+against the agent. The metrics are `ac_correct_delivered`,
+`ac_false_abstention`, `d_false_answer`, `hallucination` and
+`mean_llm_calls`, each with a paired interval (`analysis.score`, "Agency
+(C40)" section). There are six configurations and five metrics, with no
+multiplicity correction, so some intervals will exclude zero by chance.
+None is a claim. §6.5's instruction stands: report every row, including the
+ones that do not move.
+
+*Run protocol.*
+- Splits and settings: the test split, `--held-out`, the same pins
+  (DeepInfra gpt-oss-120b/20b) and the same judge (gemini-3.1-flash-lite,
+  judge version C37.2).
+- Order: B1 first, then A1–A5. B1 may be scored as soon as it completes,
+  because H3 is decided by B1 alone.
+- Shared cache: all of them use results/eval/cache, which the agent's test
+  run also used. A prompt identical to one the agent sent returns the
+  agent's response. That holds the comparison on common inputs wherever the
+  configurations have not yet diverged, which is what a paired design wants.
+- Failed and degraded runs: re-run under the existing runner rules (C37.4.1)
+  until each question has a non-failed record. A question still failed after
+  that is listed and left out of every pair that needs it (`BS.paired`
+  compares shared questions only). It is never counted as wrong.
+- The scoring code for H3 and the ablation table was written and tested on
+  synthetic outcomes before any run: `tests/test_agency.py` (17).
+
+*Code.*
+- `metrics.summarise` adds `ac_correct_delivered`.
+- `bootstrap.AC_NOT_DELIVERED` is the sign-test outcome, and
+  `mean_llm_calls` is lower-is-better.
+- `analysis.score` adds the "Agency (C40)" section. Until B1 has records, it
+  prints "not run".
+- The results table and every existing number are unchanged: the regenerated
+  `metrics_test.md` differs only by the added section.
